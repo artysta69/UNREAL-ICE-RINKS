@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONFIGURADOR DE PISTAS | UNREAL ICE RINKS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #0f172a; --secondary: #475569; --accent: #00b2a9; --accent-bg: #e0f7f6; --bg: #000000; --card-bg: #ffffff; --border: #e2e8f0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; text-transform: uppercase; }
+        body { background-color: var(--bg); color: var(--primary); padding: 30px 15px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .app-container { width: 100%; max-width: 520px; background: var(--card-bg); border-radius: 24px; box-shadow: 0 20px 50px rgba(255, 255, 255, 0.05); padding: 28px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .brand-container { text-align: center; margin-bottom: 16px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+        .brand-main { font-size: 44px; letter-spacing: -1px; color: #1e293b; }
+        .brand-bold { font-weight: 700; color: #2d3748; }
+        .brand-ice { font-weight: 400; color: var(--accent); }
+        .brand-sub { font-weight: 400; font-size: 30px; color: #999999; letter-spacing: -0.5px; margin-top: 4px; display: block; }
+        .section-title { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: var(--secondary); margin: 24px 0 10px 0; text-align: center; width: 100%; display: block; }
+        .preset-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; width: 100%; }
+        .preset-btn { background: var(--accent); border: 1.5px solid rgba(0,0,0,0.1); padding: 10px 4px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #ffffff; cursor: pointer; transition: all 0.2s ease; text-align: center; box-shadow: 0 2px 6px rgba(0, 178, 169, 0.2); }
+        .preset-btn:hover { background: #008f88; border-color: #008f88; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.4); transform: translateY(-1px); }
+        .input-group { background: #f1f5f9; padding: 20px; border-radius: 18px; margin-bottom: 24px; border: 1px solid var(--border); }
+        .input-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .input-row:last-child { margin-bottom: 0; }
+        label { font-weight: 600; font-size: 14px; color: var(--primary); }
+        input[type='text'], input[type='number'], select, textarea, .modal-body input[type='number'], .modal-body input[type='text'] { padding: 10px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; color: var(--primary); background: #ffffff; font-weight: 700; }
+        input[type='text']:not(.oNomInput), select, textarea { width: 100%; }
+        textarea { resize: none; font-family: 'Ubuntu', sans-serif; text-transform: uppercase; }
+        .textarea-small { height: 75px; }
+        .textarea-medium { height: 95px; }
+        .textarea-large { height: 125px; }
+        input[type='number'], .modal-body input[type='number'] { width: 95px; text-align: center; }
+        .modal-body input[type='text'] { width: calc(100% - 110px); text-transform: uppercase; }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 178, 169, 0.15); }
+        .croquis-controls-line { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 4px; margin-top: 14px; margin-bottom: 20px; }
+        .control-side-block { display: flex; align-items: center; gap: 8px; }
+        .control-side-block label { font-size: 13px; font-weight: 700; color: var(--primary); white-space: nowrap; letter-spacing: 0.2px; }
+        .croquis-controls-line input[type='number'] { width: 55px !important; padding: 10px 4px !important; }
+        .card-row-dotted { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-bottom: 5px; font-size: 13px; font-weight: 600; color: var(--primary); }
+        .card-row-dotted span:first-child { background: #ffffff; padding-right: 4px; position: relative; z-index: 2; }
+        .card-row-dotted .val { background: #ffffff; padding-left: 4px; font-weight: 700; position: relative; z-index: 2; text-align: right; }
+        .card-row-dotted .dotted-line-fill { flex-grow: 1; border-bottom: 1.5px dashed #cbd5e1; margin-bottom: 3px; margin-left: 2px; margin-right: 2px; position: relative; z-index: 1; }
+        .accordion-btn { background: var(--accent); border: 1.5px solid rgba(0,0,0,0.1); color: #ffffff; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; width: 100%; padding: 14px; border-radius: 14px; cursor: pointer; display: flex; justify-content: center; align-items: center; margin: 12px 0 6px 0; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0, 178, 169, 0.15); text-align: center; text-transform: uppercase; line-height: 1; position: relative; }
+        .accordion-btn:hover { background: #008f88; border-color: #008f88; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.3); transform: translateY(-1px); }
+        .accordion-btn .arrow-indicator-right { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 12px; }
+        .accordion-btn-compact { background: var(--accent); border: 1.5px solid rgba(0,0,0,0.1); color: #ffffff; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; width: 100%; padding: 8px 14px; border-radius: 14px; cursor: pointer; display: flex; justify-content: center; align-items: center; margin: 12px 0 16px 0; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0, 178, 169, 0.15); text-align: center; text-transform: uppercase; line-height: 1; position: relative; }
+        .accordion-btn-compact:hover { background: #008f88; border-color: #008f88; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.3); transform: translateY(-1px); }
+        .accordion-btn-compact .arrow-indicator-right { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 12px; }
+        .accordion-content { display: none; overflow: hidden; }
+        .total-box { background: #0f172a !important; color: #ffffff !important; border-radius: 18px; padding: 22px; margin-top: 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15); display: block !important; border: none !important; }
+        .total-box * { color: #ffffff !important; }
+        .total-box .card-row { display: flex !important; justify-content: space-between !important; width: 100% !important; margin: 0 !important; padding: 5px 0 !important; font-size: 14px !important; align-items: center !important; line-height: 1.5 !important; height: auto !important; border-bottom: none !important; }
+        .total-box .val { font-weight: 700 !important; text-align: right !important; }
+        .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #00b2a9 !important; font-weight: 700 !important; font-size: 14.5px !important; }
+        .grand-total-middle { border-bottom: 1px dashed rgba(255,255,255,0.2) !important; padding-top: 4px !important; padding-bottom: 6px !important; margin-bottom: 4px !important; font-weight: 700; }
+        .grand-total-middle * { color: #ffffff !important; }
+        .grand-total-middle .val { font-size: 14px !important; }
+        .materials-print-container { display: block; width: 100%; }
+        .materials-col { width: 100%; display: block; }
+        .print-header-block { display: none; margin-bottom: 22px; border-bottom: 2px solid #0f172a; padding-bottom: 14px; }
+        .print-logo-centered { text-align: center; margin-bottom: 16px; line-height: 1; }
+        .print-logo-main { font-size: 40px; letter-spacing: -1px; }
+        .print-logo-sub { font-size: 26px; color: #999999; letter-spacing: -0.5px; margin-top: 2px; display: block; }
+        .print-grid-two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+        .print-data-row { font-size: 12px; margin-bottom: 6px; font-weight: 600; color: #2d3748; line-height: 1.4; text-align: left; vertical-align: top; white-space: pre-wrap; }
+        .print-data-row strong { color: #000000; font-weight: 700; margin-left: 2px; display: block; margin-top: 2px; }
+        .print-notes-row { font-size: 12px; margin-top: 10px; font-weight: 600; color: #2d3748; line-height: 1.4; text-align: left; border-top: 1px dashed #cbd5e1; padding-top: 8px; grid-column: span 2; display: none; white-space: pre-wrap; }
+        .print-notes-row strong { color: #000000; font-weight: 700; display: block; margin-top: 2px; }
+        .trigger-acc-btn { display: block; width: 100%; background: var(--accent) !important; border: 1.5px solid rgba(0,0,0,0.1) !important; color: #ffffff !important; padding: 14px !important; border-radius: 14px !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0.5px !important; cursor: pointer !important; margin-top: 25px !important; margin-bottom: 5px !important; transition: all 0.2s ease !important; box-shadow: 0 2px 6px rgba(0, 178, 169, 0.15); text-align: center; text-transform: uppercase; line-height: 1; }
+        .trigger-acc-btn:hover { background: #008f88 !important; border-color: #008f88 !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.3); transform: translateY(-1px); }
+        .card { border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; margin-bottom: 10px; background: #ffffff; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-box { background: #ffffff; width: 100%; max-width: 480px; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.3); animation: scaleUp 0.2s ease-out; overflow: hidden; }
+        .modal-box .modal-header { background: #f8fafc; padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .modal-box .modal-header h2 { font-size: 15px; font-weight: 700; color: var(--primary); letter-spacing: 0.5px; }
+        .modal-body { padding: 20px; max-height: 65vh; overflow-y: auto; }
+        .modal-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .modal-row label { font-weight: 600; font-size: 13px; color: var(--secondary); }
+        .modal-dyn-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; width: 100%; }
+        .add-row-btn { background: #f1f5f9; border: 1.5px dashed var(--accent); color: var(--accent); width: 100%; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; text-align: center; margin-top: 15px; transition: all 0.2s ease; }
+        .add-row-btn:hover { background: var(--accent-bg); }
+        .btn-interfaz-rojo { display: block; width: 100%; background: #e63946 !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 14px !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: 1px !important; margin-top: 15px !important; cursor: pointer !important; transition: all 0.2s ease !important; box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-rojo:hover { background: #cc2a36 !important; }
+        .btn-interfaz-turquesa { display: block; width: 100%; background: #00b2a9 !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 14px !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: 1px !important; margin-top: 8px !important; cursor: pointer !important; transition: all 0.2s ease !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-turquesa:hover { background: #008f88 !important; }
+        .custom-alert-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+        .custom-alert-box { background: #ffffff !important; width: 100%; max-width: 420px; border-radius: 20px; border: 3px solid #00b2a9; box-shadow: 0 25px 60px rgba(0,0,0,0.5); padding: 24px; text-align: center; }
+        .custom-alert-title { font-size: 16px; font-weight: 700; color: #e63946; margin-bottom: 12px; letter-spacing: 0.5px; }
+        .custom-alert-text { font-size: 13.5px; font-weight: 600; color: #0f172a; line-height: 1.5; margin-bottom: 20px; text-transform: none !important; }
+        .btn-custom-alert-ok { background: #00b2a9 !important; color: #ffffff !important; border: none !important; padding: 12px 36px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0, 178, 169, 0.2); }
+        .btn-custom-alert-ok:hover { background: #008f88 !important; }
+        #pieFirmaGene { text-align: center !important; margin-top: 22px !important; font-size: 9px !important; color: #94a3b8 !important; font-weight: 400 !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; border-top: 1px solid #e2e8f0 !important; padding-top: 14px !important; width: 100% !important; display: block !important; }
+        #pieFirmaGene span { font-weight: 400 !important; color: #94a3b8 !important; font-size: 9px !important; }
+        .print-certificate-view { display: none; background: #ffffff; color: #000000; padding: 5px; }
+        .cert-title-subtitle { font-size: 18px !important; font-weight: 700 !important; color: #0f172a !important; margin-top: 8px !important; margin-bottom: 12px !important; letter-spacing: 0.5px !important; text-align: center !important; width: 100% !important; display: block !important; text-transform: uppercase !important; }
+        .cert-signatures-block { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 100px !important; text-align: center; width: 100%; page-break-inside: avoid !important; page-break-after: avoid !important; }
+        .cert-sig-line { border-top: 1.5px solid #000000; padding-top: 6px; font-size: 10.5px; font-weight: 700; color: #0f172a; margin-top: 0px; text-transform: uppercase; }
+        .cert-data-block span { font-weight: 700 !important; color: #000000 !important; font-size: 11px !important; display: block; margin-bottom: 1px; }
+        .cert-data-block textdata { font-weight: 400 !important; color: #2d3748 !important; display: inline-block; text-transform: uppercase; margin-bottom: 4px; }
+
+        @media print {
+            @page { size: portrait; margin: 4mm 8mm; }
+            body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
+            body:not(.mode-certificate) .print-certificate-view { display: none !important; }
+            body:not(.mode-certificate) .print-header-block { display: block !important; }
+            body:not(.mode-certificate) .materials-print-container { display: grid !important; }
+            body:not(.mode-certificate) #pieFirmaGene { display: block !important; margin-top: 15px !important; border-top: 1px solid #000000 !important; padding-top: 10px !important; color: #94a3b8 !important; font-size: 8px !important; font-weight: 400 !important; }
+            body.mode-certificate .app-container, body.mode-certificate .print-header-block, body.mode-certificate .materials-print-container, body.mode-certificate #pieFirmaGene { display: none !important; }
+            body.mode-certificate .print-certificate-view { display: block !important; height: 100vh !important; overflow: hidden !important; }
+            .brand-container, .preset-group, .input-group, .btn-interfaz-rojo, .btn-interfaz-turquesa, .trigger-acc-btn, .section-title, .accordion-btn, .accordion-btn-compact, .card, .croquis-controls-line, .modal-overlay, .custom-alert-overlay { display: none !important; }
+            .app-container { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
+            .ocultar-fila-vacia-print { display: none !important; }
+            .accordion-content { display: block !important; margin-bottom: 12px !important; }
+            .canvas-container { display: flex !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; width: 100% !important; background: transparent !important; }
+            canvas { width: 100% !important; max-width: 100% !important; max-height: 410px !important; height: auto !important; border: none !important; }
+            .total-box { display: block !important; background: transparent !important; color: #000000 !important; border: none !important; box-shadow: none !important; margin-top: 5px !important; padding: 0 !important; border-radius: 0 !important; }
+            .materials-print-container { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 25px !important; width: 100% !important; page-break-inside: avoid !important; }
+            .materials-col { display: block !important; width: 100% !important; }
+            .materials-col .card-row { padding: 1px 0 !important; width: 100% !important; display: flex !important; justify-content: space-between !important; margin-bottom: 0 !important; }
+            .total-box *, .total-box .card-row { color: #000000 !important; border-bottom: none !important; padding-bottom: 1.5px !important; margin-bottom: 0 !important; font-size: 11.5px !important; }
+            .total-box .val, .total-box .card-row .val { color: #000000 !important; font-size: 11.5px !important; font-weight: 700 !important; }
+            .grand-total-middle { border-bottom: none !important; padding-bottom: 2px !important; }
+            .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #000000 !important; font-weight: 700 !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="print-header-block" id="bloqueCabeceraComercial">
+        <div class="print-logo-centered">
+            <div class="print-logo-main"><span style="font-weight:700; color:#1e293b;">UNREAL</span> <span style="font-weight:400; color:#00b2a9;">ICE</span></div>
+            <span class="print-logo-sub">RINKS</span>
+        </div>
+        <div class="print-grid-two-columns">
+            <div>
+                <div class="print-data-row" id="containerPrintCliente">DATOS DEL CLIENTE:<strong id="lblPrintCliente">-</strong></div>
+                <div class="print-data-row" id="containerPrintComercial" style="margin-top:10px;">COMERCIAL ASIGNADO:<strong id="lblPrintComercial">-</strong></div>
+            </div>
+            <div>
+                <div class="print-data-row" id="containerPrintProyecto">DATOS DEL PROYECTO:<strong id="lblPrintProyecto">-</strong></div>
+                <div class="print-data-row" style="margin-top:10px;">FECHA DE EMISIÓN:<strong id="lblPrintFecha">-</strong></div>
+            </div>
+            <div class="print-notes-row" id="bloqueNotasImpresion">INFORMACIÓN ADICIONAL:<strong id="lblPrintNotas">-</strong></div>
+        </div>
+    </div>
+
+    <div class="brand-container">
+        <div class="brand-main"><span class="brand-bold">UNREAL</span> <span class="brand-ice">ICE</span></div>
+        <span class="brand-sub">RINKS</span>
+    </div>
+
+    <button class="accordion-btn-compact" onclick="toggleAccordion('contentDatosProyecto')">
+        DATOS DEL PROYECTO
+    </button>
+    <div class="accordion-content" id="contentDatosProyecto">
+        <div class="input-group" style="padding: 16px; margin-bottom: 20px;">
+            <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                <label style="font-size:12px; margin-bottom: 6px;">DATOS DEL CLIENTE:</label>
+                <textarea id="inCliente" class="textarea-large" placeholder="NOMBRE:&#10;DIRECCIÓN:&#10;CIUDAD/PAÍS:&#10;PERSONA DE CONTACTO:&#10;TELÉFONO:"></textarea>
+            </div>
+            <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                <label style="font-size:12px; margin-bottom: 6px;">DATOS DEL PROYECTO / LUGAR:</label>
+                <textarea id="inProyecto" class="textarea-medium" placeholder="NOMBRE DEL PROYECTO:&#10;LUGAR DEL PROYECTO:&#10;PAÍS:"></textarea>
+            </div>
+            <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">COMERCIAL:</label><input type="text" id="inComercial" oninput="actualizarMembrete()"></div>
+            <div class="input-row" style="margin-bottom: 12px;">
+                <label style="font-size:12px;">ENTORNO DE INSTALACIÓN:</label>
+                <select id="inEntorno" onchange="actualizarMembrete()">
+                    <option value="INTERIOR / INDOOR">INTERIOR / INDOOR</option>
+                    <option value="EXTERIOR / OUTDOOR">EXTERIOR / OUTDOOR</option>
+                </select>
+            </div>
+            <div class="input-row" style="margin-bottom: 12px;">
+                <label style="font-size:12px;">TIPO DE PANEL / PANEL TYPE:</label>
+                <select id="inTipoPanel" onchange="actualizarMembrete()">
+                    <option value="LITE">LITE</option>
+                    <option value="PRO">PRO</option>
+                </select>
+            </div>
+            <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">TECHNICIAN:</label><input type="text" id="inInstalador" oninput="actualizarMembrete()"></div>
+            <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
+                <label style="font-size:12px; margin-bottom: 6px;">INFORMACIÓN ADICIONAL:</label>
+                <textarea id="inNotas" class="textarea-small" placeholder="EJ. LUGAR DE LA PUERTA, RESTRICCIONES DEL SUELO, ETC." oninput="actualizarMembrete()"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title" style="margin-top:0;">PISTAS ESTÁNDAR</div>
+    <div class="preset-group">
+        <button class="preset-btn" onclick="cargarPreset(5, 5, 20)">50 M²</button>
+        <button class="preset-btn" onclick="cargarPreset(7, 7, 40)">98 M²</button>
+        <button class="preset-btn" onclick="cargarPreset(5, 10, 40)">100 M²</button>
+        <button class="preset-btn" onclick="cargarPreset(6, 10, 40)">120 M²</button>
+        <button class="preset-btn" onclick="cargarPreset(5, 15, 60)">150 M²</button>
+        <button class="preset-btn" onclick="cargarPreset(10, 10, 80)">200 M²</button>
+        <button class="preset-btn" onclick="cargarPreset(10, 15, 120)">300 M²</button>
+        <button class="preset-btn" onclick="cargarPreset(10, 18, 140)">350 M²</button>
+    </div>
+    <div class="canvas-container" style="background:#ffffff !important; width:100% !important; min-height:340px !important; display:flex !important; justify-content:center !important; align-items:center !important;"><canvas id="croquisPista"></canvas></div>
+    <div class="croquis-controls-line">
+        <div class="control-side-block">
+            <input type="number" id="panelesLargo" value="10" oninput="calcular(true)">
+            <label>PANELES LARGO:</label>
+        </div>
+        <div class="control-side-block">
+            <label>PANELES ANCHO:</label>
+            <input type="number" id="panelesAncho" value="10" oninput="calcular(true)">
+        </div>
+    </div>
+    <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
+        MODIFICAR TAMAÑO DEL PANEL <span class="arrow-indicator-right">▼</span>
+    </button>
+    <div class="accordion-content" id="contentConfigPista">
+        <div class="input-group" style="margin-bottom:10px; padding:16px;">
+            <div class="input-row"><label style="color: var(--secondary);">LARGO PANEL (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" oninput="calcular(true)"></div>
+            <div class="input-row" style="margin-top:14px;"><label style="color: var(--secondary);">ANCHO PANEL (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" oninput="calcular(true)"></div>
+        </div>
+    </div>
+    <button class="accordion-btn" onclick="toggleAccordion('contentMedidasObra')">
+        MEDIDAS Y ESPACIO DE OBRA <span class="arrow-indicator-right">▼</span>
+    </button>
+    <div class="accordion-content" id="contentMedidasObra">
+        <div class="card" style="margin-bottom: 6px; padding: 14px 18px;">
+            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">ÁREA DE PANELES</div>
+            <div class="card-row-dotted"><span>LONGITUD INSTALADA</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
+            <div class="card-row-dotted"><span>ANCHURA INSTALADA</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
+            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>SUPERFICIE TOTAL</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
+        </div>
+        <div class="card" style="padding: 14px 18px;">
+            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">ESPACIO MÍNIMO REQUERIDO</div>
+            <div class="card-row-dotted"><span>LONGITUD TOTAL OBRA</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
+            <div class="card-row-dotted"><span>ANCHURA TOTAL OBRA</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
+            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>SUPERFICIE TOTAL OBRA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
+        </div>
+    </div>
+    <div class="section-title">RESUMEN DE MATERIALES</div>
+    <div class="total-box">
+        <div class="materials-print-container">
+            <div class="materials-col" id="columnaMaterialesIzquierda"></div>
+            <div class="materials-col" id="columnaMaterialesDerecha"></div>
+        </div>
+    </div>
+    <button class="trigger-acc-btn" onclick="toggleModal(true)">AÑADIR MÁS MATERIALES</button>
+    <button class="btn-interfaz-rojo" onclick="lanzarImpresionControlada(false)">IMPRIMIR / GUARDAR</button>
+    <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">CERTIFICADO DE INSTALACIÓN</button>
+    <div id="pieFirmaGene">©️ GENE WITSMAN &nbsp;&nbsp;|&nbsp;&nbsp; <span>VERSION 3.0</span></div>
+</div>
+
+<div class="print-certificate-view" id="vistaCertificadoImpresion">
+    <div class="cert-header">
+        <div class="print-logo-centered">
+            <div class="print-logo-main"><span style="font-weight:700; color:#1e293b;">UNREAL</span> <span style="font-weight:400; color:#00b2a9;">ICE</span></div>
+            <span class="print-logo-sub">RINKS</span>
+        </div>
+        <div class="cert-title-subtitle">RINK INSTALLATION CERTIFICATE</div>
+    </div>
+    
+    <div class="print-grid-two-columns" style="margin-bottom: 8px; gap:12px;">
+        <div class="cert-data-block" style="border:1px solid #cbd5e1; padding:10px; border-radius:12px; line-height:1.5; font-size:11px;">
+            <span>NOMBRE DEL CLIENTE / CUSTOMER NAME:</span>
+            <textdata id="certPrintCliente">-</textdata>
+            <br>
+            <span>LUGAR DE INSTALACIÓN / PLACE OF INSTALLATION:</span>
+            <textdata id="certPrintProyecto">-</textdata>
+        </div>
+        <div class="cert-data-block" style="border:1px solid #cbd5e1; padding:10px; border-radius:12px; line-height:1.5; font-size:11px;">
+            <span>CONFIGURACIÓN / CONFIGURATION:</span> <textdata id="certPrintConfig" style="font-weight:400 !important; color:#000000 !important; margin-bottom:4px; display:inline-block;"></textdata><br>
+            <span>TIPO DE ENTORNO / ENVIRONMENT TYPE:</span> <textdata id="certPrintEntorno">-</textdata><br>
+            <span>TIPO DE PANEL / PANEL TYPE:</span> <textdata id="certPrintTipoPanel">-</textdata><br>
+            <span>TÉCNICO ASIGNADO / TECHNICIAN:</span> <textdata id="certPrintInstalador">-</textdata><br>
+            <span>FECHA DE EMISIÓN / DATE OF EMISSION:</span> <textdata id="certPrintFecha">-</textdata>
+        </div>
+    </div>
+    <div class="section-title" style="text-align:center; margin-top:8px; margin-bottom:4px; border-bottom:1.5px solid #0f172a; padding-bottom:2px; font-weight:700; font-size:11px;">PLANO TÉCNICO DE VERIFICACIÓN / VERIFIED TECHNICAL DRAWING</div>
+    <div id="containerCanvasCertificado" class="canvas-container" style="margin-bottom: 5px; background:#ffffff !important; display:flex !important; justify-content:center !important;"></div>
+    
+    <div class="cert-signatures-block">
+        <div class="cert-sig-line">FIRMA DEL TÉCNICO AUTORIZADO<br><span style="font-size:8.5px; font-weight:400; color:#475569;">AUTHORIZED INSTALLER SIGNATURE</span></div>
+        <div class="cert-sig-line">CONFORMIDAD DEL CLIENTE<br><span style="font-size:8.5px; font-weight:400; color:#475569;">CUSTOMER ACCEPTANCE SIGNATURE</span></div>
+    </div>
+</div>
+<div class="modal-overlay" id="modalAccesorios">
+    <div class="modal-box">
+        <div class="modal-header"><h2>ACCESORIOS DE PISTA</h2></div>
+        <div class="modal-body">
+            <div class="modal-row"><label>PEGS EXTRA ADICIONALES:</label><input type="number" id="inPegs" value="0" min="0" step="50" oninput="forzarPasoCincuenta(this)"></div>
+            <div class="modal-row"><label>SKATE PAIRS:</label><input type="number" id="inSkates" value="0" min="0" oninput="autoCalcularEstanterias()"></div>
+            <div class="modal-row"><label>SKATE SHELVES:</label><input type="number" id="inShelves" value="0" min="0"></div>
+            <div class="modal-row"><label>SHARPENER:</label><input type="number" id="inSharpener" value="1" min="0"></div>
+            <div class="modal-row"><label>RUBBER FLOOR (7,5M):</label><input type="number" id="inRubber" value="0" min="0"></div>
+            <div class="modal-row"><label>INSTALLATION KIT:</label><input type="number" id="inKit" value="1" min="0"></div>
+            <div class="modal-row"><label>SKATING AIDS:</label><input type="number" id="inAids" value="0" min="0"></div>
+            <div class="modal-row"><label>UNREAL SNOW (20KG):</label><input type="number" id="inSnow" value="0" min="0"></div>
+            <div class="modal-row"><label>GLIDE BOOSTER (5L):</label><input type="number" id="inGlide" value="0" min="0"></div>
+            <div class="modal-row"><label>BUMPER CAR (ADULT):</label><input type="number" id="inBumperA" value="0" min="0"></div>
+            <div class="modal-row"><label>BUMPER CAR (CHILD):</label><input type="number" id="inBumperC" value="0" min="0"></div>
+            <div style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 5px;">
+                <div id="containerLineasOtros"></div>
+                <button class="add-row-btn" onclick="agregarNuevaLineaOtro()">+ AÑADIR ARTÍCULO PERSONALIZADO</button>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:12px 24px; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;" onclick="guardarAccesorios()">GUARDAR Y CERRAR</button></div>
+    </div>
+</div>
+
+<div class="custom-alert-overlay" id="alertaProyecto">
+    <div class="custom-alert-box">
+        <div class="custom-alert-title">🚨 AVISO DE CONTROL / WARNING SYSTEM</div>
+        <div class="custom-alert-text">
+            POR FAVOR INTRODUZCA LOS DATOS DEL PROYECTO Y DEL CLIENTE ANTES DE GENERAR EL CERTIFICADO.
+            <br><br>
+            <span style="color: #475569; font-size: 13px; display: block; border-top: 1px dashed #cbd5e1; padding-top: 10px;">
+                PLEASE ENTER THE PROJECT AND CUSTOMER DATA BEFORE GENERATING THE CERTIFICATE.
+            </span>
+        </div>
+        <button class="btn-custom-alert-ok" onclick="cerrarAlertProy()">OK</button>
+    </div>
+</div>
+<script>
+    let contadorLineasOtros = 0;
+    function toggleModal(open) { document.getElementById('modalAccesorios').style.display = open ? 'flex' : 'none'; }
+    function guardarAccesorios() { toggleModal(false); calcular(false); }
+    function forzarPasoCincuenta(input) {
+        let v = parseInt(input.value) || 0;
+        if(v > 0 && v % 50 !== 0) { input.value = Math.round(v / 50) * 50; }
+    }
+    function toggleAccordion(idContenido) {
+        const el = document.getElementById(idContenido);
+        if(el.style.display === 'block') { el.style.display = 'none'; } else { el.style.display = 'block'; }
+    }
+    function cargarPreset(largo, ancho, patinesPreset) { 
+        document.getElementById('panelesLargo').value = largo; document.getElementById('panelesAncho').value = ancho; 
+        document.getElementById('inSkates').value = patinesPreset; autoCalcularEstanterias(); calcular(false); 
+    }
+    function actualizarMembrete() {
+        const valCliente = document.getElementById('inCliente').value.trim();
+        const valProyecto = document.getElementById('inProyecto').value.trim();
+        const valComercial = document.getElementById('inComercial').value.trim();
+        const valEntorno = document.getElementById('inEntorno').value;
+        const valTipoPanel = document.getElementById('inTipoPanel').value;
+        const valInstalador = document.getElementById('inInstalador').value.trim();
+        const cCliente = document.getElementById('containerPrintCliente');
+        const cComercial = document.getElementById('containerPrintComercial');
+        const cProyecto = document.getElementById('containerPrintProyecto');
+        if(valCliente === '') { cCliente.classList.add('ocultar-fila-vacia-print'); } else { cCliente.classList.remove('ocultar-fila-vacia-print'); }
+        if(valComercial === '') { cComercial.classList.add('ocultar-fila-vacia-print'); } else { cComercial.classList.remove('ocultar-fila-vacia-print'); }
+        if(valProyecto === '') { cProyecto.classList.add('ocultar-fila-vacia-print'); } else { cProyecto.classList.remove('ocultar-fila-vacia-print'); }
+        document.getElementById('lblPrintCliente').innerText = valCliente ? '\n' + valCliente : ' -';
+        document.getElementById('lblPrintProyecto').innerText = valProyecto ? '\n' + valProyecto : ' -';
+        document.getElementById('lblPrintComercial').innerText = ' ' + (valComercial || '-');
+        document.getElementById('certPrintCliente').innerText = valCliente ? valCliente : ' -';
+        document.getElementById('certPrintProyecto').innerText = valProyecto ? valProyecto : ' -';
+        document.getElementById('certPrintEntorno').innerText = valEntorno;
+        document.getElementById('certPrintTipoPanel').innerText = valTipoPanel;
+        document.getElementById('certPrintInstalador').innerText = valInstalador ? valInstalador : ' -';
+        const txtNotas = document.getElementById('inNotas').value.trim();
+        document.getElementById('lblPrintNotas').innerText = txtNotas ? '\n' + txtNotas : ' -';
+        const bloquesNota = document.getElementById('bloqueNotasImpresion');
+        if (txtNotas !== '') { bloquesNota.style.display = 'block'; } else { bloquesNota.style.display = 'none'; }
+    }
+</script>
+<script>
+    function dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, isCert, largoPanel = 1.980, anchoPanel = 0.980) {
+        if (!canvas) return; const ctx = canvas.getContext('2d'); const dpr = window.devicePixelRatio || 1;
+        const logW = isCert ? 340 : 400; 
+        const logH = isCert ? 250 : 310;
+        
+        canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
+        canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
+        const pad = isCert ? 32 : 42; const ratioPistaLargo = pLargo * largoPanel; const ratioPistaAncho = pAncho * anchoPanel;
+        const scale = Math.min((logW - pad*2) / ratioPistaLargo, (logH - pad*2) / ratioPistaAncho);
+        const pistaW = ratioPistaLargo * scale; const pistaH = ratioPistaAncho * scale;
+        const sX = (logW - pistaW) / 2; const sY = (logH - pistaH) / 2;
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(sX, sY, pistaW, pistaH); ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.0;
+        const pasoX = largoPanel * scale; const pasoY = anchoPanel * scale;
+        for(let i = 1; i <= pLargo; i++) { ctx.beginPath(); ctx.moveTo(sX + (i * pasoX), sY); ctx.lineTo(sX + (i * pasoX), sY + pistaH); ctx.stroke(); }
+        for(let j = 1; j <= pAncho; j++) { ctx.beginPath(); ctx.moveTo(sX, j * pasoY + sY); ctx.lineTo(sX + pistaW, j * pasoY + sY); ctx.stroke(); }
+        
+        /* ⚡ CORREGIDO: Condición '!isCert' añadida para fulminar de forma absoluta la etiqueta de metros cuadrados del centro de la pista en el certificado */
+        if(m2Totales > 0 && !isCert) { ctx.fillStyle = 'rgba(71, 85, 105, 0.45)'; ctx.font = 'bold 20px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m2Totales.toFixed(2) + ' M²', sX + (pistaW / 2), sY + (pistaH / 2)); }
+        const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5; ctx.strokeStyle = '#000000'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.arc(sX + unMetro, sY + unMetro, unMetro - 0.5, Math.PI + 0.05, 1.5 * Math.PI - 0.05); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + unMetro, unMetro - 0.5, 1.5 * Math.PI + 0.05, 0 - 0.05); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0 + 0.05, 0.5 * Math.PI - 0.05); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sX + unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0.5 * Math.PI + 0.05, Math.PI - 0.05); ctx.stroke();
+        let posX = sX + unMetro + sepPx;
+        for(let i=0; i<lSupEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke(); posX += sepPx*2; }
+        if(lEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(lEsp.toFixed(2) + ' M', posX - (lEsp * scale / 2), sY - 8); }}
+        let posY = sY + unMetro + sepPx;
+        for(let i=0; i<aEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke(); posY += sepPx*2; }
+        if(aEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.save(); ctx.translate(sX - 12, posY - (aEsp * scale / 2)); ctx.rotate(-Math.PI / 2); ctx.fillText(aEsp.toFixed(2) + ' M', 0, 0); ctx.restore(); }}
+        let posYD = sY + unMetro + sepPx;
+        for(let i=0; i<aEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); posYD += sepPx*2; }
+        if(aEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.save(); ctx.translate(sX + pistaW + 18, posYD - (aEsp * scale / 2)); ctx.rotate(Math.PI / 2); ctx.fillText(aEsp.toFixed(2) + ' M', 0, 0); ctx.restore(); }}
+        let posXInf = sX + unMetro + sepPx;
+        for(let i=0; i<lInfEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); posXInf += sepPx*2; }
+        ctx.strokeStyle = '#e63946'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); 
+        if(!isCert) { ctx.fillStyle = '#e63946'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText('PUERTA', posXInf - unMetro, sY + pistaH + 14); }
+        posXInf += sepPx*2;
+        if(lEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(lEsp.toFixed(2) + ' M', posXInf - (lEsp * scale / 2), sY + pistaH + 24); }}
+        
+        /* ⚡ CORREGIDO: Bloqueada por completo la etiqueta superior de cantidad de paneles ('10X15 PANELES') en la vista del certificado */
+        if(!isCert) { ctx.fillStyle = '#475569'; ctx.font = 'bold 13px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(pLargo + 'X' + pAncho + ' PANELES', logW / 2, sY - 14); }
+    }
+    function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {
+        const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
+        const DILATACION = 0.14; const tLargo = pLargo * largoPanelVal; const tAncho = pAncho * anchoPanelVal; const m2Totales = tLargo * tAncho;
+        const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
+        let lSupEst = Math.floor(spaceLargoRecto / 2); let lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
+        let lInfEst = Math.max(0, lSupEst - 1); let aEst = Math.floor(spaceAnchoRecto / 2); let aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, true, largoPanelVal, anchoPanelVal);
+    }
+</script>
+<script>
+    function lanzarImpresionControlada(isCertificateMode) {
+        if(isCertificateMode) {
+            const checkCliente = document.getElementById('inCliente').value.trim();
+            const checkProyecto = document.getElementById('inProyecto').value.trim();
+            if(checkCliente === '' || checkProyecto === '') {
+                document.getElementById('alertaProyecto').style.display = 'flex';
+                return;
+            }
+            document.body.classList.add('mode-certificate');
+            const targetCont = document.getElementById('containerCanvasCertificado');
+            targetCont.innerHTML = ''; const newCanvas = document.createElement('canvas');
+            const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0;
+            const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
+            dibujarCroquisRealistaEx(newCanvas, pLargo, pAncho); targetCont.appendChild(newCanvas);
+        } else {
+            document.body.classList.remove('mode-certificate');
+        }
+        setTimeout(function() { window.print(); }, 80);
+    }
+    function cerrarAlertProy() {
+        document.getElementById('alertaProyecto').style.display = 'none';
+        document.getElementById('contentDatosProyecto').style.display = 'block';
+    }
+</script>
+<script>
+    function calcular(esEntradaManual) {
+        const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0; const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
+        const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
+        const DILATACION = 0.14; const tLargo = pLargo * largoPanelVal; const tAncho = pAncho * anchoPanelVal; const m2Totales = tLargo * tAncho;
+        const totalPlacasPista = pLargo * pAncho;
+        document.getElementById('totalLargo').innerText = tLargo.toFixed(2) + ' M'; document.getElementById('totalAncho').innerText = tAncho.toFixed(2) + ' M';
+        document.getElementById('totalM2').innerText = m2Totales.toFixed(2) + ' M²';
+        
+        document.getElementById('certPrintConfig').innerText = pLargo + ' X ' + pAncho;
+        
+        if (esEntradaManual && m2Totales > 0) { document.getElementById('inSkates').value = Math.ceil(m2Totales / 50) * 20; autoCalcularEstanterias(); }
+        const oLargo = tLargo + 0.60; const oAncho = tAncho + 0.60;
+        document.getElementById('obraLargo').innerText = oLargo.toFixed(2) + ' M'; document.getElementById('obraAncho').innerText = oAncho.toFixed(2) + ' M';
+        document.getElementById('obraM2').innerText = (oLargo * oAncho).toFixed(2) + ' M²';
+        const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
+        let lSupEst = Math.floor(spaceLargoRecto / 2); let lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
+        let lInfEst = Math.max(0, lSupEst - 1); let aEst = Math.floor(spaceAnchoRecto / 2); let aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        const totEst = lSupEst + lInfEst + (aEst * 2);
+        const resumenEspLargo = lEsp.toFixed(2) + ' M'; const resumenEspAncho = aEsp.toFixed(2) + ' M';
+        const granTotalVallas = totEst + 4 + 1 + 2 + 2; const totalSoportes = totEst + 1;
+
+        let unionesLargo = Math.max(0, pLargo - 1) * pAncho * 4;
+        let unionesAncho = Math.max(0, pAncho - 1) * pLargo * 2;
+        let totalPegsCalculados = unionesLargo + unionesAncho;
+
+        let listaCompleta = [];
+        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL PANELS:</span><span class="val">' + totalPlacasPista + ' UDS</span></div>');
+        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL BARRIERS:</span><span class="val">' + granTotalVallas + ' UDS</span></div>');
+        listaCompleta.push('<div class="card-row"><span>STANDARD BARRIERS:</span><span class="val">' + totEst + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>CURVES:</span><span class="val">4</span></div>');
+        listaCompleta.push('<div class="card-row"><span>GATES:</span><span class="val">1</span></div>');
+        listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS LENGTH X2:</span><span class="val">' + resumenEspLargo + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS WIDTH X2:</span><span class="val">' + resumenEspAncho + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>BARRIER SUPPORTS:</span><span class="val">' + totalSoportes + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>CURVE SUPPORTS:</span><span class="val">8</span></div>');
+
+        const pgExtra = parseInt(document.getElementById('inPegs').value) || 0;
+        let totalPegsFinal = totalPegsCalculados + pgExtra;
+        const sk = parseInt(document.getElementById('inSkates').value) || 0;
+        const sh = parseInt(document.getElementById('inShelves').value) || 0;
+        let sp = parseInt(document.getElementById('inSharpener').value);
+        if(isNaN(sp)) { sp = 1; document.getElementById('inSharpener').value = 1; }
+        const rb = parseInt(document.getElementById('inRubber').value) || 0;
+        const kitValue = document.getElementById('inKit').value.trim();
+        const ktParsed = kitValue === '' ? 1 : parseInt(kitValue, 10);
+        const kt = Number.isFinite(ktParsed) ? Math.max(0, ktParsed) : 1;
+        const ad = parseInt(document.getElementById('inAids').value) || 0;
+        const sn = parseInt(document.getElementById('inSnow').value) || 0;
+        const gl = parseInt(document.getElementById('inGlide').value) || 0;
+        const ba = parseInt(document.getElementById('inBumperA').value) || 0;
+        const bc = parseInt(document.getElementById('inBumperC').value) || 0;
+
+        if(totalPegsFinal > 0) listaCompleta.push('<div class="card-row"><span>PEGS (INTERNAL UNIONS):</span><span class="val">' + totalPegsFinal + ' UDS</span></div>');
+        if(sk > 0) listaCompleta.push('<div class="card-row"><span>SKATE PAIRS:</span><span class="val">' + sk + ' PARES</span></div>');
+        if(sh > 0 || sk > 0) {
+            let cantShelves = sh > 0 ? sh : Math.ceil(sk / 40);
+            listaCompleta.push('<div class="card-row"><span>SKATE SHELVES:</span><span class="val">' + cantShelves + ' UDS</span></div>');
+        }
+        if(sp > 0) listaCompleta.push('<div class="card-row"><span>SHARPENER:</span><span class="val">' + sp + ' UDS</span></div>');
+        if(rb > 0) listaCompleta.push('<div class="card-row"><span>RUBBER FLOOR (7,5M):</span><span class="val">' + rb + ' UDS</span></div>');
+        if(kt > 0) listaCompleta.push('<div class="card-row"><span>INSTALLATION KIT:</span><span class="val">' + kt + ' UDS</span></div>');
+        if(ad > 0) listaCompleta.push('<div class="card-row"><span>SKATING AIDS:</span><span class="val">' + ad + ' UDS</span></div>');
+        if(sn > 0) listaCompleta.push('<div class="card-row"><span>UNREAL SNOW (20KG):</span><span class="val">' + sn + ' UDS</span></div>');
+        if(gl > 0) listaCompleta.push('<div class="card-row"><span>GLIDE BOOSTER (5L):</span><span class="val">' + gl + ' UDS</span></div>');
+        if(ba > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (ADULT):</span><span class="val">' + ba + ' UDS</span></div>');
+        if(bc > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (CHILD):</span><span class="val">' + bc + ' UDS</span></div>');
+
+        const nombresExtra = document.getElementsByClassName('oNomInput');
+        const cantsExtra = document.getElementsByClassName('oCantInput');
+        for (let i = 0; i < nombresExtra.length; i++) {
+            const nom = nombresExtra[i].value.trim().toUpperCase(); const cant = parseInt(cantsExtra[i].value) || 0;
+            if(nom !== '' && cant > 0) {
+                const nomSeguro = nom.replace(/[&<>"']/g, caracter => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[caracter]));
+                listaCompleta.push('<div class="card-row"><span>' + nomSeguro + ':</span><span class="val">' + cant + ' UDS</span></div>');
+            }
+        }
+        let htmlIzquierda = ''; let htmlDerecha = '';
+        for (let i = 0; i < listaCompleta.length; i++) { if (i < 9) { htmlIzquierda += listaCompleta[i]; } else { htmlDerecha += listaCompleta[i]; } }
+        document.getElementById('columnaMaterialesIzquierda').innerHTML = htmlIzquierda;
+        document.getElementById('columnaMaterialesDerecha').innerHTML = htmlDerecha;
+        dibujarCroquisRealista(document.getElementById('croquisPista'), pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, false, largoPanelVal, anchoPanelVal);
+    }
+    function autoCalcularEstanterias() {
+        const paresPatines = parseInt(document.getElementById('inSkates').value) || 0;
+        document.getElementById('inShelves').value = paresPatines > 0 ? Math.ceil(paresPatines / 40) : 0;
+    }
+    function agregarNuevaLineaOtro() {
+        contadorLineasOtros++; const pades = document.getElementById('containerLineasOtros'); const div = document.createElement('div');
+        div.className = 'modal-dyn-row'; div.id = 'rowOtro_' + contadorLineasOtros;
+        div.innerHTML = '<input type="text" class="oNomInput" placeholder="ARTÍCULO ' + contadorLineasOtros + '"><input type="number" class="oCantInput" value="0" min="0">'; pades.appendChild(div);
+    }
+    window.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('inCliente').addEventListener('input', actualizarMembrete);
+        document.getElementById('inProyecto').addEventListener('input', actualizarMembrete);
+        document.getElementById('inComercial').addEventListener('input', actualizarMembrete);
+        actualizarMembrete();
+    });
+    const dObj = new Date();
+    document.getElementById('lblPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
+    document.getElementById('certPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
+    setTimeout(function() { autoCalcularEstanterias(); calcular(false); }, 150);
+</script>
+</body>
+</html>
