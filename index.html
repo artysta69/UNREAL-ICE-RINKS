@@ -541,5 +541,165 @@
     document.getElementById('certPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
     setTimeout(function() { autoCalcularEstanterias(); calcular(false); }, 150);
 </script>
+
+<!-- PART 1: FOAM CALCULATOR MODAL -->
+<div id="foamModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:9999; align-items:center; justify-content:center; padding:20px; font-family:inherit;">
+  <div style="background:#ffffff; color:#111827; width:100%; max-width:860px; border-radius:10px; padding:24px; box-shadow:0 20px 40px rgba(0,0,0,0.35); max-height:92vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e5e7eb; padding-bottom:12px; margin-bottom:18px;">
+      <h2 style="margin:0; font-size:1.2rem;">FOAM CALCULATOR — LONGEST SIDE LAYOUT</h2>
+      <button type="button" onclick="closeFoamCalculator()" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:6px 12px; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+
+    <div id="foamStats" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-bottom:18px;"></div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; background:#f3f4f6; padding:10px 14px; border-radius:8px; margin-bottom:18px; font-size:0.9rem;">
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
+        <input type="checkbox" id="optimizeFoamRolls" checked onchange="updateFoamCalculation()">
+        Optimize to save extra roll (adjust gap if close to 50m limit)
+      </label>
+      <span style="color:#4b5563;">Roll: <strong>50.00 m × 1.20 m</strong> (60 m²)</span>
+    </div>
+
+    <div style="border:1px solid #d1d5db; border-radius:8px; padding:14px; background:#fafafa; text-align:center;">
+      <div id="foamSvgContainer"></div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; margin-top:18px;">
+      <button type="button" onclick="closeFoamCalculator()" style="background:#1f2937; color:#fff; border:none; border-radius:6px; padding:10px 18px; font-weight:bold; cursor:pointer;">CERRAR / CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- PART 2: BUTTON INJECTION & DIMENSION READER -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const buttons = Array.from(document.querySelectorAll("button, a, input[type='button']"));
+    const addMatBtn = buttons.find(el => el.textContent && el.textContent.trim().toUpperCase().includes("AÑADIR MÁS MATERIALES"));
+
+    const foamBtn = document.createElement("button");
+    foamBtn.type = "button";
+    foamBtn.id = "btnFoamCalculator";
+    foamBtn.textContent = "FOAM CALCULATOR";
+    foamBtn.style.cssText = "background:#0284c7; color:#ffffff; border:none; border-radius:6px; padding:10px 16px; font-weight:bold; cursor:pointer; margin:0 8px; letter-spacing:0.5px;";
+    foamBtn.onclick = openFoamCalculator;
+
+    if (addMatBtn && addMatBtn.parentNode) {
+      addMatBtn.parentNode.insertBefore(foamBtn, addMatBtn.nextSibling);
+    } else {
+      document.body.appendChild(foamBtn);
+    }
+  });
+
+  function getRinkDimensions() {
+    const numInputs = Array.from(document.querySelectorAll("input[type='number']"));
+    const panelL = parseFloat(document.querySelector("input[value='1.980'], input[id*='panelL' i]")?.value) || 1.98;
+    const panelW = parseFloat(document.querySelector("input[value='0.980'], input[id*='panelW' i]")?.value) || 0.98;
+
+    let length = 0, width = 0;
+
+    if (numInputs.length >= 2 && !isNaN(parseFloat(numInputs[0].value)) && !isNaN(parseFloat(numInputs[1].value))) {
+      length = parseFloat(numInputs[0].value) * panelL;
+      width = parseFloat(numInputs[1].value) * panelW;
+    }
+
+    if (!length || !width) {
+      const matches = document.body.innerText.match(/(\d+\.\d{2})\s*M\b/g);
+      if (matches && matches.length >= 2) {
+        length = parseFloat(matches[0]);
+        width = parseFloat(matches[1]);
+      }
+    }
+
+    return { length: length || 19.80, width: width || 9.80 };
+  }
+
+  function openFoamCalculator() {
+    document.getElementById("foamModal").style.display = "flex";
+    updateFoamCalculation();
+  }
+
+  function closeFoamCalculator() {
+    document.getElementById("foamModal").style.display = "none";
+  }
+</script>
+
+<!-- PART 3: CALCULATION & BLUEPRINT RENDERER -->
+<script>
+  function updateFoamCalculation() {
+    const { length, width } = getRinkDimensions();
+    const rollLength = 50.0, rollWidth = 1.20;
+    const longestSide = Math.max(length, width);
+    const shortestSide = Math.min(length, width);
+
+    let strips = Math.floor(shortestSide / rollWidth);
+    const optimize = document.getElementById("optimizeFoamRolls").checked;
+
+    if (optimize && strips > 1) {
+      const rollsFull = Math.ceil((strips * longestSide) / rollLength);
+      const rollsOpt = Math.ceil(((strips - 1) * longestSide) / rollLength);
+      const gapOpt = (shortestSide - (strips - 1) * rollWidth) / strips;
+      if (rollsOpt < rollsFull && gapOpt <= 0.35) strips -= 1;
+    }
+
+    const totalMeters = strips * longestSide;
+    const rollsNeeded = Math.ceil(totalMeters / rollLength);
+    const leftover = (rollsNeeded * rollLength) - totalMeters;
+    const gapMeters = (shortestSide - (strips * rollWidth)) / (strips + 1);
+    const gapCm = (gapMeters * 100).toFixed(2);
+
+    document.getElementById("foamStats").innerHTML = `
+      <div style="background:#eff6ff; padding:12px; border-radius:8px; border-left:4px solid #0284c7;">
+        <div style="font-size:0.75rem; color:#4b5563; font-weight:bold;">RINK DIMENSIONS</div>
+        <div style="font-size:1.1rem; font-weight:bold;">${longestSide.toFixed(2)} m × ${shortestSide.toFixed(2)} m</div>
+        <div style="font-size:0.8rem;">Area: ${(longestSide * shortestSide).toFixed(2)} m²</div>
+      </div>
+      <div style="background:#ecfdf5; padding:12px; border-radius:8px; border-left:4px solid #059669;">
+        <div style="font-size:0.75rem; color:#4b5563; font-weight:bold;">ROLLS NEEDED (50m × 1.20m)</div>
+        <div style="font-size:1.3rem; font-weight:bold; color:#059669;">${rollsNeeded} ROLLS</div>
+        <div style="font-size:0.8rem;">Used: ${totalMeters.toFixed(2)} m | Leftover: ${leftover.toFixed(2)} m</div>
+      </div>
+      <div style="background:#fefce8; padding:12px; border-radius:8px; border-left:4px solid #ca8a04;">
+        <div style="font-size:0.75rem; color:#4b5563; font-weight:bold;">LONGEST-SIDE STRIPS</div>
+        <div style="font-size:1.1rem; font-weight:bold;">${strips} strips × ${longestSide.toFixed(2)} m</div>
+        <div style="font-size:0.8rem;">Width: 1.20 m per strip</div>
+      </div>
+      <div style="background:#f3f4f6; padding:12px; border-radius:8px; border-left:4px solid #4b5563;">
+        <div style="font-size:0.75rem; color:#4b5563; font-weight:bold;">GAP & SUPPORT MARGIN</div>
+        <div style="font-size:1.1rem; font-weight:bold;">${gapCm} cm</div>
+        <div style="font-size:0.8rem;">Between rows & outer edges</div>
+      </div>
+    `;
+
+    const svgW = 740, svgH = 380, padL = 75, padR = 45, padT = 45, padB = 45;
+    const drawW = svgW - padL - padR, drawH = svgH - padT - padB;
+    const scaleY = drawH / shortestSide;
+    const stripH = rollWidth * scaleY, gapH = gapMeters * scaleY;
+
+    let stripsSvg = "";
+    for (let i = 0; i < strips; i++) {
+      const y = padT + gapH + i * (stripH + gapH);
+      stripsSvg += `
+        <rect x="${padL}" y="${y}" width="${drawW}" height="${stripH}" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5" />
+        <text x="${padL + 10}" y="${y + stripH / 2 + 4}" font-size="11" font-weight="bold" fill="#0c4a6e">1.20 m</text>
+        <text x="${padL + drawW / 2}" y="${y + stripH / 2 + 4}" font-size="11" font-weight="bold" fill="#0c4a6e" text-anchor="middle">Strip #${i + 1} (${longestSide.toFixed(2)} m)</text>
+      `;
+      if (i < strips - 1 && gapH > 8) {
+        stripsSvg += `<text x="${padL + drawW - 10}" y="${y + stripH + gapH / 2 + 3}" font-size="10" fill="#b91c1c" font-weight="bold" text-anchor="end">↕ ${gapCm} cm</text>`;
+      }
+    }
+
+    document.getElementById("foamSvgContainer").innerHTML = `
+      <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; max-width:740px; height:auto; font-family:sans-serif;">
+        <rect x="${padL}" y="${padT}" width="${drawW}" height="${drawH}" fill="#ffffff" stroke="#111827" stroke-width="2.5" />
+        <line x1="${padL}" y1="${padT - 18}" x2="${padL + drawW}" y2="${padT - 18}" stroke="#111827" stroke-width="1.5" />
+        <text x="${padL + drawW / 2}" y="${padT - 24}" font-size="13" font-weight="bold" text-anchor="middle" fill="#111827">${longestSide.toFixed(2)} m (Longest Side)</text>
+        <text x="${padL - 26}" y="${padT + drawH / 2}" font-size="13" font-weight="bold" text-anchor="middle" fill="#111827" transform="rotate(-90, ${padL - 26}, ${padT + drawH / 2})">${shortestSide.toFixed(2)} m</text>
+        ${stripsSvg}
+        <text x="${padL + drawW / 2}" y="${padT + 12}" font-size="10" font-weight="bold" fill="#b91c1c" text-anchor="middle">SUPPORT MARGIN: ${gapCm} cm</text>
+        <text x="${padL + drawW / 2}" y="${padT + drawH - 4}" font-size="10" font-weight="bold" fill="#b91c1c" text-anchor="middle">SUPPORT MARGIN: ${gapCm} cm</text>
+      </svg>
+    `;
+  }
+</script>
 </body>
 </html>
