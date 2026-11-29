@@ -22,6 +22,11 @@
             0%, 100% { color: var(--accent); text-shadow: 0 0 8px rgba(0,178,169,0.0); }
             50% { color: #00d4ca; text-shadow: 0 0 18px rgba(0,212,202,0.65), 0 0 36px rgba(0,178,169,0.3); }
         }
+        .brand-logo { display: block; margin: 0 auto; height: 96px; width: auto; max-width: 100%; object-fit: contain; animation: logoIceGlow 3s ease-in-out infinite; }
+        @keyframes logoIceGlow {
+            0%, 100% { filter: drop-shadow(0 2px 6px rgba(0, 178, 169, 0.08)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 16px rgba(0, 212, 202, 0.55)) drop-shadow(0 0 28px rgba(0, 178, 169, 0.28)); transform: scale(1.015); }
+        }
         .brand-sub { font-weight: 400; font-size: 24px; color: #94a3b8; letter-spacing: 2px; margin-top: 4px; display: block; text-transform: uppercase; }
         .workspace-grid { display: block; }
         .workspace-left, .workspace-right { width: 100%; min-width: 0; }
@@ -197,8 +202,7 @@
     </div>
 
     <div class="brand-container">
-        <div class="brand-main"><span class="brand-bold">UNREAL</span> <span class="brand-ice">ICE</span></div>
-        <span class="brand-sub">RINKS</span>
+        <img src="logo.png" alt="UNREAL ICE RINKS" class="brand-logo">
     </div>
 
     <div class="workspace-grid">
