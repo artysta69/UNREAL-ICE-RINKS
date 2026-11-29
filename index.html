@@ -34,8 +34,8 @@
         input[type='number'], .modal-body input[type='number'] { width: 95px; text-align: center; }
         .modal-body input[type='text'] { width: calc(100% - 110px); text-transform: uppercase; }
         input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 178, 169, 0.15); }
-        .croquis-controls-line { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 4px; margin-top: 14px; margin-bottom: 20px; }
-        .control-side-block { display: flex; align-items: center; gap: 8px; }
+        .croquis-controls-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; padding: 0 4px; margin-top: 14px; margin-bottom: 6px; }
+        .control-side-block { display: flex; align-items: center; gap: 6px; max-width: 100%; }
         .control-side-block label { font-size: 13px; font-weight: 700; color: var(--primary); white-space: nowrap; letter-spacing: 0.2px; }
         .croquis-controls-line input[type='number'] { width: 55px !important; padding: 10px 4px !important; }
         .card-row-dotted { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-bottom: 5px; font-size: 13px; font-weight: 600; color: var(--primary); }
@@ -202,13 +202,14 @@
     <div class="croquis-controls-line">
         <div class="control-side-block">
             <input type="number" id="panelesLargo" value="10" oninput="calcular(true)">
-            <label>PANELES LARGO:</label>
+            <label>LARGO</label>
         </div>
         <div class="control-side-block">
-            <label>PANELES ANCHO:</label>
+            <label>ANCHO</label>
             <input type="number" id="panelesAncho" value="10" oninput="calcular(true)">
         </div>
     </div>
+    <div class="section-title" style="margin: 4px 0 14px 0;">SELECT PERSONALIZED SIZE HERE</div>
     <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
         MODIFICAR TAMAÑO DEL PANEL <span class="arrow-indicator-right">▼</span>
     </button>
