@@ -486,12 +486,8 @@
                         <button type="button" class="canvas-pill-btn active" id="btnView2D" onclick="setViewMode('2d')">2D</button>
                         <button type="button" class="canvas-pill-btn" id="btnView3D" onclick="setViewMode('3d')">3D</button>
                     </div>
-                    <div class="canvas-pill-group" title="Click to move gate or tap any side of the rink">
-                        <span class="canvas-pill-label">GATE</span>
-                        <button type="button" class="canvas-pill-btn active" id="btnGateBottom" onclick="setGateSide('bottom')">B</button>
-                        <button type="button" class="canvas-pill-btn" id="btnGateTop" onclick="setGateSide('top')">T</button>
-                        <button type="button" class="canvas-pill-btn" id="btnGateLeft" onclick="setGateSide('left')">L</button>
-                        <button type="button" class="canvas-pill-btn" id="btnGateRight" onclick="setGateSide('right')">R</button>
+                    <div class="canvas-pill-group" title="Move gate clockwise around the rink perimeter">
+                        <button type="button" class="canvas-pill-btn active" id="btnMoveGate" onclick="moveGateClockwise()">MOVE GATE ↻</button>
                     </div>
                     <div class="canvas-pill-group">
                         <button type="button" class="canvas-pill-btn active" id="btnUnitM" onclick="setUnitMode('M')">M</button>
@@ -705,6 +701,8 @@
 <script>
     let viewMode = '2d';
     let gateSide = 'bottom';
+    let gatePos = null;
+    let gateSlotOnSide = 0;
     let unitMode = 'M';
     let lastCanvasBounds = null;
     let lastSummaryText = '';
@@ -718,12 +716,36 @@
         document.getElementById('btnView3D').classList.toggle('active', mode === '3d');
         calcular(false);
     }
-    function setGateSide(side) {
-        gateSide = side;
-        document.getElementById('btnGateBottom').classList.toggle('active', side === 'bottom');
-        document.getElementById('btnGateTop').classList.toggle('active', side === 'top');
-        document.getElementById('btnGateLeft').classList.toggle('active', side === 'left');
-        document.getElementById('btnGateRight').classList.toggle('active', side === 'right');
+    function getTotalGateSlots() {
+        const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0;
+        const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
+        const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980;
+        const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
+        const tLargo = pLargo * largoPanelVal, tAncho = pAncho * anchoPanelVal;
+        const lBase = Math.floor(Math.max(0, tLargo - 2.14) / 2);
+        const aBase = Math.floor(Math.max(0, tAncho - 2.14) / 2);
+        return { lBase, aBase, total: Math.max(1, (lBase + aBase) * 2) };
+    }
+    function resolveGatePlacement(lBase, aBase) {
+        const total = Math.max(1, (lBase + aBase) * 2);
+        if (gatePos === null) gatePos = lBase + aBase; // default: bottom-right
+        gatePos = ((gatePos % total) + total) % total;
+        if (gatePos < lBase) {
+            gateSide = 'top'; gateSlotOnSide = gatePos;
+        } else if (gatePos < lBase + aBase) {
+            gateSide = 'right'; gateSlotOnSide = gatePos - lBase;
+        } else if (gatePos < 2 * lBase + aBase) {
+            gateSide = 'bottom'; gateSlotOnSide = (2 * lBase + aBase - 1) - gatePos;
+        } else {
+            gateSide = 'left'; gateSlotOnSide = (total - 1) - gatePos;
+        }
+        const btn = document.getElementById('btnMoveGate');
+        if (btn) btn.textContent = 'MOVE GATE ↻ (' + gateSide.toUpperCase() + ')';
+    }
+    function moveGateClockwise() {
+        const { lBase, aBase, total } = getTotalGateSlots();
+        if (gatePos === null) gatePos = lBase + aBase;
+        gatePos = (gatePos + 1) % total;
         calcular(false);
     }
     function setUnitMode(unit) {
@@ -733,22 +755,8 @@
         calcular(false);
     }
     function handleCanvasGateClick(e) {
-        if (viewMode !== '2d' || !lastCanvasBounds) return;
-        const canvas = document.getElementById('croquisPista');
-        const rect = canvas.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * lastCanvasBounds.logW;
-        const y = ((e.clientY - rect.top) / rect.height) * lastCanvasBounds.logH;
-        const { sX, sY, pistaW, pistaH } = lastCanvasBounds;
-        const dTop = Math.abs(y - sY);
-        const dBot = Math.abs(y - (sY + pistaH));
-        const dLeft = Math.abs(x - sX);
-        const dRight = Math.abs(x - (sX + pistaW));
-        const minD = Math.min(dTop, dBot, dLeft, dRight);
-        if (minD > 36) return;
-        if (minD === dTop) setGateSide('top');
-        else if (minD === dBot) setGateSide('bottom');
-        else if (minD === dLeft) setGateSide('left');
-        else setGateSide('right');
+        if (viewMode !== '2d') return;
+        moveGateClockwise();
     }
 
     function dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, isCert, largoPanel = 1.980, anchoPanel = 0.980, activeGateSide = 'bottom') {
@@ -790,40 +798,48 @@
 
         // TOP SIDE
         let posX = sX + unMetro + sepPx;
-        for(let i=0; i<lSupEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke(); posX += sepPx*2; }
-        if (activeGateSide === 'top') {
-            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke();
-            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posX - unMetro, sY - 9); }
+        const lTotalSlots = lSupEst + (activeGateSide === 'top' ? 1 : 0);
+        for(let i=0; i<lTotalSlots; i++) {
+            const isGate = (activeGateSide === 'top' && i === gateSlotOnSide);
+            ctx.strokeStyle = isGate ? gateColor : stdColor; ctx.lineWidth = isGate ? 5.5 : 4.5;
+            ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke();
+            if(isGate && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posX - unMetro, sY - 9); }
             posX += sepPx*2;
         }
         if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posX - (lEsp * scale / 2), sY - 9); }}
 
         // LEFT SIDE
         let posY = sY + unMetro + sepPx;
-        for(let i=0; i<aIzqEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke(); posY += sepPx*2; }
-        if (activeGateSide === 'left') {
-            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke();
-            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX - 8, posY - unMetro); }
+        const aLeftTotal = aIzqEst + (activeGateSide === 'left' ? 1 : 0);
+        for(let i=0; i<aLeftTotal; i++) {
+            const isGate = (activeGateSide === 'left' && i === gateSlotOnSide);
+            ctx.strokeStyle = isGate ? gateColor : stdColor; ctx.lineWidth = isGate ? 5.5 : 4.5;
+            ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke();
+            if(isGate && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX - 8, posY - unMetro); }
             posY += sepPx*2;
         }
         if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX - 8, posY - (aEsp * scale / 2)); }}
 
         // RIGHT SIDE
         let posYD = sY + unMetro + sepPx;
-        for(let i=0; i<aDerEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); posYD += sepPx*2; }
-        if (activeGateSide === 'right') {
-            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke();
-            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX + pistaW + 8, posYD - unMetro); }
+        const aRightTotal = aDerEst + (activeGateSide === 'right' ? 1 : 0);
+        for(let i=0; i<aRightTotal; i++) {
+            const isGate = (activeGateSide === 'right' && i === gateSlotOnSide);
+            ctx.strokeStyle = isGate ? gateColor : stdColor; ctx.lineWidth = isGate ? 5.5 : 4.5;
+            ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke();
+            if(isGate && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX + pistaW + 8, posYD - unMetro); }
             posYD += sepPx*2;
         }
         if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX + pistaW + 8, posYD - (aEsp * scale / 2)); }}
 
         // BOTTOM SIDE
         let posXInf = sX + unMetro + sepPx;
-        for(let i=0; i<lInfEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); posXInf += sepPx*2; }
-        if (activeGateSide === 'bottom') {
-            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke();
-            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 15); }
+        const lBotTotal = lInfEst + (activeGateSide === 'bottom' ? 1 : 0);
+        for(let i=0; i<lBotTotal; i++) {
+            const isGate = (activeGateSide === 'bottom' && i === gateSlotOnSide);
+            ctx.strokeStyle = isGate ? gateColor : stdColor; ctx.lineWidth = isGate ? 5.5 : 4.5;
+            ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke();
+            if(isGate && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 15); }
             posXInf += sepPx*2;
         }
         if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posXInf - (lEsp * scale / 2), sY + pistaH + 26); }}
@@ -902,24 +918,44 @@
         drawWall(0, 0, Math.min(1, realW), 0, stdTop, stdFace);
         drawWall(0, 0, 0, Math.min(1, realH), stdTop, stdFace);
         let cxTop = 1.04;
-        for (let i = 0; i < lSupEst; i++) { drawWall(cxTop, 0, cxTop + 1.92, 0, stdTop, stdFace); cxTop += 2.0; }
-        if (activeGateSide === 'top') { drawWall(cxTop, 0, cxTop + 1.92, 0, gateTop, gateFace); gateMid3D = iso(cxTop + 0.96, 0, wallH + 10); cxTop += 2.0; }
+        const lTop3D = lSupEst + (activeGateSide === 'top' ? 1 : 0);
+        for (let i = 0; i < lTop3D; i++) {
+            const g = (activeGateSide === 'top' && i === gateSlotOnSide);
+            drawWall(cxTop, 0, cxTop + 1.92, 0, g ? gateTop : stdTop, g ? gateFace : stdFace);
+            if (g) gateMid3D = iso(cxTop + 0.96, 0, wallH + 10);
+            cxTop += 2.0;
+        }
         if (lEsp > 0) { drawWall(cxTop, 0, cxTop + lEsp, 0, espTop, espFace); }
 
         let cyLeft = 1.04;
-        for (let i = 0; i < aIzqEst; i++) { drawWall(0, cyLeft, 0, cyLeft + 1.92, stdTop, stdFace); cyLeft += 2.0; }
-        if (activeGateSide === 'left') { drawWall(0, cyLeft, 0, cyLeft + 1.92, gateTop, gateFace); gateMid3D = iso(0, cyLeft + 0.96, wallH + 10); cyLeft += 2.0; }
+        const aLeft3D = aIzqEst + (activeGateSide === 'left' ? 1 : 0);
+        for (let i = 0; i < aLeft3D; i++) {
+            const g = (activeGateSide === 'left' && i === gateSlotOnSide);
+            drawWall(0, cyLeft, 0, cyLeft + 1.92, g ? gateTop : stdTop, g ? gateFace : stdFace);
+            if (g) gateMid3D = iso(0, cyLeft + 0.96, wallH + 10);
+            cyLeft += 2.0;
+        }
         if (aEsp > 0) { drawWall(0, cyLeft, 0, cyLeft + aEsp, espTop, espFace); }
 
         // Front walls (right & bottom)
         let cyRight = 1.04;
-        for (let i = 0; i < aDerEst; i++) { drawWall(realW, cyRight, realW, cyRight + 1.92, stdTop, stdFace); cyRight += 2.0; }
-        if (activeGateSide === 'right') { drawWall(realW, cyRight, realW, cyRight + 1.92, gateTop, gateFace); gateMid3D = iso(realW, cyRight + 0.96, wallH - 12); cyRight += 2.0; }
+        const aRight3D = aDerEst + (activeGateSide === 'right' ? 1 : 0);
+        for (let i = 0; i < aRight3D; i++) {
+            const g = (activeGateSide === 'right' && i === gateSlotOnSide);
+            drawWall(realW, cyRight, realW, cyRight + 1.92, g ? gateTop : stdTop, g ? gateFace : stdFace);
+            if (g) gateMid3D = iso(realW, cyRight + 0.96, wallH - 12);
+            cyRight += 2.0;
+        }
         if (aEsp > 0) { drawWall(realW, cyRight, realW, cyRight + aEsp, espTop, espFace); }
 
         let cxBot = 1.04;
-        for (let i = 0; i < lInfEst; i++) { drawWall(cxBot, realH, cxBot + 1.92, realH, stdTop, stdFace); cxBot += 2.0; }
-        if (activeGateSide === 'bottom') { drawWall(cxBot, realH, cxBot + 1.92, realH, gateTop, gateFace); gateMid3D = iso(cxBot + 0.96, realH, wallH - 12); cxBot += 2.0; }
+        const lBot3D = lInfEst + (activeGateSide === 'bottom' ? 1 : 0);
+        for (let i = 0; i < lBot3D; i++) {
+            const g = (activeGateSide === 'bottom' && i === gateSlotOnSide);
+            drawWall(cxBot, realH, cxBot + 1.92, realH, g ? gateTop : stdTop, g ? gateFace : stdFace);
+            if (g) gateMid3D = iso(cxBot + 0.96, realH, wallH - 12);
+            cxBot += 2.0;
+        }
         if (lEsp > 0) { drawWall(cxBot, realH, cxBot + lEsp, realH, espTop, espFace); }
 
         // Front & side corners
@@ -951,6 +987,7 @@
         const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
         const lBaseEst = Math.floor(spaceLargoRecto / 2); const lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
         const aBaseEst = Math.floor(spaceAnchoRecto / 2); const aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        resolveGatePlacement(lBaseEst, aBaseEst);
         const lSupEst = gateSide === 'top' ? Math.max(0, lBaseEst - 1) : lBaseEst;
         const lInfEst = gateSide === 'bottom' ? Math.max(0, lBaseEst - 1) : lBaseEst;
         const aIzqEst = gateSide === 'left' ? Math.max(0, aBaseEst - 1) : aBaseEst;
@@ -1005,6 +1042,7 @@
         const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
         const lBaseEst = Math.floor(spaceLargoRecto / 2); const lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
         const aBaseEst = Math.floor(spaceAnchoRecto / 2); const aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        resolveGatePlacement(lBaseEst, aBaseEst);
         const lSupEst = gateSide === 'top' ? Math.max(0, lBaseEst - 1) : lBaseEst;
         const lInfEst = gateSide === 'bottom' ? Math.max(0, lBaseEst - 1) : lBaseEst;
         const aIzqEst = gateSide === 'left' ? Math.max(0, aBaseEst - 1) : aBaseEst;
@@ -1135,6 +1173,7 @@
             pAncho: document.getElementById('panelesAncho').value,
             largoPanel: document.getElementById('largoPanelMedida').value,
             anchoPanel: document.getElementById('anchoPanelMedida').value,
+            gatePos,
             gateSide,
             unitMode,
             cliente: document.getElementById('inCliente').value,
@@ -1166,7 +1205,7 @@
         document.getElementById('inNotas').value = item.notas || '';
         document.getElementById('inSkates').value = item.skates || 80;
         document.getElementById('inShelves').value = item.shelves || 2;
-        if (item.gateSide) setGateSide(item.gateSide);
+        if (typeof item.gatePos === 'number') gatePos = item.gatePos;
         if (item.unitMode) setUnitMode(item.unitMode);
         actualizarMembrete();
         calcular(false);
