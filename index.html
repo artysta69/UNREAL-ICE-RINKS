@@ -489,10 +489,6 @@
                     <div class="canvas-pill-group" title="Move gate clockwise around the rink perimeter">
                         <button type="button" class="canvas-pill-btn active" id="btnMoveGate" onclick="moveGateClockwise()">MOVE GATE ↻</button>
                     </div>
-                    <div class="canvas-pill-group">
-                        <button type="button" class="canvas-pill-btn active" id="btnUnitM" onclick="setUnitMode('M')">M</button>
-                        <button type="button" class="canvas-pill-btn" id="btnUnitFT" onclick="setUnitMode('FT')">FT</button>
-                    </div>
                 </div>
                 <canvas id="croquisPista" onclick="handleCanvasGateClick(event)"></canvas>
             </div>
@@ -740,7 +736,7 @@
             gateSide = 'left'; gateSlotOnSide = (total - 1) - gatePos;
         }
         const btn = document.getElementById('btnMoveGate');
-        if (btn) btn.textContent = 'MOVE GATE ↻ (' + gateSide.toUpperCase() + ')';
+        if (btn) btn.textContent = 'MOVE GATE ↻';
     }
     function moveGateClockwise() {
         const { lBase, aBase, total } = getTotalGateSlots();
@@ -749,9 +745,7 @@
         calcular(false);
     }
     function setUnitMode(unit) {
-        unitMode = unit;
-        document.getElementById('btnUnitM').classList.toggle('active', unit === 'M');
-        document.getElementById('btnUnitFT').classList.toggle('active', unit === 'FT');
+        unitMode = 'M';
         calcular(false);
     }
     function handleCanvasGateClick(e) {
