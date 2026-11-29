@@ -107,7 +107,12 @@
         .print-data-row strong { color: #000000; font-weight: 700; margin-left: 2px; display: block; margin-top: 2px; }
         .print-notes-row { font-size: 12px; margin-top: 10px; font-weight: 600; color: #2d3748; line-height: 1.4; text-align: left; border-top: 1px dashed #cbd5e1; padding-top: 8px; grid-column: span 2; display: none; white-space: pre-wrap; text-transform: uppercase; }
         .print-notes-row strong { color: #000000; font-weight: 700; display: block; margin-top: 2px; }
-        .action-tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+        .action-tools-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+        .controls-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; align-items: stretch; }
+        .controls-grid-2x2 .accordion-btn { margin: 0; font-size: 11.5px; padding: 12px 30px 12px 12px; height: 100%; }
+        .controls-grid-2x2 .accordion-content { grid-column: 1 / -1; margin-top: 0; }
+        .foam-grid-btn { background: rgba(0, 178, 169, 0.14) !important; border-color: rgba(0, 178, 169, 0.45) !important; color: #2dd4bf !important; justify-content: center !important; padding: 12px !important; text-align: center !important; }
+        .foam-grid-btn:hover { background: rgba(0, 178, 169, 0.24) !important; border-color: var(--accent) !important; }
         .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; background: var(--surface) !important; border: 1.5px solid var(--border) !important; color: var(--primary) !important; padding: 12px 10px !important; border-radius: 12px !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.4px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1.2 !important; }
         .trigger-acc-btn:hover { background: #1e283b !important; border-color: var(--accent) !important; color: #2dd4bf !important; transform: translateY(-1px); }
         .trigger-acc-btn-foam { background: rgba(0, 178, 169, 0.14) !important; border-color: rgba(0, 178, 169, 0.45) !important; color: #2dd4bf !important; }
@@ -265,16 +270,21 @@
                 </div>
             </div>
 
-            <div class="section-title" style="margin-top:0;">STANDARD RINKS</div>
-            <div class="preset-group">
-                <button class="preset-btn" data-l="5" data-w="5" onclick="cargarPreset(5, 5, 20)">50 M²</button>
-                <button class="preset-btn" data-l="7" data-w="7" onclick="cargarPreset(7, 7, 40)">98 M²</button>
-                <button class="preset-btn" data-l="5" data-w="10" onclick="cargarPreset(5, 10, 40)">100 M²</button>
-                <button class="preset-btn" data-l="6" data-w="10" onclick="cargarPreset(6, 10, 40)">120 M²</button>
-                <button class="preset-btn" data-l="5" data-w="15" onclick="cargarPreset(5, 15, 60)">150 M²</button>
-                <button class="preset-btn active" data-l="10" data-w="10" onclick="cargarPreset(10, 10, 80)">200 M²</button>
-                <button class="preset-btn" data-l="10" data-w="15" onclick="cargarPreset(10, 15, 120)">300 M²</button>
-                <button class="preset-btn" data-l="10" data-w="18" onclick="cargarPreset(10, 18, 140)">350 M²</button>
+            <button class="accordion-btn-compact" onclick="toggleAccordion('contentStandardRinks')">
+                <span>STANDARD RINKS</span>
+                <span class="arrow-indicator-right">▼</span>
+            </button>
+            <div class="accordion-content" id="contentStandardRinks">
+                <div class="preset-group" style="margin-bottom: 12px;">
+                    <button class="preset-btn" data-l="5" data-w="5" onclick="cargarPreset(5, 5, 20)">50 M²</button>
+                    <button class="preset-btn" data-l="7" data-w="7" onclick="cargarPreset(7, 7, 40)">98 M²</button>
+                    <button class="preset-btn" data-l="5" data-w="10" onclick="cargarPreset(5, 10, 40)">100 M²</button>
+                    <button class="preset-btn" data-l="6" data-w="10" onclick="cargarPreset(6, 10, 40)">120 M²</button>
+                    <button class="preset-btn" data-l="5" data-w="15" onclick="cargarPreset(5, 15, 60)">150 M²</button>
+                    <button class="preset-btn active" data-l="10" data-w="10" onclick="cargarPreset(10, 10, 80)">200 M²</button>
+                    <button class="preset-btn" data-l="10" data-w="15" onclick="cargarPreset(10, 15, 120)">300 M²</button>
+                    <button class="preset-btn" data-l="10" data-w="18" onclick="cargarPreset(10, 18, 140)">350 M²</button>
+                </div>
             </div>
             <div class="canvas-container"><canvas id="croquisPista"></canvas></div>
             <div class="kpi-strip" id="kpiStrip">
@@ -291,39 +301,44 @@
                     <span class="kpi-value" id="kpiSite">20.40 × 10.40 M</span>
                 </div>
             </div>
-            <button class="accordion-btn" onclick="toggleAccordion('contentPersonalizedSize')">
-                SELECT PERSONALIZED SIZE <span class="arrow-indicator-right">▼</span>
-            </button>
-            <div class="accordion-content" id="contentPersonalizedSize">
-                <div class="input-group" style="margin-bottom:10px;">
-                    <div class="input-row"><label style="color: var(--secondary);">PANELS LONG SIDE:</label><input type="number" id="panelesLargo" value="10" min="1" oninput="calcular(true)"></div>
-                    <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANELS SHORT SIDE:</label><input type="number" id="panelesAncho" value="10" min="1" oninput="calcular(true)"></div>
+            <div class="controls-grid-2x2">
+                <button class="accordion-btn" onclick="toggleAccordion('contentPersonalizedSize')">
+                    SELECT PERSONALIZED SIZE <span class="arrow-indicator-right">▼</span>
+                </button>
+                <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
+                    MODIFY PANEL SIZE <span class="arrow-indicator-right">▼</span>
+                </button>
+                <div class="accordion-content" id="contentPersonalizedSize">
+                    <div class="input-group" style="margin-bottom:4px;">
+                        <div class="input-row"><label style="color: var(--secondary);">PANELS LONG SIDE:</label><input type="number" id="panelesLargo" value="10" min="1" oninput="calcular(true)"></div>
+                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANELS SHORT SIDE:</label><input type="number" id="panelesAncho" value="10" min="1" oninput="calcular(true)"></div>
+                    </div>
                 </div>
-            </div>
-            <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
-                MODIFY PANEL SIZE <span class="arrow-indicator-right">▼</span>
-            </button>
-            <div class="accordion-content" id="contentConfigPista">
-                <div class="input-group" style="margin-bottom:10px;">
-                    <div class="input-row"><label style="color: var(--secondary);">PANEL LENGTH (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" oninput="calcular(true)"></div>
-                    <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANEL WIDTH (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" oninput="calcular(true)"></div>
+                <div class="accordion-content" id="contentConfigPista">
+                    <div class="input-group" style="margin-bottom:4px;">
+                        <div class="input-row"><label style="color: var(--secondary);">PANEL LENGTH (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" oninput="calcular(true)"></div>
+                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANEL WIDTH (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" oninput="calcular(true)"></div>
+                    </div>
                 </div>
-            </div>
-            <button class="accordion-btn" onclick="toggleAccordion('contentMedidasObra')">
-                DIMENSIONS & SITE SPACE <span class="arrow-indicator-right">▼</span>
-            </button>
-            <div class="accordion-content" id="contentMedidasObra">
-                <div class="card" style="margin-bottom: 6px; padding: 14px 18px;">
-                    <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">PANEL AREA</div>
-                    <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
-                    <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
-                    <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
-                </div>
-                <div class="card" style="padding: 14px 18px;">
-                    <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
-                    <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
-                    <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
-                    <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
+                <button class="accordion-btn" onclick="toggleAccordion('contentMedidasObra')">
+                    DIMENSIONS & SITE SPACE <span class="arrow-indicator-right">▼</span>
+                </button>
+                <button type="button" id="btnFoamCalculator" class="accordion-btn foam-grid-btn" onclick="openFoamCalculator()">
+                    FOAM CALCULATOR
+                </button>
+                <div class="accordion-content" id="contentMedidasObra">
+                    <div class="card" style="margin-bottom: 6px; padding: 14px 18px;">
+                        <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">PANEL AREA</div>
+                        <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
+                        <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
+                        <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
+                    </div>
+                    <div class="card" style="padding: 14px 18px;">
+                        <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
+                        <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
+                        <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
+                        <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -488,9 +503,9 @@
         const sX = (logW - pistaW) / 2;
         const sY = padTop + ((logH - padTop - padBot) - pistaH) / 2;
 
-        ctx.fillStyle = isCert ? '#ffffff' : 'rgba(255, 255, 255, 0.10)';
+        ctx.fillStyle = isCert ? '#ffffff' : '#cfd6df';
         ctx.fillRect(sX, sY, pistaW, pistaH);
-        ctx.strokeStyle = isCert ? '#e2e8f0' : 'rgba(255, 255, 255, 0.28)';
+        ctx.strokeStyle = isCert ? '#e2e8f0' : '#64748b';
         ctx.lineWidth = 1.0;
         const pasoX = largoPanel * scale; const pasoY = anchoPanel * scale;
         for(let i = 1; i <= pLargo; i++) { ctx.beginPath(); ctx.moveTo(sX + (i * pasoX), sY); ctx.lineTo(sX + (i * pasoX), sY + pistaH); ctx.stroke(); }
@@ -701,25 +716,8 @@
   </div>
 </div>
 
-<!-- PART 2: BUTTON INJECTION & DIMENSION READER -->
+<!-- PART 2: DIMENSION READER -->
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const buttons = Array.from(document.querySelectorAll("button, a, input[type='button']"));
-    const addMatBtn = buttons.find(el => el.textContent && el.textContent.trim().toUpperCase().includes("ADD MORE MATERIALS"));
-
-    const foamBtn = document.createElement("button");
-    foamBtn.type = "button";
-    foamBtn.id = "btnFoamCalculator";
-    foamBtn.className = "trigger-acc-btn trigger-acc-btn-foam";
-    foamBtn.textContent = "FOAM CALCULATOR";
-    foamBtn.onclick = openFoamCalculator;
-
-    if (addMatBtn && addMatBtn.parentNode) {
-      addMatBtn.parentNode.insertBefore(foamBtn, addMatBtn.nextSibling);
-    } else {
-      document.body.appendChild(foamBtn);
-    }
-  });
 
   function getRinkDimensions() {
     const panelsL = parseFloat(document.getElementById("panelesLargo")?.value);
