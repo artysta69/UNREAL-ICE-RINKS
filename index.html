@@ -549,6 +549,10 @@
         </div>
 
         <div class="workspace-right">
+            <div class="section-title">RINK OVERVIEW</div>
+            <div class="total-box" style="margin-bottom: 16px;">
+                <div id="columnaOverview"></div>
+            </div>
             <div class="section-title">MATERIALS SUMMARY</div>
             <div class="total-box">
                 <div class="materials-print-container">
@@ -1050,10 +1054,12 @@
         let unionesAncho = Math.max(0, pAncho - 1) * pLargo * 2;
         let totalPegsCalculados = unionesLargo + unionesAncho;
 
+        document.getElementById('columnaOverview').innerHTML =
+            '<div class="card-row fila-destacada-turquesa"><span>TOTAL PANELS:</span><span class="val">' + totalPlacasPista + ' PCS</span></div>' +
+            '<div class="card-row fila-destacada-turquesa"><span>TOTAL BARRIERS:</span><span class="val">' + granTotalVallas + ' PCS</span></div>' +
+            '<div class="card-row fila-destacada-turquesa"><span>SKATER CAPACITY:</span><span class="val">~' + skaterCapacity + ' SKATERS</span></div>';
+
         let listaCompleta = [];
-        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL PANELS:</span><span class="val">' + totalPlacasPista + ' PCS</span></div>');
-        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL BARRIERS:</span><span class="val">' + granTotalVallas + ' PCS</span></div>');
-        listaCompleta.push('<div class="card-row"><span>SKATER CAPACITY:</span><span class="val">~' + skaterCapacity + ' SKATERS</span></div>');
         listaCompleta.push('<div class="card-row"><span>STANDARD BARRIERS:</span><span class="val">' + totEst + '</span></div>');
         listaCompleta.push('<div class="card-row"><span>CURVES:</span><span class="val">4</span></div>');
         listaCompleta.push('<div class="card-row"><span>GATES (' + gateSide.toUpperCase() + '):</span><span class="val">1</span></div>');
