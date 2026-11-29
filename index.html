@@ -199,17 +199,15 @@
         <button class="preset-btn" onclick="cargarPreset(10, 18, 140)">350 M²</button>
     </div>
     <div class="canvas-container" style="background:#ffffff !important; width:100% !important; min-height:340px !important; display:flex !important; justify-content:center !important; align-items:center !important;"><canvas id="croquisPista"></canvas></div>
-    <div class="croquis-controls-line">
-        <div class="control-side-block">
-            <input type="number" id="panelesLargo" value="10" oninput="calcular(true)">
-            <label>LARGO</label>
-        </div>
-        <div class="control-side-block">
-            <label>ANCHO</label>
-            <input type="number" id="panelesAncho" value="10" oninput="calcular(true)">
+    <button class="accordion-btn" onclick="toggleAccordion('contentPersonalizedSize')">
+        SELECT PERSONALIZED SIZE <span class="arrow-indicator-right">▼</span>
+    </button>
+    <div class="accordion-content" id="contentPersonalizedSize">
+        <div class="input-group" style="margin-bottom:10px; padding:16px;">
+            <div class="input-row"><label style="color: var(--secondary);">PANELES LARGO:</label><input type="number" id="panelesLargo" value="10" oninput="calcular(true)"></div>
+            <div class="input-row" style="margin-top:14px;"><label style="color: var(--secondary);">PANELES ANCHO:</label><input type="number" id="panelesAncho" value="10" oninput="calcular(true)"></div>
         </div>
     </div>
-    <div class="section-title" style="margin: 4px 0 14px 0;">SELECT PERSONALIZED SIZE HERE</div>
     <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
         MODIFICAR TAMAÑO DEL PANEL <span class="arrow-indicator-right">▼</span>
     </button>
