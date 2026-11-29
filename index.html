@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RINK CONFIGURATOR | UNREAL ICE RINKS</title>
+    <title>RINK CONFIGURATOR | ARTYSTA</title>
     <link rel="icon" type="image/svg+xml" href="artysta-logo.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#05080f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ARTYSTA">
     <meta name="author" content="Gene Witsman">
     <meta name="copyright" content="© 2026 Gene Witsman — UNREAL ICE RINKS. All rights reserved. Unauthorized reproduction or redistribution is prohibited.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,16 +93,17 @@
             visibility: hidden;
             pointer-events: none;
         }
+        @keyframes splashPopIn {
+            0% { opacity: 0; transform: scale(0.94); }
+            100% { opacity: 1; transform: scale(1); }
+        }
         .splash-logo-stage {
             position: relative;
             width: min(88vw, 520px);
             overflow: hidden;
             padding: 12px 0 18px 0;
-            animation: splashPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes splashPopIn {
-            0% { opacity: 0; transform: scale(0.92); }
-            100% { opacity: 1; transform: scale(1); }
+            opacity: 0;
+            animation: splashPopIn 1.0s ease-out forwards;
         }
         .splash-logo-svg {
             width: 100%;
@@ -111,9 +117,10 @@
             left: -64px;
             width: 64px;
             height: 44px;
+            opacity: 0;
             pointer-events: none;
             filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.7));
-            animation: splashSkaterGlide 2.7s linear forwards;
+            animation: splashSkaterGlide 2.7s linear 0.9s forwards;
         }
         @keyframes splashSkaterGlide {
             0% { left: -64px; opacity: 0; transform: translateY(2px); }
@@ -130,8 +137,14 @@
         .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 10px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.18s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
         .preset-btn:hover { background: #1c2638; border-color: var(--accent); color: #34d399; transform: translateY(-1px); }
         .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 14px rgba(0, 178, 169, 0.35); }
-        .canvas-container { background: linear-gradient(145deg, #008862 0%, #00a878 100%) !important; width: 100% !important; min-height: 240px !important; display: flex !important; justify-content: center !important; align-items: center !important; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 16px; padding: 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.14); }
-        #croquisPista { max-width: 100%; height: auto !important; display: block; }
+        .canvas-container { background: linear-gradient(145deg, #008862 0%, #00a878 100%) !important; width: 100% !important; min-height: 240px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 16px; padding: 10px 8px 8px 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.14); }
+        .canvas-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; width: 100%; padding: 0 4px 8px 4px; }
+        .canvas-pill-group { display: inline-flex; align-items: center; gap: 2px; background: rgba(10, 15, 25, 0.62); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 3px; backdrop-filter: blur(8px); }
+        .canvas-pill-label { font-size: 9.5px; font-weight: 700; color: #cbd5e1; padding: 0 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .canvas-pill-btn { background: transparent; border: none; color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease; text-transform: uppercase; letter-spacing: 0.4px; }
+        .canvas-pill-btn:hover { color: #34d399; }
+        .canvas-pill-btn.active { background: #00a878; color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+        #croquisPista { max-width: 100%; height: auto !important; display: block; cursor: pointer; }
         .kpi-strip { display: none; }
         .kpi-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; text-align: center; }
         .kpi-chip-accent { background: #f0fdfa; border-color: rgba(0, 178, 169, 0.35); }
@@ -248,7 +261,7 @@
         }
 
         @media print {
-            #splashScreen { display: none !important; }
+            #splashScreen, .canvas-toolbar { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body:not(.mode-certificate) .print-certificate-view { display: none !important; }
@@ -310,20 +323,20 @@
                 </linearGradient>
             </defs>
             <g transform="translate(210, 42)">
-                <g class="artysta-emblem-a" style="animation-duration:2.7s;">
+                <g class="artysta-emblem-a" style="animation-duration:2.7s; animation-delay:0.9s;">
                     <path d="M 0 -34 L 26 20 L 14 20 L 0 -10 L -14 20 L -26 20 Z" fill="url(#splashTeal)"/>
                     <path d="M -32 8 Q 0 18 34 2 Q 8 24 -32 14 Z" fill="url(#splashBlade)"/>
                     <circle cx="0" cy="-26" r="2.2" fill="#ffffff" opacity="0.85"/>
                 </g>
             </g>
             <g font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#f8fafc">
-                <text class="artysta-letter l1" style="animation-duration:2.7s; animation-delay:0s;" x="108" y="106">A</text>
-                <text class="artysta-letter l2" style="animation-duration:2.7s; animation-delay:0.06s;" x="142" y="106">R</text>
-                <text class="artysta-letter l3" style="animation-duration:2.7s; animation-delay:0.12s;" x="176" y="106">T</text>
-                <text class="artysta-letter l4" style="animation-duration:2.7s; animation-delay:0.18s;" x="210" y="106">Y</text>
-                <text class="artysta-letter l5" style="animation-duration:2.7s; animation-delay:0.24s;" x="244" y="106">S</text>
-                <text class="artysta-letter l6" style="animation-duration:2.7s; animation-delay:0.30s;" x="278" y="106">T</text>
-                <text class="artysta-letter l7" style="animation-duration:2.7s; animation-delay:0.36s;" x="312" y="106">A</text>
+                <text class="artysta-letter l1" style="animation-duration:2.7s; animation-delay:0.90s;" x="108" y="106">A</text>
+                <text class="artysta-letter l2" style="animation-duration:2.7s; animation-delay:0.96s;" x="142" y="106">R</text>
+                <text class="artysta-letter l3" style="animation-duration:2.7s; animation-delay:1.02s;" x="176" y="106">T</text>
+                <text class="artysta-letter l4" style="animation-duration:2.7s; animation-delay:1.08s;" x="210" y="106">Y</text>
+                <text class="artysta-letter l5" style="animation-duration:2.7s; animation-delay:1.14s;" x="244" y="106">S</text>
+                <text class="artysta-letter l6" style="animation-duration:2.7s; animation-delay:1.20s;" x="278" y="106">T</text>
+                <text class="artysta-letter l7" style="animation-duration:2.7s; animation-delay:1.26s;" x="312" y="106">A</text>
             </g>
             <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
         </svg>
@@ -337,7 +350,7 @@
             setTimeout(() => { s.style.display = 'none'; }, 700);
         }
     }
-    setTimeout(dismissSplash, 2800);
+    setTimeout(dismissSplash, 3800);
 </script>
 <div class="app-container">
     <div class="print-header-block" id="bloqueCabeceraComercial">
@@ -467,7 +480,26 @@
                     <button class="preset-btn" data-l="10" data-w="18" onclick="cargarPreset(10, 18, 140)">350 M²</button>
                 </div>
             </div>
-            <div class="canvas-container"><canvas id="croquisPista"></canvas></div>
+            <div class="canvas-container">
+                <div class="canvas-toolbar">
+                    <div class="canvas-pill-group">
+                        <button type="button" class="canvas-pill-btn active" id="btnView2D" onclick="setViewMode('2d')">2D</button>
+                        <button type="button" class="canvas-pill-btn" id="btnView3D" onclick="setViewMode('3d')">3D</button>
+                    </div>
+                    <div class="canvas-pill-group" title="Click to move gate or tap any side of the rink">
+                        <span class="canvas-pill-label">GATE</span>
+                        <button type="button" class="canvas-pill-btn active" id="btnGateBottom" onclick="setGateSide('bottom')">B</button>
+                        <button type="button" class="canvas-pill-btn" id="btnGateTop" onclick="setGateSide('top')">T</button>
+                        <button type="button" class="canvas-pill-btn" id="btnGateLeft" onclick="setGateSide('left')">L</button>
+                        <button type="button" class="canvas-pill-btn" id="btnGateRight" onclick="setGateSide('right')">R</button>
+                    </div>
+                    <div class="canvas-pill-group">
+                        <button type="button" class="canvas-pill-btn active" id="btnUnitM" onclick="setUnitMode('M')">M</button>
+                        <button type="button" class="canvas-pill-btn" id="btnUnitFT" onclick="setUnitMode('FT')">FT</button>
+                    </div>
+                </div>
+                <canvas id="croquisPista" onclick="handleCanvasGateClick(event)"></canvas>
+            </div>
             <div class="kpi-strip" id="kpiStrip">
                 <div class="kpi-chip">
                     <span class="kpi-label">RINK SIZE</span>
@@ -534,6 +566,8 @@
             </div>
             <div class="action-tools-row">
                 <button class="trigger-acc-btn" onclick="toggleModal(true)">ADD MORE MATERIALS</button>
+                <button class="trigger-acc-btn" id="btnCopySummary" onclick="copySummary()">COPY SUMMARY (WHATSAPP / EMAIL)</button>
+                <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
             </div>
             <button class="btn-interfaz-rojo" onclick="lanzarImpresionControlada(false)">PRINT / SAVE</button>
             <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
@@ -668,14 +702,62 @@
     }
 </script>
 <script>
-    function dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, isCert, largoPanel = 1.980, anchoPanel = 0.980) {
+    let viewMode = '2d';
+    let gateSide = 'bottom';
+    let unitMode = 'M';
+    let lastCanvasBounds = null;
+    let lastSummaryText = '';
+
+    function fmtLen(m) { return unitMode === 'FT' ? (m * 3.28084).toFixed(2) + ' FT' : m.toFixed(2) + ' M'; }
+    function fmtArea(m2) { return unitMode === 'FT' ? (m2 * 10.7639).toFixed(2) + ' SQ FT' : m2.toFixed(2) + ' M²'; }
+
+    function setViewMode(mode) {
+        viewMode = mode;
+        document.getElementById('btnView2D').classList.toggle('active', mode === '2d');
+        document.getElementById('btnView3D').classList.toggle('active', mode === '3d');
+        calcular(false);
+    }
+    function setGateSide(side) {
+        gateSide = side;
+        document.getElementById('btnGateBottom').classList.toggle('active', side === 'bottom');
+        document.getElementById('btnGateTop').classList.toggle('active', side === 'top');
+        document.getElementById('btnGateLeft').classList.toggle('active', side === 'left');
+        document.getElementById('btnGateRight').classList.toggle('active', side === 'right');
+        calcular(false);
+    }
+    function setUnitMode(unit) {
+        unitMode = unit;
+        document.getElementById('btnUnitM').classList.toggle('active', unit === 'M');
+        document.getElementById('btnUnitFT').classList.toggle('active', unit === 'FT');
+        calcular(false);
+    }
+    function handleCanvasGateClick(e) {
+        if (viewMode !== '2d' || !lastCanvasBounds) return;
+        const canvas = document.getElementById('croquisPista');
+        const rect = canvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * lastCanvasBounds.logW;
+        const y = ((e.clientY - rect.top) / rect.height) * lastCanvasBounds.logH;
+        const { sX, sY, pistaW, pistaH } = lastCanvasBounds;
+        const dTop = Math.abs(y - sY);
+        const dBot = Math.abs(y - (sY + pistaH));
+        const dLeft = Math.abs(x - sX);
+        const dRight = Math.abs(x - (sX + pistaW));
+        const minD = Math.min(dTop, dBot, dLeft, dRight);
+        if (minD > 36) return;
+        if (minD === dTop) setGateSide('top');
+        else if (minD === dBot) setGateSide('bottom');
+        else if (minD === dLeft) setGateSide('left');
+        else setGateSide('right');
+    }
+
+    function dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, isCert, largoPanel = 1.980, anchoPanel = 0.980, activeGateSide = 'bottom') {
         if (!canvas) return; const ctx = canvas.getContext('2d'); const dpr = window.devicePixelRatio || 1;
         const logW = isCert ? 340 : 420; 
         const logH = isCert ? 250 : 320;
         
         canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
         canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
-        const padX = isCert ? 32 : 58;
+        const padX = isCert ? 32 : 64;
         const padTop = isCert ? 32 : 58;
         const padBot = isCert ? 32 : 44;
         const ratioPistaLargo = pLargo * largoPanel; const ratioPistaAncho = pAncho * anchoPanel;
@@ -683,6 +765,7 @@
         const pistaW = ratioPistaLargo * scale; const pistaH = ratioPistaAncho * scale;
         const sX = (logW - pistaW) / 2;
         const sY = padTop + ((logH - padTop - padBot) - pistaH) / 2;
+        if (!isCert) lastCanvasBounds = { sX, sY, pistaW, pistaH, logW, logH };
 
         ctx.fillStyle = isCert ? '#ffffff' : '#cfd6df';
         ctx.fillRect(sX, sY, pistaW, pistaH);
@@ -704,34 +787,162 @@
         ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0 + 0.05, 0.5 * Math.PI - 0.05); ctx.stroke();
         ctx.beginPath(); ctx.arc(sX + unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0.5 * Math.PI + 0.05, Math.PI - 0.05); ctx.stroke();
 
+        // TOP SIDE
         let posX = sX + unMetro + sepPx;
         for(let i=0; i<lSupEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke(); posX += sepPx*2; }
-        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(lEsp.toFixed(2) + ' M', posX - (lEsp * scale / 2), sY - 9); }}
+        if (activeGateSide === 'top') {
+            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke();
+            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posX - unMetro, sY - 9); }
+            posX += sepPx*2;
+        }
+        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posX - (lEsp * scale / 2), sY - 9); }}
 
+        // LEFT SIDE
         let posY = sY + unMetro + sepPx;
-        for(let i=0; i<aEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke(); posY += sepPx*2; }
-        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(aEsp.toFixed(2) + ' M', sX - 8, posY - (aEsp * scale / 2)); }}
+        for(let i=0; i<aIzqEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke(); posY += sepPx*2; }
+        if (activeGateSide === 'left') {
+            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke();
+            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX - 8, posY - unMetro); }
+            posY += sepPx*2;
+        }
+        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX - 8, posY - (aEsp * scale / 2)); }}
 
+        // RIGHT SIDE
         let posYD = sY + unMetro + sepPx;
-        for(let i=0; i<aEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); posYD += sepPx*2; }
-        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(aEsp.toFixed(2) + ' M', sX + pistaW + 8, posYD - (aEsp * scale / 2)); }}
+        for(let i=0; i<aDerEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); posYD += sepPx*2; }
+        if (activeGateSide === 'right') {
+            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke();
+            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX + pistaW + 8, posYD - unMetro); }
+            posYD += sepPx*2;
+        }
+        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX + pistaW + 8, posYD - (aEsp * scale / 2)); }}
 
+        // BOTTOM SIDE
         let posXInf = sX + unMetro + sepPx;
         for(let i=0; i<lInfEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); posXInf += sepPx*2; }
-        ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); 
-        if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 15); }
-        posXInf += sepPx*2;
-        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(lEsp.toFixed(2) + ' M', posXInf - (lEsp * scale / 2), sY + pistaH + 26); }}
+        if (activeGateSide === 'bottom') {
+            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke();
+            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 15); }
+            posXInf += sepPx*2;
+        }
+        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posXInf - (lEsp * scale / 2), sY + pistaH + 26); }}
         
         if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(pLargo + ' X ' + pAncho + ' PANELS', logW / 2, Math.max(18, sY - 30)); }
     }
+
+    function dibujarCroquis3D(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, largoPanel = 1.980, anchoPanel = 0.980, activeGateSide = 'bottom') {
+        if (!canvas) return; const ctx = canvas.getContext('2d'); const dpr = window.devicePixelRatio || 1;
+        const logW = 420, logH = 320;
+        canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
+        canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
+
+        const realW = pLargo * largoPanel;
+        const realH = pAncho * anchoPanel;
+        const cosA = 0.86, sinA = 0.44;
+        const rawSpanX = (realW + realH) * cosA;
+        const rawSpanY = (realW + realH) * sinA;
+        const scale = Math.min((logW - 56) / rawSpanX, (logH - 90) / rawSpanY);
+        const cx = logW / 2;
+        const cy = 54 + (logH - 76 - rawSpanY * scale) / 2;
+        const iso = (mx, my, z = 0) => [
+            cx + (mx - my - (realW - realH) / 2) * cosA * scale,
+            cy + (mx + my) * sinA * scale - z
+        ];
+
+        // Drop shadow under deck
+        ctx.save();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+        ctx.beginPath();
+        const sh = [iso(0,0,-8), iso(realW,0,-8), iso(realW,realH,-8), iso(0,realH,-8)];
+        ctx.moveTo(sh[0][0], sh[0][1]); sh.slice(1).forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        // Ice deck
+        const deck = [iso(0,0), iso(realW,0), iso(realW,realH), iso(0,realH)];
+        const iceGrad = ctx.createLinearGradient(deck[3][0], deck[3][1], deck[1][0], deck[1][1]);
+        iceGrad.addColorStop(0, '#cfd8e3');
+        iceGrad.addColorStop(0.45, '#e2e8f0');
+        iceGrad.addColorStop(0.55, '#f1f5f9');
+        iceGrad.addColorStop(1, '#cbd5e1');
+        ctx.fillStyle = iceGrad;
+        ctx.beginPath();
+        ctx.moveTo(deck[0][0], deck[0][1]); deck.slice(1).forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+
+        // Perspective panel grid
+        ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)'; ctx.lineWidth = 0.9;
+        for (let i = 1; i < pLargo; i++) {
+            const a = iso(i * largoPanel, 0), b = iso(i * largoPanel, realH);
+            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        }
+        for (let j = 1; j < pAncho; j++) {
+            const a = iso(0, j * anchoPanel), b = iso(realW, j * anchoPanel);
+            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        }
+
+        // Helper to draw extruded 3D barrier segment
+        const wallH = 12;
+        function drawWall(x1, y1, x2, y2, topCol, faceCol) {
+            const p1 = iso(x1, y1, 0), p2 = iso(x2, y2, 0);
+            const t1 = iso(x1, y1, wallH), t2 = iso(x2, y2, wallH);
+            ctx.fillStyle = faceCol;
+            ctx.beginPath();
+            ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(t2[0], t2[1]); ctx.lineTo(t1[0], t1[1]);
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = topCol; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(t1[0], t1[1]); ctx.lineTo(t2[0], t2[1]); ctx.stroke();
+        }
+
+        const stdTop = '#0f172a', stdFace = 'rgba(15, 23, 42, 0.72)';
+        const espTop = '#1d4ed8', espFace = 'rgba(29, 78, 216, 0.78)';
+        const gateTop = '#e63946', gateFace = 'rgba(230, 57, 70, 0.85)';
+
+        // Back walls first (top & left)
+        drawWall(0, 0, Math.min(1, realW), 0, stdTop, stdFace);
+        drawWall(0, 0, 0, Math.min(1, realH), stdTop, stdFace);
+        let cxTop = 1.04;
+        for (let i = 0; i < lSupEst; i++) { drawWall(cxTop, 0, cxTop + 1.92, 0, stdTop, stdFace); cxTop += 2.0; }
+        if (activeGateSide === 'top') { drawWall(cxTop, 0, cxTop + 1.92, 0, gateTop, gateFace); cxTop += 2.0; }
+        if (lEsp > 0) { drawWall(cxTop, 0, cxTop + lEsp, 0, espTop, espFace); }
+
+        let cyLeft = 1.04;
+        for (let i = 0; i < aIzqEst; i++) { drawWall(0, cyLeft, 0, cyLeft + 1.92, stdTop, stdFace); cyLeft += 2.0; }
+        if (activeGateSide === 'left') { drawWall(0, cyLeft, 0, cyLeft + 1.92, gateTop, gateFace); cyLeft += 2.0; }
+        if (aEsp > 0) { drawWall(0, cyLeft, 0, cyLeft + aEsp, espTop, espFace); }
+
+        // Front walls (right & bottom)
+        let cyRight = 1.04;
+        for (let i = 0; i < aDerEst; i++) { drawWall(realW, cyRight, realW, cyRight + 1.92, stdTop, stdFace); cyRight += 2.0; }
+        if (activeGateSide === 'right') { drawWall(realW, cyRight, realW, cyRight + 1.92, gateTop, gateFace); cyRight += 2.0; }
+        if (aEsp > 0) { drawWall(realW, cyRight, realW, cyRight + aEsp, espTop, espFace); }
+
+        let cxBot = 1.04;
+        for (let i = 0; i < lInfEst; i++) { drawWall(cxBot, realH, cxBot + 1.92, realH, stdTop, stdFace); cxBot += 2.0; }
+        if (activeGateSide === 'bottom') { drawWall(cxBot, realH, cxBot + 1.92, realH, gateTop, gateFace); cxBot += 2.0; }
+        if (lEsp > 0) { drawWall(cxBot, realH, cxBot + lEsp, realH, espTop, espFace); }
+
+        // Front & side corners
+        drawWall(Math.max(0, realW - 1), 0, realW, 0, stdTop, stdFace);
+        drawWall(realW, 0, realW, Math.min(1, realH), stdTop, stdFace);
+        drawWall(0, Math.max(0, realH - 1), 0, realH, stdTop, stdFace);
+        drawWall(0, realH, Math.min(1, realW), realH, stdTop, stdFace);
+        drawWall(Math.max(0, realW - 1), realH, realW, realH, stdTop, stdFace);
+        drawWall(realW, Math.max(0, realH - 1), realW, realH, stdTop, stdFace);
+
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center';
+        ctx.fillText(pLargo + ' X ' + pAncho + ' PANELS — 3D VIEW', logW / 2, 22);
+    }
+
     function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {
         const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
         const DILATACION = 0.14; const tLargo = pLargo * largoPanelVal; const tAncho = pAncho * anchoPanelVal; const m2Totales = tLargo * tAncho;
         const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
-        let lSupEst = Math.floor(spaceLargoRecto / 2); let lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
-        let lInfEst = Math.max(0, lSupEst - 1); let aEst = Math.floor(spaceAnchoRecto / 2); let aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
-        dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, true, largoPanelVal, anchoPanelVal);
+        const lBaseEst = Math.floor(spaceLargoRecto / 2); const lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
+        const aBaseEst = Math.floor(spaceAnchoRecto / 2); const aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        const lSupEst = gateSide === 'top' ? Math.max(0, lBaseEst - 1) : lBaseEst;
+        const lInfEst = gateSide === 'bottom' ? Math.max(0, lBaseEst - 1) : lBaseEst;
+        const aIzqEst = gateSide === 'left' ? Math.max(0, aBaseEst - 1) : aBaseEst;
+        const aDerEst = gateSide === 'right' ? Math.max(0, aBaseEst - 1) : aBaseEst;
+        dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, true, largoPanelVal, anchoPanelVal, gateSide);
     }
 </script>
 <script>
@@ -765,25 +976,30 @@
         const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
         const DILATACION = 0.14; const tLargo = pLargo * largoPanelVal; const tAncho = pAncho * anchoPanelVal; const m2Totales = tLargo * tAncho;
         const totalPlacasPista = pLargo * pAncho;
-        document.getElementById('totalLargo').innerText = tLargo.toFixed(2) + ' M'; document.getElementById('totalAncho').innerText = tAncho.toFixed(2) + ' M';
-        document.getElementById('totalM2').innerText = m2Totales.toFixed(2) + ' M²';
+        document.getElementById('totalLargo').innerText = fmtLen(tLargo); document.getElementById('totalAncho').innerText = fmtLen(tAncho);
+        document.getElementById('totalM2').innerText = fmtArea(m2Totales);
         
         document.getElementById('certPrintConfig').innerText = pLargo + ' X ' + pAncho;
         
         if (esEntradaManual && m2Totales > 0) { document.getElementById('inSkates').value = Math.ceil(m2Totales / 50) * 20; autoCalcularEstanterias(); }
         const oLargo = tLargo + 0.60; const oAncho = tAncho + 0.60;
-        document.getElementById('obraLargo').innerText = oLargo.toFixed(2) + ' M'; document.getElementById('obraAncho').innerText = oAncho.toFixed(2) + ' M';
-        document.getElementById('obraM2').innerText = (oLargo * oAncho).toFixed(2) + ' M²';
-        document.getElementById('kpiSize').innerText = tLargo.toFixed(2) + ' × ' + tAncho.toFixed(2) + ' M';
-        document.getElementById('kpiArea').innerText = m2Totales.toFixed(2) + ' M²';
-        document.getElementById('kpiSite').innerText = oLargo.toFixed(2) + ' × ' + oAncho.toFixed(2) + ' M';
+        document.getElementById('obraLargo').innerText = fmtLen(oLargo); document.getElementById('obraAncho').innerText = fmtLen(oAncho);
+        document.getElementById('obraM2').innerText = fmtArea(oLargo * oAncho);
+        document.getElementById('kpiSize').innerText = fmtLen(tLargo) + ' × ' + fmtLen(tAncho);
+        document.getElementById('kpiArea').innerText = fmtArea(m2Totales);
+        document.getElementById('kpiSite').innerText = fmtLen(oLargo) + ' × ' + fmtLen(oAncho);
         actualizarPresetActivo(pLargo, pAncho);
         const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
-        let lSupEst = Math.floor(spaceLargoRecto / 2); let lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
-        let lInfEst = Math.max(0, lSupEst - 1); let aEst = Math.floor(spaceAnchoRecto / 2); let aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
-        const totEst = lSupEst + lInfEst + (aEst * 2);
-        const resumenEspLargo = lEsp.toFixed(2) + ' M'; const resumenEspAncho = aEsp.toFixed(2) + ' M';
+        const lBaseEst = Math.floor(spaceLargoRecto / 2); const lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
+        const aBaseEst = Math.floor(spaceAnchoRecto / 2); const aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        const lSupEst = gateSide === 'top' ? Math.max(0, lBaseEst - 1) : lBaseEst;
+        const lInfEst = gateSide === 'bottom' ? Math.max(0, lBaseEst - 1) : lBaseEst;
+        const aIzqEst = gateSide === 'left' ? Math.max(0, aBaseEst - 1) : aBaseEst;
+        const aDerEst = gateSide === 'right' ? Math.max(0, aBaseEst - 1) : aBaseEst;
+        const totEst = lSupEst + lInfEst + aIzqEst + aDerEst;
+        const resumenEspLargo = fmtLen(lEsp); const resumenEspAncho = fmtLen(aEsp);
         const granTotalVallas = totEst + 4 + 1 + 2 + 2; const totalSoportes = totEst + 1;
+        const skaterCapacity = Math.max(1, Math.floor(m2Totales / 4));
 
         let unionesLargo = Math.max(0, pLargo - 1) * pAncho * 4;
         let unionesAncho = Math.max(0, pAncho - 1) * pLargo * 2;
@@ -792,9 +1008,10 @@
         let listaCompleta = [];
         listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL PANELS:</span><span class="val">' + totalPlacasPista + ' PCS</span></div>');
         listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL BARRIERS:</span><span class="val">' + granTotalVallas + ' PCS</span></div>');
+        listaCompleta.push('<div class="card-row"><span>SKATER CAPACITY:</span><span class="val">~' + skaterCapacity + ' SKATERS</span></div>');
         listaCompleta.push('<div class="card-row"><span>STANDARD BARRIERS:</span><span class="val">' + totEst + '</span></div>');
         listaCompleta.push('<div class="card-row"><span>CURVES:</span><span class="val">4</span></div>');
-        listaCompleta.push('<div class="card-row"><span>GATES:</span><span class="val">1</span></div>');
+        listaCompleta.push('<div class="card-row"><span>GATES (' + gateSide.toUpperCase() + '):</span><span class="val">1</span></div>');
         listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS LENGTH X2:</span><span class="val">' + resumenEspLargo + '</span></div>');
         listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS WIDTH X2:</span><span class="val">' + resumenEspAncho + '</span></div>');
         listaCompleta.push('<div class="card-row"><span>BARRIER SUPPORTS:</span><span class="val">' + totalSoportes + '</span></div>');
@@ -841,10 +1058,132 @@
             }
         }
         let htmlIzquierda = ''; let htmlDerecha = '';
-        for (let i = 0; i < listaCompleta.length; i++) { if (i < 9) { htmlIzquierda += listaCompleta[i]; } else { htmlDerecha += listaCompleta[i]; } }
+        for (let i = 0; i < listaCompleta.length; i++) { if (i < 10) { htmlIzquierda += listaCompleta[i]; } else { htmlDerecha += listaCompleta[i]; } }
         document.getElementById('columnaMaterialesIzquierda').innerHTML = htmlIzquierda;
         document.getElementById('columnaMaterialesDerecha').innerHTML = htmlDerecha;
-        dibujarCroquisRealista(document.getElementById('croquisPista'), pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, false, largoPanelVal, anchoPanelVal);
+
+        const projName = document.getElementById('inProyecto').value.trim();
+        const clientName = document.getElementById('inCliente').value.trim();
+        let summaryLines = ['*ARTYSTA RINK CONFIGURATOR*'];
+        if (projName) summaryLines.push('Project: ' + projName.split('\n')[0]);
+        if (clientName) summaryLines.push('Client: ' + clientName.split('\n')[0]);
+        summaryLines.push('Panels: ' + pLargo + ' x ' + pAncho + ' (' + totalPlacasPista + ' PCS)');
+        summaryLines.push('Rink Size: ' + fmtLen(tLargo) + ' × ' + fmtLen(tAncho) + ' (' + fmtArea(m2Totales) + ')');
+        summaryLines.push('Min. Site Space: ' + fmtLen(oLargo) + ' × ' + fmtLen(oAncho));
+        summaryLines.push('Skater Capacity: ~' + skaterCapacity + ' skaters');
+        summaryLines.push('Total Barriers: ' + granTotalVallas + ' PCS (Std: ' + totEst + ', Curves: 4, Gate: 1 [' + gateSide.toUpperCase() + '], Spec L×2: ' + resumenEspLargo + ', Spec W×2: ' + resumenEspAncho + ')');
+        if (sk > 0) summaryLines.push('Skate Pairs: ' + sk + (sh > 0 ? ' | Shelves: ' + sh : ''));
+        lastSummaryText = summaryLines.join('\n');
+
+        const mainCanvas = document.getElementById('croquisPista');
+        if (viewMode === '3d') {
+            dibujarCroquis3D(mainCanvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, largoPanelVal, anchoPanelVal, gateSide);
+        } else {
+            dibujarCroquisRealista(mainCanvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, false, largoPanelVal, anchoPanelVal, gateSide);
+        }
+    }
+    function copySummary() {
+        const btn = document.getElementById('btnCopySummary');
+        const done = () => {
+            const orig = btn.textContent;
+            btn.textContent = '✓ COPIED TO CLIPBOARD';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastSummaryText).then(done).catch(() => {
+                const ta = document.createElement('textarea'); ta.value = lastSummaryText;
+                document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+                document.body.removeChild(ta); done();
+            });
+        }
+    }
+    const PROJECTS_STORAGE_KEY = 'artysta_saved_projects_v1';
+    function getSavedProjects() {
+        try { return JSON.parse(localStorage.getItem(PROJECTS_STORAGE_KEY) || '[]'); } catch { return []; }
+    }
+    function openProjectsModal() {
+        renderSavedProjectsList();
+        const projInput = document.getElementById('saveProjectNameInput');
+        if (projInput) {
+            const projVal = document.getElementById('inProyecto').value.trim().split('\n')[0];
+            projInput.value = projVal || (document.getElementById('panelesLargo').value + 'x' + document.getElementById('panelesAncho').value + ' Rink');
+        }
+        document.getElementById('projectsModal').style.display = 'flex';
+    }
+    function closeProjectsModal() { document.getElementById('projectsModal').style.display = 'none'; }
+    function saveCurrentProject() {
+        const name = (document.getElementById('saveProjectNameInput').value || '').trim() || 'Untitled Rink';
+        const list = getSavedProjects();
+        list.unshift({
+            id: Date.now(),
+            name,
+            savedAt: new Date().toLocaleDateString(),
+            pLargo: document.getElementById('panelesLargo').value,
+            pAncho: document.getElementById('panelesAncho').value,
+            largoPanel: document.getElementById('largoPanelMedida').value,
+            anchoPanel: document.getElementById('anchoPanelMedida').value,
+            gateSide,
+            unitMode,
+            cliente: document.getElementById('inCliente').value,
+            proyecto: document.getElementById('inProyecto').value,
+            comercial: document.getElementById('inComercial').value,
+            entorno: document.getElementById('inEntorno').value,
+            tipoPanel: document.getElementById('inTipoPanel').value,
+            instalador: document.getElementById('inInstalador').value,
+            notas: document.getElementById('inNotas').value,
+            skates: document.getElementById('inSkates').value,
+            shelves: document.getElementById('inShelves').value
+        });
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        renderSavedProjectsList();
+    }
+    function loadSavedProject(id) {
+        const item = getSavedProjects().find(p => p.id === id);
+        if (!item) return;
+        document.getElementById('panelesLargo').value = item.pLargo;
+        document.getElementById('panelesAncho').value = item.pAncho;
+        document.getElementById('largoPanelMedida').value = item.largoPanel;
+        document.getElementById('anchoPanelMedida').value = item.anchoPanel;
+        document.getElementById('inCliente').value = item.cliente || '';
+        document.getElementById('inProyecto').value = item.proyecto || '';
+        document.getElementById('inComercial').value = item.comercial || '';
+        document.getElementById('inEntorno').value = item.entorno || 'INDOOR';
+        document.getElementById('inTipoPanel').value = item.tipoPanel || 'LITE';
+        document.getElementById('inInstalador').value = item.instalador || '';
+        document.getElementById('inNotas').value = item.notas || '';
+        document.getElementById('inSkates').value = item.skates || 80;
+        document.getElementById('inShelves').value = item.shelves || 2;
+        if (item.gateSide) setGateSide(item.gateSide);
+        if (item.unitMode) setUnitMode(item.unitMode);
+        actualizarMembrete();
+        calcular(false);
+        closeProjectsModal();
+    }
+    function deleteSavedProject(id) {
+        const list = getSavedProjects().filter(p => p.id !== id);
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+        renderSavedProjectsList();
+    }
+    function renderSavedProjectsList() {
+        const container = document.getElementById('savedProjectsList');
+        if (!container) return;
+        const list = getSavedProjects();
+        if (!list.length) {
+            container.innerHTML = '<div style="color:#94a3b8; font-size:12.5px; text-align:center; padding:18px 0;">No saved projects yet.</div>';
+            return;
+        }
+        container.innerHTML = list.map(p => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:#161e2e; border:1px solid rgba(255,255,255,0.11); border-radius:12px; padding:10px 12px; margin-bottom:8px;">
+                <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name.replace(/</g,'&lt;')}</div>
+                    <div style="font-size:11px; color:#94a3b8;">${p.pLargo}×${p.pAncho} Panels • Gate: ${(p.gateSide||'bottom').toUpperCase()} • ${p.savedAt}</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-shrink:0;">
+                    <button type="button" onclick="loadSavedProject(${p.id})" style="background:#00a878; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">LOAD</button>
+                    <button type="button" onclick="deleteSavedProject(${p.id})" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:6px 9px; font-size:11px; font-weight:700; cursor:pointer;">✕</button>
+                </div>
+            </div>
+        `).join('');
     }
     function autoCalcularEstanterias() {
         const paresPatines = parseInt(document.getElementById('inSkates').value) || 0;
@@ -866,6 +1205,25 @@
     document.getElementById('certPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
     setTimeout(function() { autoCalcularEstanterias(); calcular(false); }, 150);
 </script>
+
+<div id="projectsModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>SAVED PROJECTS</h2>
+            <button type="button" onclick="closeProjectsModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body">
+            <div style="display:flex; gap:8px; margin-bottom:14px;">
+                <input type="text" id="saveProjectNameInput" placeholder="Project name..." style="flex:1; width:auto;">
+                <button type="button" onclick="saveCurrentProject()" style="background:#00a878; color:#fff; border:none; border-radius:10px; padding:0 16px; font-size:12px; font-weight:700; cursor:pointer; text-transform:uppercase;">SAVE</button>
+            </div>
+            <div id="savedProjectsList"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-custom-alert-ok" onclick="closeProjectsModal()">CLOSE</button>
+        </div>
+    </div>
+</div>
 
 <!-- PART 1: FOAM CALCULATOR MODAL -->
 <div id="foamModal" style="display:none; position:fixed; inset:0; background:rgba(5,8,15,0.78); backdrop-filter:blur(6px); z-index:9999; align-items:center; justify-content:center; padding:16px;">
@@ -1033,6 +1391,11 @@
         <text x="${padL + drawW / 2}" y="${padT + drawH + 17}" font-size="10.5" font-weight="bold" fill="#e63946" text-anchor="middle">SUPPORT MARGIN: ${gapCm} cm</text>
       </svg>
     `;
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
   }
 </script>
 </body>

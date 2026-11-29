@@ -1,0 +1,17 @@
+{
+  "name": "ARTYSTA Rink Configurator",
+  "short_name": "ARTYSTA",
+  "description": "Synthetic Ice Rink Configurator & Foam Calculator",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05080f",
+  "theme_color": "#00a878",
+  "icons": [
+    {
+      "src": "artysta-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
