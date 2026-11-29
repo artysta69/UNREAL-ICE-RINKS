@@ -511,8 +511,8 @@
         
         const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5;
         const stdColor = isCert ? '#0f172a' : '#0b1120';
-        const espColor = isCert ? '#00b2a9' : '#fbbf24';
-        const espTextColor = isCert ? '#0f172a' : '#fef08a';
+        const espColor = isCert ? '#00b2a9' : '#1d4ed8';
+        const espTextColor = isCert ? '#0f172a' : '#000000';
         const gateColor = '#e63946';
 
         ctx.strokeStyle = isCert ? '#000000' : '#0b1120'; ctx.lineWidth = 4.5;
@@ -523,22 +523,22 @@
 
         let posX = sX + unMetro + sepPx;
         for(let i=0; i<lSupEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke(); posX += sepPx*2; }
-        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(lEsp.toFixed(2) + ' M', posX - (lEsp * scale / 2), sY - 9); }}
+        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(lEsp.toFixed(2) + ' M', posX - (lEsp * scale / 2), sY - 9); }}
 
         let posY = sY + unMetro + sepPx;
         for(let i=0; i<aEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke(); posY += sepPx*2; }
-        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 11.5px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(aEsp.toFixed(2) + ' M', sX - 8, posY - (aEsp * scale / 2)); }}
+        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(aEsp.toFixed(2) + ' M', sX - 8, posY - (aEsp * scale / 2)); }}
 
         let posYD = sY + unMetro + sepPx;
         for(let i=0; i<aEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); posYD += sepPx*2; }
-        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 11.5px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(aEsp.toFixed(2) + ' M', sX + pistaW + 8, posYD - (aEsp * scale / 2)); }}
+        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(aEsp.toFixed(2) + ' M', sX + pistaW + 8, posYD - (aEsp * scale / 2)); }}
 
         let posXInf = sX + unMetro + sepPx;
         for(let i=0; i<lInfEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); posXInf += sepPx*2; }
         ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); 
         if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 15); }
         posXInf += sepPx*2;
-        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(lEsp.toFixed(2) + ' M', posXInf - (lEsp * scale / 2), sY + pistaH + 25); }}
+        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(lEsp.toFixed(2) + ' M', posXInf - (lEsp * scale / 2), sY + pistaH + 26); }}
         
         if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(pLargo + ' X ' + pAncho + ' PANELS', logW / 2, Math.max(18, sY - 30)); }
     }
