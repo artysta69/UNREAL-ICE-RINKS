@@ -53,7 +53,7 @@
         .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 10px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.18s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
         .preset-btn:hover { border-color: var(--accent); color: #2dd4bf; background: rgba(0, 178, 169, 0.14); transform: translateY(-1px); }
         .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 14px rgba(0, 178, 169, 0.35); }
-        .canvas-container { background: #ffffff !important; width: 100% !important; min-height: 240px !important; display: flex !important; justify-content: center !important; align-items: center !important; border: 1px solid var(--border); border-radius: 16px; padding: 8px; overflow: hidden; }
+        .canvas-container { background: linear-gradient(145deg, #0097a7 0%, #00b2a9 100%) !important; width: 100% !important; min-height: 240px !important; display: flex !important; justify-content: center !important; align-items: center !important; border: 1px solid rgba(0, 212, 202, 0.35); border-radius: 16px; padding: 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.14); }
         #croquisPista { max-width: 100%; height: auto !important; display: block; }
         .kpi-strip { display: none; }
         .kpi-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; text-align: center; }
@@ -474,45 +474,60 @@
 <script>
     function dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, isCert, largoPanel = 1.980, anchoPanel = 0.980) {
         if (!canvas) return; const ctx = canvas.getContext('2d'); const dpr = window.devicePixelRatio || 1;
-        const logW = isCert ? 340 : 400; 
-        const logH = isCert ? 250 : 310;
+        const logW = isCert ? 340 : 420; 
+        const logH = isCert ? 250 : 320;
         
         canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
         canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
-        const pad = isCert ? 32 : 42; const ratioPistaLargo = pLargo * largoPanel; const ratioPistaAncho = pAncho * anchoPanel;
-        const scale = Math.min((logW - pad*2) / ratioPistaLargo, (logH - pad*2) / ratioPistaAncho);
+        const padX = isCert ? 32 : 58;
+        const padTop = isCert ? 32 : 58;
+        const padBot = isCert ? 32 : 44;
+        const ratioPistaLargo = pLargo * largoPanel; const ratioPistaAncho = pAncho * anchoPanel;
+        const scale = Math.min((logW - padX * 2) / ratioPistaLargo, (logH - padTop - padBot) / ratioPistaAncho);
         const pistaW = ratioPistaLargo * scale; const pistaH = ratioPistaAncho * scale;
-        const sX = (logW - pistaW) / 2; const sY = (logH - pistaH) / 2;
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(sX, sY, pistaW, pistaH); ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.0;
+        const sX = (logW - pistaW) / 2;
+        const sY = padTop + ((logH - padTop - padBot) - pistaH) / 2;
+
+        ctx.fillStyle = isCert ? '#ffffff' : 'rgba(255, 255, 255, 0.10)';
+        ctx.fillRect(sX, sY, pistaW, pistaH);
+        ctx.strokeStyle = isCert ? '#e2e8f0' : 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 1.0;
         const pasoX = largoPanel * scale; const pasoY = anchoPanel * scale;
         for(let i = 1; i <= pLargo; i++) { ctx.beginPath(); ctx.moveTo(sX + (i * pasoX), sY); ctx.lineTo(sX + (i * pasoX), sY + pistaH); ctx.stroke(); }
         for(let j = 1; j <= pAncho; j++) { ctx.beginPath(); ctx.moveTo(sX, j * pasoY + sY); ctx.lineTo(sX + pistaW, j * pasoY + sY); ctx.stroke(); }
         
-        /* ⚡ CORREGIDO: Condición '!isCert' añadida para fulminar de forma absoluta la etiqueta de metros cuadrados del centro de la pista en el certificado */
-        if(m2Totales > 0 && !isCert) { ctx.fillStyle = 'rgba(71, 85, 105, 0.45)'; ctx.font = 'bold 20px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m2Totales.toFixed(2) + ' M²', sX + (pistaW / 2), sY + (pistaH / 2)); }
-        const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5; ctx.strokeStyle = '#000000'; ctx.lineWidth = 4.5;
+        const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5;
+        const stdColor = isCert ? '#0f172a' : '#0b1120';
+        const espColor = isCert ? '#00b2a9' : '#fbbf24';
+        const espTextColor = isCert ? '#0f172a' : '#fef08a';
+        const gateColor = '#e63946';
+
+        ctx.strokeStyle = isCert ? '#000000' : '#0b1120'; ctx.lineWidth = 4.5;
         ctx.beginPath(); ctx.arc(sX + unMetro, sY + unMetro, unMetro - 0.5, Math.PI + 0.05, 1.5 * Math.PI - 0.05); ctx.stroke();
         ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + unMetro, unMetro - 0.5, 1.5 * Math.PI + 0.05, 0 - 0.05); ctx.stroke();
         ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0 + 0.05, 0.5 * Math.PI - 0.05); ctx.stroke();
         ctx.beginPath(); ctx.arc(sX + unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0.5 * Math.PI + 0.05, Math.PI - 0.05); ctx.stroke();
+
         let posX = sX + unMetro + sepPx;
-        for(let i=0; i<lSupEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke(); posX += sepPx*2; }
-        if(lEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(lEsp.toFixed(2) + ' M', posX - (lEsp * scale / 2), sY - 8); }}
+        for(let i=0; i<lSupEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke(); posX += sepPx*2; }
+        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(lEsp.toFixed(2) + ' M', posX - (lEsp * scale / 2), sY - 9); }}
+
         let posY = sY + unMetro + sepPx;
-        for(let i=0; i<aEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke(); posY += sepPx*2; }
-        if(aEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.save(); ctx.translate(sX - 12, posY - (aEsp * scale / 2)); ctx.rotate(-Math.PI / 2); ctx.fillText(aEsp.toFixed(2) + ' M', 0, 0); ctx.restore(); }}
+        for(let i=0; i<aEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke(); posY += sepPx*2; }
+        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 11.5px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(aEsp.toFixed(2) + ' M', sX - 8, posY - (aEsp * scale / 2)); }}
+
         let posYD = sY + unMetro + sepPx;
-        for(let i=0; i<aEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); posYD += sepPx*2; }
-        if(aEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.save(); ctx.translate(sX + pistaW + 18, posYD - (aEsp * scale / 2)); ctx.rotate(Math.PI / 2); ctx.fillText(aEsp.toFixed(2) + ' M', 0, 0); ctx.restore(); }}
+        for(let i=0; i<aEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); posYD += sepPx*2; }
+        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 11.5px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(aEsp.toFixed(2) + ' M', sX + pistaW + 8, posYD - (aEsp * scale / 2)); }}
+
         let posXInf = sX + unMetro + sepPx;
-        for(let i=0; i<lInfEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); posXInf += sepPx*2; }
-        ctx.strokeStyle = '#e63946'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); 
-        if(!isCert) { ctx.fillStyle = '#e63946'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 14); }
+        for(let i=0; i<lInfEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); posXInf += sepPx*2; }
+        ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); 
+        if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 15); }
         posXInf += sepPx*2;
-        if(lEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(lEsp.toFixed(2) + ' M', posXInf - (lEsp * scale / 2), sY + pistaH + 24); }}
+        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(lEsp.toFixed(2) + ' M', posXInf - (lEsp * scale / 2), sY + pistaH + 25); }}
         
-        /* ⚡ CORREGIDO: Bloqueada por completo la etiqueta superior de cantidad de paneles ('10X15 PANELES') en la vista del certificado */
-        if(!isCert) { ctx.fillStyle = '#475569'; ctx.font = 'bold 13px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(pLargo + 'X' + pAncho + ' PANELS', logW / 2, sY - 14); }
+        if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(pLargo + 'X' + pAncho + ' PANELS', logW / 2, Math.max(18, sY - 30)); }
     }
     function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {
         const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
