@@ -553,11 +553,16 @@
             <div class="total-box" style="margin-bottom: 16px;">
                 <div id="columnaOverview"></div>
             </div>
-            <div class="section-title">MATERIALS SUMMARY</div>
-            <div class="total-box">
-                <div class="materials-print-container">
-                    <div class="materials-col" id="columnaMaterialesIzquierda"></div>
-                    <div class="materials-col" id="columnaMaterialesDerecha"></div>
+            <button class="accordion-btn-compact" style="margin: 0 0 8px 0;" onclick="toggleAccordion('contentMaterialsList')">
+                <span>MATERIALS LIST</span>
+                <span class="arrow-indicator-right">▼</span>
+            </button>
+            <div class="accordion-content" id="contentMaterialsList">
+                <div class="total-box" style="margin-top: 0;">
+                    <div class="materials-print-container">
+                        <div class="materials-col" id="columnaMaterialesIzquierda"></div>
+                        <div class="materials-col" id="columnaMaterialesDerecha"></div>
+                    </div>
                 </div>
             </div>
             <div class="action-tools-row">
