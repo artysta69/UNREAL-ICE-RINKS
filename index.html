@@ -137,7 +137,7 @@
         .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 10px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.18s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
         .preset-btn:hover { background: #1c2638; border-color: var(--accent); color: #34d399; transform: translateY(-1px); }
         .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 14px rgba(0, 178, 169, 0.35); }
-        .canvas-container { background: linear-gradient(145deg, #008862 0%, #00a878 100%) !important; width: 100% !important; min-height: 240px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 16px; padding: 10px 8px 8px 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.14); }
+        .canvas-container { background: var(--surface) !important; width: 100% !important; min-height: 240px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 8px 8px 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.22); }
         .canvas-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; width: 100%; padding: 0 4px 8px 4px; }
         .canvas-pill-group { display: inline-flex; align-items: center; gap: 2px; background: rgba(10, 15, 25, 0.62); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 3px; backdrop-filter: blur(8px); }
         .canvas-pill-label { font-size: 9.5px; font-weight: 700; color: #cbd5e1; padding: 0 6px; letter-spacing: 0.5px; text-transform: uppercase; }
@@ -788,9 +788,9 @@
         for(let j = 1; j <= pAncho; j++) { ctx.beginPath(); ctx.moveTo(sX, j * pasoY + sY); ctx.lineTo(sX + pistaW, j * pasoY + sY); ctx.stroke(); }
         
         const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5;
-        const stdColor = isCert ? '#0f172a' : '#0b1120';
-        const espColor = isCert ? '#00b2a9' : '#1d4ed8';
-        const espTextColor = isCert ? '#0f172a' : '#000000';
+        const stdColor = isCert ? '#0f172a' : '#020617';
+        const espColor = isCert ? '#00b2a9' : '#3b82f6';
+        const espTextColor = isCert ? '#0f172a' : '#ffffff';
         const gateColor = '#e63946';
 
         ctx.strokeStyle = isCert ? '#000000' : '#0b1120'; ctx.lineWidth = 4.5;
