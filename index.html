@@ -128,7 +128,7 @@
         .section-title { font-size: 11px; font-weight: 700; letter-spacing: 1.3px; color: var(--secondary); margin: 18px 0 10px 0; text-align: center; width: 100%; display: block; text-transform: uppercase; }
         .preset-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; width: 100%; }
         .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 10px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.18s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
-        .preset-btn:hover { border-color: var(--accent); color: #2dd4bf; background: rgba(0, 178, 169, 0.14); transform: translateY(-1px); }
+        .preset-btn:hover { background: #1c2638; border-color: var(--accent); color: #34d399; transform: translateY(-1px); }
         .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 14px rgba(0, 178, 169, 0.35); }
         .canvas-container { background: linear-gradient(145deg, #008862 0%, #00a878 100%) !important; width: 100% !important; min-height: 240px !important; display: flex !important; justify-content: center !important; align-items: center !important; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 16px; padding: 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.14); }
         #croquisPista { max-width: 100%; height: auto !important; display: block; }
@@ -157,10 +157,11 @@
         .card-row-dotted .dotted-line-fill { flex-grow: 1; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18); margin-bottom: 3px; margin-left: 2px; margin-right: 2px; position: relative; z-index: 1; }
         .accordion-btn, .accordion-btn-compact { background: var(--surface); border: 1.5px solid var(--border); color: var(--primary); font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; width: 100%; padding: 12px 34px; border-radius: 12px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin: 8px 0 4px 0; transition: all 0.18s ease; text-align: center; text-transform: uppercase; line-height: 1.2; position: relative; }
         .accordion-btn-compact { margin: 0 0 14px 0; }
-        .accordion-btn:hover, .accordion-btn-compact:hover { background: #1c2638; border-color: rgba(255, 255, 255, 0.24); }
-        .accordion-btn.is-open, .accordion-btn-compact.is-open { background: rgba(0, 178, 169, 0.12); border-color: rgba(0, 178, 169, 0.5); color: #ffffff; }
+        .accordion-btn:hover, .accordion-btn-compact:hover { background: #1c2638; border-color: var(--accent); color: #34d399; transform: translateY(-1px); }
+        .accordion-btn:hover .arrow-indicator-right, .accordion-btn-compact:hover .arrow-indicator-right { color: #34d399; }
+        .accordion-btn.is-open, .accordion-btn-compact.is-open { background: rgba(0, 168, 120, 0.12); border-color: rgba(0, 168, 120, 0.5); color: #ffffff; }
         .arrow-indicator-right { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--secondary); transition: transform 0.2s ease; }
-        .accordion-btn.is-open .arrow-indicator-right, .accordion-btn-compact.is-open .arrow-indicator-right { transform: translateY(-50%) rotate(180deg); color: #2dd4bf; }
+        .accordion-btn.is-open .arrow-indicator-right, .accordion-btn-compact.is-open .arrow-indicator-right { transform: translateY(-50%) rotate(180deg); color: #34d399; }
         .status-pill { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #cbd5e1; letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap; }
         .status-pill.ready { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
         .accordion-content { display: block; overflow: hidden; margin-top: 4px; max-height: 0; opacity: 0; transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease; }
