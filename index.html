@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00b2a9; --accent-dark: #008f88; --accent-bg: rgba(0, 178, 169, 0.14); --bg: #05080f; --card-bg: #111722; --surface: #161e2e; --border: rgba(255, 255, 255, 0.11); }
+        :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00a878; --accent-dark: #00855e; --accent-bg: rgba(0, 168, 120, 0.14); --bg: #05080f; --card-bg: #111722; --surface: #161e2e; --border: rgba(255, 255, 255, 0.11); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
         body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
         .app-container { width: 100%; max-width: 540px; background: rgba(14, 19, 29, 0.90); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid rgba(255, 255, 255, 0.12); }
@@ -31,10 +31,25 @@
             animation: emblemASpin 5.5s linear infinite;
         }
         @keyframes emblemASpin {
-            0%, 38% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(45, 212, 191, 0)); }
-            46% { transform: scale(1.22) rotateY(180deg); filter: drop-shadow(0 0 16px rgba(45, 212, 191, 0.95)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.65)); }
-            55% { transform: scale(1.12) rotateY(360deg); filter: drop-shadow(0 0 14px rgba(45, 212, 191, 0.8)); }
-            64%, 100% { transform: scale(1) rotateY(360deg); filter: drop-shadow(0 0 0 rgba(45, 212, 191, 0)); }
+            0%, 38% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+            46% { transform: scale(1.22) rotateY(180deg); filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.95)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.65)); }
+            55% { transform: scale(1.12) rotateY(360deg); filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.8)); }
+            64%, 100% { transform: scale(1) rotateY(360deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+        }
+        .artysta-letter {
+            animation: letterBump 5.5s ease-in-out infinite;
+        }
+        .artysta-letter.l1 { --bump-color: #34d399; animation-delay: 0s; }
+        .artysta-letter.l2 { --bump-color: #38bdf8; animation-delay: 0.10s; }
+        .artysta-letter.l3 { --bump-color: #facc15; animation-delay: 0.20s; }
+        .artysta-letter.l4 { --bump-color: #f472b6; animation-delay: 0.30s; }
+        .artysta-letter.l5 { --bump-color: #a78bfa; animation-delay: 0.40s; }
+        .artysta-letter.l6 { --bump-color: #fb923c; animation-delay: 0.50s; }
+        .artysta-letter.l7 { --bump-color: #2dd4bf; animation-delay: 0.60s; }
+        @keyframes letterBump {
+            0%, 38% { transform: translateY(0); fill: #f8fafc; }
+            43% { transform: translateY(-11px); fill: var(--bump-color); }
+            50%, 100% { transform: translateY(0); fill: #f8fafc; }
         }
         .logo-skater {
             position: absolute;
@@ -62,7 +77,7 @@
         .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 10px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.18s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
         .preset-btn:hover { border-color: var(--accent); color: #2dd4bf; background: rgba(0, 178, 169, 0.14); transform: translateY(-1px); }
         .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 14px rgba(0, 178, 169, 0.35); }
-        .canvas-container { background: linear-gradient(145deg, #0097a7 0%, #00b2a9 100%) !important; width: 100% !important; min-height: 240px !important; display: flex !important; justify-content: center !important; align-items: center !important; border: 1px solid rgba(0, 212, 202, 0.35); border-radius: 16px; padding: 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.14); }
+        .canvas-container { background: linear-gradient(145deg, #008862 0%, #00a878 100%) !important; width: 100% !important; min-height: 240px !important; display: flex !important; justify-content: center !important; align-items: center !important; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 16px; padding: 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.14); }
         #croquisPista { max-width: 100%; height: auto !important; display: block; }
         .kpi-strip { display: none; }
         .kpi-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; text-align: center; }
@@ -101,7 +116,7 @@
         .total-box * { color: #ffffff !important; }
         .total-box .card-row { display: flex !important; justify-content: space-between !important; width: 100% !important; margin: 0 !important; padding: 4.5px 0 !important; font-size: 13px !important; align-items: center !important; line-height: 1.45 !important; height: auto !important; border-bottom: none !important; text-transform: uppercase; }
         .total-box .val { font-weight: 700 !important; text-align: right !important; }
-        .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #2dd4bf !important; font-weight: 700 !important; font-size: 13.5px !important; }
+        .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #34d399 !important; font-weight: 700 !important; font-size: 13.5px !important; }
         .grand-total-middle { border-bottom: 1px dashed rgba(255,255,255,0.2) !important; padding-top: 4px !important; padding-bottom: 6px !important; margin-bottom: 4px !important; font-weight: 700; }
         .grand-total-middle * { color: #ffffff !important; }
         .grand-total-middle .val { font-size: 14px !important; }
@@ -121,8 +136,8 @@
         .controls-grid-2x2 .accordion-btn { margin: 0; font-size: 11px; padding: 11px 24px 11px 12px; height: 100%; width: 100%; min-width: 0; justify-content: center; text-align: center; }
         .controls-grid-2x2 #btnFoamCalculator { padding: 11px 12px; }
         .controls-grid-2x2 .accordion-content { grid-column: 1 / -1; margin-top: 0; }
-        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; background: var(--accent) !important; border: none !important; color: #ffffff !important; padding: 14px !important; border-radius: 12px !important; font-size: 13.5px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.28) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1 !important; }
-        .trigger-acc-btn:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; background: var(--surface) !important; border: 1.5px solid var(--border) !important; color: var(--primary) !important; padding: 13px 14px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1 !important; }
+        .trigger-acc-btn:hover { background: #1c2638 !important; border-color: var(--accent) !important; color: #34d399 !important; transform: translateY(-1px); }
         .trigger-acc-btn-foam { background: rgba(0, 178, 169, 0.14) !important; border-color: rgba(0, 178, 169, 0.45) !important; color: #2dd4bf !important; }
         .trigger-acc-btn-foam:hover { background: rgba(0, 178, 169, 0.24) !important; border-color: var(--accent) !important; }
         .card { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #141b28; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
@@ -137,10 +152,10 @@
         .modal-dyn-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; width: 100%; }
         .add-row-btn { background: var(--surface); border: 1.5px dashed var(--accent); color: #2dd4bf; width: 100%; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-align: center; text-transform: uppercase; margin-top: 12px; transition: all 0.18s ease; }
         .add-row-btn:hover { background: var(--accent-bg); }
-        .btn-interfaz-rojo { display: block; width: 100%; background: var(--accent) !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 12px !important; font-size: 13.5px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.28) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
-        .btn-interfaz-rojo:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
-        .btn-interfaz-turquesa { display: block; width: 100%; background: var(--accent) !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 12px !important; font-size: 13.5px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.28) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
-        .btn-interfaz-turquesa:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+        .btn-interfaz-rojo { display: block; width: 100%; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 13px 14px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-rojo:hover { background: #1c2638 !important; border-color: var(--accent) !important; color: #34d399 !important; transform: translateY(-1px); }
+        .btn-interfaz-turquesa { display: block; width: 100%; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 13px 14px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-turquesa:hover { background: #1c2638 !important; border-color: var(--accent) !important; color: #34d399 !important; transform: translateY(-1px); }
         .custom-alert-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 8, 15, 0.78); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
         .custom-alert-box { background: #141b28 !important; width: 100%; max-width: 420px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 25px 60px rgba(0,0,0,0.65); padding: 24px; text-align: center; }
         .custom-alert-title { font-size: 15px; font-weight: 700; color: #e63946; margin-bottom: 12px; letter-spacing: 0.6px; text-transform: uppercase; }
@@ -255,22 +270,13 @@
             <svg class="brand-logo" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ARTYSTA">
                 <defs>
                     <linearGradient id="artystaTeal" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#2dd4bf"/>
-                        <stop offset="55%" stop-color="#00b2a9"/>
-                        <stop offset="100%" stop-color="#008f88"/>
+                        <stop offset="0%" stop-color="#34d399"/>
+                        <stop offset="55%" stop-color="#00a878"/>
+                        <stop offset="100%" stop-color="#00855e"/>
                     </linearGradient>
                     <linearGradient id="artystaBlade" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#00d4ca"/>
-                        <stop offset="100%" stop-color="#0097a7"/>
-                    </linearGradient>
-                    <linearGradient id="artystaWordShine" x1="-100%" y1="0%" x2="0%" y2="0%">
-                        <stop offset="0%" stop-color="#f8fafc"/>
-                        <stop offset="40%" stop-color="#f8fafc"/>
-                        <stop offset="50%" stop-color="#67e8f9"/>
-                        <stop offset="60%" stop-color="#f8fafc"/>
-                        <stop offset="100%" stop-color="#f8fafc"/>
-                        <animate attributeName="x1" values="-100%;200%;200%" keyTimes="0;0.55;1" dur="3.6s" repeatCount="indefinite"/>
-                        <animate attributeName="x2" values="0%;300%;300%" keyTimes="0;0.55;1" dur="3.6s" repeatCount="indefinite"/>
+                        <stop offset="0%" stop-color="#34d399"/>
+                        <stop offset="100%" stop-color="#008862"/>
                     </linearGradient>
                 </defs>
                 <g transform="translate(210, 42)">
@@ -280,7 +286,15 @@
                         <circle cx="0" cy="-26" r="2.2" fill="#ffffff" opacity="0.85"/>
                     </g>
                 </g>
-                <text x="210" y="106" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" letter-spacing="8" fill="url(#artystaWordShine)">ARTYSTA</text>
+                <g font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#f8fafc">
+                    <text class="artysta-letter l1" x="108" y="106">A</text>
+                    <text class="artysta-letter l2" x="142" y="106">R</text>
+                    <text class="artysta-letter l3" x="176" y="106">T</text>
+                    <text class="artysta-letter l4" x="210" y="106">Y</text>
+                    <text class="artysta-letter l5" x="244" y="106">S</text>
+                    <text class="artysta-letter l6" x="278" y="106">T</text>
+                    <text class="artysta-letter l7" x="312" y="106">A</text>
+                </g>
                 <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
             </svg>
         </div>
