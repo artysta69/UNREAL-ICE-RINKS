@@ -665,7 +665,8 @@
         });
     }
     function cargarPreset(largo, ancho, patinesPreset) { 
-        document.getElementById('panelesLargo').value = largo; document.getElementById('panelesAncho').value = ancho; 
+        document.getElementById('panelesLargo').value = largo; document.getElementById('panelesAncho').value = ancho;
+        document.getElementById('largoPanelMedida').value = '1.980'; document.getElementById('anchoPanelMedida').value = '0.980';
         document.getElementById('inSkates').value = patinesPreset; autoCalcularEstanterias(); calcular(false); 
     }
     function actualizarMembrete() {
@@ -897,27 +898,28 @@
         const gateTop = '#e63946', gateFace = 'rgba(230, 57, 70, 0.85)';
 
         // Back walls first (top & left)
+        let gateMid3D = null;
         drawWall(0, 0, Math.min(1, realW), 0, stdTop, stdFace);
         drawWall(0, 0, 0, Math.min(1, realH), stdTop, stdFace);
         let cxTop = 1.04;
         for (let i = 0; i < lSupEst; i++) { drawWall(cxTop, 0, cxTop + 1.92, 0, stdTop, stdFace); cxTop += 2.0; }
-        if (activeGateSide === 'top') { drawWall(cxTop, 0, cxTop + 1.92, 0, gateTop, gateFace); cxTop += 2.0; }
+        if (activeGateSide === 'top') { drawWall(cxTop, 0, cxTop + 1.92, 0, gateTop, gateFace); gateMid3D = iso(cxTop + 0.96, 0, wallH + 10); cxTop += 2.0; }
         if (lEsp > 0) { drawWall(cxTop, 0, cxTop + lEsp, 0, espTop, espFace); }
 
         let cyLeft = 1.04;
         for (let i = 0; i < aIzqEst; i++) { drawWall(0, cyLeft, 0, cyLeft + 1.92, stdTop, stdFace); cyLeft += 2.0; }
-        if (activeGateSide === 'left') { drawWall(0, cyLeft, 0, cyLeft + 1.92, gateTop, gateFace); cyLeft += 2.0; }
+        if (activeGateSide === 'left') { drawWall(0, cyLeft, 0, cyLeft + 1.92, gateTop, gateFace); gateMid3D = iso(0, cyLeft + 0.96, wallH + 10); cyLeft += 2.0; }
         if (aEsp > 0) { drawWall(0, cyLeft, 0, cyLeft + aEsp, espTop, espFace); }
 
         // Front walls (right & bottom)
         let cyRight = 1.04;
         for (let i = 0; i < aDerEst; i++) { drawWall(realW, cyRight, realW, cyRight + 1.92, stdTop, stdFace); cyRight += 2.0; }
-        if (activeGateSide === 'right') { drawWall(realW, cyRight, realW, cyRight + 1.92, gateTop, gateFace); cyRight += 2.0; }
+        if (activeGateSide === 'right') { drawWall(realW, cyRight, realW, cyRight + 1.92, gateTop, gateFace); gateMid3D = iso(realW, cyRight + 0.96, wallH - 12); cyRight += 2.0; }
         if (aEsp > 0) { drawWall(realW, cyRight, realW, cyRight + aEsp, espTop, espFace); }
 
         let cxBot = 1.04;
         for (let i = 0; i < lInfEst; i++) { drawWall(cxBot, realH, cxBot + 1.92, realH, stdTop, stdFace); cxBot += 2.0; }
-        if (activeGateSide === 'bottom') { drawWall(cxBot, realH, cxBot + 1.92, realH, gateTop, gateFace); cxBot += 2.0; }
+        if (activeGateSide === 'bottom') { drawWall(cxBot, realH, cxBot + 1.92, realH, gateTop, gateFace); gateMid3D = iso(cxBot + 0.96, realH, wallH - 12); cxBot += 2.0; }
         if (lEsp > 0) { drawWall(cxBot, realH, cxBot + lEsp, realH, espTop, espFace); }
 
         // Front & side corners
@@ -927,6 +929,17 @@
         drawWall(0, realH, Math.min(1, realW), realH, stdTop, stdFace);
         drawWall(Math.max(0, realW - 1), realH, realW, realH, stdTop, stdFace);
         drawWall(realW, Math.max(0, realH - 1), realW, realH, stdTop, stdFace);
+
+        if (gateMid3D) {
+            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10.5px Ubuntu'; ctx.textAlign = 'center';
+            ctx.fillText('GATE', gateMid3D[0], gateMid3D[1]);
+        }
+
+        const lblL = iso(realW / 2, realH, -18);
+        const lblW = iso(realW, realH / 2, -18);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center';
+        ctx.fillText(fmtLen(realW), lblL[0], lblL[1]);
+        ctx.fillText(fmtLen(realH), lblW[0] + 18, lblW[1]);
 
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center';
         ctx.fillText(pLargo + ' X ' + pAncho + ' PANELS — 3D VIEW', logW / 2, 22);
