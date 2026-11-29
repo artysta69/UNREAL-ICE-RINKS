@@ -696,11 +696,14 @@
     <div style="padding:20px 22px; overflow-y:auto;">
       <div id="foamStats" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:10px; margin-bottom:16px;"></div>
 
-      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; background:#161e2e; border:1px solid rgba(255,255,255,0.11); padding:11px 14px; border-radius:12px; margin-bottom:16px; font-size:13px;">
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; text-transform:none; letter-spacing:0; color:#f1f5f9;">
-          <input type="checkbox" id="optimizeFoamRolls" checked onchange="updateFoamCalculation()" style="accent-color:#00b2a9; width:16px; height:16px;">
-          Optimize to save extra roll (adjust gap if close to 50m limit)
-        </label>
+      <div style="display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; justify-content:space-between; background:#161e2e; border:1px solid rgba(255,255,255,0.11); padding:11px 14px; border-radius:12px; margin-bottom:16px; font-size:13px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; text-transform:none; letter-spacing:0; color:#f1f5f9;">
+            <input type="checkbox" id="optimizeFoamRolls" checked onchange="updateFoamCalculation()" style="accent-color:#00b2a9; width:16px; height:16px;">
+            Optimize to save extra roll (adjust gap if close to 50m limit)
+          </label>
+          <div id="foamOptimizeStatus" style="font-size:11.5px; padding-left:24px; color:#94a3b8;"></div>
+        </div>
         <span style="color:#94a3b8;">Roll: <strong style="color:#f1f5f9;">50.00 m × 1.20 m</strong> (60 m²)</span>
       </div>
 
@@ -709,8 +712,8 @@
       </div>
     </div>
 
-    <div style="display:flex; justify-content:flex-end; background:#f8fafc; border-top:1px solid #e2e8f0; padding:14px 22px;">
-      <button type="button" onclick="closeFoamCalculator()" style="background:#0f172a; color:#fff; border:none; border-radius:10px; padding:10px 20px; font-size:12.5px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CLOSE</button>
+    <div style="display:flex; justify-content:flex-end; background:#161e2e; border-top:1px solid rgba(255,255,255,0.11); padding:14px 22px;">
+      <button type="button" onclick="closeFoamCalculator()" style="background:#00b2a9; color:#fff; border:none; border-radius:10px; padding:10px 22px; font-size:12.5px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CLOSE</button>
     </div>
   </div>
 </div>
@@ -762,12 +765,30 @@
 
     let strips = Math.floor(shortestSide / rollWidth);
     const optimize = document.getElementById("optimizeFoamRolls").checked;
+    const rollsFull = Math.ceil((strips * longestSide) / rollLength);
+    const rollsOpt = strips > 1 ? Math.ceil(((strips - 1) * longestSide) / rollLength) : rollsFull;
+    const gapOpt = strips > 1 ? (shortestSide - (strips - 1) * rollWidth) / strips : 0;
+    const canOptimize = strips > 1 && rollsOpt < rollsFull && gapOpt <= 0.35;
 
-    if (optimize && strips > 1) {
-      const rollsFull = Math.ceil((strips * longestSide) / rollLength);
-      const rollsOpt = Math.ceil(((strips - 1) * longestSide) / rollLength);
-      const gapOpt = (shortestSide - (strips - 1) * rollWidth) / strips;
-      if (rollsOpt < rollsFull && gapOpt <= 0.35) strips -= 1;
+    if (optimize && canOptimize) {
+      strips -= 1;
+    }
+
+    const optStatusEl = document.getElementById("foamOptimizeStatus");
+    if (optStatusEl) {
+      if (canOptimize && optimize) {
+        optStatusEl.style.color = "#2dd4bf";
+        optStatusEl.textContent = `Active: reduced to ${strips} strips to save 1 roll (${rollsOpt} instead of ${rollsFull})`;
+      } else if (canOptimize && !optimize) {
+        optStatusEl.style.color = "#fbbf24";
+        optStatusEl.textContent = `Available: check to drop 1 strip and save 1 roll (${rollsOpt} instead of ${rollsFull})`;
+      } else if (strips > 1 && rollsOpt < rollsFull && gapOpt > 0.35) {
+        optStatusEl.style.color = "#94a3b8";
+        optStatusEl.textContent = `Not applied: dropping 1 strip would require a ${(gapOpt * 100).toFixed(1)} cm gap (max 35 cm)`;
+      } else {
+        optStatusEl.style.color = "#94a3b8";
+        optStatusEl.textContent = `Already optimal: ${strips - 1} strips (${((strips - 1) * longestSide).toFixed(2)} m) still needs ${rollsOpt} roll${rollsOpt > 1 ? 's' : ''}`;
+      }
     }
 
     const totalMeters = strips * longestSide;
@@ -777,25 +798,25 @@
     const gapCm = (gapMeters * 100).toFixed(2);
 
     document.getElementById("foamStats").innerHTML = `
-      <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #e2e8f0; border-left:4px solid #0f172a;">
-        <div style="font-size:10.5px; color:#475569; font-weight:700; letter-spacing:0.6px;">RINK DIMENSIONS</div>
-        <div style="font-size:16px; font-weight:700; margin:3px 0;">${longestSide.toFixed(2)} m × ${shortestSide.toFixed(2)} m</div>
-        <div style="font-size:12px; color:#475569;">Area: ${(longestSide * shortestSide).toFixed(2)} m²</div>
+      <div style="background:#161e2e; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.11); border-left:4px solid #94a3b8;">
+        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">RINK DIMENSIONS</div>
+        <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${longestSide.toFixed(2)} m × ${shortestSide.toFixed(2)} m</div>
+        <div style="font-size:12px; color:#94a3b8;">Area: ${(longestSide * shortestSide).toFixed(2)} m²</div>
       </div>
-      <div style="background:#f0fdfa; padding:12px; border-radius:12px; border:1px solid rgba(0,178,169,0.35); border-left:4px solid #00b2a9;">
-        <div style="font-size:10.5px; color:#0f766e; font-weight:700; letter-spacing:0.6px;">ROLLS NEEDED (50m × 1.20m)</div>
-        <div style="font-size:18px; font-weight:700; color:#008f88; margin:3px 0;">${rollsNeeded} ROLLS</div>
-        <div style="font-size:12px; color:#0f766e;">Used: ${totalMeters.toFixed(2)} m | Leftover: ${leftover.toFixed(2)} m</div>
+      <div style="background:rgba(0,178,169,0.12); padding:12px; border-radius:12px; border:1px solid rgba(0,178,169,0.4); border-left:4px solid #00b2a9;">
+        <div style="font-size:10.5px; color:#2dd4bf; font-weight:700; letter-spacing:0.6px;">ROLLS NEEDED (50m × 1.20m)</div>
+        <div style="font-size:18px; font-weight:700; color:#ffffff; margin:3px 0;">${rollsNeeded} ROLLS</div>
+        <div style="font-size:12px; color:#99f6e4;">Used: ${totalMeters.toFixed(2)} m | Leftover: ${leftover.toFixed(2)} m</div>
       </div>
-      <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #e2e8f0; border-left:4px solid #0284c7;">
-        <div style="font-size:10.5px; color:#475569; font-weight:700; letter-spacing:0.6px;">LONGEST-SIDE STRIPS</div>
-        <div style="font-size:16px; font-weight:700; margin:3px 0;">${strips} strips × ${longestSide.toFixed(2)} m</div>
-        <div style="font-size:12px; color:#475569;">Width: 1.20 m per strip</div>
+      <div style="background:#161e2e; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.11); border-left:4px solid #38bdf8;">
+        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">LONGEST-SIDE STRIPS</div>
+        <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${strips} strips × ${longestSide.toFixed(2)} m</div>
+        <div style="font-size:12px; color:#94a3b8;">Width: 1.20 m per strip</div>
       </div>
-      <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #e2e8f0; border-left:4px solid #e63946;">
-        <div style="font-size:10.5px; color:#475569; font-weight:700; letter-spacing:0.6px;">GAP & SUPPORT MARGIN</div>
-        <div style="font-size:16px; font-weight:700; margin:3px 0;">${gapCm} cm</div>
-        <div style="font-size:12px; color:#475569;">Between rows & outer edges</div>
+      <div style="background:#161e2e; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.11); border-left:4px solid #e63946;">
+        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">GAP & SUPPORT MARGIN</div>
+        <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${gapCm} cm</div>
+        <div style="font-size:12px; color:#94a3b8;">Between rows & outer edges</div>
       </div>
     `;
 
