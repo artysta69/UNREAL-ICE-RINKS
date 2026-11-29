@@ -15,7 +15,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
         body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
         .app-container { width: 100%; max-width: 540px; background: rgba(14, 19, 29, 0.90); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid rgba(255, 255, 255, 0.12); }
-        .brand-container { text-align: center; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+        .brand-container { position: relative; overflow: hidden; text-align: center; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
         .brand-main { font-size: 40px; letter-spacing: -1px; color: #f1f5f9; text-transform: uppercase; }
         .brand-bold { font-weight: 700; color: #f1f5f9; }
         .brand-ice { font-weight: 400; color: var(--accent); animation: iceGlow 3s ease-in-out infinite; }
@@ -45,6 +45,24 @@
         @keyframes logoShine {
             0% { background-position: 200% 0; }
             55%, 100% { background-position: -120% 0; }
+        }
+        .logo-skater {
+            position: absolute;
+            top: 8px;
+            left: -52px;
+            width: 52px;
+            height: 36px;
+            pointer-events: none;
+            z-index: 5;
+            filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.65));
+            animation: skaterGlide 5.5s linear infinite;
+        }
+        @keyframes skaterGlide {
+            0% { left: -52px; opacity: 0; transform: translateY(2px); }
+            8% { opacity: 1; transform: translateY(0px); }
+            50% { opacity: 1; transform: translateY(-3px); }
+            86% { opacity: 1; transform: translateY(0px); }
+            94%, 100% { left: calc(100% + 12px); opacity: 0; transform: translateY(2px); }
         }
         .brand-sub { font-weight: 400; font-size: 24px; color: #94a3b8; letter-spacing: 2px; margin-top: 4px; display: block; text-transform: uppercase; }
         .workspace-grid { display: block; }
@@ -225,6 +243,24 @@
     </div>
 
     <div class="brand-container">
+        <svg class="logo-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Ice glide trail -->
+            <path d="M 2 37 Q 18 37 32 36" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+            <path d="M 6 40 Q 19 40 28 39" stroke="#00b2a9" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+            <!-- Skater silhouette gliding right -->
+            <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
+            <!-- Torso leaning forward -->
+            <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
+            <!-- Trailing arm & forward arm -->
+            <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
+            <path d="M 44 14 L 54 12 L 54 14 L 44 16 Z" fill="#f8fafc"/>
+            <!-- Front skating leg + trailing extended leg -->
+            <path d="M 38 24 L 43 32 L 40 35 L 35 25 Z" fill="#f8fafc"/>
+            <path d="M 36 24 L 24 29 L 25 31 L 37 26 Z" fill="#f8fafc"/>
+            <!-- Ice skate blades -->
+            <path d="M 38 36 L 48 36" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 21 31 L 27 29" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
         <div class="brand-logo-wrap">
             <img src="artysta-logo.svg" alt="ARTYSTA" class="brand-logo">
         </div>
