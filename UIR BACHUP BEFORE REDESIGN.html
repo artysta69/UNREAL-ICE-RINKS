@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RINK CONFIGURATOR | UNREAL ICE RINKS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #0f172a; --secondary: #475569; --accent: #00b2a9; --accent-dark: #008f88; --accent-bg: #e6f7f6; --bg: #070b14; --card-bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
+        body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+        .app-container { width: 100%; max-width: 540px; background: var(--card-bg); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); padding: 26px; border: 1px solid rgba(255, 255, 255, 0.12); }
+        .brand-container { text-align: center; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+        .brand-main { font-size: 40px; letter-spacing: -1px; color: #1e293b; text-transform: uppercase; }
+        .brand-bold { font-weight: 700; color: #1e293b; }
+        .brand-ice { font-weight: 400; color: var(--accent); }
+        .brand-sub { font-weight: 400; font-size: 24px; color: #94a3b8; letter-spacing: 2px; margin-top: 4px; display: block; text-transform: uppercase; }
+        .workspace-grid { display: block; }
+        .workspace-left, .workspace-right { width: 100%; min-width: 0; }
+        .section-title { font-size: 11px; font-weight: 700; letter-spacing: 1.3px; color: var(--secondary); margin: 18px 0 10px 0; text-align: center; width: 100%; display: block; text-transform: uppercase; }
+        .preset-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; width: 100%; }
+        .preset-btn { background: #ffffff; border: 1.5px solid var(--border); padding: 10px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.18s ease; text-align: center; text-transform: uppercase; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+        .preset-btn:hover { border-color: var(--accent); color: var(--accent-dark); background: #f0fdfa; transform: translateY(-1px); }
+        .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.28); }
+        .canvas-container { background: #ffffff !important; width: 100% !important; min-height: 240px !important; display: flex !important; justify-content: center !important; align-items: center !important; border: 1px solid var(--border); border-radius: 16px; padding: 8px; overflow: hidden; }
+        #croquisPista { max-width: 100%; height: auto !important; display: block; }
+        .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px 0; }
+        .kpi-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; text-align: center; }
+        .kpi-chip-accent { background: #f0fdfa; border-color: rgba(0, 178, 169, 0.35); }
+        .kpi-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.7px; color: var(--secondary); text-transform: uppercase; margin-bottom: 3px; }
+        .kpi-value { display: block; font-size: 13px; font-weight: 700; color: var(--primary); }
+        .kpi-chip-accent .kpi-value { color: var(--accent-dark); }
+        .input-group { background: var(--surface); padding: 16px; border-radius: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
+        .input-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .input-row:last-child { margin-bottom: 0; }
+        label { font-weight: 600; font-size: 12.5px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.3px; }
+        input[type='text'], input[type='number'], select, textarea, .modal-body input[type='number'], .modal-body input[type='text'] { padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13.5px; color: var(--primary); background: #ffffff; font-weight: 600; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        input[type='text']:not(.oNomInput), select, textarea { width: 100%; }
+        textarea { resize: vertical; font-family: 'Ubuntu', sans-serif; line-height: 1.45; }
+        .textarea-small { min-height: 70px; }
+        .textarea-medium { min-height: 88px; }
+        .textarea-large { min-height: 112px; }
+        input[type='number'], .modal-body input[type='number'] { width: 92px; text-align: center; font-weight: 700; }
+        .modal-body input[type='text'] { width: calc(100% - 106px); }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 178, 169, 0.14); }
+        .card-row-dotted { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: var(--primary); text-transform: uppercase; }
+        .card-row-dotted span:first-child { background: #ffffff; padding-right: 6px; position: relative; z-index: 2; }
+        .card-row-dotted .val { background: #ffffff; padding-left: 6px; font-weight: 700; position: relative; z-index: 2; text-align: right; }
+        .card-row-dotted .dotted-line-fill { flex-grow: 1; border-bottom: 1.5px dashed #cbd5e1; margin-bottom: 3px; margin-left: 2px; margin-right: 2px; position: relative; z-index: 1; }
+        .accordion-btn, .accordion-btn-compact { background: var(--surface); border: 1.5px solid var(--border); color: var(--primary); font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; width: 100%; padding: 12px 38px 12px 14px; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px 0; transition: all 0.18s ease; text-align: left; text-transform: uppercase; line-height: 1.2; position: relative; }
+        .accordion-btn-compact { margin: 0 0 14px 0; }
+        .accordion-btn:hover, .accordion-btn-compact:hover { background: #f1f5f9; border-color: #cbd5e1; }
+        .accordion-btn.is-open, .accordion-btn-compact.is-open { background: #f0fdfa; border-color: rgba(0, 178, 169, 0.45); color: var(--primary); }
+        .arrow-indicator-right { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--secondary); transition: transform 0.2s ease; }
+        .accordion-btn.is-open .arrow-indicator-right, .accordion-btn-compact.is-open .arrow-indicator-right { transform: translateY(-50%) rotate(180deg); color: var(--accent-dark); }
+        .status-pill { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #e2e8f0; color: var(--secondary); letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap; }
+        .status-pill.ready { background: #dcfce7; color: #166534; }
+        .accordion-content { display: none; overflow: hidden; margin-top: 4px; }
+        .total-box { background: #0f172a !important; color: #ffffff !important; border-radius: 16px; padding: 18px 20px; margin-top: 8px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16); display: block !important; border: 1px solid rgba(255, 255, 255, 0.06) !important; }
+        .total-box * { color: #ffffff !important; }
+        .total-box .card-row { display: flex !important; justify-content: space-between !important; width: 100% !important; margin: 0 !important; padding: 4.5px 0 !important; font-size: 13px !important; align-items: center !important; line-height: 1.45 !important; height: auto !important; border-bottom: none !important; text-transform: uppercase; }
+        .total-box .val { font-weight: 700 !important; text-align: right !important; }
+        .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #2dd4bf !important; font-weight: 700 !important; font-size: 13.5px !important; }
+        .grand-total-middle { border-bottom: 1px dashed rgba(255,255,255,0.2) !important; padding-top: 4px !important; padding-bottom: 6px !important; margin-bottom: 4px !important; font-weight: 700; }
+        .grand-total-middle * { color: #ffffff !important; }
+        .grand-total-middle .val { font-size: 14px !important; }
+        .materials-print-container { display: block; width: 100%; }
+        .materials-col { width: 100%; display: block; }
+        .print-header-block { display: none; margin-bottom: 22px; border-bottom: 2px solid #0f172a; padding-bottom: 14px; }
+        .print-logo-centered { text-align: center; margin-bottom: 16px; line-height: 1; }
+        .print-logo-main { font-size: 40px; letter-spacing: -1px; text-transform: uppercase; }
+        .print-logo-sub { font-size: 26px; color: #999999; letter-spacing: -0.5px; margin-top: 2px; display: block; text-transform: uppercase; }
+        .print-grid-two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+        .print-data-row { font-size: 12px; margin-bottom: 6px; font-weight: 600; color: #2d3748; line-height: 1.4; text-align: left; vertical-align: top; white-space: pre-wrap; text-transform: uppercase; }
+        .print-data-row strong { color: #000000; font-weight: 700; margin-left: 2px; display: block; margin-top: 2px; }
+        .print-notes-row { font-size: 12px; margin-top: 10px; font-weight: 600; color: #2d3748; line-height: 1.4; text-align: left; border-top: 1px dashed #cbd5e1; padding-top: 8px; grid-column: span 2; display: none; white-space: pre-wrap; text-transform: uppercase; }
+        .print-notes-row strong { color: #000000; font-weight: 700; display: block; margin-top: 2px; }
+        .action-tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; background: #ffffff !important; border: 1.5px solid var(--border) !important; color: var(--primary) !important; padding: 12px 10px !important; border-radius: 12px !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.4px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1.2 !important; }
+        .trigger-acc-btn:hover { background: #f8fafc !important; border-color: var(--accent) !important; color: var(--accent-dark) !important; transform: translateY(-1px); }
+        .trigger-acc-btn-foam { background: #f0fdfa !important; border-color: rgba(0, 178, 169, 0.4) !important; color: var(--accent-dark) !important; }
+        .trigger-acc-btn-foam:hover { background: #ccfbf1 !important; border-color: var(--accent) !important; }
+        .card { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #ffffff; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-box { background: #ffffff; width: 100%; max-width: 480px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); border: 1px solid var(--border); overflow: hidden; }
+        .modal-box .modal-header { background: var(--surface); padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .modal-box .modal-header h2 { font-size: 14px; font-weight: 700; color: var(--primary); letter-spacing: 0.6px; text-transform: uppercase; }
+        .modal-body { padding: 20px; max-height: 65vh; overflow-y: auto; }
+        .modal-footer { padding: 14px 20px; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
+        .modal-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .modal-row label { font-weight: 600; font-size: 12.5px; color: var(--secondary); }
+        .modal-dyn-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; width: 100%; }
+        .add-row-btn { background: var(--surface); border: 1.5px dashed var(--accent); color: var(--accent-dark); width: 100%; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-align: center; text-transform: uppercase; margin-top: 12px; transition: all 0.18s ease; }
+        .add-row-btn:hover { background: var(--accent-bg); }
+        .btn-interfaz-rojo { display: block; width: 100%; background: #e63946 !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 12px !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-rojo:hover { background: #cc2a36 !important; transform: translateY(-1px); }
+        .btn-interfaz-turquesa { display: block; width: 100%; background: var(--accent) !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 12px !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; margin-top: 8px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.28) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-turquesa:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+        .custom-alert-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+        .custom-alert-box { background: #ffffff !important; width: 100%; max-width: 420px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 25px 60px rgba(0,0,0,0.45); padding: 24px; text-align: center; }
+        .custom-alert-title { font-size: 15px; font-weight: 700; color: #e63946; margin-bottom: 12px; letter-spacing: 0.6px; text-transform: uppercase; }
+        .custom-alert-text { font-size: 13.5px; font-weight: 500; color: var(--primary); line-height: 1.5; margin-bottom: 20px; }
+        .btn-custom-alert-ok { background: var(--accent) !important; color: #ffffff !important; border: none !important; padding: 11px 34px !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 700 !important; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0, 178, 169, 0.25); }
+        .btn-custom-alert-ok:hover { background: var(--accent-dark) !important; }
+        #pieFirmaGene { text-align: center !important; margin-top: 20px !important; font-size: 9px !important; color: #94a3b8 !important; font-weight: 400 !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; border-top: 1px solid var(--border) !important; padding-top: 12px !important; width: 100% !important; display: block !important; }
+        #pieFirmaGene span { font-weight: 400 !important; color: #94a3b8 !important; font-size: 9px !important; }
+        .print-certificate-view { display: none; background: #ffffff; color: #000000; padding: 5px; }
+        .cert-title-subtitle { font-size: 18px !important; font-weight: 700 !important; color: #0f172a !important; margin-top: 8px !important; margin-bottom: 12px !important; letter-spacing: 0.5px !important; text-align: center !important; width: 100% !important; display: block !important; text-transform: uppercase !important; }
+        .cert-signatures-block { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 100px !important; text-align: center; width: 100%; page-break-inside: avoid !important; page-break-after: avoid !important; }
+        .cert-sig-line { border-top: 1.5px solid #000000; padding-top: 6px; font-size: 10.5px; font-weight: 700; color: #0f172a; margin-top: 0px; text-transform: uppercase; }
+        .cert-data-block span { font-weight: 700 !important; color: #000000 !important; font-size: 11px !important; display: block; margin-bottom: 1px; text-transform: uppercase; }
+        .cert-data-block textdata { font-weight: 400 !important; color: #2d3748 !important; display: inline-block; text-transform: uppercase; margin-bottom: 4px; }
+
+        @media (min-width: 920px) {
+            body { padding: 32px 24px; }
+            .app-container { max-width: 1080px; padding: 30px 34px; }
+            .workspace-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(350px, 0.88fr); gap: 28px; align-items: start; }
+            .workspace-right { position: sticky; top: 24px; }
+            .workspace-right .section-title:first-child { margin-top: 0; }
+        }
+
+        @media (max-width: 520px) {
+            body { padding: 12px 8px; }
+            .app-container { padding: 18px 14px; border-radius: 18px; }
+            .brand-main { font-size: 34px; }
+            .brand-sub { font-size: 20px; }
+            .preset-group { gap: 6px; }
+            .preset-btn { font-size: 12px; padding: 9px 2px; }
+            .kpi-strip { gap: 6px; }
+            .kpi-chip { padding: 8px 6px; }
+            .kpi-label { font-size: 9px; }
+            .kpi-value { font-size: 11.5px; }
+            .action-tools-row { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            @page { size: portrait; margin: 4mm 8mm; }
+            body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
+            body:not(.mode-certificate) .print-certificate-view { display: none !important; }
+            body:not(.mode-certificate) .print-header-block { display: block !important; }
+            body:not(.mode-certificate) .materials-print-container { display: grid !important; }
+            body:not(.mode-certificate) #pieFirmaGene { display: block !important; margin-top: 15px !important; border-top: 1px solid #000000 !important; padding-top: 10px !important; color: #94a3b8 !important; font-size: 8px !important; font-weight: 400 !important; }
+            body.mode-certificate .app-container, body.mode-certificate .print-header-block, body.mode-certificate .materials-print-container, body.mode-certificate #pieFirmaGene { display: none !important; }
+            body.mode-certificate .print-certificate-view { display: block !important; height: 100vh !important; overflow: hidden !important; }
+            .brand-container, .preset-group, .kpi-strip, .action-tools-row, .input-group, .btn-interfaz-rojo, .btn-interfaz-turquesa, .trigger-acc-btn, .section-title, .accordion-btn, .accordion-btn-compact, .card, .modal-overlay, .custom-alert-overlay, #foamModal { display: none !important; }
+            .app-container { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
+            .workspace-grid, .workspace-left, .workspace-right { display: block !important; position: static !important; width: 100% !important; }
+            .ocultar-fila-vacia-print { display: none !important; }
+            .accordion-content { display: block !important; margin-bottom: 12px !important; }
+            .canvas-container { display: flex !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; width: 100% !important; background: transparent !important; min-height: auto !important; }
+            canvas { width: 100% !important; max-width: 100% !important; max-height: 410px !important; height: auto !important; border: none !important; }
+            .total-box { display: block !important; background: transparent !important; color: #000000 !important; border: none !important; box-shadow: none !important; margin-top: 5px !important; padding: 0 !important; border-radius: 0 !important; }
+            .materials-print-container { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 25px !important; width: 100% !important; page-break-inside: avoid !important; }
+            .materials-col { display: block !important; width: 100% !important; }
+            .materials-col .card-row { padding: 1px 0 !important; width: 100% !important; display: flex !important; justify-content: space-between !important; margin-bottom: 0 !important; }
+            .total-box *, .total-box .card-row { color: #000000 !important; border-bottom: none !important; padding-bottom: 1.5px !important; margin-bottom: 0 !important; font-size: 11.5px !important; }
+            .total-box .val, .total-box .card-row .val { color: #000000 !important; font-size: 11.5px !important; font-weight: 700 !important; }
+            .grand-total-middle { border-bottom: none !important; padding-bottom: 2px !important; }
+            .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #000000 !important; font-weight: 700 !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="print-header-block" id="bloqueCabeceraComercial">
+        <div class="print-logo-centered">
+            <div class="print-logo-main"><span style="font-weight:700; color:#1e293b;">UNREAL</span> <span style="font-weight:400; color:#00b2a9;">ICE</span></div>
+            <span class="print-logo-sub">RINKS</span>
+        </div>
+        <div class="print-grid-two-columns">
+            <div>
+                <div class="print-data-row" id="containerPrintCliente">CUSTOMER DETAILS:<strong id="lblPrintCliente">-</strong></div>
+                <div class="print-data-row" id="containerPrintComercial" style="margin-top:10px;">ASSIGNED SALES REP:<strong id="lblPrintComercial">-</strong></div>
+            </div>
+            <div>
+                <div class="print-data-row" id="containerPrintProyecto">PROJECT DETAILS:<strong id="lblPrintProyecto">-</strong></div>
+                <div class="print-data-row" style="margin-top:10px;">ISSUE DATE:<strong id="lblPrintFecha">-</strong></div>
+            </div>
+            <div class="print-notes-row" id="bloqueNotasImpresion">ADDITIONAL INFORMATION:<strong id="lblPrintNotas">-</strong></div>
+        </div>
+    </div>
+
+    <div class="brand-container">
+        <div class="brand-main"><span class="brand-bold">UNREAL</span> <span class="brand-ice">ICE</span></div>
+        <span class="brand-sub">RINKS</span>
+    </div>
+
+    <div class="workspace-grid">
+        <div class="workspace-left">
+            <button class="accordion-btn-compact" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
+                <span>PROJECT DETAILS</span>
+                <span class="status-pill" id="projectStatusPill" style="margin-right: 16px;">NEEDED FOR CERT</span>
+                <span class="arrow-indicator-right">▼</span>
+            </button>
+            <div class="accordion-content" id="contentDatosProyecto">
+                <div class="input-group" style="margin-bottom: 14px;">
+                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                        <label style="font-size:12px; margin-bottom: 6px;">CUSTOMER DETAILS:</label>
+                        <textarea id="inCliente" class="textarea-large" placeholder="Name&#10;Address&#10;City / Country&#10;Contact Person&#10;Phone"></textarea>
+                    </div>
+                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                        <label style="font-size:12px; margin-bottom: 6px;">PROJECT / VENUE DETAILS:</label>
+                        <textarea id="inProyecto" class="textarea-medium" placeholder="Project Name&#10;Project Location&#10;Country"></textarea>
+                    </div>
+                    <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">SALES REP:</label><input type="text" id="inComercial" oninput="actualizarMembrete()"></div>
+                    <div class="input-row" style="margin-bottom: 12px;">
+                        <label style="font-size:12px;">INSTALLATION ENVIRONMENT:</label>
+                        <select id="inEntorno" onchange="actualizarMembrete()">
+                            <option value="INDOOR">INDOOR</option>
+                            <option value="OUTDOOR">OUTDOOR</option>
+                        </select>
+                    </div>
+                    <div class="input-row" style="margin-bottom: 12px;">
+                        <label style="font-size:12px;">PANEL TYPE:</label>
+                        <select id="inTipoPanel" onchange="actualizarMembrete()">
+                            <option value="LITE">LITE</option>
+                            <option value="PRO">PRO</option>
+                        </select>
+                    </div>
+                    <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">TECHNICIAN:</label><input type="text" id="inInstalador" oninput="actualizarMembrete()"></div>
+                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
+                        <label style="font-size:12px; margin-bottom: 6px;">ADDITIONAL INFORMATION:</label>
+                        <textarea id="inNotas" class="textarea-small" placeholder="e.g. Gate location, floor restrictions, etc." oninput="actualizarMembrete()"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title" style="margin-top:0;">STANDARD RINKS</div>
+            <div class="preset-group">
+                <button class="preset-btn" data-l="5" data-w="5" onclick="cargarPreset(5, 5, 20)">50 M²</button>
+                <button class="preset-btn" data-l="7" data-w="7" onclick="cargarPreset(7, 7, 40)">98 M²</button>
+                <button class="preset-btn" data-l="5" data-w="10" onclick="cargarPreset(5, 10, 40)">100 M²</button>
+                <button class="preset-btn" data-l="6" data-w="10" onclick="cargarPreset(6, 10, 40)">120 M²</button>
+                <button class="preset-btn" data-l="5" data-w="15" onclick="cargarPreset(5, 15, 60)">150 M²</button>
+                <button class="preset-btn active" data-l="10" data-w="10" onclick="cargarPreset(10, 10, 80)">200 M²</button>
+                <button class="preset-btn" data-l="10" data-w="15" onclick="cargarPreset(10, 15, 120)">300 M²</button>
+                <button class="preset-btn" data-l="10" data-w="18" onclick="cargarPreset(10, 18, 140)">350 M²</button>
+            </div>
+            <div class="canvas-container"><canvas id="croquisPista"></canvas></div>
+            <div class="kpi-strip" id="kpiStrip">
+                <div class="kpi-chip">
+                    <span class="kpi-label">RINK SIZE</span>
+                    <span class="kpi-value" id="kpiSize">19.80 × 9.80 M</span>
+                </div>
+                <div class="kpi-chip kpi-chip-accent">
+                    <span class="kpi-label">ICE AREA</span>
+                    <span class="kpi-value" id="kpiArea">194.04 M²</span>
+                </div>
+                <div class="kpi-chip">
+                    <span class="kpi-label">MIN. SITE SPACE</span>
+                    <span class="kpi-value" id="kpiSite">20.40 × 10.40 M</span>
+                </div>
+            </div>
+            <button class="accordion-btn" onclick="toggleAccordion('contentPersonalizedSize')">
+                SELECT PERSONALIZED SIZE <span class="arrow-indicator-right">▼</span>
+            </button>
+            <div class="accordion-content" id="contentPersonalizedSize">
+                <div class="input-group" style="margin-bottom:10px;">
+                    <div class="input-row"><label style="color: var(--secondary);">PANELS LONG SIDE:</label><input type="number" id="panelesLargo" value="10" min="1" oninput="calcular(true)"></div>
+                    <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANELS SHORT SIDE:</label><input type="number" id="panelesAncho" value="10" min="1" oninput="calcular(true)"></div>
+                </div>
+            </div>
+            <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
+                MODIFY PANEL SIZE <span class="arrow-indicator-right">▼</span>
+            </button>
+            <div class="accordion-content" id="contentConfigPista">
+                <div class="input-group" style="margin-bottom:10px;">
+                    <div class="input-row"><label style="color: var(--secondary);">PANEL LENGTH (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" oninput="calcular(true)"></div>
+                    <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANEL WIDTH (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" oninput="calcular(true)"></div>
+                </div>
+            </div>
+            <button class="accordion-btn" onclick="toggleAccordion('contentMedidasObra')">
+                DIMENSIONS & SITE SPACE <span class="arrow-indicator-right">▼</span>
+            </button>
+            <div class="accordion-content" id="contentMedidasObra">
+                <div class="card" style="margin-bottom: 6px; padding: 14px 18px;">
+                    <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">PANEL AREA</div>
+                    <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
+                    <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
+                    <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
+                </div>
+                <div class="card" style="padding: 14px 18px;">
+                    <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
+                    <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
+                    <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
+                    <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="workspace-right">
+            <div class="section-title">MATERIALS SUMMARY</div>
+            <div class="total-box">
+                <div class="materials-print-container">
+                    <div class="materials-col" id="columnaMaterialesIzquierda"></div>
+                    <div class="materials-col" id="columnaMaterialesDerecha"></div>
+                </div>
+            </div>
+            <div class="action-tools-row">
+                <button class="trigger-acc-btn" onclick="toggleModal(true)">ADD MORE MATERIALS</button>
+            </div>
+            <button class="btn-interfaz-rojo" onclick="lanzarImpresionControlada(false)">PRINT / SAVE</button>
+            <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
+        </div>
+    </div>
+    <div id="pieFirmaGene">©️ GENE WITSMAN &nbsp;&nbsp;|&nbsp;&nbsp; <span>VERSION 3.0</span></div>
+</div>
+
+<div class="print-certificate-view" id="vistaCertificadoImpresion">
+    <div class="cert-header">
+        <div class="print-logo-centered">
+            <div class="print-logo-main"><span style="font-weight:700; color:#1e293b;">UNREAL</span> <span style="font-weight:400; color:#00b2a9;">ICE</span></div>
+            <span class="print-logo-sub">RINKS</span>
+        </div>
+        <div class="cert-title-subtitle">RINK INSTALLATION CERTIFICATE</div>
+    </div>
+    
+    <div class="print-grid-two-columns" style="margin-bottom: 8px; gap:12px;">
+        <div class="cert-data-block" style="border:1px solid #cbd5e1; padding:10px; border-radius:12px; line-height:1.5; font-size:11px;">
+            <span>NOMBRE DEL CLIENTE / CUSTOMER NAME:</span>
+            <textdata id="certPrintCliente">-</textdata>
+            <br>
+            <span>LUGAR DE INSTALACIÓN / PLACE OF INSTALLATION:</span>
+            <textdata id="certPrintProyecto">-</textdata>
+        </div>
+        <div class="cert-data-block" style="border:1px solid #cbd5e1; padding:10px; border-radius:12px; line-height:1.5; font-size:11px;">
+            <span>CONFIGURACIÓN / CONFIGURATION:</span> <textdata id="certPrintConfig" style="font-weight:400 !important; color:#000000 !important; margin-bottom:4px; display:inline-block;"></textdata><br>
+            <span>TIPO DE ENTORNO / ENVIRONMENT TYPE:</span> <textdata id="certPrintEntorno">-</textdata><br>
+            <span>TIPO DE PANEL / PANEL TYPE:</span> <textdata id="certPrintTipoPanel">-</textdata><br>
+            <span>TÉCNICO ASIGNADO / TECHNICIAN:</span> <textdata id="certPrintInstalador">-</textdata><br>
+            <span>FECHA DE EMISIÓN / DATE OF EMISSION:</span> <textdata id="certPrintFecha">-</textdata>
+        </div>
+    </div>
+    <div class="section-title" style="text-align:center; margin-top:8px; margin-bottom:4px; border-bottom:1.5px solid #0f172a; padding-bottom:2px; font-weight:700; font-size:11px;">PLANO TÉCNICO DE VERIFICACIÓN / VERIFIED TECHNICAL DRAWING</div>
+    <div id="containerCanvasCertificado" class="canvas-container" style="margin-bottom: 5px; background:#ffffff !important; display:flex !important; justify-content:center !important;"></div>
+    
+    <div class="cert-signatures-block">
+        <div class="cert-sig-line">FIRMA DEL TÉCNICO AUTORIZADO<br><span style="font-size:8.5px; font-weight:400; color:#475569;">AUTHORIZED INSTALLER SIGNATURE</span></div>
+        <div class="cert-sig-line">CONFORMIDAD DEL CLIENTE<br><span style="font-size:8.5px; font-weight:400; color:#475569;">CUSTOMER ACCEPTANCE SIGNATURE</span></div>
+    </div>
+</div>
+<div class="modal-overlay" id="modalAccesorios">
+    <div class="modal-box">
+        <div class="modal-header"><h2>RINK ACCESSORIES</h2></div>
+        <div class="modal-body">
+            <div class="modal-row"><label>EXTRA PEGS:</label><input type="number" id="inPegs" value="0" min="0" step="50" oninput="forzarPasoCincuenta(this)"></div>
+            <div class="modal-row"><label>SKATE PAIRS:</label><input type="number" id="inSkates" value="0" min="0" oninput="autoCalcularEstanterias()"></div>
+            <div class="modal-row"><label>SKATE SHELVES:</label><input type="number" id="inShelves" value="0" min="0"></div>
+            <div class="modal-row"><label>SHARPENER:</label><input type="number" id="inSharpener" value="1" min="0"></div>
+            <div class="modal-row"><label>RUBBER FLOOR (7.5M):</label><input type="number" id="inRubber" value="0" min="0"></div>
+            <div class="modal-row"><label>INSTALLATION KIT:</label><input type="number" id="inKit" value="1" min="0"></div>
+            <div class="modal-row"><label>SKATING AIDS:</label><input type="number" id="inAids" value="0" min="0"></div>
+            <div class="modal-row"><label>UNREAL SNOW (20KG):</label><input type="number" id="inSnow" value="0" min="0"></div>
+            <div class="modal-row"><label>GLIDE BOOSTER (5L):</label><input type="number" id="inGlide" value="0" min="0"></div>
+            <div class="modal-row"><label>BUMPER CAR (ADULT):</label><input type="number" id="inBumperA" value="0" min="0"></div>
+            <div class="modal-row"><label>BUMPER CAR (CHILD):</label><input type="number" id="inBumperC" value="0" min="0"></div>
+            <div style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 5px;">
+                <div id="containerLineasOtros"></div>
+                <button class="add-row-btn" onclick="agregarNuevaLineaOtro()">+ ADD CUSTOM ITEM</button>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:12px 24px; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;" onclick="guardarAccesorios()">SAVE & CLOSE</button></div>
+    </div>
+</div>
+
+<div class="custom-alert-overlay" id="alertaProyecto">
+    <div class="custom-alert-box">
+        <div class="custom-alert-title">🚨 WARNING SYSTEM</div>
+        <div class="custom-alert-text">
+            PLEASE ENTER THE PROJECT AND CUSTOMER DATA BEFORE GENERATING THE CERTIFICATE.
+        </div>
+        <button class="btn-custom-alert-ok" onclick="cerrarAlertProy()">OK</button>
+    </div>
+</div>
+<script>
+    let contadorLineasOtros = 0;
+    function toggleModal(open) { document.getElementById('modalAccesorios').style.display = open ? 'flex' : 'none'; }
+    function guardarAccesorios() { toggleModal(false); calcular(false); }
+    function forzarPasoCincuenta(input) {
+        let v = parseInt(input.value) || 0;
+        if(v > 0 && v % 50 !== 0) { input.value = Math.round(v / 50) * 50; }
+    }
+    function toggleAccordion(idContenido, forceOpen) {
+        const el = document.getElementById(idContenido);
+        const btn = document.querySelector('[onclick*="toggleAccordion(\'' + idContenido + '\')"]');
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : el.style.display !== 'block';
+        el.style.display = shouldOpen ? 'block' : 'none';
+        if (btn) btn.classList.toggle('is-open', shouldOpen);
+    }
+    function actualizarPresetActivo(pLargo, pAncho) {
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            const matches = parseInt(btn.dataset.l, 10) === pLargo && parseInt(btn.dataset.w, 10) === pAncho;
+            btn.classList.toggle('active', matches);
+        });
+    }
+    function cargarPreset(largo, ancho, patinesPreset) { 
+        document.getElementById('panelesLargo').value = largo; document.getElementById('panelesAncho').value = ancho; 
+        document.getElementById('inSkates').value = patinesPreset; autoCalcularEstanterias(); calcular(false); 
+    }
+    function actualizarMembrete() {
+        const valCliente = document.getElementById('inCliente').value.trim();
+        const valProyecto = document.getElementById('inProyecto').value.trim();
+        const valComercial = document.getElementById('inComercial').value.trim();
+        const valEntorno = document.getElementById('inEntorno').value;
+        const valTipoPanel = document.getElementById('inTipoPanel').value;
+        const valInstalador = document.getElementById('inInstalador').value.trim();
+        const cCliente = document.getElementById('containerPrintCliente');
+        const cComercial = document.getElementById('containerPrintComercial');
+        const cProyecto = document.getElementById('containerPrintProyecto');
+        if(valCliente === '') { cCliente.classList.add('ocultar-fila-vacia-print'); } else { cCliente.classList.remove('ocultar-fila-vacia-print'); }
+        if(valComercial === '') { cComercial.classList.add('ocultar-fila-vacia-print'); } else { cComercial.classList.remove('ocultar-fila-vacia-print'); }
+        if(valProyecto === '') { cProyecto.classList.add('ocultar-fila-vacia-print'); } else { cProyecto.classList.remove('ocultar-fila-vacia-print'); }
+        document.getElementById('lblPrintCliente').innerText = valCliente ? '\n' + valCliente : ' -';
+        document.getElementById('lblPrintProyecto').innerText = valProyecto ? '\n' + valProyecto : ' -';
+        document.getElementById('lblPrintComercial').innerText = ' ' + (valComercial || '-');
+        document.getElementById('certPrintCliente').innerText = valCliente ? valCliente : ' -';
+        document.getElementById('certPrintProyecto').innerText = valProyecto ? valProyecto : ' -';
+        document.getElementById('certPrintEntorno').innerText = valEntorno;
+        document.getElementById('certPrintTipoPanel').innerText = valTipoPanel;
+        document.getElementById('certPrintInstalador').innerText = valInstalador ? valInstalador : ' -';
+        const txtNotas = document.getElementById('inNotas').value.trim();
+        document.getElementById('lblPrintNotas').innerText = txtNotas ? '\n' + txtNotas : ' -';
+        const bloquesNota = document.getElementById('bloqueNotasImpresion');
+        if (txtNotas !== '') { bloquesNota.style.display = 'block'; } else { bloquesNota.style.display = 'none'; }
+        const statusPill = document.getElementById('projectStatusPill');
+        if (statusPill) {
+            const isReady = valCliente !== '' && valProyecto !== '';
+            statusPill.textContent = isReady ? '✓ READY' : 'NEEDED FOR CERT';
+            statusPill.classList.toggle('ready', isReady);
+        }
+    }
+</script>
+<script>
+    function dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, isCert, largoPanel = 1.980, anchoPanel = 0.980) {
+        if (!canvas) return; const ctx = canvas.getContext('2d'); const dpr = window.devicePixelRatio || 1;
+        const logW = isCert ? 340 : 400; 
+        const logH = isCert ? 250 : 310;
+        
+        canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
+        canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
+        const pad = isCert ? 32 : 42; const ratioPistaLargo = pLargo * largoPanel; const ratioPistaAncho = pAncho * anchoPanel;
+        const scale = Math.min((logW - pad*2) / ratioPistaLargo, (logH - pad*2) / ratioPistaAncho);
+        const pistaW = ratioPistaLargo * scale; const pistaH = ratioPistaAncho * scale;
+        const sX = (logW - pistaW) / 2; const sY = (logH - pistaH) / 2;
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(sX, sY, pistaW, pistaH); ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.0;
+        const pasoX = largoPanel * scale; const pasoY = anchoPanel * scale;
+        for(let i = 1; i <= pLargo; i++) { ctx.beginPath(); ctx.moveTo(sX + (i * pasoX), sY); ctx.lineTo(sX + (i * pasoX), sY + pistaH); ctx.stroke(); }
+        for(let j = 1; j <= pAncho; j++) { ctx.beginPath(); ctx.moveTo(sX, j * pasoY + sY); ctx.lineTo(sX + pistaW, j * pasoY + sY); ctx.stroke(); }
+        
+        /* ⚡ CORREGIDO: Condición '!isCert' añadida para fulminar de forma absoluta la etiqueta de metros cuadrados del centro de la pista en el certificado */
+        if(m2Totales > 0 && !isCert) { ctx.fillStyle = 'rgba(71, 85, 105, 0.45)'; ctx.font = 'bold 20px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m2Totales.toFixed(2) + ' M²', sX + (pistaW / 2), sY + (pistaH / 2)); }
+        const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5; ctx.strokeStyle = '#000000'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.arc(sX + unMetro, sY + unMetro, unMetro - 0.5, Math.PI + 0.05, 1.5 * Math.PI - 0.05); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + unMetro, unMetro - 0.5, 1.5 * Math.PI + 0.05, 0 - 0.05); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0 + 0.05, 0.5 * Math.PI - 0.05); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sX + unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0.5 * Math.PI + 0.05, Math.PI - 0.05); ctx.stroke();
+        let posX = sX + unMetro + sepPx;
+        for(let i=0; i<lSupEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke(); posX += sepPx*2; }
+        if(lEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(lEsp.toFixed(2) + ' M', posX - (lEsp * scale / 2), sY - 8); }}
+        let posY = sY + unMetro + sepPx;
+        for(let i=0; i<aEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke(); posY += sepPx*2; }
+        if(aEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.save(); ctx.translate(sX - 12, posY - (aEsp * scale / 2)); ctx.rotate(-Math.PI / 2); ctx.fillText(aEsp.toFixed(2) + ' M', 0, 0); ctx.restore(); }}
+        let posYD = sY + unMetro + sepPx;
+        for(let i=0; i<aEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); posYD += sepPx*2; }
+        if(aEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.save(); ctx.translate(sX + pistaW + 18, posYD - (aEsp * scale / 2)); ctx.rotate(Math.PI / 2); ctx.fillText(aEsp.toFixed(2) + ' M', 0, 0); ctx.restore(); }}
+        let posXInf = sX + unMetro + sepPx;
+        for(let i=0; i<lInfEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); posXInf += sepPx*2; }
+        ctx.strokeStyle = '#e63946'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); 
+        if(!isCert) { ctx.fillStyle = '#e63946'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 14); }
+        posXInf += sepPx*2;
+        if(lEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(lEsp.toFixed(2) + ' M', posXInf - (lEsp * scale / 2), sY + pistaH + 24); }}
+        
+        /* ⚡ CORREGIDO: Bloqueada por completo la etiqueta superior de cantidad de paneles ('10X15 PANELES') en la vista del certificado */
+        if(!isCert) { ctx.fillStyle = '#475569'; ctx.font = 'bold 13px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(pLargo + 'X' + pAncho + ' PANELS', logW / 2, sY - 14); }
+    }
+    function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {
+        const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
+        const DILATACION = 0.14; const tLargo = pLargo * largoPanelVal; const tAncho = pAncho * anchoPanelVal; const m2Totales = tLargo * tAncho;
+        const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
+        let lSupEst = Math.floor(spaceLargoRecto / 2); let lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
+        let lInfEst = Math.max(0, lSupEst - 1); let aEst = Math.floor(spaceAnchoRecto / 2); let aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, true, largoPanelVal, anchoPanelVal);
+    }
+</script>
+<script>
+    function lanzarImpresionControlada(isCertificateMode) {
+        if(isCertificateMode) {
+            const checkCliente = document.getElementById('inCliente').value.trim();
+            const checkProyecto = document.getElementById('inProyecto').value.trim();
+            if(checkCliente === '' || checkProyecto === '') {
+                document.getElementById('alertaProyecto').style.display = 'flex';
+                return;
+            }
+            document.body.classList.add('mode-certificate');
+            const targetCont = document.getElementById('containerCanvasCertificado');
+            targetCont.innerHTML = ''; const newCanvas = document.createElement('canvas');
+            const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0;
+            const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
+            dibujarCroquisRealistaEx(newCanvas, pLargo, pAncho); targetCont.appendChild(newCanvas);
+        } else {
+            document.body.classList.remove('mode-certificate');
+        }
+        setTimeout(function() { window.print(); }, 80);
+    }
+    function cerrarAlertProy() {
+        document.getElementById('alertaProyecto').style.display = 'none';
+        toggleAccordion('contentDatosProyecto', true);
+    }
+</script>
+<script>
+    function calcular(esEntradaManual) {
+        const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0; const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
+        const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
+        const DILATACION = 0.14; const tLargo = pLargo * largoPanelVal; const tAncho = pAncho * anchoPanelVal; const m2Totales = tLargo * tAncho;
+        const totalPlacasPista = pLargo * pAncho;
+        document.getElementById('totalLargo').innerText = tLargo.toFixed(2) + ' M'; document.getElementById('totalAncho').innerText = tAncho.toFixed(2) + ' M';
+        document.getElementById('totalM2').innerText = m2Totales.toFixed(2) + ' M²';
+        
+        document.getElementById('certPrintConfig').innerText = pLargo + ' X ' + pAncho;
+        
+        if (esEntradaManual && m2Totales > 0) { document.getElementById('inSkates').value = Math.ceil(m2Totales / 50) * 20; autoCalcularEstanterias(); }
+        const oLargo = tLargo + 0.60; const oAncho = tAncho + 0.60;
+        document.getElementById('obraLargo').innerText = oLargo.toFixed(2) + ' M'; document.getElementById('obraAncho').innerText = oAncho.toFixed(2) + ' M';
+        document.getElementById('obraM2').innerText = (oLargo * oAncho).toFixed(2) + ' M²';
+        document.getElementById('kpiSize').innerText = tLargo.toFixed(2) + ' × ' + tAncho.toFixed(2) + ' M';
+        document.getElementById('kpiArea').innerText = m2Totales.toFixed(2) + ' M²';
+        document.getElementById('kpiSite').innerText = oLargo.toFixed(2) + ' × ' + oAncho.toFixed(2) + ' M';
+        actualizarPresetActivo(pLargo, pAncho);
+        const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
+        let lSupEst = Math.floor(spaceLargoRecto / 2); let lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
+        let lInfEst = Math.max(0, lSupEst - 1); let aEst = Math.floor(spaceAnchoRecto / 2); let aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        const totEst = lSupEst + lInfEst + (aEst * 2);
+        const resumenEspLargo = lEsp.toFixed(2) + ' M'; const resumenEspAncho = aEsp.toFixed(2) + ' M';
+        const granTotalVallas = totEst + 4 + 1 + 2 + 2; const totalSoportes = totEst + 1;
+
+        let unionesLargo = Math.max(0, pLargo - 1) * pAncho * 4;
+        let unionesAncho = Math.max(0, pAncho - 1) * pLargo * 2;
+        let totalPegsCalculados = unionesLargo + unionesAncho;
+
+        let listaCompleta = [];
+        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL PANELS:</span><span class="val">' + totalPlacasPista + ' PCS</span></div>');
+        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL BARRIERS:</span><span class="val">' + granTotalVallas + ' PCS</span></div>');
+        listaCompleta.push('<div class="card-row"><span>STANDARD BARRIERS:</span><span class="val">' + totEst + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>CURVES:</span><span class="val">4</span></div>');
+        listaCompleta.push('<div class="card-row"><span>GATES:</span><span class="val">1</span></div>');
+        listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS LENGTH X2:</span><span class="val">' + resumenEspLargo + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS WIDTH X2:</span><span class="val">' + resumenEspAncho + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>BARRIER SUPPORTS:</span><span class="val">' + totalSoportes + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>CURVE SUPPORTS:</span><span class="val">8</span></div>');
+
+        const pgExtra = parseInt(document.getElementById('inPegs').value) || 0;
+        let totalPegsFinal = totalPegsCalculados + pgExtra;
+        const sk = parseInt(document.getElementById('inSkates').value) || 0;
+        const sh = parseInt(document.getElementById('inShelves').value) || 0;
+        let sp = parseInt(document.getElementById('inSharpener').value);
+        if(isNaN(sp)) { sp = 1; document.getElementById('inSharpener').value = 1; }
+        const rb = parseInt(document.getElementById('inRubber').value) || 0;
+        const kitValue = document.getElementById('inKit').value.trim();
+        const ktParsed = kitValue === '' ? 1 : parseInt(kitValue, 10);
+        const kt = Number.isFinite(ktParsed) ? Math.max(0, ktParsed) : 1;
+        const ad = parseInt(document.getElementById('inAids').value) || 0;
+        const sn = parseInt(document.getElementById('inSnow').value) || 0;
+        const gl = parseInt(document.getElementById('inGlide').value) || 0;
+        const ba = parseInt(document.getElementById('inBumperA').value) || 0;
+        const bc = parseInt(document.getElementById('inBumperC').value) || 0;
+
+        if(totalPegsFinal > 0) listaCompleta.push('<div class="card-row"><span>PEGS (INTERNAL UNIONS):</span><span class="val">' + totalPegsFinal + ' PCS</span></div>');
+        if(sk > 0) listaCompleta.push('<div class="card-row"><span>SKATE PAIRS:</span><span class="val">' + sk + ' PAIRS</span></div>');
+        if(sh > 0 || sk > 0) {
+            let cantShelves = sh > 0 ? sh : Math.ceil(sk / 40);
+            listaCompleta.push('<div class="card-row"><span>SKATE SHELVES:</span><span class="val">' + cantShelves + ' PCS</span></div>');
+        }
+        if(sp > 0) listaCompleta.push('<div class="card-row"><span>SHARPENER:</span><span class="val">' + sp + ' PCS</span></div>');
+        if(rb > 0) listaCompleta.push('<div class="card-row"><span>RUBBER FLOOR (7.5M):</span><span class="val">' + rb + ' PCS</span></div>');
+        if(kt > 0) listaCompleta.push('<div class="card-row"><span>INSTALLATION KIT:</span><span class="val">' + kt + ' PCS</span></div>');
+        if(ad > 0) listaCompleta.push('<div class="card-row"><span>SKATING AIDS:</span><span class="val">' + ad + ' PCS</span></div>');
+        if(sn > 0) listaCompleta.push('<div class="card-row"><span>UNREAL SNOW (20KG):</span><span class="val">' + sn + ' PCS</span></div>');
+        if(gl > 0) listaCompleta.push('<div class="card-row"><span>GLIDE BOOSTER (5L):</span><span class="val">' + gl + ' PCS</span></div>');
+        if(ba > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (ADULT):</span><span class="val">' + ba + ' PCS</span></div>');
+        if(bc > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (CHILD):</span><span class="val">' + bc + ' PCS</span></div>');
+
+        const nombresExtra = document.getElementsByClassName('oNomInput');
+        const cantsExtra = document.getElementsByClassName('oCantInput');
+        for (let i = 0; i < nombresExtra.length; i++) {
+            const nom = nombresExtra[i].value.trim().toUpperCase(); const cant = parseInt(cantsExtra[i].value) || 0;
+            if(nom !== '' && cant > 0) {
+                const nomSeguro = nom.replace(/[&<>"']/g, caracter => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[caracter]));
+                listaCompleta.push('<div class="card-row"><span>' + nomSeguro + ':</span><span class="val">' + cant + ' PCS</span></div>');
+            }
+        }
+        let htmlIzquierda = ''; let htmlDerecha = '';
+        for (let i = 0; i < listaCompleta.length; i++) { if (i < 9) { htmlIzquierda += listaCompleta[i]; } else { htmlDerecha += listaCompleta[i]; } }
+        document.getElementById('columnaMaterialesIzquierda').innerHTML = htmlIzquierda;
+        document.getElementById('columnaMaterialesDerecha').innerHTML = htmlDerecha;
+        dibujarCroquisRealista(document.getElementById('croquisPista'), pLargo, pAncho, lSupEst, lInfEst, lEsp, aEst, aEsp, m2Totales, false, largoPanelVal, anchoPanelVal);
+    }
+    function autoCalcularEstanterias() {
+        const paresPatines = parseInt(document.getElementById('inSkates').value) || 0;
+        document.getElementById('inShelves').value = paresPatines > 0 ? Math.ceil(paresPatines / 40) : 0;
+    }
+    function agregarNuevaLineaOtro() {
+        contadorLineasOtros++; const pades = document.getElementById('containerLineasOtros'); const div = document.createElement('div');
+        div.className = 'modal-dyn-row'; div.id = 'rowOtro_' + contadorLineasOtros;
+        div.innerHTML = '<input type="text" class="oNomInput" placeholder="ITEM ' + contadorLineasOtros + '"><input type="number" class="oCantInput" value="0" min="0">'; pades.appendChild(div);
+    }
+    window.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('inCliente').addEventListener('input', actualizarMembrete);
+        document.getElementById('inProyecto').addEventListener('input', actualizarMembrete);
+        document.getElementById('inComercial').addEventListener('input', actualizarMembrete);
+        actualizarMembrete();
+    });
+    const dObj = new Date();
+    document.getElementById('lblPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
+    document.getElementById('certPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
+    setTimeout(function() { autoCalcularEstanterias(); calcular(false); }, 150);
+</script>
+
+<!-- PART 1: FOAM CALCULATOR MODAL -->
+<div id="foamModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.68); backdrop-filter:blur(5px); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#ffffff; color:#0f172a; width:100%; max-width:840px; border-radius:20px; border:1px solid #e2e8f0; box-shadow:0 24px 60px rgba(0,0,0,0.38); max-height:92vh; overflow:hidden; display:flex; flex-direction:column;">
+    <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border-bottom:1px solid #e2e8f0; padding:16px 22px;">
+      <h2 style="margin:0; font-size:14.5px; font-weight:700; letter-spacing:0.6px; color:#0f172a; text-transform:uppercase;">FOAM CALCULATOR — LONGEST SIDE LAYOUT</h2>
+      <button type="button" onclick="closeFoamCalculator()" style="background:#ffffff; color:#475569; border:1.5px solid #e2e8f0; border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+    </div>
+
+    <div style="padding:20px 22px; overflow-y:auto;">
+      <div id="foamStats" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:10px; margin-bottom:16px;"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; background:#f8fafc; border:1px solid #e2e8f0; padding:11px 14px; border-radius:12px; margin-bottom:16px; font-size:13px;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; text-transform:none; letter-spacing:0; color:#0f172a;">
+          <input type="checkbox" id="optimizeFoamRolls" checked onchange="updateFoamCalculation()" style="accent-color:#00b2a9; width:16px; height:16px;">
+          Optimize to save extra roll (adjust gap if close to 50m limit)
+        </label>
+        <span style="color:#475563;">Roll: <strong>50.00 m × 1.20 m</strong> (60 m²)</span>
+      </div>
+
+      <div style="border:1px solid #e2e8f0; border-radius:14px; padding:14px; background:#f8fafc; text-align:center;">
+        <div id="foamSvgContainer"></div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; background:#f8fafc; border-top:1px solid #e2e8f0; padding:14px 22px;">
+      <button type="button" onclick="closeFoamCalculator()" style="background:#0f172a; color:#fff; border:none; border-radius:10px; padding:10px 20px; font-size:12.5px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- PART 2: BUTTON INJECTION & DIMENSION READER -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const buttons = Array.from(document.querySelectorAll("button, a, input[type='button']"));
+    const addMatBtn = buttons.find(el => el.textContent && el.textContent.trim().toUpperCase().includes("ADD MORE MATERIALS"));
+
+    const foamBtn = document.createElement("button");
+    foamBtn.type = "button";
+    foamBtn.id = "btnFoamCalculator";
+    foamBtn.className = "trigger-acc-btn trigger-acc-btn-foam";
+    foamBtn.textContent = "FOAM CALCULATOR";
+    foamBtn.onclick = openFoamCalculator;
+
+    if (addMatBtn && addMatBtn.parentNode) {
+      addMatBtn.parentNode.insertBefore(foamBtn, addMatBtn.nextSibling);
+    } else {
+      document.body.appendChild(foamBtn);
+    }
+  });
+
+  function getRinkDimensions() {
+    const panelsL = parseFloat(document.getElementById("panelesLargo")?.value);
+    const panelsW = parseFloat(document.getElementById("panelesAncho")?.value);
+    const panelL = parseFloat(document.getElementById("largoPanelMedida")?.value) || 1.98;
+    const panelW = parseFloat(document.getElementById("anchoPanelMedida")?.value) || 0.98;
+
+    let length = 0, width = 0;
+
+    if (!isNaN(panelsL) && !isNaN(panelsW)) {
+      length = panelsL * panelL;
+      width = panelsW * panelW;
+    }
+
+    if (!length || !width) {
+      const matches = document.body.innerText.match(/(\d+\.\d{2})\s*M\b/g);
+      if (matches && matches.length >= 2) {
+        length = parseFloat(matches[0]);
+        width = parseFloat(matches[1]);
+      }
+    }
+
+    return { length: length || 19.80, width: width || 9.80 };
+  }
+
+  function openFoamCalculator() {
+    document.getElementById("foamModal").style.display = "flex";
+    updateFoamCalculation();
+  }
+
+  function closeFoamCalculator() {
+    document.getElementById("foamModal").style.display = "none";
+  }
+</script>
+
+<!-- PART 3: CALCULATION & BLUEPRINT RENDERER -->
+<script>
+  function updateFoamCalculation() {
+    const { length, width } = getRinkDimensions();
+    const rollLength = 50.0, rollWidth = 1.20;
+    const longestSide = Math.max(length, width);
+    const shortestSide = Math.min(length, width);
+
+    let strips = Math.floor(shortestSide / rollWidth);
+    const optimize = document.getElementById("optimizeFoamRolls").checked;
+
+    if (optimize && strips > 1) {
+      const rollsFull = Math.ceil((strips * longestSide) / rollLength);
+      const rollsOpt = Math.ceil(((strips - 1) * longestSide) / rollLength);
+      const gapOpt = (shortestSide - (strips - 1) * rollWidth) / strips;
+      if (rollsOpt < rollsFull && gapOpt <= 0.35) strips -= 1;
+    }
+
+    const totalMeters = strips * longestSide;
+    const rollsNeeded = Math.ceil(totalMeters / rollLength);
+    const leftover = (rollsNeeded * rollLength) - totalMeters;
+    const gapMeters = (shortestSide - (strips * rollWidth)) / (strips + 1);
+    const gapCm = (gapMeters * 100).toFixed(2);
+
+    document.getElementById("foamStats").innerHTML = `
+      <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #e2e8f0; border-left:4px solid #0f172a;">
+        <div style="font-size:10.5px; color:#475569; font-weight:700; letter-spacing:0.6px;">RINK DIMENSIONS</div>
+        <div style="font-size:16px; font-weight:700; margin:3px 0;">${longestSide.toFixed(2)} m × ${shortestSide.toFixed(2)} m</div>
+        <div style="font-size:12px; color:#475569;">Area: ${(longestSide * shortestSide).toFixed(2)} m²</div>
+      </div>
+      <div style="background:#f0fdfa; padding:12px; border-radius:12px; border:1px solid rgba(0,178,169,0.35); border-left:4px solid #00b2a9;">
+        <div style="font-size:10.5px; color:#0f766e; font-weight:700; letter-spacing:0.6px;">ROLLS NEEDED (50m × 1.20m)</div>
+        <div style="font-size:18px; font-weight:700; color:#008f88; margin:3px 0;">${rollsNeeded} ROLLS</div>
+        <div style="font-size:12px; color:#0f766e;">Used: ${totalMeters.toFixed(2)} m | Leftover: ${leftover.toFixed(2)} m</div>
+      </div>
+      <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #e2e8f0; border-left:4px solid #0284c7;">
+        <div style="font-size:10.5px; color:#475569; font-weight:700; letter-spacing:0.6px;">LONGEST-SIDE STRIPS</div>
+        <div style="font-size:16px; font-weight:700; margin:3px 0;">${strips} strips × ${longestSide.toFixed(2)} m</div>
+        <div style="font-size:12px; color:#475569;">Width: 1.20 m per strip</div>
+      </div>
+      <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #e2e8f0; border-left:4px solid #e63946;">
+        <div style="font-size:10.5px; color:#475569; font-weight:700; letter-spacing:0.6px;">GAP & SUPPORT MARGIN</div>
+        <div style="font-size:16px; font-weight:700; margin:3px 0;">${gapCm} cm</div>
+        <div style="font-size:12px; color:#475569;">Between rows & outer edges</div>
+      </div>
+    `;
+
+    const svgW = 740, svgH = 380, padL = 75, padR = 45, padT = 45, padB = 45;
+    const drawW = svgW - padL - padR, drawH = svgH - padT - padB;
+    const scaleY = drawH / shortestSide;
+    const stripH = rollWidth * scaleY, gapH = gapMeters * scaleY;
+
+    let stripsSvg = "";
+    for (let i = 0; i < strips; i++) {
+      const y = padT + gapH + i * (stripH + gapH);
+      stripsSvg += `
+        <rect x="${padL}" y="${y}" width="${drawW}" height="${stripH}" fill="#99f6e4" stroke="#008f88" stroke-width="1.5" />
+        <text x="${padL + 10}" y="${y + stripH / 2 + 4}" font-size="11" font-weight="bold" fill="#0f172a">1.20 m</text>
+        <text x="${padL + drawW / 2}" y="${y + stripH / 2 + 4}" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Strip #${i + 1} (${longestSide.toFixed(2)} m)</text>
+      `;
+      if (i < strips - 1 && gapH > 8) {
+        stripsSvg += `<text x="${padL + drawW - 10}" y="${y + stripH + gapH / 2 + 3}" font-size="10" fill="#e63946" font-weight="bold" text-anchor="end">↕ ${gapCm} cm</text>`;
+      }
+    }
+
+    document.getElementById("foamSvgContainer").innerHTML = `
+      <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; max-width:740px; height:auto; font-family:'Ubuntu', sans-serif;">
+        <rect x="${padL}" y="${padT}" width="${drawW}" height="${drawH}" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+        <line x1="${padL}" y1="${padT - 18}" x2="${padL + drawW}" y2="${padT - 18}" stroke="#0f172a" stroke-width="1.5" />
+        <text x="${padL + drawW / 2}" y="${padT - 24}" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">${longestSide.toFixed(2)} m (Longest Side)</text>
+        <text x="${padL - 26}" y="${padT + drawH / 2}" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a" transform="rotate(-90, ${padL - 26}, ${padT + drawH / 2})">${shortestSide.toFixed(2)} m</text>
+        ${stripsSvg}
+        <text x="${padL + drawW / 2}" y="${padT + 12}" font-size="10" font-weight="bold" fill="#e63946" text-anchor="middle">SUPPORT MARGIN: ${gapCm} cm</text>
+        <text x="${padL + drawW / 2}" y="${padT + drawH - 4}" font-size="10" font-weight="bold" fill="#e63946" text-anchor="middle">SUPPORT MARGIN: ${gapCm} cm</text>
+      </svg>
+    `;
+  }
+</script>
+</body>
+</html>
