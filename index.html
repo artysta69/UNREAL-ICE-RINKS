@@ -78,7 +78,7 @@
         .card-row-dotted span:first-child { background: #141b28; padding-right: 6px; position: relative; z-index: 2; }
         .card-row-dotted .val { background: #141b28; padding-left: 6px; font-weight: 700; position: relative; z-index: 2; text-align: right; }
         .card-row-dotted .dotted-line-fill { flex-grow: 1; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18); margin-bottom: 3px; margin-left: 2px; margin-right: 2px; position: relative; z-index: 1; }
-        .accordion-btn, .accordion-btn-compact { background: var(--surface); border: 1.5px solid var(--border); color: var(--primary); font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; width: 100%; padding: 12px 38px 12px 14px; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px 0; transition: all 0.18s ease; text-align: left; text-transform: uppercase; line-height: 1.2; position: relative; }
+        .accordion-btn, .accordion-btn-compact { background: var(--surface); border: 1.5px solid var(--border); color: var(--primary); font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; width: 100%; padding: 12px 34px; border-radius: 12px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin: 8px 0 4px 0; transition: all 0.18s ease; text-align: center; text-transform: uppercase; line-height: 1.2; position: relative; }
         .accordion-btn-compact { margin: 0 0 14px 0; }
         .accordion-btn:hover, .accordion-btn-compact:hover { background: #1c2638; border-color: rgba(255, 255, 255, 0.24); }
         .accordion-btn.is-open, .accordion-btn-compact.is-open { background: rgba(0, 178, 169, 0.12); border-color: rgba(0, 178, 169, 0.5); color: #ffffff; }
@@ -109,12 +109,10 @@
         .print-notes-row strong { color: #000000; font-weight: 700; display: block; margin-top: 2px; }
         .action-tools-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
         .controls-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; align-items: stretch; }
-        .controls-grid-2x2 .accordion-btn { margin: 0; font-size: 11.5px; padding: 12px 30px 12px 12px; height: 100%; }
+        .controls-grid-2x2 .accordion-btn { margin: 0; font-size: 11.5px; padding: 12px 28px; height: 100%; justify-content: center; text-align: center; }
         .controls-grid-2x2 .accordion-content { grid-column: 1 / -1; margin-top: 0; }
-        .foam-grid-btn { background: rgba(0, 178, 169, 0.14) !important; border-color: rgba(0, 178, 169, 0.45) !important; color: #2dd4bf !important; justify-content: center !important; padding: 12px !important; text-align: center !important; }
-        .foam-grid-btn:hover { background: rgba(0, 178, 169, 0.24) !important; border-color: var(--accent) !important; }
-        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; background: var(--surface) !important; border: 1.5px solid var(--border) !important; color: var(--primary) !important; padding: 12px 10px !important; border-radius: 12px !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.4px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1.2 !important; }
-        .trigger-acc-btn:hover { background: #1e283b !important; border-color: var(--accent) !important; color: #2dd4bf !important; transform: translateY(-1px); }
+        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; background: var(--accent) !important; border: none !important; color: #ffffff !important; padding: 14px !important; border-radius: 12px !important; font-size: 13.5px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.28) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1 !important; }
+        .trigger-acc-btn:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
         .trigger-acc-btn-foam { background: rgba(0, 178, 169, 0.14) !important; border-color: rgba(0, 178, 169, 0.45) !important; color: #2dd4bf !important; }
         .trigger-acc-btn-foam:hover { background: rgba(0, 178, 169, 0.24) !important; border-color: var(--accent) !important; }
         .card { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #141b28; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
@@ -129,9 +127,9 @@
         .modal-dyn-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; width: 100%; }
         .add-row-btn { background: var(--surface); border: 1.5px dashed var(--accent); color: #2dd4bf; width: 100%; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-align: center; text-transform: uppercase; margin-top: 12px; transition: all 0.18s ease; }
         .add-row-btn:hover { background: var(--accent-bg); }
-        .btn-interfaz-rojo { display: block; width: 100%; background: #e63946 !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 12px !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
-        .btn-interfaz-rojo:hover { background: #cc2a36 !important; transform: translateY(-1px); }
-        .btn-interfaz-turquesa { display: block; width: 100%; background: var(--accent) !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 12px !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; margin-top: 8px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.28) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-rojo { display: block; width: 100%; background: var(--accent) !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 12px !important; font-size: 13.5px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.28) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-rojo:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+        .btn-interfaz-turquesa { display: block; width: 100%; background: var(--accent) !important; color: white !important; border: none !important; padding: 14px !important; border-radius: 12px !important; font-size: 13.5px !important; font-weight: 700 !important; letter-spacing: 0.9px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 4px 12px rgba(0, 178, 169, 0.28) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
         .btn-interfaz-turquesa:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
         .custom-alert-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 8, 15, 0.78); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
         .custom-alert-box { background: #141b28 !important; width: 100%; max-width: 420px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 25px 60px rgba(0,0,0,0.65); padding: 24px; text-align: center; }
@@ -323,7 +321,7 @@
                 <button class="accordion-btn" onclick="toggleAccordion('contentMedidasObra')">
                     DIMENSIONS & SITE SPACE <span class="arrow-indicator-right">▼</span>
                 </button>
-                <button type="button" id="btnFoamCalculator" class="accordion-btn foam-grid-btn" onclick="openFoamCalculator()">
+                <button type="button" id="btnFoamCalculator" class="accordion-btn" onclick="openFoamCalculator()">
                     FOAM CALCULATOR
                 </button>
                 <div class="accordion-content" id="contentMedidasObra">
@@ -542,7 +540,7 @@
         posXInf += sepPx*2;
         if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(lEsp.toFixed(2) + ' M', posXInf - (lEsp * scale / 2), sY + pistaH + 25); }}
         
-        if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(pLargo + 'X' + pAncho + ' PANELS', logW / 2, Math.max(18, sY - 30)); }
+        if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(pLargo + ' X ' + pAncho + ' PANELS', logW / 2, Math.max(18, sY - 30)); }
     }
     function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {
         const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
