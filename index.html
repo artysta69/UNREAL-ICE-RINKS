@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CONFIGURADOR DE PISTAS | UNREAL ICE RINKS</title>
+    <title>RINK CONFIGURATOR | UNREAL ICE RINKS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
@@ -135,14 +135,14 @@
         </div>
         <div class="print-grid-two-columns">
             <div>
-                <div class="print-data-row" id="containerPrintCliente">DATOS DEL CLIENTE:<strong id="lblPrintCliente">-</strong></div>
-                <div class="print-data-row" id="containerPrintComercial" style="margin-top:10px;">COMERCIAL ASIGNADO:<strong id="lblPrintComercial">-</strong></div>
+                <div class="print-data-row" id="containerPrintCliente">CUSTOMER DETAILS:<strong id="lblPrintCliente">-</strong></div>
+                <div class="print-data-row" id="containerPrintComercial" style="margin-top:10px;">ASSIGNED SALES REP:<strong id="lblPrintComercial">-</strong></div>
             </div>
             <div>
-                <div class="print-data-row" id="containerPrintProyecto">DATOS DEL PROYECTO:<strong id="lblPrintProyecto">-</strong></div>
-                <div class="print-data-row" style="margin-top:10px;">FECHA DE EMISIÓN:<strong id="lblPrintFecha">-</strong></div>
+                <div class="print-data-row" id="containerPrintProyecto">PROJECT DETAILS:<strong id="lblPrintProyecto">-</strong></div>
+                <div class="print-data-row" style="margin-top:10px;">ISSUE DATE:<strong id="lblPrintFecha">-</strong></div>
             </div>
-            <div class="print-notes-row" id="bloqueNotasImpresion">INFORMACIÓN ADICIONAL:<strong id="lblPrintNotas">-</strong></div>
+            <div class="print-notes-row" id="bloqueNotasImpresion">ADDITIONAL INFORMATION:<strong id="lblPrintNotas">-</strong></div>
         </div>
     </div>
 
@@ -152,28 +152,28 @@
     </div>
 
     <button class="accordion-btn-compact" onclick="toggleAccordion('contentDatosProyecto')">
-        DATOS DEL PROYECTO
+        PROJECT DETAILS
     </button>
     <div class="accordion-content" id="contentDatosProyecto">
         <div class="input-group" style="padding: 16px; margin-bottom: 20px;">
             <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
-                <label style="font-size:12px; margin-bottom: 6px;">DATOS DEL CLIENTE:</label>
-                <textarea id="inCliente" class="textarea-large" placeholder="NOMBRE:&#10;DIRECCIÓN:&#10;CIUDAD/PAÍS:&#10;PERSONA DE CONTACTO:&#10;TELÉFONO:"></textarea>
+                <label style="font-size:12px; margin-bottom: 6px;">CUSTOMER DETAILS:</label>
+                <textarea id="inCliente" class="textarea-large" placeholder="NAME:&#10;ADDRESS:&#10;CITY/COUNTRY:&#10;CONTACT PERSON:&#10;PHONE:"></textarea>
             </div>
             <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
-                <label style="font-size:12px; margin-bottom: 6px;">DATOS DEL PROYECTO / LUGAR:</label>
-                <textarea id="inProyecto" class="textarea-medium" placeholder="NOMBRE DEL PROYECTO:&#10;LUGAR DEL PROYECTO:&#10;PAÍS:"></textarea>
+                <label style="font-size:12px; margin-bottom: 6px;">PROJECT / VENUE DETAILS:</label>
+                <textarea id="inProyecto" class="textarea-medium" placeholder="PROJECT NAME:&#10;PROJECT LOCATION:&#10;COUNTRY:"></textarea>
             </div>
-            <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">COMERCIAL:</label><input type="text" id="inComercial" oninput="actualizarMembrete()"></div>
+            <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">SALES REP:</label><input type="text" id="inComercial" oninput="actualizarMembrete()"></div>
             <div class="input-row" style="margin-bottom: 12px;">
-                <label style="font-size:12px;">ENTORNO DE INSTALACIÓN:</label>
+                <label style="font-size:12px;">INSTALLATION ENVIRONMENT:</label>
                 <select id="inEntorno" onchange="actualizarMembrete()">
-                    <option value="INTERIOR / INDOOR">INTERIOR / INDOOR</option>
-                    <option value="EXTERIOR / OUTDOOR">EXTERIOR / OUTDOOR</option>
+                    <option value="INDOOR">INDOOR</option>
+                    <option value="OUTDOOR">OUTDOOR</option>
                 </select>
             </div>
             <div class="input-row" style="margin-bottom: 12px;">
-                <label style="font-size:12px;">TIPO DE PANEL / PANEL TYPE:</label>
+                <label style="font-size:12px;">PANEL TYPE:</label>
                 <select id="inTipoPanel" onchange="actualizarMembrete()">
                     <option value="LITE">LITE</option>
                     <option value="PRO">PRO</option>
@@ -181,13 +181,13 @@
             </div>
             <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">TECHNICIAN:</label><input type="text" id="inInstalador" oninput="actualizarMembrete()"></div>
             <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
-                <label style="font-size:12px; margin-bottom: 6px;">INFORMACIÓN ADICIONAL:</label>
-                <textarea id="inNotas" class="textarea-small" placeholder="EJ. LUGAR DE LA PUERTA, RESTRICCIONES DEL SUELO, ETC." oninput="actualizarMembrete()"></textarea>
+                <label style="font-size:12px; margin-bottom: 6px;">ADDITIONAL INFORMATION:</label>
+                <textarea id="inNotas" class="textarea-small" placeholder="E.G. GATE LOCATION, FLOOR RESTRICTIONS, ETC." oninput="actualizarMembrete()"></textarea>
             </div>
         </div>
     </div>
 
-    <div class="section-title" style="margin-top:0;">PISTAS ESTÁNDAR</div>
+    <div class="section-title" style="margin-top:0;">STANDARD RINKS</div>
     <div class="preset-group">
         <button class="preset-btn" onclick="cargarPreset(5, 5, 20)">50 M²</button>
         <button class="preset-btn" onclick="cargarPreset(7, 7, 40)">98 M²</button>
@@ -204,46 +204,46 @@
     </button>
     <div class="accordion-content" id="contentPersonalizedSize">
         <div class="input-group" style="margin-bottom:10px; padding:16px;">
-            <div class="input-row"><label style="color: var(--secondary);">PANELES LARGO:</label><input type="number" id="panelesLargo" value="10" oninput="calcular(true)"></div>
-            <div class="input-row" style="margin-top:14px;"><label style="color: var(--secondary);">PANELES ANCHO:</label><input type="number" id="panelesAncho" value="10" oninput="calcular(true)"></div>
+            <div class="input-row"><label style="color: var(--secondary);">LENGTH PANELS:</label><input type="number" id="panelesLargo" value="10" oninput="calcular(true)"></div>
+            <div class="input-row" style="margin-top:14px;"><label style="color: var(--secondary);">WIDTH PANELS:</label><input type="number" id="panelesAncho" value="10" oninput="calcular(true)"></div>
         </div>
     </div>
     <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
-        MODIFICAR TAMAÑO DEL PANEL <span class="arrow-indicator-right">▼</span>
+        MODIFY PANEL SIZE <span class="arrow-indicator-right">▼</span>
     </button>
     <div class="accordion-content" id="contentConfigPista">
         <div class="input-group" style="margin-bottom:10px; padding:16px;">
-            <div class="input-row"><label style="color: var(--secondary);">LARGO PANEL (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" oninput="calcular(true)"></div>
-            <div class="input-row" style="margin-top:14px;"><label style="color: var(--secondary);">ANCHO PANEL (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" oninput="calcular(true)"></div>
+            <div class="input-row"><label style="color: var(--secondary);">PANEL LENGTH (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" oninput="calcular(true)"></div>
+            <div class="input-row" style="margin-top:14px;"><label style="color: var(--secondary);">PANEL WIDTH (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" oninput="calcular(true)"></div>
         </div>
     </div>
     <button class="accordion-btn" onclick="toggleAccordion('contentMedidasObra')">
-        MEDIDAS Y ESPACIO DE OBRA <span class="arrow-indicator-right">▼</span>
+        DIMENSIONS & SITE SPACE <span class="arrow-indicator-right">▼</span>
     </button>
     <div class="accordion-content" id="contentMedidasObra">
         <div class="card" style="margin-bottom: 6px; padding: 14px 18px;">
-            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">ÁREA DE PANELES</div>
-            <div class="card-row-dotted"><span>LONGITUD INSTALADA</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
-            <div class="card-row-dotted"><span>ANCHURA INSTALADA</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
-            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>SUPERFICIE TOTAL</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
+            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">PANEL AREA</div>
+            <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
+            <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
+            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
         </div>
         <div class="card" style="padding: 14px 18px;">
-            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">ESPACIO MÍNIMO REQUERIDO</div>
-            <div class="card-row-dotted"><span>LONGITUD TOTAL OBRA</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
-            <div class="card-row-dotted"><span>ANCHURA TOTAL OBRA</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
-            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>SUPERFICIE TOTAL OBRA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
+            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
+            <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
+            <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
+            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
         </div>
     </div>
-    <div class="section-title">RESUMEN DE MATERIALES</div>
+    <div class="section-title">MATERIALS SUMMARY</div>
     <div class="total-box">
         <div class="materials-print-container">
             <div class="materials-col" id="columnaMaterialesIzquierda"></div>
             <div class="materials-col" id="columnaMaterialesDerecha"></div>
         </div>
     </div>
-    <button class="trigger-acc-btn" onclick="toggleModal(true)">AÑADIR MÁS MATERIALES</button>
-    <button class="btn-interfaz-rojo" onclick="lanzarImpresionControlada(false)">IMPRIMIR / GUARDAR</button>
-    <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">CERTIFICADO DE INSTALACIÓN</button>
+    <button class="trigger-acc-btn" onclick="toggleModal(true)">ADD MORE MATERIALS</button>
+    <button class="btn-interfaz-rojo" onclick="lanzarImpresionControlada(false)">PRINT / SAVE</button>
+    <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
     <div id="pieFirmaGene">©️ GENE WITSMAN &nbsp;&nbsp;|&nbsp;&nbsp; <span>VERSION 3.0</span></div>
 </div>
 
@@ -282,13 +282,13 @@
 </div>
 <div class="modal-overlay" id="modalAccesorios">
     <div class="modal-box">
-        <div class="modal-header"><h2>ACCESORIOS DE PISTA</h2></div>
+        <div class="modal-header"><h2>RINK ACCESSORIES</h2></div>
         <div class="modal-body">
-            <div class="modal-row"><label>PEGS EXTRA ADICIONALES:</label><input type="number" id="inPegs" value="0" min="0" step="50" oninput="forzarPasoCincuenta(this)"></div>
+            <div class="modal-row"><label>EXTRA PEGS:</label><input type="number" id="inPegs" value="0" min="0" step="50" oninput="forzarPasoCincuenta(this)"></div>
             <div class="modal-row"><label>SKATE PAIRS:</label><input type="number" id="inSkates" value="0" min="0" oninput="autoCalcularEstanterias()"></div>
             <div class="modal-row"><label>SKATE SHELVES:</label><input type="number" id="inShelves" value="0" min="0"></div>
             <div class="modal-row"><label>SHARPENER:</label><input type="number" id="inSharpener" value="1" min="0"></div>
-            <div class="modal-row"><label>RUBBER FLOOR (7,5M):</label><input type="number" id="inRubber" value="0" min="0"></div>
+            <div class="modal-row"><label>RUBBER FLOOR (7.5M):</label><input type="number" id="inRubber" value="0" min="0"></div>
             <div class="modal-row"><label>INSTALLATION KIT:</label><input type="number" id="inKit" value="1" min="0"></div>
             <div class="modal-row"><label>SKATING AIDS:</label><input type="number" id="inAids" value="0" min="0"></div>
             <div class="modal-row"><label>UNREAL SNOW (20KG):</label><input type="number" id="inSnow" value="0" min="0"></div>
@@ -297,22 +297,18 @@
             <div class="modal-row"><label>BUMPER CAR (CHILD):</label><input type="number" id="inBumperC" value="0" min="0"></div>
             <div style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 5px;">
                 <div id="containerLineasOtros"></div>
-                <button class="add-row-btn" onclick="agregarNuevaLineaOtro()">+ AÑADIR ARTÍCULO PERSONALIZADO</button>
+                <button class="add-row-btn" onclick="agregarNuevaLineaOtro()">+ ADD CUSTOM ITEM</button>
             </div>
         </div>
-        <div class="modal-footer"><button class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:12px 24px; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;" onclick="guardarAccesorios()">GUARDAR Y CERRAR</button></div>
+        <div class="modal-footer"><button class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:12px 24px; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;" onclick="guardarAccesorios()">SAVE & CLOSE</button></div>
     </div>
 </div>
 
 <div class="custom-alert-overlay" id="alertaProyecto">
     <div class="custom-alert-box">
-        <div class="custom-alert-title">🚨 AVISO DE CONTROL / WARNING SYSTEM</div>
+        <div class="custom-alert-title">🚨 WARNING SYSTEM</div>
         <div class="custom-alert-text">
-            POR FAVOR INTRODUZCA LOS DATOS DEL PROYECTO Y DEL CLIENTE ANTES DE GENERAR EL CERTIFICADO.
-            <br><br>
-            <span style="color: #475569; font-size: 13px; display: block; border-top: 1px dashed #cbd5e1; padding-top: 10px;">
-                PLEASE ENTER THE PROJECT AND CUSTOMER DATA BEFORE GENERATING THE CERTIFICATE.
-            </span>
+            PLEASE ENTER THE PROJECT AND CUSTOMER DATA BEFORE GENERATING THE CERTIFICATE.
         </div>
         <button class="btn-custom-alert-ok" onclick="cerrarAlertProy()">OK</button>
     </div>
@@ -396,12 +392,12 @@
         let posXInf = sX + unMetro + sepPx;
         for(let i=0; i<lInfEst; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); posXInf += sepPx*2; }
         ctx.strokeStyle = '#e63946'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); 
-        if(!isCert) { ctx.fillStyle = '#e63946'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText('PUERTA', posXInf - unMetro, sY + pistaH + 14); }
+        if(!isCert) { ctx.fillStyle = '#e63946'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 14); }
         posXInf += sepPx*2;
         if(lEsp > 0) { ctx.strokeStyle = '#00b2a9'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(lEsp.toFixed(2) + ' M', posXInf - (lEsp * scale / 2), sY + pistaH + 24); }}
         
         /* ⚡ CORREGIDO: Bloqueada por completo la etiqueta superior de cantidad de paneles ('10X15 PANELES') en la vista del certificado */
-        if(!isCert) { ctx.fillStyle = '#475569'; ctx.font = 'bold 13px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(pLargo + 'X' + pAncho + ' PANELES', logW / 2, sY - 14); }
+        if(!isCert) { ctx.fillStyle = '#475569'; ctx.font = 'bold 13px Ubuntu'; ctx.textAlign = 'center'; ctx.fillText(pLargo + 'X' + pAncho + ' PANELS', logW / 2, sY - 14); }
     }
     function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {
         const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
@@ -464,8 +460,8 @@
         let totalPegsCalculados = unionesLargo + unionesAncho;
 
         let listaCompleta = [];
-        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL PANELS:</span><span class="val">' + totalPlacasPista + ' UDS</span></div>');
-        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL BARRIERS:</span><span class="val">' + granTotalVallas + ' UDS</span></div>');
+        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL PANELS:</span><span class="val">' + totalPlacasPista + ' PCS</span></div>');
+        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL BARRIERS:</span><span class="val">' + granTotalVallas + ' PCS</span></div>');
         listaCompleta.push('<div class="card-row"><span>STANDARD BARRIERS:</span><span class="val">' + totEst + '</span></div>');
         listaCompleta.push('<div class="card-row"><span>CURVES:</span><span class="val">4</span></div>');
         listaCompleta.push('<div class="card-row"><span>GATES:</span><span class="val">1</span></div>');
@@ -490,20 +486,20 @@
         const ba = parseInt(document.getElementById('inBumperA').value) || 0;
         const bc = parseInt(document.getElementById('inBumperC').value) || 0;
 
-        if(totalPegsFinal > 0) listaCompleta.push('<div class="card-row"><span>PEGS (INTERNAL UNIONS):</span><span class="val">' + totalPegsFinal + ' UDS</span></div>');
-        if(sk > 0) listaCompleta.push('<div class="card-row"><span>SKATE PAIRS:</span><span class="val">' + sk + ' PARES</span></div>');
+        if(totalPegsFinal > 0) listaCompleta.push('<div class="card-row"><span>PEGS (INTERNAL UNIONS):</span><span class="val">' + totalPegsFinal + ' PCS</span></div>');
+        if(sk > 0) listaCompleta.push('<div class="card-row"><span>SKATE PAIRS:</span><span class="val">' + sk + ' PAIRS</span></div>');
         if(sh > 0 || sk > 0) {
             let cantShelves = sh > 0 ? sh : Math.ceil(sk / 40);
-            listaCompleta.push('<div class="card-row"><span>SKATE SHELVES:</span><span class="val">' + cantShelves + ' UDS</span></div>');
+            listaCompleta.push('<div class="card-row"><span>SKATE SHELVES:</span><span class="val">' + cantShelves + ' PCS</span></div>');
         }
-        if(sp > 0) listaCompleta.push('<div class="card-row"><span>SHARPENER:</span><span class="val">' + sp + ' UDS</span></div>');
-        if(rb > 0) listaCompleta.push('<div class="card-row"><span>RUBBER FLOOR (7,5M):</span><span class="val">' + rb + ' UDS</span></div>');
-        if(kt > 0) listaCompleta.push('<div class="card-row"><span>INSTALLATION KIT:</span><span class="val">' + kt + ' UDS</span></div>');
-        if(ad > 0) listaCompleta.push('<div class="card-row"><span>SKATING AIDS:</span><span class="val">' + ad + ' UDS</span></div>');
-        if(sn > 0) listaCompleta.push('<div class="card-row"><span>UNREAL SNOW (20KG):</span><span class="val">' + sn + ' UDS</span></div>');
-        if(gl > 0) listaCompleta.push('<div class="card-row"><span>GLIDE BOOSTER (5L):</span><span class="val">' + gl + ' UDS</span></div>');
-        if(ba > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (ADULT):</span><span class="val">' + ba + ' UDS</span></div>');
-        if(bc > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (CHILD):</span><span class="val">' + bc + ' UDS</span></div>');
+        if(sp > 0) listaCompleta.push('<div class="card-row"><span>SHARPENER:</span><span class="val">' + sp + ' PCS</span></div>');
+        if(rb > 0) listaCompleta.push('<div class="card-row"><span>RUBBER FLOOR (7.5M):</span><span class="val">' + rb + ' PCS</span></div>');
+        if(kt > 0) listaCompleta.push('<div class="card-row"><span>INSTALLATION KIT:</span><span class="val">' + kt + ' PCS</span></div>');
+        if(ad > 0) listaCompleta.push('<div class="card-row"><span>SKATING AIDS:</span><span class="val">' + ad + ' PCS</span></div>');
+        if(sn > 0) listaCompleta.push('<div class="card-row"><span>UNREAL SNOW (20KG):</span><span class="val">' + sn + ' PCS</span></div>');
+        if(gl > 0) listaCompleta.push('<div class="card-row"><span>GLIDE BOOSTER (5L):</span><span class="val">' + gl + ' PCS</span></div>');
+        if(ba > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (ADULT):</span><span class="val">' + ba + ' PCS</span></div>');
+        if(bc > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (CHILD):</span><span class="val">' + bc + ' PCS</span></div>');
 
         const nombresExtra = document.getElementsByClassName('oNomInput');
         const cantsExtra = document.getElementsByClassName('oCantInput');
@@ -511,7 +507,7 @@
             const nom = nombresExtra[i].value.trim().toUpperCase(); const cant = parseInt(cantsExtra[i].value) || 0;
             if(nom !== '' && cant > 0) {
                 const nomSeguro = nom.replace(/[&<>"']/g, caracter => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[caracter]));
-                listaCompleta.push('<div class="card-row"><span>' + nomSeguro + ':</span><span class="val">' + cant + ' UDS</span></div>');
+                listaCompleta.push('<div class="card-row"><span>' + nomSeguro + ':</span><span class="val">' + cant + ' PCS</span></div>');
             }
         }
         let htmlIzquierda = ''; let htmlDerecha = '';
@@ -527,7 +523,7 @@
     function agregarNuevaLineaOtro() {
         contadorLineasOtros++; const pades = document.getElementById('containerLineasOtros'); const div = document.createElement('div');
         div.className = 'modal-dyn-row'; div.id = 'rowOtro_' + contadorLineasOtros;
-        div.innerHTML = '<input type="text" class="oNomInput" placeholder="ARTÍCULO ' + contadorLineasOtros + '"><input type="number" class="oCantInput" value="0" min="0">'; pades.appendChild(div);
+        div.innerHTML = '<input type="text" class="oNomInput" placeholder="ITEM ' + contadorLineasOtros + '"><input type="number" class="oCantInput" value="0" min="0">'; pades.appendChild(div);
     }
     window.addEventListener('DOMContentLoaded', function() {
         document.getElementById('inCliente').addEventListener('input', actualizarMembrete);
@@ -564,7 +560,7 @@
     </div>
 
     <div style="display:flex; justify-content:flex-end; margin-top:18px;">
-      <button type="button" onclick="closeFoamCalculator()" style="background:#1f2937; color:#fff; border:none; border-radius:6px; padding:10px 18px; font-weight:bold; cursor:pointer;">CERRAR / CLOSE</button>
+      <button type="button" onclick="closeFoamCalculator()" style="background:#1f2937; color:#fff; border:none; border-radius:6px; padding:10px 18px; font-weight:bold; cursor:pointer;">CLOSE</button>
     </div>
   </div>
 </div>
@@ -573,7 +569,7 @@
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const buttons = Array.from(document.querySelectorAll("button, a, input[type='button']"));
-    const addMatBtn = buttons.find(el => el.textContent && el.textContent.trim().toUpperCase().includes("AÑADIR MÁS MATERIALES"));
+    const addMatBtn = buttons.find(el => el.textContent && el.textContent.trim().toUpperCase().includes("ADD MORE MATERIALS"));
 
     const foamBtn = document.createElement("button");
     foamBtn.type = "button";
