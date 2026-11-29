@@ -64,10 +64,63 @@
         }
         @keyframes skaterGlide {
             0% { left: -52px; opacity: 0; transform: translateY(2px); }
-            8% { opacity: 1; transform: translateY(0px); }
+            20% { opacity: 1; transform: translateY(0px); }
             50% { opacity: 1; transform: translateY(-3px); }
-            86% { opacity: 1; transform: translateY(0px); }
-            94%, 100% { left: calc(100% + 12px); opacity: 0; transform: translateY(2px); }
+            76% { opacity: 1; transform: translateY(0px); }
+            96%, 100% { left: calc(100% + 12px); opacity: 0; transform: translateY(2px); }
+        }
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 1;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+            cursor: pointer;
+        }
+        #splashScreen.splash-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-logo-stage {
+            position: relative;
+            width: min(88vw, 520px);
+            overflow: hidden;
+            padding: 12px 0 18px 0;
+            animation: splashPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes splashPopIn {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .splash-logo-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 6px 24px rgba(0, 168, 120, 0.28));
+        }
+        .splash-skater {
+            position: absolute;
+            bottom: 16px;
+            left: -64px;
+            width: 64px;
+            height: 44px;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.7));
+            animation: splashSkaterGlide 2.7s linear forwards;
+        }
+        @keyframes splashSkaterGlide {
+            0% { left: -64px; opacity: 0; transform: translateY(2px); }
+            20% { opacity: 1; transform: translateY(0px); }
+            50% { opacity: 1; transform: translateY(-4px); }
+            78% { opacity: 1; transform: translateY(0px); }
+            100% { left: calc(100% + 12px); opacity: 0; transform: translateY(2px); }
         }
         .brand-sub { font-weight: 400; font-size: 24px; color: #94a3b8; letter-spacing: 2px; margin-top: 4px; display: block; text-transform: uppercase; }
         .workspace-grid { display: block; }
@@ -194,6 +247,7 @@
         }
 
         @media print {
+            #splashScreen { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body:not(.mode-certificate) .print-certificate-view { display: none !important; }
@@ -228,6 +282,62 @@
   Contact: genewitsman@gmail.com
 -->
 <body>
+<div id="splashScreen" onclick="dismissSplash()">
+    <div class="splash-logo-stage">
+        <svg class="splash-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M 2 37 Q 18 37 32 36" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+            <path d="M 6 40 Q 19 40 28 39" stroke="#00a878" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+            <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
+            <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
+            <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
+            <path d="M 44 14 L 54 12 L 54 14 L 44 16 Z" fill="#f8fafc"/>
+            <path d="M 38 24 L 43 32 L 40 35 L 35 25 Z" fill="#f8fafc"/>
+            <path d="M 36 24 L 24 29 L 25 31 L 37 26 Z" fill="#f8fafc"/>
+            <path d="M 38 36 L 48 36" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 21 31 L 27 29" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="splash-logo-svg" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ARTYSTA">
+            <defs>
+                <linearGradient id="splashTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#34d399"/>
+                    <stop offset="55%" stop-color="#00a878"/>
+                    <stop offset="100%" stop-color="#00855e"/>
+                </linearGradient>
+                <linearGradient id="splashBlade" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#34d399"/>
+                    <stop offset="100%" stop-color="#008862"/>
+                </linearGradient>
+            </defs>
+            <g transform="translate(210, 42)">
+                <g class="artysta-emblem-a" style="animation-duration:2.7s;">
+                    <path d="M 0 -34 L 26 20 L 14 20 L 0 -10 L -14 20 L -26 20 Z" fill="url(#splashTeal)"/>
+                    <path d="M -32 8 Q 0 18 34 2 Q 8 24 -32 14 Z" fill="url(#splashBlade)"/>
+                    <circle cx="0" cy="-26" r="2.2" fill="#ffffff" opacity="0.85"/>
+                </g>
+            </g>
+            <g font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#f8fafc">
+                <text class="artysta-letter l1" style="animation-duration:2.7s; animation-delay:0s;" x="108" y="106">A</text>
+                <text class="artysta-letter l2" style="animation-duration:2.7s; animation-delay:0.06s;" x="142" y="106">R</text>
+                <text class="artysta-letter l3" style="animation-duration:2.7s; animation-delay:0.12s;" x="176" y="106">T</text>
+                <text class="artysta-letter l4" style="animation-duration:2.7s; animation-delay:0.18s;" x="210" y="106">Y</text>
+                <text class="artysta-letter l5" style="animation-duration:2.7s; animation-delay:0.24s;" x="244" y="106">S</text>
+                <text class="artysta-letter l6" style="animation-duration:2.7s; animation-delay:0.30s;" x="278" y="106">T</text>
+                <text class="artysta-letter l7" style="animation-duration:2.7s; animation-delay:0.36s;" x="312" y="106">A</text>
+            </g>
+            <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
+        </svg>
+    </div>
+</div>
+<script>
+    function dismissSplash() {
+        const s = document.getElementById('splashScreen');
+        if (s && !s.classList.contains('splash-hide')) {
+            s.classList.add('splash-hide');
+            setTimeout(() => { s.style.display = 'none'; }, 700);
+        }
+    }
+    setTimeout(dismissSplash, 2800);
+</script>
 <div class="app-container">
     <div class="print-header-block" id="bloqueCabeceraComercial">
         <div class="print-logo-centered">
