@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RINK CONFIGURATOR | ARTYSTA</title>
+    <link rel="icon" type="image/svg+xml" href="artysta-logo.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#05080f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ARTYSTA">
+    <meta name="author" content="Gene Witsman">
+    <meta name="copyright" content="© 2026 Gene Witsman — UNREAL ICE RINKS. All rights reserved. Unauthorized reproduction or redistribution is prohibited.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00a878; --accent-dark: #00855e; --accent-bg: rgba(0, 168, 120, 0.14); --bg: #05080f; --card-bg: #111722; --surface: #161e2e; --border: rgba(255, 255, 255, 0.11); }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
+        body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+        .app-container { width: 100%; max-width: 540px; background: rgba(14, 19, 29, 0.90); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid rgba(255, 255, 255, 0.12); }
+        .brand-container { position: relative; overflow: hidden; text-align: center; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+        .brand-main { font-size: 40px; letter-spacing: -1px; color: #f1f5f9; text-transform: uppercase; }
+        .brand-bold { font-weight: 700; color: #f1f5f9; }
+        .brand-ice { font-weight: 400; color: var(--accent); animation: iceGlow 3s ease-in-out infinite; }
+        @keyframes iceGlow {
+            0%, 100% { color: var(--accent); text-shadow: 0 0 8px rgba(0,178,169,0.0); }
+            50% { color: #00d4ca; text-shadow: 0 0 18px rgba(0,212,202,0.65), 0 0 36px rgba(0,178,169,0.3); }
+        }
+        .brand-logo-wrap { position: relative; display: inline-block; line-height: 0; }
+        .brand-logo { display: block; margin: 0 auto; height: 116px; width: auto; max-width: 100%; filter: drop-shadow(0 2px 10px rgba(0, 178, 169, 0.22)); }
+        .artysta-emblem-a {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: emblemASpin 5.5s linear infinite;
+        }
+        @keyframes emblemASpin {
+            0%, 38% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+            46% { transform: scale(1.22) rotateY(180deg); filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.95)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.65)); }
+            55% { transform: scale(1.12) rotateY(360deg); filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.8)); }
+            64%, 100% { transform: scale(1) rotateY(360deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+        }
+        .artysta-letter {
+            animation: letterBump 5.5s ease-in-out infinite;
+        }
+        .artysta-letter.l1 { --bump-color: #34d399; animation-delay: 0s; }
+        .artysta-letter.l2 { --bump-color: #38bdf8; animation-delay: 0.10s; }
+        .artysta-letter.l3 { --bump-color: #facc15; animation-delay: 0.20s; }
+        .artysta-letter.l4 { --bump-color: #f472b6; animation-delay: 0.30s; }
+        .artysta-letter.l5 { --bump-color: #a78bfa; animation-delay: 0.40s; }
+        .artysta-letter.l6 { --bump-color: #fb923c; animation-delay: 0.50s; }
+        .artysta-letter.l7 { --bump-color: #2dd4bf; animation-delay: 0.60s; }
+        @keyframes letterBump {
+            0%, 38% { transform: translateY(0); fill: #f8fafc; }
+            43% { transform: translateY(-11px); fill: var(--bump-color); }
+            50%, 100% { transform: translateY(0); fill: #f8fafc; }
+        }
+        .logo-skater {
+            position: absolute;
+            bottom: 11px;
+            left: -52px;
+            width: 52px;
+            height: 36px;
+            pointer-events: none;
+            z-index: 5;
+            filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.65));
+            animation: skaterGlide 5.5s linear infinite;
+        }
+        @keyframes skaterGlide {
+            0% { left: -52px; opacity: 0; transform: translateY(2px); }
+            20% { opacity: 1; transform: translateY(0px); }
+            50% { opacity: 1; transform: translateY(-3px); }
+            76% { opacity: 1; transform: translateY(0px); }
+            96%, 100% { left: calc(100% + 12px); opacity: 0; transform: translateY(2px); }
+        }
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 1;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+            cursor: pointer;
+        }
+        #splashScreen.splash-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        @keyframes splashPopIn {
+            0% { opacity: 0; transform: scale(0.94); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .splash-logo-stage {
+            position: relative;
+            width: min(88vw, 520px);
+            overflow: hidden;
+            padding: 12px 0 18px 0;
+            opacity: 0;
+            animation: splashPopIn 1.0s ease-out forwards;
+        }
+        .splash-logo-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 6px 24px rgba(0, 168, 120, 0.28));
+        }
+        .splash-skater {
+            position: absolute;
+            bottom: 16px;
+            left: -64px;
+            width: 64px;
+            height: 44px;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.7));
+            animation: splashSkaterGlide 2.7s linear 0.9s forwards;
+        }
+        @keyframes splashSkaterGlide {
+            0% { left: -64px; opacity: 0; transform: translateY(2px); }
+            20% { opacity: 1; transform: translateY(0px); }
+            50% { opacity: 1; transform: translateY(-4px); }
+            78% { opacity: 1; transform: translateY(0px); }
+            100% { left: calc(100% + 12px); opacity: 0; transform: translateY(2px); }
+        }
+        .brand-sub { font-weight: 400; font-size: 24px; color: #94a3b8; letter-spacing: 2px; margin-top: 4px; display: block; text-transform: uppercase; }
+        .workspace-grid { display: block; }
+        .workspace-left, .workspace-right { width: 100%; min-width: 0; }
+        .section-title { font-size: 11px; font-weight: 700; letter-spacing: 1.3px; color: var(--secondary); margin: 18px 0 10px 0; text-align: center; width: 100%; display: block; text-transform: uppercase; }
+        .preset-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; width: 100%; }
+        .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 10px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.18s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+        .preset-btn:hover { background: #1c2638; border-color: var(--accent); color: #34d399; transform: translateY(-1px); }
+        .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 14px rgba(0, 178, 169, 0.35); }
+        .canvas-container { background: linear-gradient(145deg, #008862 0%, #00a878 100%) !important; width: 100% !important; min-height: 240px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 16px; padding: 10px 8px 8px 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.14); }
+        .canvas-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; width: 100%; padding: 0 4px 8px 4px; }
+        .canvas-pill-group { display: inline-flex; align-items: center; gap: 2px; background: rgba(10, 15, 25, 0.62); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 3px; backdrop-filter: blur(8px); }
+        .canvas-pill-label { font-size: 9.5px; font-weight: 700; color: #cbd5e1; padding: 0 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .canvas-pill-btn { background: transparent; border: none; color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease; text-transform: uppercase; letter-spacing: 0.4px; }
+        .canvas-pill-btn:hover { color: #34d399; }
+        .canvas-pill-btn.active { background: #00a878; color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+        #croquisPista { max-width: 100%; height: auto !important; display: block; cursor: pointer; }
+        .kpi-strip { display: none; }
+        .kpi-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; text-align: center; }
+        .kpi-chip-accent { background: #f0fdfa; border-color: rgba(0, 178, 169, 0.35); }
+        .kpi-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.7px; color: var(--secondary); text-transform: uppercase; margin-bottom: 3px; }
+        .kpi-value { display: block; font-size: 13px; font-weight: 700; color: var(--primary); }
+        .kpi-chip-accent .kpi-value { color: var(--accent-dark); }
+        .input-group { background: var(--surface); padding: 16px; border-radius: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
+        .input-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .input-row:last-child { margin-bottom: 0; }
+        label { font-weight: 600; font-size: 12.5px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.3px; }
+        input[type='text'], input[type='number'], select, textarea, .modal-body input[type='number'], .modal-body input[type='text'] { padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13.5px; color: var(--primary); background: #0c111b; font-weight: 600; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        input[type='text']:not(.oNomInput), select, textarea { width: 100%; }
+        textarea { resize: vertical; font-family: 'Ubuntu', sans-serif; line-height: 1.45; }
+        .textarea-small { min-height: 70px; }
+        .textarea-medium { min-height: 88px; }
+        .textarea-large { min-height: 112px; }
+        input[type='number'], .modal-body input[type='number'] { width: 92px; text-align: center; font-weight: 700; }
+        .modal-body input[type='text'] { width: calc(100% - 106px); }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 178, 169, 0.2); }
+        .card-row-dotted { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: var(--primary); text-transform: uppercase; }
+        .card-row-dotted span:first-child { background: #141b28; padding-right: 6px; position: relative; z-index: 2; }
+        .card-row-dotted .val { background: #141b28; padding-left: 6px; font-weight: 700; position: relative; z-index: 2; text-align: right; }
+        .card-row-dotted .dotted-line-fill { flex-grow: 1; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18); margin-bottom: 3px; margin-left: 2px; margin-right: 2px; position: relative; z-index: 1; }
+        .accordion-btn, .accordion-btn-compact { background: var(--surface); border: 1.5px solid var(--border); color: var(--primary); font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; width: 100%; padding: 12px 34px; border-radius: 12px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin: 8px 0 4px 0; transition: all 0.18s ease; text-align: center; text-transform: uppercase; line-height: 1.2; position: relative; }
+        .accordion-btn-compact { margin: 0 0 14px 0; }
+        .accordion-btn:hover, .accordion-btn-compact:hover { background: #1c2638; border-color: var(--accent); color: #34d399; transform: translateY(-1px); }
+        .accordion-btn:hover .arrow-indicator-right, .accordion-btn-compact:hover .arrow-indicator-right { color: #34d399; }
+        .accordion-btn.is-open, .accordion-btn-compact.is-open { background: rgba(0, 168, 120, 0.12); border-color: rgba(0, 168, 120, 0.5); color: #ffffff; }
+        .arrow-indicator-right { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--secondary); transition: transform 0.2s ease; }
+        .accordion-btn.is-open .arrow-indicator-right, .accordion-btn-compact.is-open .arrow-indicator-right { transform: translateY(-50%) rotate(180deg); color: #34d399; }
+        .status-pill { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #cbd5e1; letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap; }
+        .status-pill.ready { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        .accordion-content { display: block; overflow: hidden; margin-top: 4px; max-height: 0; opacity: 0; transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease; }
+        .accordion-content.is-open { max-height: 2000px; opacity: 1; }
+        .total-box { background: #0c111b !important; color: #ffffff !important; border-radius: 16px; padding: 18px 20px; margin-top: 8px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); display: block !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; }
+        .total-box * { color: #ffffff !important; }
+        .total-box .card-row { display: flex !important; justify-content: space-between !important; width: 100% !important; margin: 0 !important; padding: 4.5px 0 !important; font-size: 13px !important; align-items: center !important; line-height: 1.45 !important; height: auto !important; border-bottom: none !important; text-transform: uppercase; }
+        .total-box .val { font-weight: 700 !important; text-align: right !important; }
+        .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #34d399 !important; font-weight: 700 !important; font-size: 13.5px !important; }
+        .grand-total-middle { border-bottom: 1px dashed rgba(255,255,255,0.2) !important; padding-top: 4px !important; padding-bottom: 6px !important; margin-bottom: 4px !important; font-weight: 700; }
+        .grand-total-middle * { color: #ffffff !important; }
+        .grand-total-middle .val { font-size: 14px !important; }
+        .materials-print-container { display: block; width: 100%; }
+        .materials-col { width: 100%; display: block; }
+        .print-header-block { display: none; margin-bottom: 22px; border-bottom: 2px solid #0f172a; padding-bottom: 14px; }
+        .print-logo-centered { text-align: center; margin-bottom: 16px; line-height: 1; }
+        .print-logo-main { font-size: 40px; letter-spacing: -1px; text-transform: uppercase; }
+        .print-logo-sub { font-size: 26px; color: #999999; letter-spacing: -0.5px; margin-top: 2px; display: block; text-transform: uppercase; }
+        .print-grid-two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+        .print-data-row { font-size: 12px; margin-bottom: 6px; font-weight: 600; color: #2d3748; line-height: 1.4; text-align: left; vertical-align: top; white-space: pre-wrap; text-transform: uppercase; }
+        .print-data-row strong { color: #000000; font-weight: 700; margin-left: 2px; display: block; margin-top: 2px; }
+        .print-notes-row { font-size: 12px; margin-top: 10px; font-weight: 600; color: #2d3748; line-height: 1.4; text-align: left; border-top: 1px dashed #cbd5e1; padding-top: 8px; grid-column: span 2; display: none; white-space: pre-wrap; text-transform: uppercase; }
+        .print-notes-row strong { color: #000000; font-weight: 700; display: block; margin-top: 2px; }
+        .action-tools-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+        .controls-grid-2x2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 12px; align-items: stretch; width: 100%; }
+        .controls-grid-2x2 .accordion-btn { margin: 0; font-size: 11px; padding: 11px 24px 11px 12px; height: 100%; width: 100%; min-width: 0; justify-content: center; text-align: center; }
+        .controls-grid-2x2 #btnFoamCalculator { padding: 11px 12px; }
+        .controls-grid-2x2 .accordion-content { grid-column: 1 / -1; margin-top: 0; }
+        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; background: var(--surface) !important; border: 1.5px solid var(--border) !important; color: var(--primary) !important; padding: 13px 14px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1 !important; }
+        .trigger-acc-btn:hover { background: #1c2638 !important; border-color: var(--accent) !important; color: #34d399 !important; transform: translateY(-1px); }
+        .trigger-acc-btn-foam { background: rgba(0, 178, 169, 0.14) !important; border-color: rgba(0, 178, 169, 0.45) !important; color: #2dd4bf !important; }
+        .trigger-acc-btn-foam:hover { background: rgba(0, 178, 169, 0.24) !important; border-color: var(--accent) !important; }
+        .card { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #141b28; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 8, 15, 0.78); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-box { background: #141b28; width: 100%; max-width: 480px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); border: 1px solid var(--border); overflow: hidden; }
+        .modal-box .modal-header { background: var(--surface); padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .modal-box .modal-header h2 { font-size: 14px; font-weight: 700; color: var(--primary); letter-spacing: 0.6px; text-transform: uppercase; }
+        .modal-body { padding: 20px; max-height: 65vh; overflow-y: auto; }
+        .modal-footer { padding: 14px 20px; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
+        .modal-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .modal-row label { font-weight: 600; font-size: 12.5px; color: var(--secondary); }
+        .modal-dyn-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; width: 100%; }
+        .add-row-btn { background: var(--surface); border: 1.5px dashed var(--accent); color: #2dd4bf; width: 100%; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-align: center; text-transform: uppercase; margin-top: 12px; transition: all 0.18s ease; }
+        .add-row-btn:hover { background: var(--accent-bg); }
+        .btn-interfaz-rojo { display: block; width: 100%; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 13px 14px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-rojo:hover { background: #1c2638 !important; border-color: var(--accent) !important; color: #34d399 !important; transform: translateY(-1px); }
+        .btn-interfaz-turquesa { display: block; width: 100%; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 13px 14px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-turquesa:hover { background: #1c2638 !important; border-color: var(--accent) !important; color: #34d399 !important; transform: translateY(-1px); }
+        .custom-alert-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 8, 15, 0.78); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+        .custom-alert-box { background: #141b28 !important; width: 100%; max-width: 420px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 25px 60px rgba(0,0,0,0.65); padding: 24px; text-align: center; }
+        .custom-alert-title { font-size: 15px; font-weight: 700; color: #e63946; margin-bottom: 12px; letter-spacing: 0.6px; text-transform: uppercase; }
+        .custom-alert-text { font-size: 13.5px; font-weight: 500; color: var(--primary); line-height: 1.5; margin-bottom: 20px; }
+        .btn-custom-alert-ok { background: var(--accent) !important; color: #ffffff !important; border: none !important; padding: 11px 34px !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 700 !important; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0, 178, 169, 0.25); }
+        .btn-custom-alert-ok:hover { background: var(--accent-dark) !important; }
+        #pieFirmaGene { text-align: center !important; margin-top: 20px !important; font-size: 9px !important; color: #94a3b8 !important; font-weight: 400 !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; border-top: 1px solid var(--border) !important; padding-top: 12px !important; width: 100% !important; display: block !important; }
+        #pieFirmaGene span { font-weight: 400 !important; color: #94a3b8 !important; font-size: 9px !important; }
+        .print-certificate-view { display: none; background: #ffffff; color: #000000; padding: 5px; }
+        .cert-title-subtitle { font-size: 18px !important; font-weight: 700 !important; color: #0f172a !important; margin-top: 8px !important; margin-bottom: 12px !important; letter-spacing: 0.5px !important; text-align: center !important; width: 100% !important; display: block !important; text-transform: uppercase !important; }
+        .cert-signatures-block { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 100px !important; text-align: center; width: 100%; page-break-inside: avoid !important; page-break-after: avoid !important; }
+        .cert-sig-line { border-top: 1.5px solid #000000; padding-top: 6px; font-size: 10.5px; font-weight: 700; color: #0f172a; margin-top: 0px; text-transform: uppercase; }
+        .cert-data-block span { font-weight: 700 !important; color: #000000 !important; font-size: 11px !important; display: block; margin-bottom: 1px; text-transform: uppercase; }
+        .cert-data-block textdata { font-weight: 400 !important; color: #2d3748 !important; display: inline-block; text-transform: uppercase; margin-bottom: 4px; }
+
+        @media (min-width: 920px) {
+            body { padding: 32px 24px; }
+            .app-container { max-width: 1080px; padding: 30px 34px; }
+            .workspace-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(350px, 0.88fr); gap: 28px; align-items: start; }
+            .workspace-right { position: sticky; top: 24px; }
+            .workspace-right .section-title:first-child { margin-top: 0; }
+        }
+
+        @media (max-width: 520px) {
+            body { padding: 12px 8px; }
+            .app-container { padding: 18px 14px; border-radius: 18px; }
+            .brand-main { font-size: 34px; }
+            .brand-sub { font-size: 20px; }
+            .preset-group { gap: 6px; }
+            .preset-btn { font-size: 12px; padding: 9px 2px; }
+            .kpi-strip { gap: 6px; }
+            .kpi-chip { padding: 8px 6px; }
+            .kpi-label { font-size: 9px; }
+            .kpi-value { font-size: 11.5px; }
+            .action-tools-row { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            #splashScreen, .canvas-toolbar { display: none !important; }
+            @page { size: portrait; margin: 4mm 8mm; }
+            body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
+            body:not(.mode-certificate) .print-certificate-view { display: none !important; }
+            body:not(.mode-certificate) .print-header-block { display: block !important; }
+            body:not(.mode-certificate) .materials-print-container { display: grid !important; }
+            body:not(.mode-certificate) #pieFirmaGene { display: block !important; margin-top: 15px !important; border-top: 1px solid #000000 !important; padding-top: 10px !important; color: #94a3b8 !important; font-size: 8px !important; font-weight: 400 !important; }
+            body.mode-certificate .app-container, body.mode-certificate .print-header-block, body.mode-certificate .materials-print-container, body.mode-certificate #pieFirmaGene { display: none !important; }
+            body.mode-certificate .print-certificate-view { display: block !important; height: 100vh !important; overflow: hidden !important; }
+            .brand-container, .preset-group, .kpi-strip, .action-tools-row, .input-group, .btn-interfaz-rojo, .btn-interfaz-turquesa, .trigger-acc-btn, .section-title, .accordion-btn, .accordion-btn-compact, .card, .modal-overlay, .custom-alert-overlay, #foamModal { display: none !important; }
+            .app-container { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
+            .workspace-grid, .workspace-left, .workspace-right { display: block !important; position: static !important; width: 100% !important; }
+            .ocultar-fila-vacia-print { display: none !important; }
+            .accordion-content { display: block !important; max-height: none !important; opacity: 1 !important; margin-bottom: 12px !important; }
+            .canvas-container { display: flex !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; width: 100% !important; background: transparent !important; min-height: auto !important; }
+            canvas { width: 100% !important; max-width: 100% !important; max-height: 410px !important; height: auto !important; border: none !important; }
+            .total-box { display: block !important; background: transparent !important; color: #000000 !important; border: none !important; box-shadow: none !important; margin-top: 5px !important; padding: 0 !important; border-radius: 0 !important; }
+            .materials-print-container { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 25px !important; width: 100% !important; page-break-inside: avoid !important; }
+            .materials-col { display: block !important; width: 100% !important; }
+            .materials-col .card-row { padding: 1px 0 !important; width: 100% !important; display: flex !important; justify-content: space-between !important; margin-bottom: 0 !important; }
+            .total-box *, .total-box .card-row { color: #000000 !important; border-bottom: none !important; padding-bottom: 1.5px !important; margin-bottom: 0 !important; font-size: 11.5px !important; }
+            .total-box .val, .total-box .card-row .val { color: #000000 !important; font-size: 11.5px !important; font-weight: 700 !important; }
+            .grand-total-middle { border-bottom: none !important; padding-bottom: 2px !important; }
+            .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #000000 !important; font-weight: 700 !important; }
+        }
+    </style>
+</head>
+<!--
+  UNREAL ICE RINKS — Rink Configurator v3.0
+  © 2026 Gene Witsman. All rights reserved.
+  Unauthorized copying, modification, or redistribution of this file,
+  via any medium, is strictly prohibited without prior written consent.
+  Contact: genewitsman@gmail.com
+-->
+<body>
+<div id="splashScreen" onclick="dismissSplash()">
+    <div class="splash-logo-stage">
+        <svg class="splash-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M 2 37 Q 18 37 32 36" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+            <path d="M 6 40 Q 19 40 28 39" stroke="#00a878" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+            <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
+            <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
+            <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
+            <path d="M 44 14 L 54 12 L 54 14 L 44 16 Z" fill="#f8fafc"/>
+            <path d="M 38 24 L 43 32 L 40 35 L 35 25 Z" fill="#f8fafc"/>
+            <path d="M 36 24 L 24 29 L 25 31 L 37 26 Z" fill="#f8fafc"/>
+            <path d="M 38 36 L 48 36" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 21 31 L 27 29" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="splash-logo-svg" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ARTYSTA">
+            <defs>
+                <linearGradient id="splashTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#34d399"/>
+                    <stop offset="55%" stop-color="#00a878"/>
+                    <stop offset="100%" stop-color="#00855e"/>
+                </linearGradient>
+                <linearGradient id="splashBlade" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#34d399"/>
+                    <stop offset="100%" stop-color="#008862"/>
+                </linearGradient>
+            </defs>
+            <g transform="translate(210, 42)">
+                <g class="artysta-emblem-a" style="animation-duration:2.7s; animation-delay:0.9s;">
+                    <path d="M 0 -34 L 26 20 L 14 20 L 0 -10 L -14 20 L -26 20 Z" fill="url(#splashTeal)"/>
+                    <path d="M -32 8 Q 0 18 34 2 Q 8 24 -32 14 Z" fill="url(#splashBlade)"/>
+                    <circle cx="0" cy="-26" r="2.2" fill="#ffffff" opacity="0.85"/>
+                </g>
+            </g>
+            <g font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#f8fafc">
+                <text class="artysta-letter l1" style="animation-duration:2.7s; animation-delay:0.90s;" x="108" y="106">A</text>
+                <text class="artysta-letter l2" style="animation-duration:2.7s; animation-delay:0.96s;" x="142" y="106">R</text>
+                <text class="artysta-letter l3" style="animation-duration:2.7s; animation-delay:1.02s;" x="176" y="106">T</text>
+                <text class="artysta-letter l4" style="animation-duration:2.7s; animation-delay:1.08s;" x="210" y="106">Y</text>
+                <text class="artysta-letter l5" style="animation-duration:2.7s; animation-delay:1.14s;" x="244" y="106">S</text>
+                <text class="artysta-letter l6" style="animation-duration:2.7s; animation-delay:1.20s;" x="278" y="106">T</text>
+                <text class="artysta-letter l7" style="animation-duration:2.7s; animation-delay:1.26s;" x="312" y="106">A</text>
+            </g>
+            <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
+        </svg>
+    </div>
+</div>
+<script>
+    function dismissSplash() {
+        const s = document.getElementById('splashScreen');
+        if (s && !s.classList.contains('splash-hide')) {
+            s.classList.add('splash-hide');
+            setTimeout(() => { s.style.display = 'none'; }, 700);
+        }
+    }
+    setTimeout(dismissSplash, 3800);
+</script>
+<div class="app-container">
+    <div class="print-header-block" id="bloqueCabeceraComercial">
+        <div class="print-logo-centered">
+            <div class="print-logo-main"><span style="font-weight:700; color:#1e293b;">UNREAL</span> <span style="font-weight:400; color:#00b2a9;">ICE</span></div>
+            <span class="print-logo-sub">RINKS</span>
+        </div>
+        <div class="print-grid-two-columns">
+            <div>
+                <div class="print-data-row" id="containerPrintCliente">CUSTOMER DETAILS:<strong id="lblPrintCliente">-</strong></div>
+                <div class="print-data-row" id="containerPrintComercial" style="margin-top:10px;">ASSIGNED SALES REP:<strong id="lblPrintComercial">-</strong></div>
+            </div>
+            <div>
+                <div class="print-data-row" id="containerPrintProyecto">PROJECT DETAILS:<strong id="lblPrintProyecto">-</strong></div>
+                <div class="print-data-row" style="margin-top:10px;">ISSUE DATE:<strong id="lblPrintFecha">-</strong></div>
+            </div>
+            <div class="print-notes-row" id="bloqueNotasImpresion">ADDITIONAL INFORMATION:<strong id="lblPrintNotas">-</strong></div>
+        </div>
+    </div>
+
+    <div class="brand-container">
+        <svg class="logo-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Ice glide trail -->
+            <path d="M 2 37 Q 18 37 32 36" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+            <path d="M 6 40 Q 19 40 28 39" stroke="#00b2a9" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+            <!-- Skater silhouette gliding right -->
+            <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
+            <!-- Torso leaning forward -->
+            <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
+            <!-- Trailing arm & forward arm -->
+            <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
+            <path d="M 44 14 L 54 12 L 54 14 L 44 16 Z" fill="#f8fafc"/>
+            <!-- Front skating leg + trailing extended leg -->
+            <path d="M 38 24 L 43 32 L 40 35 L 35 25 Z" fill="#f8fafc"/>
+            <path d="M 36 24 L 24 29 L 25 31 L 37 26 Z" fill="#f8fafc"/>
+            <!-- Ice skate blades -->
+            <path d="M 38 36 L 48 36" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 21 31 L 27 29" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-logo-wrap">
+            <svg class="brand-logo" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ARTYSTA">
+                <defs>
+                    <linearGradient id="artystaTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#34d399"/>
+                        <stop offset="55%" stop-color="#00a878"/>
+                        <stop offset="100%" stop-color="#00855e"/>
+                    </linearGradient>
+                    <linearGradient id="artystaBlade" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#34d399"/>
+                        <stop offset="100%" stop-color="#008862"/>
+                    </linearGradient>
+                </defs>
+                <g transform="translate(210, 42)">
+                    <g class="artysta-emblem-a">
+                        <path d="M 0 -34 L 26 20 L 14 20 L 0 -10 L -14 20 L -26 20 Z" fill="url(#artystaTeal)"/>
+                        <path d="M -32 8 Q 0 18 34 2 Q 8 24 -32 14 Z" fill="url(#artystaBlade)"/>
+                        <circle cx="0" cy="-26" r="2.2" fill="#ffffff" opacity="0.85"/>
+                    </g>
+                </g>
+                <g font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#f8fafc">
+                    <text class="artysta-letter l1" x="108" y="106">A</text>
+                    <text class="artysta-letter l2" x="142" y="106">R</text>
+                    <text class="artysta-letter l3" x="176" y="106">T</text>
+                    <text class="artysta-letter l4" x="210" y="106">Y</text>
+                    <text class="artysta-letter l5" x="244" y="106">S</text>
+                    <text class="artysta-letter l6" x="278" y="106">T</text>
+                    <text class="artysta-letter l7" x="312" y="106">A</text>
+                </g>
+                <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="workspace-grid">
+        <div class="workspace-left">
+            <button class="accordion-btn-compact" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
+                <span>PROJECT DETAILS</span>
+                <span class="status-pill" id="projectStatusPill" style="margin-right: 16px;">NEEDED FOR CERT</span>
+                <span class="arrow-indicator-right">▼</span>
+            </button>
+            <div class="accordion-content" id="contentDatosProyecto">
+                <div class="input-group" style="margin-bottom: 14px;">
+                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                        <label style="font-size:12px; margin-bottom: 6px;">CUSTOMER DETAILS:</label>
+                        <textarea id="inCliente" class="textarea-large" placeholder="Name&#10;Address&#10;City / Country&#10;Contact Person&#10;Phone"></textarea>
+                    </div>
+                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                        <label style="font-size:12px; margin-bottom: 6px;">PROJECT / VENUE DETAILS:</label>
+                        <textarea id="inProyecto" class="textarea-medium" placeholder="Project Name&#10;Project Location&#10;Country"></textarea>
+                    </div>
+                    <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">SALES REP:</label><input type="text" id="inComercial" oninput="actualizarMembrete()"></div>
+                    <div class="input-row" style="margin-bottom: 12px;">
+                        <label style="font-size:12px;">INSTALLATION ENVIRONMENT:</label>
+                        <select id="inEntorno" onchange="actualizarMembrete()">
+                            <option value="INDOOR">INDOOR</option>
+                            <option value="OUTDOOR">OUTDOOR</option>
+                        </select>
+                    </div>
+                    <div class="input-row" style="margin-bottom: 12px;">
+                        <label style="font-size:12px;">PANEL TYPE:</label>
+                        <select id="inTipoPanel" onchange="actualizarMembrete()">
+                            <option value="LITE">LITE</option>
+                            <option value="PRO">PRO</option>
+                        </select>
+                    </div>
+                    <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">TECHNICIAN:</label><input type="text" id="inInstalador" oninput="actualizarMembrete()"></div>
+                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
+                        <label style="font-size:12px; margin-bottom: 6px;">ADDITIONAL INFORMATION:</label>
+                        <textarea id="inNotas" class="textarea-small" placeholder="e.g. Gate location, floor restrictions, etc." oninput="actualizarMembrete()"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <button class="accordion-btn-compact" onclick="toggleAccordion('contentStandardRinks')">
+                <span>STANDARD RINKS</span>
+                <span class="arrow-indicator-right">▼</span>
+            </button>
+            <div class="accordion-content" id="contentStandardRinks">
+                <div class="preset-group" style="margin-bottom: 12px;">
+                    <button class="preset-btn" data-l="5" data-w="5" onclick="cargarPreset(5, 5, 20)">50 M²</button>
+                    <button class="preset-btn" data-l="7" data-w="7" onclick="cargarPreset(7, 7, 40)">98 M²</button>
+                    <button class="preset-btn" data-l="5" data-w="10" onclick="cargarPreset(5, 10, 40)">100 M²</button>
+                    <button class="preset-btn" data-l="6" data-w="10" onclick="cargarPreset(6, 10, 40)">120 M²</button>
+                    <button class="preset-btn" data-l="5" data-w="15" onclick="cargarPreset(5, 15, 60)">150 M²</button>
+                    <button class="preset-btn active" data-l="10" data-w="10" onclick="cargarPreset(10, 10, 80)">200 M²</button>
+                    <button class="preset-btn" data-l="10" data-w="15" onclick="cargarPreset(10, 15, 120)">300 M²</button>
+                    <button class="preset-btn" data-l="10" data-w="18" onclick="cargarPreset(10, 18, 140)">350 M²</button>
+                </div>
+            </div>
+            <div class="canvas-container">
+                <div class="canvas-toolbar">
+                    <div class="canvas-pill-group">
+                        <button type="button" class="canvas-pill-btn active" id="btnView2D" onclick="setViewMode('2d')">2D</button>
+                        <button type="button" class="canvas-pill-btn" id="btnView3D" onclick="setViewMode('3d')">3D</button>
+                    </div>
+                    <div class="canvas-pill-group" title="Click to move gate or tap any side of the rink">
+                        <span class="canvas-pill-label">GATE</span>
+                        <button type="button" class="canvas-pill-btn active" id="btnGateBottom" onclick="setGateSide('bottom')">B</button>
+                        <button type="button" class="canvas-pill-btn" id="btnGateTop" onclick="setGateSide('top')">T</button>
+                        <button type="button" class="canvas-pill-btn" id="btnGateLeft" onclick="setGateSide('left')">L</button>
+                        <button type="button" class="canvas-pill-btn" id="btnGateRight" onclick="setGateSide('right')">R</button>
+                    </div>
+                    <div class="canvas-pill-group">
+                        <button type="button" class="canvas-pill-btn active" id="btnUnitM" onclick="setUnitMode('M')">M</button>
+                        <button type="button" class="canvas-pill-btn" id="btnUnitFT" onclick="setUnitMode('FT')">FT</button>
+                    </div>
+                </div>
+                <canvas id="croquisPista" onclick="handleCanvasGateClick(event)"></canvas>
+            </div>
+            <div class="kpi-strip" id="kpiStrip">
+                <div class="kpi-chip">
+                    <span class="kpi-label">RINK SIZE</span>
+                    <span class="kpi-value" id="kpiSize">19.80 × 9.80 M</span>
+                </div>
+                <div class="kpi-chip kpi-chip-accent">
+                    <span class="kpi-label">ICE AREA</span>
+                    <span class="kpi-value" id="kpiArea">194.04 M²</span>
+                </div>
+                <div class="kpi-chip">
+                    <span class="kpi-label">MIN. SITE SPACE</span>
+                    <span class="kpi-value" id="kpiSite">20.40 × 10.40 M</span>
+                </div>
+            </div>
+            <div class="controls-grid-2x2">
+                <button class="accordion-btn" onclick="toggleAccordion('contentPersonalizedSize')">
+                    PERSONALIZED SIDE <span class="arrow-indicator-right">▼</span>
+                </button>
+                <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
+                    MODIFY PANEL SIZE <span class="arrow-indicator-right">▼</span>
+                </button>
+                <div class="accordion-content" id="contentPersonalizedSize">
+                    <div class="input-group" style="margin-bottom:4px;">
+                        <div class="input-row"><label style="color: var(--secondary);">PANELS LONG SIDE:</label><input type="number" id="panelesLargo" value="10" min="1" oninput="calcular(true)"></div>
+                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANELS SHORT SIDE:</label><input type="number" id="panelesAncho" value="10" min="1" oninput="calcular(true)"></div>
+                    </div>
+                </div>
+                <div class="accordion-content" id="contentConfigPista">
+                    <div class="input-group" style="margin-bottom:4px;">
+                        <div class="input-row"><label style="color: var(--secondary);">PANEL LENGTH (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" oninput="calcular(true)"></div>
+                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANEL WIDTH (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" oninput="calcular(true)"></div>
+                    </div>
+                </div>
+                <button class="accordion-btn" onclick="toggleAccordion('contentMedidasObra')">
+                    DIMENSIONS & SITE SPACE <span class="arrow-indicator-right">▼</span>
+                </button>
+                <button type="button" id="btnFoamCalculator" class="accordion-btn" onclick="openFoamCalculator()">
+                    FOAM CALCULATOR
+                </button>
+                <div class="accordion-content" id="contentMedidasObra">
+                    <div class="card" style="margin-bottom: 6px; padding: 14px 18px;">
+                        <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">PANEL AREA</div>
+                        <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
+                        <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
+                        <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
+                    </div>
+                    <div class="card" style="padding: 14px 18px;">
+                        <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
+                        <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
+                        <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
+                        <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="workspace-right">
+            <div class="section-title">MATERIALS SUMMARY</div>
+            <div class="total-box">
+                <div class="materials-print-container">
+                    <div class="materials-col" id="columnaMaterialesIzquierda"></div>
+                    <div class="materials-col" id="columnaMaterialesDerecha"></div>
+                </div>
+            </div>
+            <div class="action-tools-row">
+                <button class="trigger-acc-btn" onclick="toggleModal(true)">ADD MORE MATERIALS</button>
+                <button class="trigger-acc-btn" id="btnCopySummary" onclick="copySummary()">COPY SUMMARY (WHATSAPP / EMAIL)</button>
+                <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
+            </div>
+            <button class="btn-interfaz-rojo" onclick="lanzarImpresionControlada(false)">PRINT / SAVE</button>
+            <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
+        </div>
+    </div>
+    <div id="pieFirmaGene">©️ 2026 GENE WITSMAN &nbsp;&nbsp;|&nbsp;&nbsp; <span>VERSION 3.0</span></div>
+</div>
+
+<div class="print-certificate-view" id="vistaCertificadoImpresion">
+    <div class="cert-header">
+        <div class="print-logo-centered">
+            <div class="print-logo-main"><span style="font-weight:700; color:#1e293b;">UNREAL</span> <span style="font-weight:400; color:#00b2a9;">ICE</span></div>
+            <span class="print-logo-sub">RINKS</span>
+        </div>
+        <div class="cert-title-subtitle">RINK INSTALLATION CERTIFICATE</div>
+    </div>
+    
+    <div class="print-grid-two-columns" style="margin-bottom: 8px; gap:12px;">
+        <div class="cert-data-block" style="border:1px solid #cbd5e1; padding:10px; border-radius:12px; line-height:1.5; font-size:11px;">
+            <span>NOMBRE DEL CLIENTE / CUSTOMER NAME:</span>
+            <textdata id="certPrintCliente">-</textdata>
+            <br>
+            <span>LUGAR DE INSTALACIÓN / PLACE OF INSTALLATION:</span>
+            <textdata id="certPrintProyecto">-</textdata>
+        </div>
+        <div class="cert-data-block" style="border:1px solid #cbd5e1; padding:10px; border-radius:12px; line-height:1.5; font-size:11px;">
+            <span>CONFIGURACIÓN / CONFIGURATION:</span> <textdata id="certPrintConfig" style="font-weight:400 !important; color:#000000 !important; margin-bottom:4px; display:inline-block;"></textdata><br>
+            <span>TIPO DE ENTORNO / ENVIRONMENT TYPE:</span> <textdata id="certPrintEntorno">-</textdata><br>
+            <span>TIPO DE PANEL / PANEL TYPE:</span> <textdata id="certPrintTipoPanel">-</textdata><br>
+            <span>TÉCNICO ASIGNADO / TECHNICIAN:</span> <textdata id="certPrintInstalador">-</textdata><br>
+            <span>FECHA DE EMISIÓN / DATE OF EMISSION:</span> <textdata id="certPrintFecha">-</textdata>
+        </div>
+    </div>
+    <div class="section-title" style="text-align:center; margin-top:8px; margin-bottom:4px; border-bottom:1.5px solid #0f172a; padding-bottom:2px; font-weight:700; font-size:11px;">PLANO TÉCNICO DE VERIFICACIÓN / VERIFIED TECHNICAL DRAWING</div>
+    <div id="containerCanvasCertificado" class="canvas-container" style="margin-bottom: 5px; background:#ffffff !important; display:flex !important; justify-content:center !important;"></div>
+    
+    <div class="cert-signatures-block">
+        <div class="cert-sig-line">FIRMA DEL TÉCNICO AUTORIZADO<br><span style="font-size:8.5px; font-weight:400; color:#475569;">AUTHORIZED INSTALLER SIGNATURE</span></div>
+        <div class="cert-sig-line">CONFORMIDAD DEL CLIENTE<br><span style="font-size:8.5px; font-weight:400; color:#475569;">CUSTOMER ACCEPTANCE SIGNATURE</span></div>
+    </div>
+</div>
+<div class="modal-overlay" id="modalAccesorios">
+    <div class="modal-box">
+        <div class="modal-header"><h2>RINK ACCESSORIES</h2></div>
+        <div class="modal-body">
+            <div class="modal-row"><label>EXTRA PEGS:</label><input type="number" id="inPegs" value="0" min="0" step="50" oninput="forzarPasoCincuenta(this)"></div>
+            <div class="modal-row"><label>SKATE PAIRS:</label><input type="number" id="inSkates" value="0" min="0" oninput="autoCalcularEstanterias()"></div>
+            <div class="modal-row"><label>SKATE SHELVES:</label><input type="number" id="inShelves" value="0" min="0"></div>
+            <div class="modal-row"><label>SHARPENER:</label><input type="number" id="inSharpener" value="1" min="0"></div>
+            <div class="modal-row"><label>RUBBER FLOOR (7.5M):</label><input type="number" id="inRubber" value="0" min="0"></div>
+            <div class="modal-row"><label>INSTALLATION KIT:</label><input type="number" id="inKit" value="1" min="0"></div>
+            <div class="modal-row"><label>SKATING AIDS:</label><input type="number" id="inAids" value="0" min="0"></div>
+            <div class="modal-row"><label>UNREAL SNOW (20KG):</label><input type="number" id="inSnow" value="0" min="0"></div>
+            <div class="modal-row"><label>GLIDE BOOSTER (5L):</label><input type="number" id="inGlide" value="0" min="0"></div>
+            <div class="modal-row"><label>BUMPER CAR (ADULT):</label><input type="number" id="inBumperA" value="0" min="0"></div>
+            <div class="modal-row"><label>BUMPER CAR (CHILD):</label><input type="number" id="inBumperC" value="0" min="0"></div>
+            <div style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 5px;">
+                <div id="containerLineasOtros"></div>
+                <button class="add-row-btn" onclick="agregarNuevaLineaOtro()">+ ADD CUSTOM ITEM</button>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:12px 24px; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;" onclick="guardarAccesorios()">SAVE & CLOSE</button></div>
+    </div>
+</div>
+
+<div class="custom-alert-overlay" id="alertaProyecto">
+    <div class="custom-alert-box">
+        <div class="custom-alert-title">🚨 WARNING SYSTEM</div>
+        <div class="custom-alert-text">
+            PLEASE ENTER THE PROJECT AND CUSTOMER DATA BEFORE GENERATING THE CERTIFICATE.
+        </div>
+        <button class="btn-custom-alert-ok" onclick="cerrarAlertProy()">OK</button>
+    </div>
+</div>
+<script>
+    console.warn('© 2026 Gene Witsman – UNREAL ICE RINKS v3.0. All rights reserved. Unauthorized reproduction is prohibited.');
+    let contadorLineasOtros = 0;
+    function toggleModal(open) { document.getElementById('modalAccesorios').style.display = open ? 'flex' : 'none'; }
+    function guardarAccesorios() { toggleModal(false); calcular(false); }
+    function forzarPasoCincuenta(input) {
+        let v = parseInt(input.value) || 0;
+        if(v > 0 && v % 50 !== 0) { input.value = Math.round(v / 50) * 50; }
+    }
+    function toggleAccordion(idContenido, forceOpen) {
+        const el = document.getElementById(idContenido);
+        const btn = document.querySelector('[onclick*="toggleAccordion(\'' + idContenido + '\')"]');
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !el.classList.contains('is-open');
+        el.classList.toggle('is-open', shouldOpen);
+        if (btn) btn.classList.toggle('is-open', shouldOpen);
+    }
+    function actualizarPresetActivo(pLargo, pAncho) {
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            const matches = parseInt(btn.dataset.l, 10) === pLargo && parseInt(btn.dataset.w, 10) === pAncho;
+            btn.classList.toggle('active', matches);
+        });
+    }
+    function cargarPreset(largo, ancho, patinesPreset) { 
+        document.getElementById('panelesLargo').value = largo; document.getElementById('panelesAncho').value = ancho; 
+        document.getElementById('inSkates').value = patinesPreset; autoCalcularEstanterias(); calcular(false); 
+    }
+    function actualizarMembrete() {
+        const valCliente = document.getElementById('inCliente').value.trim();
+        const valProyecto = document.getElementById('inProyecto').value.trim();
+        const valComercial = document.getElementById('inComercial').value.trim();
+        const valEntorno = document.getElementById('inEntorno').value;
+        const valTipoPanel = document.getElementById('inTipoPanel').value;
+        const valInstalador = document.getElementById('inInstalador').value.trim();
+        const cCliente = document.getElementById('containerPrintCliente');
+        const cComercial = document.getElementById('containerPrintComercial');
+        const cProyecto = document.getElementById('containerPrintProyecto');
+        if(valCliente === '') { cCliente.classList.add('ocultar-fila-vacia-print'); } else { cCliente.classList.remove('ocultar-fila-vacia-print'); }
+        if(valComercial === '') { cComercial.classList.add('ocultar-fila-vacia-print'); } else { cComercial.classList.remove('ocultar-fila-vacia-print'); }
+        if(valProyecto === '') { cProyecto.classList.add('ocultar-fila-vacia-print'); } else { cProyecto.classList.remove('ocultar-fila-vacia-print'); }
+        document.getElementById('lblPrintCliente').innerText = valCliente ? '\n' + valCliente : ' -';
+        document.getElementById('lblPrintProyecto').innerText = valProyecto ? '\n' + valProyecto : ' -';
+        document.getElementById('lblPrintComercial').innerText = ' ' + (valComercial || '-');
+        document.getElementById('certPrintCliente').innerText = valCliente ? valCliente : ' -';
+        document.getElementById('certPrintProyecto').innerText = valProyecto ? valProyecto : ' -';
+        document.getElementById('certPrintEntorno').innerText = valEntorno;
+        document.getElementById('certPrintTipoPanel').innerText = valTipoPanel;
+        document.getElementById('certPrintInstalador').innerText = valInstalador ? valInstalador : ' -';
+        const txtNotas = document.getElementById('inNotas').value.trim();
+        document.getElementById('lblPrintNotas').innerText = txtNotas ? '\n' + txtNotas : ' -';
+        const bloquesNota = document.getElementById('bloqueNotasImpresion');
+        if (txtNotas !== '') { bloquesNota.style.display = 'block'; } else { bloquesNota.style.display = 'none'; }
+        const statusPill = document.getElementById('projectStatusPill');
+        if (statusPill) {
+            const isReady = valCliente !== '' && valProyecto !== '';
+            statusPill.textContent = isReady ? '✓ READY' : 'NEEDED FOR CERT';
+            statusPill.classList.toggle('ready', isReady);
+        }
+    }
+</script>
+<script>
+    let viewMode = '2d';
+    let gateSide = 'bottom';
+    let unitMode = 'M';
+    let lastCanvasBounds = null;
+    let lastSummaryText = '';
+
+    function fmtLen(m) { return unitMode === 'FT' ? (m * 3.28084).toFixed(2) + ' FT' : m.toFixed(2) + ' M'; }
+    function fmtArea(m2) { return unitMode === 'FT' ? (m2 * 10.7639).toFixed(2) + ' SQ FT' : m2.toFixed(2) + ' M²'; }
+
+    function setViewMode(mode) {
+        viewMode = mode;
+        document.getElementById('btnView2D').classList.toggle('active', mode === '2d');
+        document.getElementById('btnView3D').classList.toggle('active', mode === '3d');
+        calcular(false);
+    }
+    function setGateSide(side) {
+        gateSide = side;
+        document.getElementById('btnGateBottom').classList.toggle('active', side === 'bottom');
+        document.getElementById('btnGateTop').classList.toggle('active', side === 'top');
+        document.getElementById('btnGateLeft').classList.toggle('active', side === 'left');
+        document.getElementById('btnGateRight').classList.toggle('active', side === 'right');
+        calcular(false);
+    }
+    function setUnitMode(unit) {
+        unitMode = unit;
+        document.getElementById('btnUnitM').classList.toggle('active', unit === 'M');
+        document.getElementById('btnUnitFT').classList.toggle('active', unit === 'FT');
+        calcular(false);
+    }
+    function handleCanvasGateClick(e) {
+        if (viewMode !== '2d' || !lastCanvasBounds) return;
+        const canvas = document.getElementById('croquisPista');
+        const rect = canvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * lastCanvasBounds.logW;
+        const y = ((e.clientY - rect.top) / rect.height) * lastCanvasBounds.logH;
+        const { sX, sY, pistaW, pistaH } = lastCanvasBounds;
+        const dTop = Math.abs(y - sY);
+        const dBot = Math.abs(y - (sY + pistaH));
+        const dLeft = Math.abs(x - sX);
+        const dRight = Math.abs(x - (sX + pistaW));
+        const minD = Math.min(dTop, dBot, dLeft, dRight);
+        if (minD > 36) return;
+        if (minD === dTop) setGateSide('top');
+        else if (minD === dBot) setGateSide('bottom');
+        else if (minD === dLeft) setGateSide('left');
+        else setGateSide('right');
+    }
+
+    function dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, isCert, largoPanel = 1.980, anchoPanel = 0.980, activeGateSide = 'bottom') {
+        if (!canvas) return; const ctx = canvas.getContext('2d'); const dpr = window.devicePixelRatio || 1;
+        const logW = isCert ? 340 : 420; 
+        const logH = isCert ? 250 : 320;
+        
+        canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
+        canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
+        const padX = isCert ? 32 : 64;
+        const padTop = isCert ? 32 : 58;
+        const padBot = isCert ? 32 : 44;
+        const ratioPistaLargo = pLargo * largoPanel; const ratioPistaAncho = pAncho * anchoPanel;
+        const scale = Math.min((logW - padX * 2) / ratioPistaLargo, (logH - padTop - padBot) / ratioPistaAncho);
+        const pistaW = ratioPistaLargo * scale; const pistaH = ratioPistaAncho * scale;
+        const sX = (logW - pistaW) / 2;
+        const sY = padTop + ((logH - padTop - padBot) - pistaH) / 2;
+        if (!isCert) lastCanvasBounds = { sX, sY, pistaW, pistaH, logW, logH };
+
+        ctx.fillStyle = isCert ? '#ffffff' : '#cfd6df';
+        ctx.fillRect(sX, sY, pistaW, pistaH);
+        ctx.strokeStyle = isCert ? '#e2e8f0' : '#64748b';
+        ctx.lineWidth = 1.0;
+        const pasoX = largoPanel * scale; const pasoY = anchoPanel * scale;
+        for(let i = 1; i <= pLargo; i++) { ctx.beginPath(); ctx.moveTo(sX + (i * pasoX), sY); ctx.lineTo(sX + (i * pasoX), sY + pistaH); ctx.stroke(); }
+        for(let j = 1; j <= pAncho; j++) { ctx.beginPath(); ctx.moveTo(sX, j * pasoY + sY); ctx.lineTo(sX + pistaW, j * pasoY + sY); ctx.stroke(); }
+        
+        const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5;
+        const stdColor = isCert ? '#0f172a' : '#0b1120';
+        const espColor = isCert ? '#00b2a9' : '#1d4ed8';
+        const espTextColor = isCert ? '#0f172a' : '#000000';
+        const gateColor = '#e63946';
+
+        ctx.strokeStyle = isCert ? '#000000' : '#0b1120'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.arc(sX + unMetro, sY + unMetro, unMetro - 0.5, Math.PI + 0.05, 1.5 * Math.PI - 0.05); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + unMetro, unMetro - 0.5, 1.5 * Math.PI + 0.05, 0 - 0.05); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0 + 0.05, 0.5 * Math.PI - 0.05); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sX + unMetro, sY + pistaH - unMetro, unMetro - 0.5, 0.5 * Math.PI + 0.05, Math.PI - 0.05); ctx.stroke();
+
+        // TOP SIDE
+        let posX = sX + unMetro + sepPx;
+        for(let i=0; i<lSupEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke(); posX += sepPx*2; }
+        if (activeGateSide === 'top') {
+            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke();
+            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posX - unMetro, sY - 9); }
+            posX += sepPx*2;
+        }
+        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posX - (lEsp * scale / 2), sY - 9); }}
+
+        // LEFT SIDE
+        let posY = sY + unMetro + sepPx;
+        for(let i=0; i<aIzqEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke(); posY += sepPx*2; }
+        if (activeGateSide === 'left') {
+            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke();
+            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX - 8, posY - unMetro); }
+            posY += sepPx*2;
+        }
+        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX - 8, posY - (aEsp * scale / 2)); }}
+
+        // RIGHT SIDE
+        let posYD = sY + unMetro + sepPx;
+        for(let i=0; i<aDerEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); posYD += sepPx*2; }
+        if (activeGateSide === 'right') {
+            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke();
+            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX + pistaW + 8, posYD - unMetro); }
+            posYD += sepPx*2;
+        }
+        if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX + pistaW + 8, posYD - (aEsp * scale / 2)); }}
+
+        // BOTTOM SIDE
+        let posXInf = sX + unMetro + sepPx;
+        for(let i=0; i<lInfEst; i++) { ctx.strokeStyle = stdColor; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); posXInf += sepPx*2; }
+        if (activeGateSide === 'bottom') {
+            ctx.strokeStyle = gateColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke();
+            if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 15); }
+            posXInf += sepPx*2;
+        }
+        if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posXInf - (lEsp * scale / 2), sY + pistaH + 26); }}
+        
+        if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(pLargo + ' X ' + pAncho + ' PANELS', logW / 2, Math.max(18, sY - 30)); }
+    }
+
+    function dibujarCroquis3D(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, largoPanel = 1.980, anchoPanel = 0.980, activeGateSide = 'bottom') {
+        if (!canvas) return; const ctx = canvas.getContext('2d'); const dpr = window.devicePixelRatio || 1;
+        const logW = 420, logH = 320;
+        canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
+        canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
+
+        const realW = pLargo * largoPanel;
+        const realH = pAncho * anchoPanel;
+        const cosA = 0.86, sinA = 0.44;
+        const rawSpanX = (realW + realH) * cosA;
+        const rawSpanY = (realW + realH) * sinA;
+        const scale = Math.min((logW - 56) / rawSpanX, (logH - 90) / rawSpanY);
+        const cx = logW / 2;
+        const cy = 54 + (logH - 76 - rawSpanY * scale) / 2;
+        const iso = (mx, my, z = 0) => [
+            cx + (mx - my - (realW - realH) / 2) * cosA * scale,
+            cy + (mx + my) * sinA * scale - z
+        ];
+
+        // Drop shadow under deck
+        ctx.save();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+        ctx.beginPath();
+        const sh = [iso(0,0,-8), iso(realW,0,-8), iso(realW,realH,-8), iso(0,realH,-8)];
+        ctx.moveTo(sh[0][0], sh[0][1]); sh.slice(1).forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        // Ice deck
+        const deck = [iso(0,0), iso(realW,0), iso(realW,realH), iso(0,realH)];
+        const iceGrad = ctx.createLinearGradient(deck[3][0], deck[3][1], deck[1][0], deck[1][1]);
+        iceGrad.addColorStop(0, '#cfd8e3');
+        iceGrad.addColorStop(0.45, '#e2e8f0');
+        iceGrad.addColorStop(0.55, '#f1f5f9');
+        iceGrad.addColorStop(1, '#cbd5e1');
+        ctx.fillStyle = iceGrad;
+        ctx.beginPath();
+        ctx.moveTo(deck[0][0], deck[0][1]); deck.slice(1).forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+
+        // Perspective panel grid
+        ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)'; ctx.lineWidth = 0.9;
+        for (let i = 1; i < pLargo; i++) {
+            const a = iso(i * largoPanel, 0), b = iso(i * largoPanel, realH);
+            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        }
+        for (let j = 1; j < pAncho; j++) {
+            const a = iso(0, j * anchoPanel), b = iso(realW, j * anchoPanel);
+            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        }
+
+        // Helper to draw extruded 3D barrier segment
+        const wallH = 12;
+        function drawWall(x1, y1, x2, y2, topCol, faceCol) {
+            const p1 = iso(x1, y1, 0), p2 = iso(x2, y2, 0);
+            const t1 = iso(x1, y1, wallH), t2 = iso(x2, y2, wallH);
+            ctx.fillStyle = faceCol;
+            ctx.beginPath();
+            ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(t2[0], t2[1]); ctx.lineTo(t1[0], t1[1]);
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = topCol; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(t1[0], t1[1]); ctx.lineTo(t2[0], t2[1]); ctx.stroke();
+        }
+
+        const stdTop = '#0f172a', stdFace = 'rgba(15, 23, 42, 0.72)';
+        const espTop = '#1d4ed8', espFace = 'rgba(29, 78, 216, 0.78)';
+        const gateTop = '#e63946', gateFace = 'rgba(230, 57, 70, 0.85)';
+
+        // Back walls first (top & left)
+        drawWall(0, 0, Math.min(1, realW), 0, stdTop, stdFace);
+        drawWall(0, 0, 0, Math.min(1, realH), stdTop, stdFace);
+        let cxTop = 1.04;
+        for (let i = 0; i < lSupEst; i++) { drawWall(cxTop, 0, cxTop + 1.92, 0, stdTop, stdFace); cxTop += 2.0; }
+        if (activeGateSide === 'top') { drawWall(cxTop, 0, cxTop + 1.92, 0, gateTop, gateFace); cxTop += 2.0; }
+        if (lEsp > 0) { drawWall(cxTop, 0, cxTop + lEsp, 0, espTop, espFace); }
+
+        let cyLeft = 1.04;
+        for (let i = 0; i < aIzqEst; i++) { drawWall(0, cyLeft, 0, cyLeft + 1.92, stdTop, stdFace); cyLeft += 2.0; }
+        if (activeGateSide === 'left') { drawWall(0, cyLeft, 0, cyLeft + 1.92, gateTop, gateFace); cyLeft += 2.0; }
+        if (aEsp > 0) { drawWall(0, cyLeft, 0, cyLeft + aEsp, espTop, espFace); }
+
+        // Front walls (right & bottom)
+        let cyRight = 1.04;
+        for (let i = 0; i < aDerEst; i++) { drawWall(realW, cyRight, realW, cyRight + 1.92, stdTop, stdFace); cyRight += 2.0; }
+        if (activeGateSide === 'right') { drawWall(realW, cyRight, realW, cyRight + 1.92, gateTop, gateFace); cyRight += 2.0; }
+        if (aEsp > 0) { drawWall(realW, cyRight, realW, cyRight + aEsp, espTop, espFace); }
+
+        let cxBot = 1.04;
+        for (let i = 0; i < lInfEst; i++) { drawWall(cxBot, realH, cxBot + 1.92, realH, stdTop, stdFace); cxBot += 2.0; }
+        if (activeGateSide === 'bottom') { drawWall(cxBot, realH, cxBot + 1.92, realH, gateTop, gateFace); cxBot += 2.0; }
+        if (lEsp > 0) { drawWall(cxBot, realH, cxBot + lEsp, realH, espTop, espFace); }
+
+        // Front & side corners
+        drawWall(Math.max(0, realW - 1), 0, realW, 0, stdTop, stdFace);
+        drawWall(realW, 0, realW, Math.min(1, realH), stdTop, stdFace);
+        drawWall(0, Math.max(0, realH - 1), 0, realH, stdTop, stdFace);
+        drawWall(0, realH, Math.min(1, realW), realH, stdTop, stdFace);
+        drawWall(Math.max(0, realW - 1), realH, realW, realH, stdTop, stdFace);
+        drawWall(realW, Math.max(0, realH - 1), realW, realH, stdTop, stdFace);
+
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center';
+        ctx.fillText(pLargo + ' X ' + pAncho + ' PANELS — 3D VIEW', logW / 2, 22);
+    }
+
+    function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {
+        const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
+        const DILATACION = 0.14; const tLargo = pLargo * largoPanelVal; const tAncho = pAncho * anchoPanelVal; const m2Totales = tLargo * tAncho;
+        const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
+        const lBaseEst = Math.floor(spaceLargoRecto / 2); const lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
+        const aBaseEst = Math.floor(spaceAnchoRecto / 2); const aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        const lSupEst = gateSide === 'top' ? Math.max(0, lBaseEst - 1) : lBaseEst;
+        const lInfEst = gateSide === 'bottom' ? Math.max(0, lBaseEst - 1) : lBaseEst;
+        const aIzqEst = gateSide === 'left' ? Math.max(0, aBaseEst - 1) : aBaseEst;
+        const aDerEst = gateSide === 'right' ? Math.max(0, aBaseEst - 1) : aBaseEst;
+        dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, true, largoPanelVal, anchoPanelVal, gateSide);
+    }
+</script>
+<script>
+    function lanzarImpresionControlada(isCertificateMode) {
+        if(isCertificateMode) {
+            const checkCliente = document.getElementById('inCliente').value.trim();
+            const checkProyecto = document.getElementById('inProyecto').value.trim();
+            if(checkCliente === '' || checkProyecto === '') {
+                document.getElementById('alertaProyecto').style.display = 'flex';
+                return;
+            }
+            document.body.classList.add('mode-certificate');
+            const targetCont = document.getElementById('containerCanvasCertificado');
+            targetCont.innerHTML = ''; const newCanvas = document.createElement('canvas');
+            const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0;
+            const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
+            dibujarCroquisRealistaEx(newCanvas, pLargo, pAncho); targetCont.appendChild(newCanvas);
+        } else {
+            document.body.classList.remove('mode-certificate');
+        }
+        setTimeout(function() { window.print(); }, 80);
+    }
+    function cerrarAlertProy() {
+        document.getElementById('alertaProyecto').style.display = 'none';
+        toggleAccordion('contentDatosProyecto', true);
+    }
+</script>
+<script>
+    function calcular(esEntradaManual) {
+        const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0; const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
+        const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
+        const DILATACION = 0.14; const tLargo = pLargo * largoPanelVal; const tAncho = pAncho * anchoPanelVal; const m2Totales = tLargo * tAncho;
+        const totalPlacasPista = pLargo * pAncho;
+        document.getElementById('totalLargo').innerText = fmtLen(tLargo); document.getElementById('totalAncho').innerText = fmtLen(tAncho);
+        document.getElementById('totalM2').innerText = fmtArea(m2Totales);
+        
+        document.getElementById('certPrintConfig').innerText = pLargo + ' X ' + pAncho;
+        
+        if (esEntradaManual && m2Totales > 0) { document.getElementById('inSkates').value = Math.ceil(m2Totales / 50) * 20; autoCalcularEstanterias(); }
+        const oLargo = tLargo + 0.60; const oAncho = tAncho + 0.60;
+        document.getElementById('obraLargo').innerText = fmtLen(oLargo); document.getElementById('obraAncho').innerText = fmtLen(oAncho);
+        document.getElementById('obraM2').innerText = fmtArea(oLargo * oAncho);
+        document.getElementById('kpiSize').innerText = fmtLen(tLargo) + ' × ' + fmtLen(tAncho);
+        document.getElementById('kpiArea').innerText = fmtArea(m2Totales);
+        document.getElementById('kpiSite').innerText = fmtLen(oLargo) + ' × ' + fmtLen(oAncho);
+        actualizarPresetActivo(pLargo, pAncho);
+        const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
+        const lBaseEst = Math.floor(spaceLargoRecto / 2); const lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
+        const aBaseEst = Math.floor(spaceAnchoRecto / 2); const aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
+        const lSupEst = gateSide === 'top' ? Math.max(0, lBaseEst - 1) : lBaseEst;
+        const lInfEst = gateSide === 'bottom' ? Math.max(0, lBaseEst - 1) : lBaseEst;
+        const aIzqEst = gateSide === 'left' ? Math.max(0, aBaseEst - 1) : aBaseEst;
+        const aDerEst = gateSide === 'right' ? Math.max(0, aBaseEst - 1) : aBaseEst;
+        const totEst = lSupEst + lInfEst + aIzqEst + aDerEst;
+        const resumenEspLargo = fmtLen(lEsp); const resumenEspAncho = fmtLen(aEsp);
+        const granTotalVallas = totEst + 4 + 1 + 2 + 2; const totalSoportes = totEst + 1;
+        const skaterCapacity = Math.max(1, Math.floor(m2Totales / 4));
+
+        let unionesLargo = Math.max(0, pLargo - 1) * pAncho * 4;
+        let unionesAncho = Math.max(0, pAncho - 1) * pLargo * 2;
+        let totalPegsCalculados = unionesLargo + unionesAncho;
+
+        let listaCompleta = [];
+        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL PANELS:</span><span class="val">' + totalPlacasPista + ' PCS</span></div>');
+        listaCompleta.push('<div class="card-row fila-destacada-turquesa"><span>TOTAL BARRIERS:</span><span class="val">' + granTotalVallas + ' PCS</span></div>');
+        listaCompleta.push('<div class="card-row"><span>SKATER CAPACITY:</span><span class="val">~' + skaterCapacity + ' SKATERS</span></div>');
+        listaCompleta.push('<div class="card-row"><span>STANDARD BARRIERS:</span><span class="val">' + totEst + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>CURVES:</span><span class="val">4</span></div>');
+        listaCompleta.push('<div class="card-row"><span>GATES (' + gateSide.toUpperCase() + '):</span><span class="val">1</span></div>');
+        listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS LENGTH X2:</span><span class="val">' + resumenEspLargo + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS WIDTH X2:</span><span class="val">' + resumenEspAncho + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>BARRIER SUPPORTS:</span><span class="val">' + totalSoportes + '</span></div>');
+        listaCompleta.push('<div class="card-row"><span>CURVE SUPPORTS:</span><span class="val">8</span></div>');
+
+        const pgExtra = parseInt(document.getElementById('inPegs').value) || 0;
+        let totalPegsFinal = totalPegsCalculados + pgExtra;
+        const sk = parseInt(document.getElementById('inSkates').value) || 0;
+        const sh = parseInt(document.getElementById('inShelves').value) || 0;
+        let sp = parseInt(document.getElementById('inSharpener').value);
+        if(isNaN(sp)) { sp = 1; document.getElementById('inSharpener').value = 1; }
+        const rb = parseInt(document.getElementById('inRubber').value) || 0;
+        const kitValue = document.getElementById('inKit').value.trim();
+        const ktParsed = kitValue === '' ? 1 : parseInt(kitValue, 10);
+        const kt = Number.isFinite(ktParsed) ? Math.max(0, ktParsed) : 1;
+        const ad = parseInt(document.getElementById('inAids').value) || 0;
+        const sn = parseInt(document.getElementById('inSnow').value) || 0;
+        const gl = parseInt(document.getElementById('inGlide').value) || 0;
+        const ba = parseInt(document.getElementById('inBumperA').value) || 0;
+        const bc = parseInt(document.getElementById('inBumperC').value) || 0;
+
+        if(totalPegsFinal > 0) listaCompleta.push('<div class="card-row"><span>PEGS (INTERNAL UNIONS):</span><span class="val">' + totalPegsFinal + ' PCS</span></div>');
+        if(sk > 0) listaCompleta.push('<div class="card-row"><span>SKATE PAIRS:</span><span class="val">' + sk + ' PAIRS</span></div>');
+        if(sh > 0 || sk > 0) {
+            let cantShelves = sh > 0 ? sh : Math.ceil(sk / 40);
+            listaCompleta.push('<div class="card-row"><span>SKATE SHELVES:</span><span class="val">' + cantShelves + ' PCS</span></div>');
+        }
+        if(sp > 0) listaCompleta.push('<div class="card-row"><span>SHARPENER:</span><span class="val">' + sp + ' PCS</span></div>');
+        if(rb > 0) listaCompleta.push('<div class="card-row"><span>RUBBER FLOOR (7.5M):</span><span class="val">' + rb + ' PCS</span></div>');
+        if(kt > 0) listaCompleta.push('<div class="card-row"><span>INSTALLATION KIT:</span><span class="val">' + kt + ' PCS</span></div>');
+        if(ad > 0) listaCompleta.push('<div class="card-row"><span>SKATING AIDS:</span><span class="val">' + ad + ' PCS</span></div>');
+        if(sn > 0) listaCompleta.push('<div class="card-row"><span>UNREAL SNOW (20KG):</span><span class="val">' + sn + ' PCS</span></div>');
+        if(gl > 0) listaCompleta.push('<div class="card-row"><span>GLIDE BOOSTER (5L):</span><span class="val">' + gl + ' PCS</span></div>');
+        if(ba > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (ADULT):</span><span class="val">' + ba + ' PCS</span></div>');
+        if(bc > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (CHILD):</span><span class="val">' + bc + ' PCS</span></div>');
+
+        const nombresExtra = document.getElementsByClassName('oNomInput');
+        const cantsExtra = document.getElementsByClassName('oCantInput');
+        for (let i = 0; i < nombresExtra.length; i++) {
+            const nom = nombresExtra[i].value.trim().toUpperCase(); const cant = parseInt(cantsExtra[i].value) || 0;
+            if(nom !== '' && cant > 0) {
+                const nomSeguro = nom.replace(/[&<>"']/g, caracter => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[caracter]));
+                listaCompleta.push('<div class="card-row"><span>' + nomSeguro + ':</span><span class="val">' + cant + ' PCS</span></div>');
+            }
+        }
+        let htmlIzquierda = ''; let htmlDerecha = '';
+        for (let i = 0; i < listaCompleta.length; i++) { if (i < 10) { htmlIzquierda += listaCompleta[i]; } else { htmlDerecha += listaCompleta[i]; } }
+        document.getElementById('columnaMaterialesIzquierda').innerHTML = htmlIzquierda;
+        document.getElementById('columnaMaterialesDerecha').innerHTML = htmlDerecha;
+
+        const projName = document.getElementById('inProyecto').value.trim();
+        const clientName = document.getElementById('inCliente').value.trim();
+        let summaryLines = ['*ARTYSTA RINK CONFIGURATOR*'];
+        if (projName) summaryLines.push('Project: ' + projName.split('\n')[0]);
+        if (clientName) summaryLines.push('Client: ' + clientName.split('\n')[0]);
+        summaryLines.push('Panels: ' + pLargo + ' x ' + pAncho + ' (' + totalPlacasPista + ' PCS)');
+        summaryLines.push('Rink Size: ' + fmtLen(tLargo) + ' × ' + fmtLen(tAncho) + ' (' + fmtArea(m2Totales) + ')');
+        summaryLines.push('Min. Site Space: ' + fmtLen(oLargo) + ' × ' + fmtLen(oAncho));
+        summaryLines.push('Skater Capacity: ~' + skaterCapacity + ' skaters');
+        summaryLines.push('Total Barriers: ' + granTotalVallas + ' PCS (Std: ' + totEst + ', Curves: 4, Gate: 1 [' + gateSide.toUpperCase() + '], Spec L×2: ' + resumenEspLargo + ', Spec W×2: ' + resumenEspAncho + ')');
+        if (sk > 0) summaryLines.push('Skate Pairs: ' + sk + (sh > 0 ? ' | Shelves: ' + sh : ''));
+        lastSummaryText = summaryLines.join('\n');
+
+        const mainCanvas = document.getElementById('croquisPista');
+        if (viewMode === '3d') {
+            dibujarCroquis3D(mainCanvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, largoPanelVal, anchoPanelVal, gateSide);
+        } else {
+            dibujarCroquisRealista(mainCanvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, false, largoPanelVal, anchoPanelVal, gateSide);
+        }
+    }
+    function copySummary() {
+        const btn = document.getElementById('btnCopySummary');
+        const done = () => {
+            const orig = btn.textContent;
+            btn.textContent = '✓ COPIED TO CLIPBOARD';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastSummaryText).then(done).catch(() => {
+                const ta = document.createElement('textarea'); ta.value = lastSummaryText;
+                document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+                document.body.removeChild(ta); done();
+            });
+        }
+    }
+    const PROJECTS_STORAGE_KEY = 'artysta_saved_projects_v1';
+    function getSavedProjects() {
+        try { return JSON.parse(localStorage.getItem(PROJECTS_STORAGE_KEY) || '[]'); } catch { return []; }
+    }
+    function openProjectsModal() {
+        renderSavedProjectsList();
+        const projInput = document.getElementById('saveProjectNameInput');
+        if (projInput) {
+            const projVal = document.getElementById('inProyecto').value.trim().split('\n')[0];
+            projInput.value = projVal || (document.getElementById('panelesLargo').value + 'x' + document.getElementById('panelesAncho').value + ' Rink');
+        }
+        document.getElementById('projectsModal').style.display = 'flex';
+    }
+    function closeProjectsModal() { document.getElementById('projectsModal').style.display = 'none'; }
+    function saveCurrentProject() {
+        const name = (document.getElementById('saveProjectNameInput').value || '').trim() || 'Untitled Rink';
+        const list = getSavedProjects();
+        list.unshift({
+            id: Date.now(),
+            name,
+            savedAt: new Date().toLocaleDateString(),
+            pLargo: document.getElementById('panelesLargo').value,
+            pAncho: document.getElementById('panelesAncho').value,
+            largoPanel: document.getElementById('largoPanelMedida').value,
+            anchoPanel: document.getElementById('anchoPanelMedida').value,
+            gateSide,
+            unitMode,
+            cliente: document.getElementById('inCliente').value,
+            proyecto: document.getElementById('inProyecto').value,
+            comercial: document.getElementById('inComercial').value,
+            entorno: document.getElementById('inEntorno').value,
+            tipoPanel: document.getElementById('inTipoPanel').value,
+            instalador: document.getElementById('inInstalador').value,
+            notas: document.getElementById('inNotas').value,
+            skates: document.getElementById('inSkates').value,
+            shelves: document.getElementById('inShelves').value
+        });
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        renderSavedProjectsList();
+    }
+    function loadSavedProject(id) {
+        const item = getSavedProjects().find(p => p.id === id);
+        if (!item) return;
+        document.getElementById('panelesLargo').value = item.pLargo;
+        document.getElementById('panelesAncho').value = item.pAncho;
+        document.getElementById('largoPanelMedida').value = item.largoPanel;
+        document.getElementById('anchoPanelMedida').value = item.anchoPanel;
+        document.getElementById('inCliente').value = item.cliente || '';
+        document.getElementById('inProyecto').value = item.proyecto || '';
+        document.getElementById('inComercial').value = item.comercial || '';
+        document.getElementById('inEntorno').value = item.entorno || 'INDOOR';
+        document.getElementById('inTipoPanel').value = item.tipoPanel || 'LITE';
+        document.getElementById('inInstalador').value = item.instalador || '';
+        document.getElementById('inNotas').value = item.notas || '';
+        document.getElementById('inSkates').value = item.skates || 80;
+        document.getElementById('inShelves').value = item.shelves || 2;
+        if (item.gateSide) setGateSide(item.gateSide);
+        if (item.unitMode) setUnitMode(item.unitMode);
+        actualizarMembrete();
+        calcular(false);
+        closeProjectsModal();
+    }
+    function deleteSavedProject(id) {
+        const list = getSavedProjects().filter(p => p.id !== id);
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+        renderSavedProjectsList();
+    }
+    function renderSavedProjectsList() {
+        const container = document.getElementById('savedProjectsList');
+        if (!container) return;
+        const list = getSavedProjects();
+        if (!list.length) {
+            container.innerHTML = '<div style="color:#94a3b8; font-size:12.5px; text-align:center; padding:18px 0;">No saved projects yet.</div>';
+            return;
+        }
+        container.innerHTML = list.map(p => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:#161e2e; border:1px solid rgba(255,255,255,0.11); border-radius:12px; padding:10px 12px; margin-bottom:8px;">
+                <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name.replace(/</g,'&lt;')}</div>
+                    <div style="font-size:11px; color:#94a3b8;">${p.pLargo}×${p.pAncho} Panels • Gate: ${(p.gateSide||'bottom').toUpperCase()} • ${p.savedAt}</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-shrink:0;">
+                    <button type="button" onclick="loadSavedProject(${p.id})" style="background:#00a878; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">LOAD</button>
+                    <button type="button" onclick="deleteSavedProject(${p.id})" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:6px 9px; font-size:11px; font-weight:700; cursor:pointer;">✕</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    function autoCalcularEstanterias() {
+        const paresPatines = parseInt(document.getElementById('inSkates').value) || 0;
+        document.getElementById('inShelves').value = paresPatines > 0 ? Math.ceil(paresPatines / 40) : 0;
+    }
+    function agregarNuevaLineaOtro() {
+        contadorLineasOtros++; const pades = document.getElementById('containerLineasOtros'); const div = document.createElement('div');
+        div.className = 'modal-dyn-row'; div.id = 'rowOtro_' + contadorLineasOtros;
+        div.innerHTML = '<input type="text" class="oNomInput" placeholder="ITEM ' + contadorLineasOtros + '"><input type="number" class="oCantInput" value="0" min="0">'; pades.appendChild(div);
+    }
+    window.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('inCliente').addEventListener('input', actualizarMembrete);
+        document.getElementById('inProyecto').addEventListener('input', actualizarMembrete);
+        document.getElementById('inComercial').addEventListener('input', actualizarMembrete);
+        actualizarMembrete();
+    });
+    const dObj = new Date();
+    document.getElementById('lblPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
+    document.getElementById('certPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
+    setTimeout(function() { autoCalcularEstanterias(); calcular(false); }, 150);
+</script>
+
+<div id="projectsModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>SAVED PROJECTS</h2>
+            <button type="button" onclick="closeProjectsModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body">
+            <div style="display:flex; gap:8px; margin-bottom:14px;">
+                <input type="text" id="saveProjectNameInput" placeholder="Project name..." style="flex:1; width:auto;">
+                <button type="button" onclick="saveCurrentProject()" style="background:#00a878; color:#fff; border:none; border-radius:10px; padding:0 16px; font-size:12px; font-weight:700; cursor:pointer; text-transform:uppercase;">SAVE</button>
+            </div>
+            <div id="savedProjectsList"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-custom-alert-ok" onclick="closeProjectsModal()">CLOSE</button>
+        </div>
+    </div>
+</div>
+
+<!-- PART 1: FOAM CALCULATOR MODAL -->
+<div id="foamModal" style="display:none; position:fixed; inset:0; background:rgba(5,8,15,0.78); backdrop-filter:blur(6px); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#141b28; color:#f1f5f9; width:100%; max-width:840px; border-radius:20px; border:1px solid rgba(255,255,255,0.12); box-shadow:0 24px 60px rgba(0,0,0,0.65); max-height:92vh; overflow:hidden; display:flex; flex-direction:column;">
+    <div style="display:flex; justify-content:space-between; align-items:center; background:#161e2e; border-bottom:1px solid rgba(255,255,255,0.11); padding:16px 22px;">
+      <h2 style="margin:0; font-size:14.5px; font-weight:700; letter-spacing:0.6px; color:#f1f5f9; text-transform:uppercase;">FOAM CALCULATOR — LONGEST SIDE LAYOUT</h2>
+      <button type="button" onclick="closeFoamCalculator()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+    </div>
+
+    <div style="padding:20px 22px; overflow-y:auto;">
+      <div id="foamStats" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:10px; margin-bottom:16px;"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; justify-content:space-between; background:#161e2e; border:1px solid rgba(255,255,255,0.11); padding:11px 14px; border-radius:12px; margin-bottom:16px; font-size:13px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; text-transform:none; letter-spacing:0; color:#f1f5f9;">
+            <input type="checkbox" id="optimizeFoamRolls" checked onchange="updateFoamCalculation()" style="accent-color:#00b2a9; width:16px; height:16px;">
+            Optimize to save extra roll (adjust gap if close to 50m limit)
+          </label>
+          <div id="foamOptimizeStatus" style="font-size:11.5px; padding-left:24px; color:#94a3b8;"></div>
+        </div>
+        <span style="color:#94a3b8;">Roll: <strong style="color:#f1f5f9;">50.00 m × 1.20 m</strong> (60 m²)</span>
+      </div>
+
+      <div style="border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px; background:#ffffff; text-align:center;">
+        <div id="foamSvgContainer"></div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; background:#161e2e; border-top:1px solid rgba(255,255,255,0.11); padding:14px 22px;">
+      <button type="button" onclick="closeFoamCalculator()" style="background:#00b2a9; color:#fff; border:none; border-radius:10px; padding:10px 22px; font-size:12.5px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- PART 2: DIMENSION READER -->
+<script>
+
+  function getRinkDimensions() {
+    const panelsL = parseFloat(document.getElementById("panelesLargo")?.value);
+    const panelsW = parseFloat(document.getElementById("panelesAncho")?.value);
+    const panelL = parseFloat(document.getElementById("largoPanelMedida")?.value) || 1.98;
+    const panelW = parseFloat(document.getElementById("anchoPanelMedida")?.value) || 0.98;
+
+    let length = 0, width = 0;
+
+    if (!isNaN(panelsL) && !isNaN(panelsW)) {
+      length = panelsL * panelL;
+      width = panelsW * panelW;
+    }
+
+    if (!length || !width) {
+      const matches = document.body.innerText.match(/(\d+\.\d{2})\s*M\b/g);
+      if (matches && matches.length >= 2) {
+        length = parseFloat(matches[0]);
+        width = parseFloat(matches[1]);
+      }
+    }
+
+    return { length: length || 19.80, width: width || 9.80 };
+  }
+
+  function openFoamCalculator() {
+    document.getElementById("foamModal").style.display = "flex";
+    updateFoamCalculation();
+  }
+
+  function closeFoamCalculator() {
+    document.getElementById("foamModal").style.display = "none";
+  }
+</script>
+
+<!-- PART 3: CALCULATION & BLUEPRINT RENDERER -->
+<script>
+  function updateFoamCalculation() {
+    const { length, width } = getRinkDimensions();
+    const rollLength = 50.0, rollWidth = 1.20;
+    const longestSide = Math.max(length, width);
+    const shortestSide = Math.min(length, width);
+
+    let strips = Math.floor(shortestSide / rollWidth);
+    const optimize = document.getElementById("optimizeFoamRolls").checked;
+    const rollsFull = Math.ceil((strips * longestSide) / rollLength);
+    const rollsOpt = strips > 1 ? Math.ceil(((strips - 1) * longestSide) / rollLength) : rollsFull;
+    const gapOpt = strips > 1 ? (shortestSide - (strips - 1) * rollWidth) / strips : 0;
+    const canOptimize = strips > 1 && rollsOpt < rollsFull && gapOpt <= 0.35;
+
+    if (optimize && canOptimize) {
+      strips -= 1;
+    }
+
+    const optStatusEl = document.getElementById("foamOptimizeStatus");
+    if (optStatusEl) {
+      if (canOptimize && optimize) {
+        optStatusEl.style.color = "#2dd4bf";
+        optStatusEl.textContent = `Active: reduced to ${strips} strips to save 1 roll (${rollsOpt} instead of ${rollsFull})`;
+      } else if (canOptimize && !optimize) {
+        optStatusEl.style.color = "#fbbf24";
+        optStatusEl.textContent = `Available: check to drop 1 strip and save 1 roll (${rollsOpt} instead of ${rollsFull})`;
+      } else if (strips > 1 && rollsOpt < rollsFull && gapOpt > 0.35) {
+        optStatusEl.style.color = "#94a3b8";
+        optStatusEl.textContent = `Not applied: dropping 1 strip would require a ${(gapOpt * 100).toFixed(1)} cm gap (max 35 cm)`;
+      } else {
+        optStatusEl.style.color = "#94a3b8";
+        optStatusEl.textContent = `Already optimal: ${strips - 1} strips (${((strips - 1) * longestSide).toFixed(2)} m) still needs ${rollsOpt} roll${rollsOpt > 1 ? 's' : ''}`;
+      }
+    }
+
+    const totalMeters = strips * longestSide;
+    const rollsNeeded = Math.ceil(totalMeters / rollLength);
+    const leftover = (rollsNeeded * rollLength) - totalMeters;
+    const gapMeters = (shortestSide - (strips * rollWidth)) / (strips + 1);
+    const gapCm = (gapMeters * 100).toFixed(2);
+
+    document.getElementById("foamStats").innerHTML = `
+      <div style="background:#161e2e; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.11); border-left:4px solid #94a3b8;">
+        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">RINK DIMENSIONS</div>
+        <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${longestSide.toFixed(2)} m × ${shortestSide.toFixed(2)} m</div>
+        <div style="font-size:12px; color:#94a3b8;">Area: ${(longestSide * shortestSide).toFixed(2)} m²</div>
+      </div>
+      <div style="background:rgba(0,178,169,0.12); padding:12px; border-radius:12px; border:1px solid rgba(0,178,169,0.4); border-left:4px solid #00b2a9;">
+        <div style="font-size:10.5px; color:#2dd4bf; font-weight:700; letter-spacing:0.6px;">ROLLS NEEDED (50m × 1.20m)</div>
+        <div style="font-size:18px; font-weight:700; color:#ffffff; margin:3px 0;">${rollsNeeded} ROLLS</div>
+        <div style="font-size:12px; color:#99f6e4;">Used: ${totalMeters.toFixed(2)} m | Leftover: ${leftover.toFixed(2)} m</div>
+      </div>
+      <div style="background:#161e2e; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.11); border-left:4px solid #38bdf8;">
+        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">LONGEST-SIDE STRIPS</div>
+        <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${strips} strips × ${longestSide.toFixed(2)} m</div>
+        <div style="font-size:12px; color:#94a3b8;">Width: 1.20 m per strip</div>
+      </div>
+      <div style="background:#161e2e; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.11); border-left:4px solid #e63946;">
+        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">GAP & SUPPORT MARGIN</div>
+        <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${gapCm} cm</div>
+        <div style="font-size:12px; color:#94a3b8;">Between rows & outer edges</div>
+      </div>
+    `;
+
+    const svgW = 740, svgH = 380, padL = 75, padR = 45, padT = 56, padB = 34;
+    const drawW = svgW - padL - padR, drawH = svgH - padT - padB;
+    const scaleY = drawH / shortestSide;
+    const stripH = rollWidth * scaleY, gapH = gapMeters * scaleY;
+    const stripFont = Math.min(11, Math.max(8, stripH * 0.62)).toFixed(1);
+    const textOffset = Math.max(2.5, Number(stripFont) * 0.35).toFixed(1);
+
+    let stripsSvg = "";
+    for (let i = 0; i < strips; i++) {
+      const y = padT + gapH + i * (stripH + gapH);
+      stripsSvg += `
+        <rect x="${padL}" y="${y}" width="${drawW}" height="${stripH}" fill="#99f6e4" stroke="#008f88" stroke-width="1.5" />
+        <text x="${padL + 10}" y="${y + stripH / 2 + Number(textOffset)}" font-size="${stripFont}" font-weight="bold" fill="#0f172a">1.20 m</text>
+        <text x="${padL + drawW / 2}" y="${y + stripH / 2 + Number(textOffset)}" font-size="${stripFont}" font-weight="bold" fill="#0f172a" text-anchor="middle">Strip #${i + 1} (${longestSide.toFixed(2)} m)</text>
+      `;
+      if (i < strips - 1 && gapH > 8) {
+        stripsSvg += `<text x="${padL + drawW - 10}" y="${y + stripH + gapH / 2 + 3}" font-size="10" fill="#e63946" font-weight="bold" text-anchor="end">↕ ${gapCm} cm</text>`;
+      }
+    }
+
+    document.getElementById("foamSvgContainer").innerHTML = `
+      <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; max-width:740px; height:auto; font-family:'Ubuntu', sans-serif;">
+        <rect x="${padL}" y="${padT}" width="${drawW}" height="${drawH}" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+        <line x1="${padL}" y1="${padT - 24}" x2="${padL + drawW}" y2="${padT - 24}" stroke="#0f172a" stroke-width="1.5" />
+        <text x="${padL + drawW / 2}" y="${padT - 31}" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">${longestSide.toFixed(2)} m (Longest Side)</text>
+        <text x="${padL - 26}" y="${padT + drawH / 2}" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a" transform="rotate(-90, ${padL - 26}, ${padT + drawH / 2})">${shortestSide.toFixed(2)} m</text>
+        ${stripsSvg}
+        <text x="${padL + drawW / 2}" y="${padT - 7}" font-size="10.5" font-weight="bold" fill="#e63946" text-anchor="middle">SUPPORT MARGIN: ${gapCm} cm</text>
+        <text x="${padL + drawW / 2}" y="${padT + drawH + 17}" font-size="10.5" font-weight="bold" fill="#e63946" text-anchor="middle">SUPPORT MARGIN: ${gapCm} cm</text>
+      </svg>
+    `;
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
