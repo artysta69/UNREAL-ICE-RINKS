@@ -52,6 +52,12 @@
         .brand-spacer-right { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
         .brand-container.brand-compact { padding-bottom: 8px; margin-bottom: 12px; }
         .brand-container.brand-compact .brand-spacer-left { flex: 0; }
+        .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 210px; text-align: left; }
+        .brand-container.brand-compact .brand-spacer-right { flex: 0 0 210px; }
+        @media (max-width: 720px) {
+            .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 auto; }
+            .brand-container.brand-compact .brand-spacer-right { flex: 1; }
+        }
         .brand-container.brand-compact .brand-logo { height: 58px; }
         .brand-container.brand-compact .logo-skater { width: 22px; height: 15px; bottom: 2px; }
         .brand-container.brand-compact .skater-underline-streak { bottom: 3px; height: 1.5px; }
@@ -1312,10 +1318,13 @@
         document.getElementById('kpiSite').innerText = fmtLen(oLargo) + ' × ' + fmtLen(oAncho);
         const hdrSpecs = document.getElementById('headerProjSpecs');
         if (hdrSpecs) {
-            const envVal = document.getElementById('inEntorno')?.value || 'INDOOR';
+            const rL = Math.ceil(tLargo), rW = Math.ceil(tAncho), rA = rL * rW;
             const panVal = document.getElementById('inTipoPanel')?.value || 'LITE';
-            const dealVal = document.getElementById('inOperacion')?.value || 'RENTAL';
-            hdrSpecs.textContent = pLargo + ' × ' + pAncho + ' • ' + fmtLen(tLargo) + ' × ' + fmtLen(tAncho) + ' • ' + fmtArea(m2Totales) + ' • ' + envVal + ' • ' + panVal + ' • ' + dealVal;
+            const dealRaw = document.getElementById('inOperacion')?.value || 'RENTAL';
+            const dealVal = (typeof currentLang !== 'undefined' && currentLang === 'es')
+                ? (dealRaw === 'SALE' ? 'VENTA' : 'ALQUILER')
+                : dealRaw;
+            hdrSpecs.textContent = rL + 'M × ' + rW + 'M • ' + rA + ' M² • ' + panVal + ' • ' + dealVal;
         }
         actualizarPresetActivo(pLargo, pAncho);
         const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
@@ -1849,25 +1858,68 @@
     }, true);
 
     function applyTranslations() {
+        const isEs = currentLang === 'es';
         const dict = I18N_MAP[currentLang] || I18N_MAP.en;
         const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
         let node;
         while ((node = walk.nextNode())) {
-            if (!node.parentElement || ['SCRIPT','STYLE','TEXTAREA'].includes(node.parentElement.tagName)) continue;
+            if (!node.parentElement || ['SCRIPT','STYLE','TEXTAREA','OPTION'].includes(node.parentElement.tagName)) continue;
             const raw = node.nodeValue;
             const trimmed = raw.trim();
             if (trimmed && dict[trimmed]) {
                 node.nodeValue = raw.replace(trimmed, dict[trimmed]);
             }
         }
+        // Translate select options (keep LITE and PRO untouched)
+        const optMap = {
+            INDOOR: isEs ? 'INTERIOR' : 'INDOOR',
+            OUTDOOR: isEs ? 'EXTERIOR' : 'OUTDOOR',
+            RENTAL: isEs ? 'ALQUILER' : 'RENTAL',
+            SALE: isEs ? 'VENTA' : 'SALE'
+        };
+        document.querySelectorAll('select option').forEach(opt => {
+            if (optMap[opt.value]) opt.textContent = optMap[opt.value];
+        });
+        // Translate placeholders
+        const phCliente = document.getElementById('inCliente');
+        if (phCliente) phCliente.placeholder = isEs ? 'NOMBRE\nDIRECCIÓN\nCIUDAD / PAÍS\nPERSONA DE CONTACTO\nTELÉFONO' : 'Name\nAddress\nCity / Country\nContact Person\nPhone';
+        const phProy = document.getElementById('inProyecto');
+        if (phProy) phProy.placeholder = isEs ? 'NOMBRE DEL PROYECTO\nUBICACIÓN\nPAÍS' : 'Project Name\nProject Location\nCountry';
+        const phNotas = document.getElementById('inNotas');
+        if (phNotas) phNotas.placeholder = isEs ? 'EJ. UBICACIÓN DE PUERTA, RESTRICCIONES DE SUELO, ETC.' : 'e.g. Gate location, floor restrictions, etc.';
+        const phSave = document.getElementById('saveProjectNameInput');
+        if (phSave) phSave.placeholder = isEs ? 'NOMBRE DEL PROYECTO...' : 'Project name...';
+
+        // Translate dynamic units in overview & materials list
+        document.querySelectorAll('#columnaOverview .val, #columnaMaterialesIzquierda .val, #columnaMaterialesDerecha .val').forEach(v => {
+            if (isEs) {
+                v.textContent = v.textContent.replace(/\bPCS\b/g, 'UDS').replace(/\bPAIRS\b/g, 'PARES').replace(/\bSKATERS\b/g, 'PATINADORES');
+            } else {
+                v.textContent = v.textContent.replace(/\bUDS\b/g, 'PCS').replace(/\bPARES\b/g, 'PAIRS').replace(/\bPATINADORES\b/g, 'SKATERS');
+            }
+        });
+
         const alTitle = document.getElementById('alertaProyectoTitle');
-        if (alTitle) alTitle.textContent = currentLang === 'es' ? '🚨 AVISO DEL SISTEMA' : '🚨 WARNING SYSTEM';
+        if (alTitle) alTitle.textContent = isEs ? '🚨 AVISO DEL SISTEMA' : '🚨 WARNING SYSTEM';
+        const chkTitle = document.querySelector('#checklistModal h2');
+        if (chkTitle) chkTitle.textContent = isEs ? 'CHECKLIST DE ALMACÉN' : 'WAREHOUSE CHECKLIST';
+        const btnChkR = document.getElementById('btnChkRental');
+        if (btnChkR) btnChkR.textContent = isEs ? 'ALQUILER' : 'RENTAL';
+        const btnChkS = document.getElementById('btnChkSale');
+        if (btnChkS) btnChkS.textContent = isEs ? 'VENTA' : 'SALE';
+        const foamH2 = document.querySelector('#foamModal h2');
+        if (foamH2) foamH2.textContent = isEs ? 'CALCULADORA FOAM — LADO MÁS LARGO' : 'FOAM CALCULATOR — LONGEST SIDE LAYOUT';
+        const projH2 = document.querySelector('#projectsModal h2');
+        if (projH2) projH2.textContent = isEs ? 'PROYECTOS GUARDADOS' : 'SAVED PROJECTS';
+
+        if (typeof actualizarMembrete === 'function') actualizarMembrete();
     }
     function setLanguage(lang) {
         currentLang = lang === 'es' ? 'es' : 'en';
         localStorage.setItem('artysta_lang', currentLang);
         document.getElementById('btnLangEN')?.classList.toggle('active', currentLang === 'en');
         document.getElementById('btnLangES')?.classList.toggle('active', currentLang === 'es');
+        if (typeof calcular === 'function') calcular(false);
         applyTranslations();
     }
     function setTheme(theme) {
