@@ -57,6 +57,26 @@
         .brand-container.brand-compact .skater-underline-streak { bottom: 3px; height: 1.5px; }
         .theme-switcher { opacity: 0; pointer-events: none; transition: opacity 0.5s ease 0.25s; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
         .brand-container.brand-compact .theme-switcher { opacity: 1; pointer-events: auto; }
+        .header-center-badge {
+            flex: 1;
+            min-width: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.55s ease 0.25s;
+            text-align: center;
+            padding: 0 8px;
+        }
+        .brand-container.brand-compact .header-center-badge { display: flex; opacity: 1; }
+        @media (max-width: 720px) { .brand-container.brand-compact .header-center-badge { display: none; } }
+        .header-proj-title { font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: 0.9px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .header-proj-specs { font-size: 10.5px; font-weight: 700; color: var(--accent-bright); letter-spacing: 0.6px; text-transform: uppercase; background: var(--surface); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+        .header-betis-banner { display: none; font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #00954C 0%, #006b36 100%); color: #ffffff; border: 1.5px solid #d4af37; box-shadow: 0 0 14px rgba(212, 175, 55, 0.4); white-space: nowrap; }
+        body[data-theme="betis"] .header-betis-banner { display: inline-flex; align-items: center; gap: 5px; }
         .theme-dot { width: 16px; height: 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.4); cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; padding: 0; }
         .theme-dot:hover { transform: scale(1.15); }
         .theme-dot.active { border: 2px solid #ffffff; transform: scale(1.18); box-shadow: 0 0 8px rgba(255,255,255,0.55); }
@@ -514,6 +534,11 @@
                 <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
             </svg>
         </div>
+        <div class="header-center-badge" id="headerCenterBadge">
+            <div class="header-proj-title" id="headerProjTitle">NEW RINK PROJECT</div>
+            <div class="header-proj-specs" id="headerProjSpecs">10 × 10 • 19.80 × 9.80 M • 194.04 M² • INDOOR • LITE</div>
+            <div class="header-betis-banner">⚽ ¡MUSHO BETIS! • VERDIBLANCO EDITION</div>
+        </div>
         <div class="brand-spacer-right">
             <div style="display:flex; align-items:center; gap:6px;">
                 <span class="betis-badge">👑 MUCHO BETIS</span>
@@ -811,6 +836,10 @@
             const isReady = valCliente !== '' && valProyecto !== '';
             statusPill.textContent = isReady ? '✓ READY' : 'NEEDED FOR CERT';
             statusPill.classList.toggle('ready', isReady);
+        }
+        const hdrTitle = document.getElementById('headerProjTitle');
+        if (hdrTitle) {
+            hdrTitle.textContent = valProyecto ? valProyecto.split('\n')[0].toUpperCase() : (typeof currentLang !== 'undefined' && currentLang === 'es' ? 'NUEVO PROYECTO' : 'NEW RINK PROJECT');
         }
     }
 </script>
@@ -1273,6 +1302,12 @@
         document.getElementById('kpiSize').innerText = fmtLen(tLargo) + ' × ' + fmtLen(tAncho);
         document.getElementById('kpiArea').innerText = fmtArea(m2Totales);
         document.getElementById('kpiSite').innerText = fmtLen(oLargo) + ' × ' + fmtLen(oAncho);
+        const hdrSpecs = document.getElementById('headerProjSpecs');
+        if (hdrSpecs) {
+            const envVal = document.getElementById('inEntorno')?.value || 'INDOOR';
+            const panVal = document.getElementById('inTipoPanel')?.value || 'LITE';
+            hdrSpecs.textContent = pLargo + ' × ' + pAncho + ' • ' + fmtLen(tLargo) + ' × ' + fmtLen(tAncho) + ' • ' + fmtArea(m2Totales) + ' • ' + envVal + ' • ' + panVal;
+        }
         actualizarPresetActivo(pLargo, pAncho);
         const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
         const lBaseEst = Math.floor(spaceLargoRecto / 2); const lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
