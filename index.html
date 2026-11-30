@@ -968,9 +968,10 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
         ctx.fillText('ARTYSTA', 0, 34);
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         ctx.fillStyle = '#334155';
         ctx.font = 'bold 8.5px Ubuntu, sans-serif';
-        ctx.fillText('RINK CONFIGURATOR', 0, 48);
+        ctx.fillText(isEs ? 'CONFIGURADOR DE PISTAS' : 'RINK CONFIGURATOR', 0, 48);
         ctx.restore();
     }
 
@@ -1065,7 +1066,11 @@
         }
         if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posXInf - (lEsp * scale / 2), sY + pistaH + 26); }}
         
-        if(!isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(pLargo + ' X ' + pAncho + ' PANELS', logW / 2, Math.max(18, sY - 30)); }
+        if(!isCert) {
+            const pWord = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'PANELES' : 'PANELS';
+            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+            ctx.fillText(pLargo + ' X ' + pAncho + ' ' + pWord, logW / 2, Math.max(18, sY - 30));
+        }
     }
 
     function dibujarCroquis3D(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, largoPanel = 1.980, anchoPanel = 0.980, activeGateSide = 'bottom') {
@@ -1247,8 +1252,9 @@
         ctx.fillText(fmtLen(realW), lblL[0], lblL[1]);
         ctx.fillText(fmtLen(realH), lblW[0] + 18, lblW[1]);
 
+        const isEs3D = (typeof currentLang !== 'undefined' && currentLang === 'es');
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center';
-        ctx.fillText(pLargo + ' X ' + pAncho + ' PANELS — 3D VIEW', logW / 2, 22);
+        ctx.fillText(pLargo + ' X ' + pAncho + (isEs3D ? ' PANELES — VISTA 3D' : ' PANELS — 3D VIEW'), logW / 2, 22);
     }
 
     function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {
@@ -1776,7 +1782,20 @@
             'RINK ACCESSORIES': 'RINK ACCESSORIES', 'ACCESORIOS DE PISTA': 'RINK ACCESSORIES',
             'EXTRA PEGS:': 'EXTRA PEGS:', 'TACOS EXTRA:': 'EXTRA PEGS:',
             '+ ADD OTHER ITEM': '+ ADD OTHER ITEM', '+ AÑADIR OTRO ARTÍCULO': '+ ADD OTHER ITEM',
-            'SAVE & CLOSE': 'SAVE & CLOSE', 'GUARDAR Y CERRAR': 'SAVE & CLOSE'
+            'SAVE & CLOSE': 'SAVE & CLOSE', 'GUARDAR Y CERRAR': 'SAVE & CLOSE',
+            'MATERIALS & HARDWARE': 'MATERIALS & HARDWARE', 'MATERIALES Y TORNILLERÍA': 'MATERIALS & HARDWARE',
+            'SKATES BY SIZE': 'SKATES BY SIZE', 'PATINES POR TALLA': 'SKATES BY SIZE',
+            'ITEM': 'ITEM', 'ARTÍCULO': 'ITEM',
+            'QTY': 'QTY', 'CANT.': 'QTY',
+            'PACKED': 'PACKED', 'LISTO': 'PACKED',
+            'SIZE': 'SIZE', 'TALLA': 'SIZE',
+            'NEW': 'NEW', 'NUEVO': 'NEW',
+            'USED': 'USED', 'USADO': 'USED',
+            'PRINT / SAVE CHECKLIST': 'PRINT / SAVE CHECKLIST', 'IMPRIMIR / GUARDAR CHECKLIST': 'PRINT / SAVE CHECKLIST',
+            'CLOSE': 'CLOSE', 'CERRAR': 'CLOSE',
+            'SAVE': 'SAVE', 'GUARDAR': 'SAVE',
+            'LOAD': 'LOAD', 'CARGAR': 'LOAD',
+            'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
             'PROJECT DETAILS': 'DATOS DEL PROYECTO', 'DATOS DEL PROYECTO': 'DATOS DEL PROYECTO',
@@ -1841,7 +1860,20 @@
             'RINK ACCESSORIES': 'ACCESORIOS DE PISTA', 'ACCESORIOS DE PISTA': 'ACCESORIOS DE PISTA',
             'EXTRA PEGS:': 'TACOS EXTRA:', 'TACOS EXTRA:': 'TACOS EXTRA:',
             '+ ADD OTHER ITEM': '+ AÑADIR OTRO ARTÍCULO', '+ AÑADIR OTRO ARTÍCULO': '+ AÑADIR OTRO ARTÍCULO',
-            'SAVE & CLOSE': 'GUARDAR Y CERRAR', 'GUARDAR Y CERRAR': 'GUARDAR Y CERRAR'
+            'SAVE & CLOSE': 'GUARDAR Y CERRAR', 'GUARDAR Y CERRAR': 'GUARDAR Y CERRAR',
+            'MATERIALS & HARDWARE': 'MATERIALES Y TORNILLERÍA', 'MATERIALES Y TORNILLERÍA': 'MATERIALES Y TORNILLERÍA',
+            'SKATES BY SIZE': 'PATINES POR TALLA', 'PATINES POR TALLA': 'PATINES POR TALLA',
+            'ITEM': 'ARTÍCULO', 'ARTÍCULO': 'ARTÍCULO',
+            'QTY': 'CANT.', 'CANT.': 'CANT.',
+            'PACKED': 'LISTO', 'LISTO': 'LISTO',
+            'SIZE': 'TALLA', 'TALLA': 'TALLA',
+            'NEW': 'NUEVO', 'NUEVO': 'NUEVO',
+            'USED': 'USADO', 'USADO': 'USADO',
+            'PRINT / SAVE CHECKLIST': 'IMPRIMIR / GUARDAR CHECKLIST', 'IMPRIMIR / GUARDAR CHECKLIST': 'IMPRIMIR / GUARDAR CHECKLIST',
+            'CLOSE': 'CERRAR', 'CERRAR': 'CERRAR',
+            'SAVE': 'GUARDAR', 'GUARDAR': 'GUARDAR',
+            'LOAD': 'CARGAR', 'CARGAR': 'CARGAR',
+            'No saved projects yet.': 'Aún no hay proyectos guardados.', 'Aún no hay proyectos guardados.': 'Aún no hay proyectos guardados.'
         }
     };
 
@@ -2044,11 +2076,11 @@
         <div style="display:flex; flex-direction:column; gap:4px;">
           <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; text-transform:none; letter-spacing:0; color:#f1f5f9;">
             <input type="checkbox" id="optimizeFoamRolls" checked onchange="updateFoamCalculation()" style="accent-color:#00b2a9; width:16px; height:16px;">
-            Optimize to save extra roll (adjust gap if close to 50m limit)
+            <span id="foamOptimizeLabel">Optimize to save extra roll (adjust gap if close to 50m limit)</span>
           </label>
           <div id="foamOptimizeStatus" style="font-size:11.5px; padding-left:24px; color:#94a3b8;"></div>
         </div>
-        <span style="color:#94a3b8;">Roll: <strong style="color:#f1f5f9;">50.00 m × 1.20 m</strong> (60 m²)</span>
+        <span id="foamRollLabel" style="color:#94a3b8;">Roll: <strong style="color:#f1f5f9;">50.00 m × 1.20 m</strong> (60 m²)</span>
       </div>
 
       <div style="border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px; background:#ffffff; text-align:center;">
@@ -2057,7 +2089,7 @@
     </div>
 
     <div style="display:flex; justify-content:flex-end; background:#161e2e; border-top:1px solid rgba(255,255,255,0.11); padding:14px 22px;">
-      <button type="button" onclick="closeFoamCalculator()" style="background:#00b2a9; color:#fff; border:none; border-radius:10px; padding:10px 22px; font-size:12.5px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CLOSE</button>
+      <button type="button" id="foamCloseBtn" onclick="closeFoamCalculator()" style="background:#00b2a9; color:#fff; border:none; border-radius:10px; padding:10px 22px; font-size:12.5px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CLOSE</button>
     </div>
   </div>
 </div>
@@ -2118,20 +2150,36 @@
       strips -= 1;
     }
 
+    const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+    const optLbl = document.getElementById("foamOptimizeLabel");
+    if (optLbl) optLbl.textContent = isEs ? "Optimizar para ahorrar un rollo (ajustar separación si está cerca de 50m)" : "Optimize to save extra roll (adjust gap if close to 50m limit)";
+    const rollLbl = document.getElementById("foamRollLabel");
+    if (rollLbl) rollLbl.innerHTML = (isEs ? "Rollo: " : "Roll: ") + '<strong style="color:#f1f5f9;">50.00 m × 1.20 m</strong> (60 m²)';
+    const closeBtn = document.getElementById("foamCloseBtn");
+    if (closeBtn) closeBtn.textContent = isEs ? "CERRAR" : "CLOSE";
+
     const optStatusEl = document.getElementById("foamOptimizeStatus");
     if (optStatusEl) {
       if (canOptimize && optimize) {
         optStatusEl.style.color = "#2dd4bf";
-        optStatusEl.textContent = `Active: reduced to ${strips} strips to save 1 roll (${rollsOpt} instead of ${rollsFull})`;
+        optStatusEl.textContent = isEs
+          ? `Activo: reducido a ${strips} tiras para ahorrar 1 rollo (${rollsOpt} en lugar de ${rollsFull})`
+          : `Active: reduced to ${strips} strips to save 1 roll (${rollsOpt} instead of ${rollsFull})`;
       } else if (canOptimize && !optimize) {
         optStatusEl.style.color = "#fbbf24";
-        optStatusEl.textContent = `Available: check to drop 1 strip and save 1 roll (${rollsOpt} instead of ${rollsFull})`;
+        optStatusEl.textContent = isEs
+          ? `Disponible: marca para quitar 1 tira y ahorrar 1 rollo (${rollsOpt} en lugar de ${rollsFull})`
+          : `Available: check to drop 1 strip and save 1 roll (${rollsOpt} instead of ${rollsFull})`;
       } else if (strips > 1 && rollsOpt < rollsFull && gapOpt > 0.35) {
         optStatusEl.style.color = "#94a3b8";
-        optStatusEl.textContent = `Not applied: dropping 1 strip would require a ${(gapOpt * 100).toFixed(1)} cm gap (max 35 cm)`;
+        optStatusEl.textContent = isEs
+          ? `No aplicado: quitar 1 tira requeriría ${(gapOpt * 100).toFixed(1)} cm de separación (máx. 35 cm)`
+          : `Not applied: dropping 1 strip would require a ${(gapOpt * 100).toFixed(1)} cm gap (max 35 cm)`;
       } else {
         optStatusEl.style.color = "#94a3b8";
-        optStatusEl.textContent = `Already optimal: ${strips - 1} strips (${((strips - 1) * longestSide).toFixed(2)} m) still needs ${rollsOpt} roll${rollsOpt > 1 ? 's' : ''}`;
+        optStatusEl.textContent = isEs
+          ? `Ya óptimo: ${strips - 1} tiras (${((strips - 1) * longestSide).toFixed(2)} m) aún necesitan ${rollsOpt} rollo${rollsOpt > 1 ? 's' : ''}`
+          : `Already optimal: ${strips - 1} strips (${((strips - 1) * longestSide).toFixed(2)} m) still needs ${rollsOpt} roll${rollsOpt > 1 ? 's' : ''}`;
       }
     }
 
@@ -2143,24 +2191,24 @@
 
     document.getElementById("foamStats").innerHTML = `
       <div style="background:#161e2e; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.11); border-left:4px solid #94a3b8;">
-        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">RINK DIMENSIONS</div>
+        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">${isEs ? 'DIMENSIONES DE PISTA' : 'RINK DIMENSIONS'}</div>
         <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${longestSide.toFixed(2)} m × ${shortestSide.toFixed(2)} m</div>
-        <div style="font-size:12px; color:#94a3b8;">Area: ${(longestSide * shortestSide).toFixed(2)} m²</div>
+        <div style="font-size:12px; color:#94a3b8;">${isEs ? 'Área' : 'Area'}: ${(longestSide * shortestSide).toFixed(2)} m²</div>
       </div>
       <div style="background:rgba(0,178,169,0.12); padding:12px; border-radius:12px; border:1px solid rgba(0,178,169,0.4); border-left:4px solid #00b2a9;">
-        <div style="font-size:10.5px; color:#2dd4bf; font-weight:700; letter-spacing:0.6px;">ROLLS NEEDED (50m × 1.20m)</div>
-        <div style="font-size:18px; font-weight:700; color:#ffffff; margin:3px 0;">${rollsNeeded} ROLLS</div>
-        <div style="font-size:12px; color:#99f6e4;">Used: ${totalMeters.toFixed(2)} m | Leftover: ${leftover.toFixed(2)} m</div>
+        <div style="font-size:10.5px; color:#2dd4bf; font-weight:700; letter-spacing:0.6px;">${isEs ? 'ROLLOS NECESARIOS' : 'ROLLS NEEDED'} (50m × 1.20m)</div>
+        <div style="font-size:18px; font-weight:700; color:#ffffff; margin:3px 0;">${rollsNeeded} ${isEs ? 'ROLLOS' : 'ROLLS'}</div>
+        <div style="font-size:12px; color:#99f6e4;">${isEs ? 'Usado' : 'Used'}: ${totalMeters.toFixed(2)} m | ${isEs ? 'Sobrante' : 'Leftover'}: ${leftover.toFixed(2)} m</div>
       </div>
       <div style="background:#161e2e; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.11); border-left:4px solid #38bdf8;">
-        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">LONGEST-SIDE STRIPS</div>
-        <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${strips} strips × ${longestSide.toFixed(2)} m</div>
-        <div style="font-size:12px; color:#94a3b8;">Width: 1.20 m per strip</div>
+        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">${isEs ? 'TIRAS LADO LARGO' : 'LONGEST-SIDE STRIPS'}</div>
+        <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${strips} ${isEs ? 'tiras' : 'strips'} × ${longestSide.toFixed(2)} m</div>
+        <div style="font-size:12px; color:#94a3b8;">${isEs ? 'Ancho: 1.20 m por tira' : 'Width: 1.20 m per strip'}</div>
       </div>
       <div style="background:#161e2e; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.11); border-left:4px solid #e63946;">
-        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">GAP & SUPPORT MARGIN</div>
+        <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">${isEs ? 'SEPARACIÓN Y MARGEN' : 'GAP & SUPPORT MARGIN'}</div>
         <div style="font-size:16px; font-weight:700; color:#f1f5f9; margin:3px 0;">${gapCm} cm</div>
-        <div style="font-size:12px; color:#94a3b8;">Between rows & outer edges</div>
+        <div style="font-size:12px; color:#94a3b8;">${isEs ? 'Entre filas y bordes exteriores' : 'Between rows & outer edges'}</div>
       </div>
     `;
 
@@ -2177,7 +2225,7 @@
       stripsSvg += `
         <rect x="${padL}" y="${y}" width="${drawW}" height="${stripH}" fill="#99f6e4" stroke="#008f88" stroke-width="1.5" />
         <text x="${padL + 10}" y="${y + stripH / 2 + Number(textOffset)}" font-size="${stripFont}" font-weight="bold" fill="#0f172a">1.20 m</text>
-        <text x="${padL + drawW / 2}" y="${y + stripH / 2 + Number(textOffset)}" font-size="${stripFont}" font-weight="bold" fill="#0f172a" text-anchor="middle">Strip #${i + 1} (${longestSide.toFixed(2)} m)</text>
+        <text x="${padL + drawW / 2}" y="${y + stripH / 2 + Number(textOffset)}" font-size="${stripFont}" font-weight="bold" fill="#0f172a" text-anchor="middle">${isEs ? 'Tira' : 'Strip'} #${i + 1} (${longestSide.toFixed(2)} m)</text>
       `;
       if (i < strips - 1 && gapH > 8) {
         stripsSvg += `<text x="${padL + drawW - 10}" y="${y + stripH + gapH / 2 + 3}" font-size="10" fill="#e63946" font-weight="bold" text-anchor="end">↕ ${gapCm} cm</text>`;
@@ -2188,11 +2236,11 @@
       <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; max-width:740px; height:auto; font-family:'Ubuntu', sans-serif;">
         <rect x="${padL}" y="${padT}" width="${drawW}" height="${drawH}" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
         <line x1="${padL}" y1="${padT - 24}" x2="${padL + drawW}" y2="${padT - 24}" stroke="#0f172a" stroke-width="1.5" />
-        <text x="${padL + drawW / 2}" y="${padT - 31}" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">${longestSide.toFixed(2)} m (Longest Side)</text>
+        <text x="${padL + drawW / 2}" y="${padT - 31}" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">${longestSide.toFixed(2)} m (${isEs ? 'Lado Más Largo' : 'Longest Side'})</text>
         <text x="${padL - 26}" y="${padT + drawH / 2}" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a" transform="rotate(-90, ${padL - 26}, ${padT + drawH / 2})">${shortestSide.toFixed(2)} m</text>
         ${stripsSvg}
-        <text x="${padL + drawW / 2}" y="${padT - 7}" font-size="10.5" font-weight="bold" fill="#e63946" text-anchor="middle">SUPPORT MARGIN: ${gapCm} cm</text>
-        <text x="${padL + drawW / 2}" y="${padT + drawH + 17}" font-size="10.5" font-weight="bold" fill="#e63946" text-anchor="middle">SUPPORT MARGIN: ${gapCm} cm</text>
+        <text x="${padL + drawW / 2}" y="${padT - 7}" font-size="10.5" font-weight="bold" fill="#e63946" text-anchor="middle">${isEs ? 'MARGEN DE APOYO' : 'SUPPORT MARGIN'}: ${gapCm} cm</text>
+        <text x="${padL + drawW / 2}" y="${padT + drawH + 17}" font-size="10.5" font-weight="bold" fill="#e63946" text-anchor="middle">${isEs ? 'MARGEN DE APOYO' : 'SUPPORT MARGIN'}: ${gapCm} cm</text>
       </svg>
     `;
   }
