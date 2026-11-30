@@ -845,6 +845,33 @@
         moveGateClockwise();
     }
 
+    function drawCenterIceLogo(ctx, targetW) {
+        const s = targetW / 180;
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        ctx.scale(s, s);
+        // Emblem A
+        ctx.fillStyle = '#00855e';
+        ctx.beginPath();
+        ctx.moveTo(0, -48); ctx.lineTo(24, 2); ctx.lineTo(13, 2); ctx.lineTo(0, -25); ctx.lineTo(-13, 2); ctx.lineTo(-24, 2);
+        ctx.closePath(); ctx.fill();
+        // Curved ice-blade slash
+        ctx.fillStyle = '#00a878';
+        ctx.beginPath();
+        ctx.moveTo(-29, -8); ctx.quadraticCurveTo(0, 2, 31, -14); ctx.quadraticCurveTo(8, 7, -29, -2);
+        ctx.closePath(); ctx.fill();
+        // Wordmark ARTYSTA
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 28px Ubuntu, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('ARTYSTA', 0, 34);
+        ctx.fillStyle = '#334155';
+        ctx.font = 'bold 8.5px Ubuntu, sans-serif';
+        ctx.fillText('RINK CONFIGURATOR', 0, 48);
+        ctx.restore();
+    }
+
     function dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, isCert, largoPanel = 1.980, anchoPanel = 0.980, activeGateSide = 'bottom') {
         if (!canvas) return; const ctx = canvas.getContext('2d'); const dpr = window.devicePixelRatio || 1;
         const logW = isCert ? 340 : 420; 
@@ -869,6 +896,12 @@
         const pasoX = largoPanel * scale; const pasoY = anchoPanel * scale;
         for(let i = 1; i <= pLargo; i++) { ctx.beginPath(); ctx.moveTo(sX + (i * pasoX), sY); ctx.lineTo(sX + (i * pasoX), sY + pistaH); ctx.stroke(); }
         for(let j = 1; j <= pAncho; j++) { ctx.beginPath(); ctx.moveTo(sX, j * pasoY + sY); ctx.lineTo(sX + pistaW, j * pasoY + sY); ctx.stroke(); }
+        if (!isCert) {
+            ctx.save();
+            ctx.translate(sX + pistaW / 2, sY + pistaH / 2);
+            drawCenterIceLogo(ctx, Math.min(pistaW * 0.58, pistaH * 0.95));
+            ctx.restore();
+        }
         
         const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5;
         const stdColor = isCert ? '#0f172a' : '#020617';
@@ -1007,6 +1040,12 @@
             const a = iso(0, j * anchoPanel), b = iso(realW, j * anchoPanel);
             ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
         }
+        const ctr3D = iso(realW / 2, realH / 2, 0);
+        ctx.save();
+        ctx.translate(ctr3D[0], ctr3D[1]);
+        ctx.transform(cosA * scale, sinA * scale, -cosA * scale, sinA * scale, 0, 0);
+        drawCenterIceLogo(ctx, Math.min(realW * 0.55, realH * 0.95));
+        ctx.restore();
         ctx.restore();
 
         // Helper to draw extruded 3D barrier segment with crisp white outline including top
