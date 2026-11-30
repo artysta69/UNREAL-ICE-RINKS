@@ -1,5 +1,5 @@
-const CACHE_NAME = 'artysta-rink-v27';
-const ASSETS = ['./', './index.html', './artysta-logo.svg', './manifest.json'];
+const CACHE_NAME = 'artysta-rink-v28';
+const ASSETS = ['./', './index.html', './artysta-logo.svg', './manifest.json', './tutorial_es.m4a'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
