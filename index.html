@@ -359,6 +359,19 @@
         .chk-print-table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
         .chk-print-table th, .chk-print-table td { border: 1px solid #0f172a; padding: 2.5px 5px; color: #000000; }
         .chk-print-table th { background: #e2e8f0; font-weight: 700; text-transform: uppercase; }
+        .tour-highlight { outline: 3px solid var(--accent-bright) !important; outline-offset: 4px; box-shadow: 0 0 24px rgba(52, 211, 153, 0.5) !important; border-radius: 14px; transition: outline 0.25s ease; }
+        #tourCard {
+            position: fixed; bottom: 20px; right: 20px; z-index: 99998; width: min(92vw, 370px);
+            background: rgba(14, 19, 29, 0.96); backdrop-filter: blur(16px);
+            border: 2px solid var(--accent); border-radius: 18px; padding: 18px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.75); display: none; color: #f1f5f9;
+        }
+        .tour-step-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: var(--accent-bright); text-transform: uppercase; margin-bottom: 4px; }
+        .tour-title { font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 6px; text-transform: uppercase; }
+        .tour-body { font-size: 12.5px; color: #cbd5e1; line-height: 1.48; margin-bottom: 14px; }
+        .tour-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .tour-btn { background: var(--surface); color: #f1f5f9; border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+        .tour-btn-primary { background: var(--accent); color: #ffffff; border: none; }
 
         @media (min-width: 920px) {
             body { padding: 32px 24px; }
@@ -383,7 +396,7 @@
         }
 
         @media print {
-            #splashScreen, .canvas-toolbar { display: none !important; }
+            #splashScreen, .canvas-toolbar, #tourCard { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
@@ -549,6 +562,7 @@
         <div class="brand-spacer-right">
             <div style="display:flex; align-items:center; gap:6px;">
                 <span class="betis-badge">👑 ¡MUSHO BETIS!</span>
+                <button type="button" id="btnHelpTour" onclick="startAppTour()" class="canvas-pill-group" style="color:#f1f5f9; font-size:11px; font-weight:700; padding:5px 10px; cursor:pointer;" title="Tutorial / Ayuda">?</button>
                 <div class="lang-switch canvas-pill-group" title="Language / Idioma">
                     <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
                     <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
@@ -2244,6 +2258,80 @@
       </svg>
     `;
   }
+<div id="tourCard">
+    <div class="tour-step-badge" id="tourStepBadge">PASO 1 / 6</div>
+    <div class="tour-title" id="tourTitle"></div>
+    <div class="tour-body" id="tourBody"></div>
+    <div class="tour-actions">
+        <button type="button" class="tour-btn" id="tourCloseBtn" onclick="closeAppTour()">CERRAR</button>
+        <div style="display:flex; gap:6px;">
+            <button type="button" class="tour-btn" id="tourPrevBtn" onclick="prevTourStep()">←</button>
+            <button type="button" class="tour-btn tour-btn-primary" id="tourNextBtn" onclick="nextTourStep()">SIGUIENTE →</button>
+        </div>
+    </div>
+</div>
+<script>
+    let tourStepIdx = 0;
+    const TOUR_STEPS = {
+        es: [
+            { sel: '.brand-spacer-right', title: '1. IDIOMA, TEMAS Y AYUDA', body: 'Cambia entre inglés (EN) y español (ES), o elige entre 5 temas de color (incluyendo el modo BETIS).' },
+            { sel: '#btnDatosProyecto', title: '2. DATOS DEL PROYECTO', body: 'Introduce el cliente, nombre del proyecto, si es ALQUILER o VENTA, INTERIOR/EXTERIOR y panel LITE o PRO.' },
+            { sel: '.controls-grid-2x2', title: '3. MEDIDAS DE PISTA Y FOAM', body: 'Elige una pista estándar arriba, o usa Personalizar Tamaño, Modificar Panel, Medidas y la Calculadora Foam aquí.' },
+            { sel: '.canvas-container', title: '4. PLANO 2D / 3D Y PUERTA', body: 'Alterna entre vista 2D y 3D y pulsa MOVER PUERTA ↻ para mover la entrada en sentido horario por todo el perímetro.' },
+            { sel: '#columnaOverview', title: '5. RESUMEN Y LISTA DE MATERIALES', body: 'Consulta paneles, vallas y capacidad de patinadores en tiempo real, y despliega Lista de Materiales para ver todo el desglose.' },
+            { sel: '.action-tools-row', title: '6. CHECKLIST, WHATSAPP Y CERTIFICADO', body: 'Añade materiales extra, genera el Checklist de Almacén con tallas de patines, copia el resumen, guarda proyectos o imprime el Certificado.' }
+        ],
+        en: [
+            { sel: '.brand-spacer-right', title: '1. LANGUAGE, THEMES & HELP', body: 'Switch between English (EN) and Spanish (ES), or pick from 5 color themes including BETIS mode.' },
+            { sel: '#btnDatosProyecto', title: '2. PROJECT DETAILS', body: 'Enter customer and project details, choose RENTAL or SALE, INDOOR/OUTDOOR, and LITE or PRO panels.' },
+            { sel: '.controls-grid-2x2', title: '3. RINK SIZE & FOAM CALCULATOR', body: 'Pick a Standard Rink above, or customize panel counts, panel dimensions, site space, and open the Foam Calculator here.' },
+            { sel: '.canvas-container', title: '4. 2D / 3D VIEW & MOVABLE GATE', body: 'Switch between 2D Blueprint and 3D Isometric view, and click MOVE GATE ↻ to step the gate clockwise around the rink.' },
+            { sel: '#columnaOverview', title: '5. RINK OVERVIEW & MATERIALS', body: 'See total panels, barriers, and skater capacity live, and expand Materials List for the complete hardware breakdown.' },
+            { sel: '.action-tools-row', title: '6. CHECKLIST, COPY & CERTIFICATE', body: 'Add extra materials, create a printable Warehouse Checklist with skate sizes, copy a WhatsApp summary, save projects, or print the Certificate.' }
+        ]
+    };
+    function clearTourHighlight() {
+        document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+    }
+    function renderTourStep() {
+        clearTourHighlight();
+        const langKey = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'es';
+        const steps = TOUR_STEPS[langKey];
+        const step = steps[tourStepIdx];
+        if (!step) return;
+        const target = document.querySelector(step.sel);
+        if (target) {
+            target.classList.add('tour-highlight');
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        document.getElementById('tourStepBadge').textContent = (langKey === 'es' ? 'PASO ' : 'STEP ') + (tourStepIdx + 1) + ' / ' + steps.length;
+        document.getElementById('tourTitle').textContent = step.title;
+        document.getElementById('tourBody').textContent = step.body;
+        document.getElementById('tourCloseBtn').textContent = langKey === 'es' ? 'CERRAR' : 'CLOSE';
+        document.getElementById('tourPrevBtn').style.display = tourStepIdx > 0 ? 'inline-block' : 'none';
+        document.getElementById('tourNextBtn').textContent = tourStepIdx === steps.length - 1 ? (langKey === 'es' ? 'FINALIZAR' : 'FINISH') : (langKey === 'es' ? 'SIGUIENTE →' : 'NEXT →');
+    }
+    function startAppTour() {
+        tourStepIdx = 0;
+        document.getElementById('tourCard').style.display = 'block';
+        renderTourStep();
+    }
+    function nextTourStep() {
+        const langKey = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'es';
+        if (tourStepIdx < TOUR_STEPS[langKey].length - 1) {
+            tourStepIdx++;
+            renderTourStep();
+        } else {
+            closeAppTour();
+        }
+    }
+    function prevTourStep() {
+        if (tourStepIdx > 0) { tourStepIdx--; renderTourStep(); }
+    }
+    function closeAppTour() {
+        clearTourHighlight();
+        document.getElementById('tourCard').style.display = 'none';
+    }
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
