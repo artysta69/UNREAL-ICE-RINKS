@@ -1402,7 +1402,7 @@
             </div>
         `).join('');
     }
-    const SKATE_SIZES = ['25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','DOUBLE BLADE'];
+    const SKATE_SIZES = ['25','26','27','28','29','25-29','30','31','32','33','34','35','30-35','36','37','38','39','40','36-40','41','42','43','44','45','46','47','DOUBLE BLADE'];
     let checklistDealType = 'RENTAL';
     let skateSizeData = {};
     SKATE_SIZES.forEach(s => { skateSizeData[s] = { qty: 0, isNew: false, isUsed: false, packed: false }; });
@@ -1468,9 +1468,10 @@
 
         document.getElementById('chkSkatesBody').innerHTML = SKATE_SIZES.map(sz => {
             const st = skateSizeData[sz];
+            const isAdj = sz.includes('-');
             return `
-                <tr>
-                    <td style="font-weight:700;">${sz}</td>
+                <tr style="${isAdj ? 'background:rgba(0,168,120,0.12);' : ''}">
+                    <td style="font-weight:700; ${isAdj ? 'color:#34d399;' : ''}">${sz}</td>
                     <td style="text-align:center;"><input type="number" min="0" value="${st.qty}" oninput="skateSizeData['${sz}'].qty=parseInt(this.value)||0; updateSkateAssignedTotal()"></td>
                     <td style="text-align:center;"><input type="checkbox" ${st.isNew ? 'checked' : ''} onchange="skateSizeData['${sz}'].isNew=this.checked"></td>
                     <td style="text-align:center;"><input type="checkbox" ${st.isUsed ? 'checked' : ''} onchange="skateSizeData['${sz}'].isUsed=this.checked"></td>
@@ -1511,15 +1512,13 @@
             </tr>`;
         }
         document.getElementById('checklistPrintView').innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:8px;">
-                <div>
-                    <div style="font-size:15px; font-weight:700;">ARTYSTA — WAREHOUSE CHECKLIST</div>
-                    <div style="font-size:11px; font-weight:700; margin-top:2px;">RINK / CLIENT: ${projName}${clientName ? ' — ' + clientName : ''}</div>
-                </div>
-                <div style="text-align:right; font-size:10.5px; font-weight:700;">
-                    <div>RENTAL [${checklistDealType === 'RENTAL' ? 'X' : ' '}] &nbsp;&nbsp; SALE [${checklistDealType === 'SALE' ? 'X' : ' '}]</div>
-                    <div style="margin-top:2px;">DATE: ${dStr}</div>
-                </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #0f172a; padding-bottom:4px; margin-bottom:6px; font-size:10px; font-weight:700;">
+                <div>ARTYSTA — WAREHOUSE CHECKLIST</div>
+                <div>RENTAL [${checklistDealType === 'RENTAL' ? 'X' : ' '}] &nbsp;&nbsp; SALE [${checklistDealType === 'SALE' ? 'X' : ' '}] &nbsp;&nbsp;|&nbsp;&nbsp; DATE: ${dStr}</div>
+            </div>
+            <div style="text-align:center; border:2px solid #0f172a; padding:6px 10px; margin-bottom:8px; background:#f8fafc;">
+                <div style="font-size:20px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#000000;">${projName}</div>
+                ${clientName ? '<div style="font-size:11px; font-weight:600; color:#334155; margin-top:2px;">' + clientName + '</div>' : ''}
             </div>
             <table class="chk-print-table">
                 <thead>
