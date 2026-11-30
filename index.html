@@ -33,68 +33,61 @@
         .brand-container .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 4.2s linear 3.6s 2 forwards;
+            animation: emblemASpin 3.0s linear 4.0s 1 forwards;
         }
         .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 5.5s linear infinite;
+            animation: emblemASpin 2.6s linear 0.8s 1 forwards;
         }
         @keyframes emblemASpin {
-            0%, 38% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
-            46% { transform: scale(1.22) rotateY(180deg); filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.95)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.65)); }
-            55% { transform: scale(1.12) rotateY(360deg); filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.8)); }
-            64%, 100% { transform: scale(1) rotateY(360deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+            0%, 34% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+            48% { transform: scale(1.22) rotateY(180deg); filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.95)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.65)); }
+            62% { transform: scale(1.12) rotateY(360deg); filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.8)); }
+            74%, 100% { transform: scale(1) rotateY(360deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
         }
         .brand-container .artysta-letter {
-            animation: letterBump 4.2s ease-in-out 2 forwards;
+            animation: letterFlash 3.0s ease-in-out 1 forwards;
         }
         .artysta-letter {
-            animation: letterBump 5.5s ease-in-out infinite;
+            animation: letterFlash 2.6s ease-in-out 1 forwards;
         }
-        .brand-container .artysta-letter.l1 { --bump-color: #34d399; animation-delay: 3.60s; }
-        .brand-container .artysta-letter.l2 { --bump-color: #38bdf8; animation-delay: 3.68s; }
-        .brand-container .artysta-letter.l3 { --bump-color: #facc15; animation-delay: 3.76s; }
-        .brand-container .artysta-letter.l4 { --bump-color: #f472b6; animation-delay: 3.84s; }
-        .brand-container .artysta-letter.l5 { --bump-color: #a78bfa; animation-delay: 3.92s; }
-        .brand-container .artysta-letter.l6 { --bump-color: #fb923c; animation-delay: 4.00s; }
-        .brand-container .artysta-letter.l7 { --bump-color: #2dd4bf; animation-delay: 4.08s; }
-        .artysta-letter.l1 { --bump-color: #34d399; animation-delay: 0s; }
-        .artysta-letter.l2 { --bump-color: #38bdf8; animation-delay: 0.10s; }
-        .artysta-letter.l3 { --bump-color: #facc15; animation-delay: 0.20s; }
-        .artysta-letter.l4 { --bump-color: #f472b6; animation-delay: 0.30s; }
-        .artysta-letter.l5 { --bump-color: #a78bfa; animation-delay: 0.40s; }
-        .artysta-letter.l6 { --bump-color: #fb923c; animation-delay: 0.50s; }
-        .artysta-letter.l7 { --bump-color: #2dd4bf; animation-delay: 0.60s; }
-        @keyframes letterBump {
-            0%, 38% { transform: translateY(0); fill: #f8fafc; }
-            43% { transform: translateY(-11px); fill: var(--bump-color); }
-            50%, 100% { transform: translateY(0); fill: #f8fafc; }
+        .brand-container .artysta-letter.l1 { animation-delay: 4.00s; }
+        .brand-container .artysta-letter.l2 { animation-delay: 4.08s; }
+        .brand-container .artysta-letter.l3 { animation-delay: 4.16s; }
+        .brand-container .artysta-letter.l4 { animation-delay: 4.24s; }
+        .brand-container .artysta-letter.l5 { animation-delay: 4.32s; }
+        .brand-container .artysta-letter.l6 { animation-delay: 4.40s; }
+        .brand-container .artysta-letter.l7 { animation-delay: 4.48s; }
+        .artysta-letter.l1 { animation-delay: 0.80s; }
+        .artysta-letter.l2 { animation-delay: 0.86s; }
+        .artysta-letter.l3 { animation-delay: 0.92s; }
+        .artysta-letter.l4 { animation-delay: 0.98s; }
+        .artysta-letter.l5 { animation-delay: 1.04s; }
+        .artysta-letter.l6 { animation-delay: 1.10s; }
+        .artysta-letter.l7 { animation-delay: 1.16s; }
+        @keyframes letterFlash {
+            0%, 34% { fill: #f8fafc; filter: none; }
+            44% { fill: #a7f3d0; filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
+            58%, 100% { fill: #f8fafc; filter: none; }
         }
         .logo-skater {
             position: absolute;
             bottom: 0px;
-            left: -52px;
+            left: -14%;
             width: 38px;
             height: 26px;
             opacity: 0;
             pointer-events: none;
             z-index: 5;
             filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.7));
-            animation: skaterTwoRuns 8.4s linear 3.6s forwards;
+            animation: skaterSingleRun 3.0s ease-out 4.0s forwards;
         }
-        @keyframes skaterTwoRuns {
-            /* Run 1: fade in from left, glide all the way across, fade out to right */
+        @keyframes skaterSingleRun {
             0% { left: -14%; opacity: 0; transform: translateY(2px); }
-            9% { opacity: 1; transform: translateY(0px); }
-            25% { opacity: 1; transform: translateY(-2px); }
-            39% { opacity: 1; transform: translateY(0px); }
-            48% { left: 104%; opacity: 0; transform: translateY(2px); }
-            /* Reset to left for Run 2 */
-            49% { left: -14%; opacity: 0; transform: translateY(2px); }
-            58% { opacity: 1; transform: translateY(0px); }
-            75% { opacity: 1; transform: translateY(-2px); }
-            92%, 100% { left: 68%; opacity: 1; transform: translateY(0px); }
+            20% { opacity: 1; transform: translateY(0px); }
+            55% { opacity: 1; transform: translateY(-2px); }
+            100% { left: 68%; opacity: 1; transform: translateY(0px); }
         }
         .skater-underline-streak {
             position: absolute;
@@ -102,17 +95,18 @@
             left: 22%;
             height: 2px;
             width: 0%;
+            opacity: 0;
             border-radius: 999px;
             background: linear-gradient(90deg, rgba(0, 168, 120, 0.2) 0%, #34d399 65%, #a7f3d0 100%);
             box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
             pointer-events: none;
             z-index: 4;
-            animation: streakDraw 8.4s linear 3.6s forwards;
+            animation: streakDrawSingle 3.0s ease-out 4.0s forwards;
         }
-        @keyframes streakDraw {
-            0%, 62% { width: 0%; opacity: 0; }
-            64% { width: 2%; opacity: 1; }
-            92%, 100% { width: 53%; opacity: 1; }
+        @keyframes streakDrawSingle {
+            0%, 34% { width: 0%; opacity: 0; }
+            38% { width: 2%; opacity: 1; }
+            100% { width: 53%; opacity: 1; }
         }
         #splashScreen {
             position: fixed;
@@ -141,9 +135,9 @@
             position: relative;
             width: min(88vw, 520px);
             overflow: hidden;
-            padding: 12px 0 18px 0;
+            padding: 12px 0 10px 0;
             opacity: 0;
-            animation: splashPopIn 1.0s ease-out forwards;
+            animation: splashPopIn 0.9s ease-out forwards;
         }
         .splash-logo-svg {
             width: 100%;
@@ -153,21 +147,29 @@
         }
         .splash-skater {
             position: absolute;
-            bottom: 16px;
-            left: -64px;
-            width: 64px;
-            height: 44px;
+            bottom: 2px;
+            left: -14%;
+            width: 50px;
+            height: 34px;
             opacity: 0;
             pointer-events: none;
-            filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.7));
-            animation: splashSkaterGlide 2.7s linear 0.9s forwards;
+            z-index: 5;
+            filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.75));
+            animation: skaterSingleRun 2.6s ease-out 0.8s forwards;
         }
-        @keyframes splashSkaterGlide {
-            0% { left: -64px; opacity: 0; transform: translateY(2px); }
-            20% { opacity: 1; transform: translateY(0px); }
-            50% { opacity: 1; transform: translateY(-4px); }
-            78% { opacity: 1; transform: translateY(0px); }
-            100% { left: calc(100% + 12px); opacity: 0; transform: translateY(2px); }
+        .splash-streak {
+            position: absolute;
+            bottom: 7px;
+            left: 22%;
+            height: 2.5px;
+            width: 0%;
+            opacity: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(0, 168, 120, 0.2) 0%, #34d399 65%, #a7f3d0 100%);
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
+            pointer-events: none;
+            z-index: 4;
+            animation: streakDrawSingle 2.6s ease-out 0.8s forwards;
         }
         .brand-sub { font-weight: 400; font-size: 24px; color: #94a3b8; letter-spacing: 2px; margin-top: 4px; display: block; text-transform: uppercase; }
         .workspace-grid { display: block; }
@@ -338,9 +340,9 @@
 <body>
 <div id="splashScreen" onclick="dismissSplash()">
     <div class="splash-logo-stage">
+        <div class="splash-streak"></div>
         <svg class="splash-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M 2 37 Q 18 37 32 36" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-            <path d="M 6 40 Q 19 40 28 39" stroke="#00a878" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+            <path d="M 0 36 Q 18 36 38 36" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
             <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
             <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
             <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
@@ -363,20 +365,20 @@
                 </linearGradient>
             </defs>
             <g transform="translate(210, 42)">
-                <g class="artysta-emblem-a" style="animation-duration:2.7s; animation-delay:0.9s;">
+                <g class="artysta-emblem-a">
                     <path d="M 0 -34 L 26 20 L 14 20 L 0 -10 L -14 20 L -26 20 Z" fill="url(#splashTeal)"/>
                     <path d="M -32 8 Q 0 18 34 2 Q 8 24 -32 14 Z" fill="url(#splashBlade)"/>
                     <circle cx="0" cy="-26" r="2.2" fill="#ffffff" opacity="0.85"/>
                 </g>
             </g>
             <g font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#f8fafc">
-                <text class="artysta-letter l1" style="animation-duration:2.7s; animation-delay:0.90s;" x="108" y="106">A</text>
-                <text class="artysta-letter l2" style="animation-duration:2.7s; animation-delay:0.96s;" x="142" y="106">R</text>
-                <text class="artysta-letter l3" style="animation-duration:2.7s; animation-delay:1.02s;" x="176" y="106">T</text>
-                <text class="artysta-letter l4" style="animation-duration:2.7s; animation-delay:1.08s;" x="210" y="106">Y</text>
-                <text class="artysta-letter l5" style="animation-duration:2.7s; animation-delay:1.14s;" x="244" y="106">S</text>
-                <text class="artysta-letter l6" style="animation-duration:2.7s; animation-delay:1.20s;" x="278" y="106">T</text>
-                <text class="artysta-letter l7" style="animation-duration:2.7s; animation-delay:1.26s;" x="312" y="106">A</text>
+                <text class="artysta-letter l1" x="108" y="106">A</text>
+                <text class="artysta-letter l2" x="142" y="106">R</text>
+                <text class="artysta-letter l3" x="176" y="106">T</text>
+                <text class="artysta-letter l4" x="210" y="106">Y</text>
+                <text class="artysta-letter l5" x="244" y="106">S</text>
+                <text class="artysta-letter l6" x="278" y="106">T</text>
+                <text class="artysta-letter l7" x="312" y="106">A</text>
             </g>
             <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
         </svg>
@@ -390,7 +392,7 @@
             setTimeout(() => { s.style.display = 'none'; }, 700);
         }
     }
-    setTimeout(dismissSplash, 3800);
+    setTimeout(dismissSplash, 4100);
 </script>
 <div class="app-container">
     <div class="print-header-block" id="bloqueCabeceraComercial">
