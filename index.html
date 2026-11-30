@@ -904,26 +904,52 @@
             cy + (mx + my) * sinA * scale - z
         ];
 
-        // Drop shadow under deck
+        const rC = Math.min(1.0, realW / 2, realH / 2);
+        function getRoundedPts(z = 0, segs = 10) {
+            const pts = [];
+            const corners = [
+                [rC, rC, Math.PI, 1.5 * Math.PI],
+                [realW - rC, rC, 1.5 * Math.PI, 2 * Math.PI],
+                [realW - rC, realH - rC, 0, 0.5 * Math.PI],
+                [rC, realH - rC, 0.5 * Math.PI, Math.PI]
+            ];
+            corners.forEach(([ccx, ccy, a0, a1]) => {
+                for (let k = 0; k <= segs; k++) {
+                    const a = a0 + (a1 - a0) * (k / segs);
+                    pts.push(iso(ccx + rC * Math.cos(a), ccy + rC * Math.sin(a), z));
+                }
+            });
+            return pts;
+        }
+        function tracePts(pts) {
+            ctx.beginPath();
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+            ctx.closePath();
+        }
+
+        // Drop shadow under rounded deck
         ctx.save();
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-        ctx.beginPath();
-        const sh = [iso(0,0,-8), iso(realW,0,-8), iso(realW,realH,-8), iso(0,realH,-8)];
-        ctx.moveTo(sh[0][0], sh[0][1]); sh.slice(1).forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.30)';
+        tracePts(getRoundedPts(-8));
+        ctx.fill();
         ctx.restore();
 
-        // Ice deck
-        const deck = [iso(0,0), iso(realW,0), iso(realW,realH), iso(0,realH)];
-        const iceGrad = ctx.createLinearGradient(deck[3][0], deck[3][1], deck[1][0], deck[1][1]);
+        // Rounded ice deck + clipped panel grid
+        const deckPts = getRoundedPts(0);
+        const pBL = iso(0, realH), pTR = iso(realW, 0);
+        const iceGrad = ctx.createLinearGradient(pBL[0], pBL[1], pTR[0], pTR[1]);
         iceGrad.addColorStop(0, '#cfd8e3');
         iceGrad.addColorStop(0.45, '#e2e8f0');
         iceGrad.addColorStop(0.55, '#f1f5f9');
         iceGrad.addColorStop(1, '#cbd5e1');
         ctx.fillStyle = iceGrad;
-        ctx.beginPath();
-        ctx.moveTo(deck[0][0], deck[0][1]); deck.slice(1).forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+        tracePts(deckPts);
+        ctx.fill();
 
-        // Perspective panel grid
+        ctx.save();
+        tracePts(deckPts);
+        ctx.clip();
         ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)'; ctx.lineWidth = 0.9;
         for (let i = 1; i < pLargo; i++) {
             const a = iso(i * largoPanel, 0), b = iso(i * largoPanel, realH);
@@ -933,77 +959,93 @@
             const a = iso(0, j * anchoPanel), b = iso(realW, j * anchoPanel);
             ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
         }
+        ctx.restore();
 
-        // Helper to draw extruded 3D barrier segment with crisp white outline
+        // Helper to draw extruded 3D barrier segment with crisp white outline including top
         const wallH = 12;
-        function drawWall(x1, y1, x2, y2, topCol, faceCol) {
+        function drawWall(x1, y1, x2, y2, faceCol) {
             const p1 = iso(x1, y1, 0), p2 = iso(x2, y2, 0);
             const t1 = iso(x1, y1, wallH), t2 = iso(x2, y2, wallH);
             ctx.fillStyle = faceCol;
             ctx.beginPath();
             ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(t2[0], t2[1]); ctx.lineTo(t1[0], t1[1]);
             ctx.closePath(); ctx.fill();
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)'; ctx.lineWidth = 1.1; ctx.stroke();
-            ctx.strokeStyle = topCol; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(t1[0], t1[1]); ctx.lineTo(t2[0], t2[1]); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round';
+            ctx.stroke();
+        }
+        function drawCurveWall(ccx, ccy, a0, a1, faceCol, segs = 10) {
+            const bot = [], top = [];
+            for (let k = 0; k <= segs; k++) {
+                const a = a0 + (a1 - a0) * (k / segs);
+                const wx = ccx + rC * Math.cos(a), wy = ccy + rC * Math.sin(a);
+                bot.push(iso(wx, wy, 0));
+                top.push(iso(wx, wy, wallH));
+            }
+            ctx.fillStyle = faceCol;
+            ctx.beginPath();
+            ctx.moveTo(bot[0][0], bot[0][1]);
+            for (let k = 1; k <= segs; k++) ctx.lineTo(bot[k][0], bot[k][1]);
+            for (let k = segs; k >= 0; k--) ctx.lineTo(top[k][0], top[k][1]);
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round';
+            ctx.stroke();
         }
 
-        const stdTop = '#0f172a', stdFace = 'rgba(15, 23, 42, 0.72)';
-        const espTop = '#1d4ed8', espFace = 'rgba(29, 78, 216, 0.78)';
-        const gateTop = '#e63946', gateFace = 'rgba(230, 57, 70, 0.85)';
+        const stdFace = 'rgba(15, 23, 42, 0.82)';
+        const espFace = 'rgba(37, 99, 235, 0.88)';
+        const gateFace = 'rgba(230, 57, 70, 0.92)';
 
-        // Back walls first (top & left)
+        // Back corner (top-left) + top & left walls
         let gateMid3D = null;
-        drawWall(0, 0, Math.min(1, realW), 0, stdTop, stdFace);
-        drawWall(0, 0, 0, Math.min(1, realH), stdTop, stdFace);
+        drawCurveWall(rC, rC, Math.PI, 1.5 * Math.PI, stdFace);
+
         let cxTop = 1.04;
         const lTop3D = lSupEst + (activeGateSide === 'top' ? 1 : 0);
         for (let i = 0; i < lTop3D; i++) {
             const g = (activeGateSide === 'top' && i === gateSlotOnSide);
-            drawWall(cxTop, 0, cxTop + 1.92, 0, g ? gateTop : stdTop, g ? gateFace : stdFace);
+            drawWall(cxTop, 0, cxTop + 1.92, 0, g ? gateFace : stdFace);
             if (g) gateMid3D = iso(cxTop + 0.96, 0, wallH + 10);
             cxTop += 2.0;
         }
-        if (lEsp > 0) { drawWall(cxTop, 0, cxTop + lEsp, 0, espTop, espFace); }
+        if (lEsp > 0) { drawWall(cxTop, 0, cxTop + lEsp, 0, espFace); }
 
         let cyLeft = 1.04;
         const aLeft3D = aIzqEst + (activeGateSide === 'left' ? 1 : 0);
         for (let i = 0; i < aLeft3D; i++) {
             const g = (activeGateSide === 'left' && i === gateSlotOnSide);
-            drawWall(0, cyLeft, 0, cyLeft + 1.92, g ? gateTop : stdTop, g ? gateFace : stdFace);
+            drawWall(0, cyLeft, 0, cyLeft + 1.92, g ? gateFace : stdFace);
             if (g) gateMid3D = iso(0, cyLeft + 0.96, wallH + 10);
             cyLeft += 2.0;
         }
-        if (aEsp > 0) { drawWall(0, cyLeft, 0, cyLeft + aEsp, espTop, espFace); }
+        if (aEsp > 0) { drawWall(0, cyLeft, 0, cyLeft + aEsp, espFace); }
+
+        // Side corners (top-right & bottom-left)
+        drawCurveWall(realW - rC, rC, 1.5 * Math.PI, 2 * Math.PI, stdFace);
+        drawCurveWall(rC, realH - rC, 0.5 * Math.PI, Math.PI, stdFace);
 
         // Front walls (right & bottom)
         let cyRight = 1.04;
         const aRight3D = aDerEst + (activeGateSide === 'right' ? 1 : 0);
         for (let i = 0; i < aRight3D; i++) {
             const g = (activeGateSide === 'right' && i === gateSlotOnSide);
-            drawWall(realW, cyRight, realW, cyRight + 1.92, g ? gateTop : stdTop, g ? gateFace : stdFace);
-            if (g) gateMid3D = iso(realW, cyRight + 0.96, wallH - 12);
+            drawWall(realW, cyRight, realW, cyRight + 1.92, g ? gateFace : stdFace);
+            if (g) gateMid3D = iso(realW, cyRight + 0.96, -14);
             cyRight += 2.0;
         }
-        if (aEsp > 0) { drawWall(realW, cyRight, realW, cyRight + aEsp, espTop, espFace); }
+        if (aEsp > 0) { drawWall(realW, cyRight, realW, cyRight + aEsp, espFace); }
 
         let cxBot = 1.04;
         const lBot3D = lInfEst + (activeGateSide === 'bottom' ? 1 : 0);
         for (let i = 0; i < lBot3D; i++) {
             const g = (activeGateSide === 'bottom' && i === gateSlotOnSide);
-            drawWall(cxBot, realH, cxBot + 1.92, realH, g ? gateTop : stdTop, g ? gateFace : stdFace);
-            if (g) gateMid3D = iso(cxBot + 0.96, realH, wallH - 12);
+            drawWall(cxBot, realH, cxBot + 1.92, realH, g ? gateFace : stdFace);
+            if (g) gateMid3D = iso(cxBot + 0.96, realH, -14);
             cxBot += 2.0;
         }
-        if (lEsp > 0) { drawWall(cxBot, realH, cxBot + lEsp, realH, espTop, espFace); }
+        if (lEsp > 0) { drawWall(cxBot, realH, cxBot + lEsp, realH, espFace); }
 
-        // Front & side corners
-        drawWall(Math.max(0, realW - 1), 0, realW, 0, stdTop, stdFace);
-        drawWall(realW, 0, realW, Math.min(1, realH), stdTop, stdFace);
-        drawWall(0, Math.max(0, realH - 1), 0, realH, stdTop, stdFace);
-        drawWall(0, realH, Math.min(1, realW), realH, stdTop, stdFace);
-        drawWall(Math.max(0, realW - 1), realH, realW, realH, stdTop, stdFace);
-        drawWall(realW, Math.max(0, realH - 1), realW, realH, stdTop, stdFace);
+        // Front-most corner (bottom-right)
+        drawCurveWall(realW - rC, realH - rC, 0, 0.5 * Math.PI, stdFace);
 
         if (gateMid3D) {
             ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10.5px Ubuntu'; ctx.textAlign = 'center';
