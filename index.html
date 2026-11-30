@@ -279,6 +279,17 @@
         .cert-sig-line { border-top: 1.5px solid #000000; padding-top: 6px; font-size: 10.5px; font-weight: 700; color: #0f172a; margin-top: 0px; text-transform: uppercase; }
         .cert-data-block span { font-weight: 700 !important; color: #000000 !important; font-size: 11px !important; display: block; margin-bottom: 1px; text-transform: uppercase; }
         .cert-data-block textdata { font-weight: 400 !important; color: #2d3748 !important; display: inline-block; text-transform: uppercase; margin-bottom: 4px; }
+        .chk-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+        @media (max-width: 720px) { .chk-grid { grid-template-columns: 1fr; } }
+        .chk-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+        .chk-table th { text-align: left; padding: 6px 8px; background: #161e2e; color: #94a3b8; font-size: 10px; letter-spacing: 0.5px; border-bottom: 1px solid rgba(255,255,255,0.12); text-transform: uppercase; }
+        .chk-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); color: #f1f5f9; vertical-align: middle; }
+        .chk-table input[type="number"] { width: 54px; padding: 3px 4px; font-size: 11.5px; border-radius: 6px; }
+        .chk-table input[type="checkbox"] { accent-color: #00a878; width: 15px; height: 15px; cursor: pointer; }
+        #checklistPrintView { display: none; font-family: 'Ubuntu', sans-serif; }
+        .chk-print-table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
+        .chk-print-table th, .chk-print-table td { border: 1px solid #0f172a; padding: 2.5px 5px; color: #000000; }
+        .chk-print-table th { background: #e2e8f0; font-weight: 700; text-transform: uppercase; }
 
         @media (min-width: 920px) {
             body { padding: 32px 24px; }
@@ -306,6 +317,8 @@
             #splashScreen, .canvas-toolbar { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
+            body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
+            body.mode-checklist #checklistPrintView { display: block !important; background: #ffffff !important; color: #000000 !important; padding: 4px !important; }
             body:not(.mode-certificate) .print-certificate-view { display: none !important; }
             body:not(.mode-certificate) .print-header-block { display: block !important; }
             body:not(.mode-certificate) .materials-print-container { display: grid !important; }
@@ -603,6 +616,7 @@
                 </div>
             </div>
             <div class="action-tools-row">
+                <button class="trigger-acc-btn" onclick="openChecklistModal()">CREATE CHECKLIST</button>
                 <button class="trigger-acc-btn" onclick="toggleModal(true)">ADD MORE MATERIALS</button>
                 <button class="trigger-acc-btn" id="btnCopySummary" onclick="copySummary()">COPY SUMMARY (WHATSAPP / EMAIL)</button>
                 <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
@@ -1112,6 +1126,7 @@
 </script>
 <script>
     function lanzarImpresionControlada(isCertificateMode) {
+        document.body.classList.remove('mode-checklist');
         if(isCertificateMode) {
             const checkCliente = document.getElementById('inCliente').value.trim();
             const checkProyecto = document.getElementById('inProyecto').value.trim();
@@ -1249,6 +1264,35 @@
         } else {
             dibujarCroquisRealista(mainCanvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, false, largoPanelVal, anchoPanelVal, gateSide);
         }
+
+        window.lastChecklistData = {
+            totalPanels: totalPlacasPista,
+            panelType: document.getElementById('inTipoPanel').value || 'LITE',
+            pegs: totalPegsFinal,
+            straightBarriers: totEst,
+            gates: gatesCount,
+            specBarriersText: '2× ' + resumenEspLargo + ' / 2× ' + resumenEspAncho,
+            curves: 4,
+            barrierSupports: totalSoportes,
+            curveSupports: 8,
+            skates: sk,
+            shelves: sh,
+            sharpener: sp,
+            rubber: rb,
+            kit: kt,
+            aids: ad,
+            snow: sn,
+            glide: gl,
+            bumperAdult: ba,
+            bumperChild: bc,
+            screwsBarriers: totalSoportes,
+            screwsCurves: 16,
+            screwsShelves: sh * 16,
+            extras: Array.from(nombresExtra).map((el, idx) => ({
+                name: el.value.trim().toUpperCase(),
+                qty: parseInt(cantsExtra[idx].value) || 0
+            })).filter(x => x.name && x.qty > 0)
+        };
     }
     function copySummary() {
         const btn = document.getElementById('btnCopySummary');
@@ -1358,6 +1402,143 @@
             </div>
         `).join('');
     }
+    const SKATE_SIZES = ['25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','DOUBLE BLADE'];
+    let checklistDealType = 'RENTAL';
+    let skateSizeData = {};
+    SKATE_SIZES.forEach(s => { skateSizeData[s] = { qty: 0, isNew: false, isUsed: false, packed: false }; });
+
+    function setChecklistDealType(type) {
+        checklistDealType = type;
+        document.getElementById('btnChkRental').classList.toggle('active', type === 'RENTAL');
+        document.getElementById('btnChkSale').classList.toggle('active', type === 'SALE');
+    }
+    function updateSkateAssignedTotal() {
+        let sum = 0;
+        SKATE_SIZES.forEach(s => { sum += (parseInt(skateSizeData[s].qty) || 0); });
+        const target = (window.lastChecklistData && window.lastChecklistData.skates) || 0;
+        const el = document.getElementById('chkSkateCounter');
+        if (el) {
+            el.textContent = sum + ' / ' + target + ' PAIRS';
+            el.style.color = (target > 0 && sum === target) ? '#34d399' : (sum > target && target > 0 ? '#f87171' : '#cbd5e1');
+        }
+    }
+    function openChecklistModal() {
+        const projName = document.getElementById('inProyecto').value.trim();
+        if (!projName) {
+            document.getElementById('alertaProyecto').style.display = 'flex';
+            return;
+        }
+        const d = window.lastChecklistData || {};
+        const clientName = document.getElementById('inCliente').value.trim().split('\n')[0];
+        document.getElementById('chkProjectHeader').textContent = projName.split('\n')[0].toUpperCase() + (clientName ? ' — ' + clientName.toUpperCase() : '');
+
+        const rows = [
+            { name: 'PANELS (' + (d.panelType || 'LITE') + ')', qty: (d.totalPanels || 0) + ' PCS' },
+            { name: 'PLUGS / PEGS', qty: (d.pegs || 0) + ' PCS' },
+            { name: 'STRAIGHT BARRIERS', qty: (d.straightBarriers || 0) + ' PCS' },
+            { name: 'GATE BARRIERS', qty: (d.gates || 1) + ' PCS' },
+            { name: 'SPECIAL SIZE BARRIERS', qty: '4 (' + (d.specBarriersText || '') + ')' },
+            { name: 'CURVE BARRIERS', qty: (d.curves || 4) + ' PCS' },
+            { name: 'BARRIER BASE WITH SUPPORT', qty: (d.barrierSupports || 0) + ' PCS' },
+            { name: 'SIMPLE BARRIER BASE (CURVES)', qty: (d.curveSupports || 8) + ' PCS' }
+        ];
+        if (d.shelves > 0) rows.push({ name: 'SKATE SHELVES', qty: d.shelves + ' PCS' });
+        if (d.skates > 0) rows.push({ name: 'SKATES TOTAL', qty: d.skates + ' PAIRS' });
+        if (d.sharpener > 0) rows.push({ name: 'SHARPENER', qty: d.sharpener + ' PCS' });
+        if (d.rubber > 0) rows.push({ name: 'RUBBER FLOORS (7.5M)', qty: d.rubber + ' PCS' });
+        if (d.kit > 0) rows.push({ name: 'INSTALLATION KIT', qty: d.kit + ' PCS' });
+        if (d.aids > 0) rows.push({ name: 'SKATING AIDS', qty: d.aids + ' PCS' });
+        if (d.snow > 0) rows.push({ name: 'UNREAL SNOW (20KG)', qty: d.snow + ' PCS' });
+        if (d.glide > 0) rows.push({ name: 'GLIDE BOOSTER (5L)', qty: d.glide + ' PCS' });
+        if (d.bumperAdult > 0) rows.push({ name: 'BUMPER CAR (ADULT)', qty: d.bumperAdult + ' PCS' });
+        if (d.bumperChild > 0) rows.push({ name: 'BUMPER CAR (CHILD)', qty: d.bumperChild + ' PCS' });
+        (d.extras || []).forEach(ex => rows.push({ name: ex.name, qty: ex.qty + ' PCS' }));
+        rows.push({ name: 'SCREWS: BARRIERS 8×150', qty: (d.screwsBarriers || 0) + ' PCS' });
+        rows.push({ name: 'SCREWS: CURVES 8×70', qty: (d.screwsCurves || 16) + ' PCS' });
+        if (d.shelves > 0) rows.push({ name: 'SCREWS: SHELVES 8×16', qty: (d.screwsShelves || 0) + ' PCS' });
+
+        window.lastChecklistRows = rows;
+        document.getElementById('chkMaterialsBody').innerHTML = rows.map((r, i) => `
+            <tr>
+                <td style="font-weight:600;">${r.name}</td>
+                <td style="text-align:center; font-weight:700; color:#34d399;">${r.qty}</td>
+                <td style="text-align:center;"><input type="checkbox" class="chk-mat-box" data-idx="${i}"></td>
+            </tr>
+        `).join('');
+
+        document.getElementById('chkSkatesBody').innerHTML = SKATE_SIZES.map(sz => {
+            const st = skateSizeData[sz];
+            return `
+                <tr>
+                    <td style="font-weight:700;">${sz}</td>
+                    <td style="text-align:center;"><input type="number" min="0" value="${st.qty}" oninput="skateSizeData['${sz}'].qty=parseInt(this.value)||0; updateSkateAssignedTotal()"></td>
+                    <td style="text-align:center;"><input type="checkbox" ${st.isNew ? 'checked' : ''} onchange="skateSizeData['${sz}'].isNew=this.checked"></td>
+                    <td style="text-align:center;"><input type="checkbox" ${st.isUsed ? 'checked' : ''} onchange="skateSizeData['${sz}'].isUsed=this.checked"></td>
+                    <td style="text-align:center;"><input type="checkbox" ${st.packed ? 'checked' : ''} onchange="skateSizeData['${sz}'].packed=this.checked"></td>
+                </tr>
+            `;
+        }).join('');
+        updateSkateAssignedTotal();
+        document.getElementById('checklistModal').style.display = 'flex';
+    }
+    function closeChecklistModal() { document.getElementById('checklistModal').style.display = 'none'; }
+    function printChecklist() {
+        const projName = document.getElementById('inProyecto').value.trim().split('\n')[0].toUpperCase();
+        const clientName = document.getElementById('inCliente').value.trim().split('\n')[0].toUpperCase();
+        const dStr = document.getElementById('lblPrintFecha').innerText;
+        const matChecks = Array.from(document.querySelectorAll('.chk-mat-box')).map(cb => cb.checked);
+        const rows = window.lastChecklistRows || [];
+        const maxLen = Math.max(rows.length, SKATE_SIZES.length);
+        let tbodyHtml = '';
+        for (let i = 0; i < maxLen; i++) {
+            const m = rows[i];
+            const sz = SKATE_SIZES[i];
+            const st = sz ? skateSizeData[sz] : null;
+            const mDone = m && matChecks[i] ? '✓' : '';
+            const sQty = st && st.qty > 0 ? st.qty : '';
+            const sNew = st && st.isNew ? '✓' : '';
+            const sUsed = st && st.isUsed ? '✓' : '';
+            const sDone = st && st.packed ? '✓' : '';
+            tbodyHtml += `<tr>
+                <td style="font-weight:600;">${m ? m.name : ''}</td>
+                <td style="text-align:center; font-weight:700;">${m ? m.qty : ''}</td>
+                <td style="text-align:center; font-weight:700;">${mDone}</td>
+                <td style="text-align:center; font-weight:700; background:#f8fafc;">${sz || ''}</td>
+                <td style="text-align:center; font-weight:700;">${sQty}</td>
+                <td style="text-align:center;">${sNew}</td>
+                <td style="text-align:center;">${sUsed}</td>
+                <td style="text-align:center; font-weight:700;">${sDone}</td>
+            </tr>`;
+        }
+        document.getElementById('checklistPrintView').innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:8px;">
+                <div>
+                    <div style="font-size:15px; font-weight:700;">ARTYSTA — WAREHOUSE CHECKLIST</div>
+                    <div style="font-size:11px; font-weight:700; margin-top:2px;">RINK / CLIENT: ${projName}${clientName ? ' — ' + clientName : ''}</div>
+                </div>
+                <div style="text-align:right; font-size:10.5px; font-weight:700;">
+                    <div>RENTAL [${checklistDealType === 'RENTAL' ? 'X' : ' '}] &nbsp;&nbsp; SALE [${checklistDealType === 'SALE' ? 'X' : ' '}]</div>
+                    <div style="margin-top:2px;">DATE: ${dStr}</div>
+                </div>
+            </div>
+            <table class="chk-print-table">
+                <thead>
+                    <tr>
+                        <th>ITEM</th><th style="text-align:center;">QTY</th><th style="text-align:center;">✓</th>
+                        <th style="text-align:center;">SKATE SIZE</th><th style="text-align:center;">QTY</th><th style="text-align:center;">NEW</th><th style="text-align:center;">USED</th><th style="text-align:center;">✓</th>
+                    </tr>
+                </thead>
+                <tbody>${tbodyHtml}</tbody>
+            </table>
+        `;
+        document.body.classList.remove('mode-certificate');
+        document.body.classList.add('mode-checklist');
+        setTimeout(() => {
+            window.print();
+            setTimeout(() => document.body.classList.remove('mode-checklist'), 500);
+        }, 80);
+    }
+
     function autoCalcularEstanterias() {
         const paresPatines = parseInt(document.getElementById('inSkates').value) || 0;
         document.getElementById('inShelves').value = paresPatines > 0 ? Math.ceil(paresPatines / 40) : 0;
@@ -1380,6 +1561,51 @@
     document.getElementById('certPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
     setTimeout(function() { autoCalcularEstanterias(); calcular(false); }, 150);
 </script>
+
+<div id="checklistPrintView"></div>
+
+<div id="checklistModal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 920px; max-height: 92vh; display: flex; flex-direction: column;">
+        <div class="modal-header">
+            <div>
+                <h2 style="margin-bottom: 2px;">WAREHOUSE CHECKLIST</h2>
+                <div id="chkProjectHeader" style="font-size: 11.5px; color: #34d399; font-weight: 700;"></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <div class="canvas-pill-group">
+                    <button type="button" class="canvas-pill-btn active" id="btnChkRental" onclick="setChecklistDealType('RENTAL')">RENTAL</button>
+                    <button type="button" class="canvas-pill-btn" id="btnChkSale" onclick="setChecklistDealType('SALE')">SALE</button>
+                </div>
+                <button type="button" onclick="closeChecklistModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+            </div>
+        </div>
+        <div class="modal-body" style="max-height: none; flex: 1; overflow-y: auto;">
+            <div class="chk-grid">
+                <div>
+                    <div style="font-size: 11px; font-weight: 700; color: #34d399; letter-spacing: 0.8px; margin-bottom: 6px; text-transform: uppercase;">MATERIALS & HARDWARE</div>
+                    <table class="chk-table">
+                        <thead><tr><th>ITEM</th><th style="text-align:center;">QTY</th><th style="text-align:center;">PACKED</th></tr></thead>
+                        <tbody id="chkMaterialsBody"></tbody>
+                    </table>
+                </div>
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+                        <span style="font-size: 11px; font-weight: 700; color: #34d399; letter-spacing: 0.8px; text-transform: uppercase;">SKATES BY SIZE</span>
+                        <span id="chkSkateCounter" style="font-size: 11px; font-weight: 700; color: #cbd5e1;">0 / 0 PAIRS</span>
+                    </div>
+                    <table class="chk-table">
+                        <thead><tr><th>SIZE</th><th style="text-align:center;">QTY</th><th style="text-align:center;">NEW</th><th style="text-align:center;">USED</th><th style="text-align:center;">✓</th></tr></thead>
+                        <tbody id="chkSkatesBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer" style="gap: 10px;">
+            <button type="button" onclick="printChecklist()" style="background:#00a878; color:#fff; border:none; border-radius:10px; padding:10px 18px; font-size:12px; font-weight:700; cursor:pointer; text-transform:uppercase;">PRINT / SAVE CHECKLIST</button>
+            <button type="button" onclick="closeChecklistModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:10px 18px; font-size:12px; font-weight:700; cursor:pointer; text-transform:uppercase;">CLOSE</button>
+        </div>
+    </div>
+</div>
 
 <div id="projectsModal" class="modal-overlay">
     <div class="modal-box">
