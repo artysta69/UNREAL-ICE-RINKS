@@ -20,7 +20,12 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
         body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
         .app-container { width: 100%; max-width: 540px; background: rgba(14, 19, 29, 0.90); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid rgba(255, 255, 255, 0.12); }
-        .brand-container { position: relative; overflow: hidden; text-align: center; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+        .brand-container { position: relative; overflow: hidden; text-align: center; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; transition: padding 0.7s cubic-bezier(0.22, 1, 0.36, 1), margin 0.7s ease; }
+        .brand-container.brand-compact { padding-bottom: 8px; margin-bottom: 12px; }
+        .brand-container.brand-compact .brand-logo { height: 58px; }
+        .brand-container.brand-compact .logo-skater { width: 22px; height: 15px; bottom: 2px; }
+        .brand-container.brand-compact .skater-underline-streak { bottom: 3px; height: 1.5px; }
+        .lang-switch { position: absolute; top: 2px; right: 2px; z-index: 20; }
         .brand-main { font-size: 40px; letter-spacing: -1px; color: #f1f5f9; text-transform: uppercase; }
         .brand-bold { font-weight: 700; color: #f1f5f9; }
         .brand-ice { font-weight: 400; color: var(--accent); animation: iceGlow 3s ease-in-out infinite; }
@@ -29,7 +34,7 @@
             50% { color: #00d4ca; text-shadow: 0 0 18px rgba(0,212,202,0.65), 0 0 36px rgba(0,178,169,0.3); }
         }
         .brand-logo-wrap { position: relative; display: inline-block; line-height: 0; max-width: 100%; padding-bottom: 8px; }
-        .brand-logo { display: block; margin: 0 auto; height: 116px; width: auto; max-width: 100%; filter: drop-shadow(0 2px 10px rgba(0, 178, 169, 0.22)); }
+        .brand-logo { display: block; margin: 0 auto; height: 116px; width: auto; max-width: 100%; filter: drop-shadow(0 2px 10px rgba(0, 178, 169, 0.22)); transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
         .brand-container .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
@@ -427,6 +432,10 @@
     </div>
 
     <div class="brand-container">
+        <div class="lang-switch canvas-pill-group" title="Language / Idioma">
+            <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
+            <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
+        </div>
         <div class="brand-logo-wrap">
             <div class="skater-underline-streak"></div>
             <svg class="logo-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -688,8 +697,8 @@
 
 <div class="custom-alert-overlay" id="alertaProyecto">
     <div class="custom-alert-box">
-        <div class="custom-alert-title">🚨 WARNING SYSTEM</div>
-        <div class="custom-alert-text">
+        <div class="custom-alert-title" id="alertaProyectoTitle">🚨 WARNING SYSTEM</div>
+        <div class="custom-alert-text" id="alertaProyectoText">
             PLEASE ENTER THE PROJECT AND CUSTOMER DATA BEFORE GENERATING THE CERTIFICATE.
         </div>
         <button class="btn-custom-alert-ok" onclick="cerrarAlertProy()">OK</button>
@@ -1164,13 +1173,20 @@
     }
 </script>
 <script>
+    function showProjectAlert(msg) {
+        const t = document.getElementById('alertaProyectoText');
+        if (t) t.textContent = msg;
+        document.getElementById('alertaProyecto').style.display = 'flex';
+    }
     function lanzarImpresionControlada(isCertificateMode) {
         document.body.classList.remove('mode-checklist');
         if(isCertificateMode) {
             const checkCliente = document.getElementById('inCliente').value.trim();
             const checkProyecto = document.getElementById('inProyecto').value.trim();
             if(checkCliente === '' || checkProyecto === '') {
-                document.getElementById('alertaProyecto').style.display = 'flex';
+                showProjectAlert(currentLang === 'es'
+                    ? 'POR FAVOR INGRESE LOS DATOS DEL PROYECTO Y DEL CLIENTE ANTES DE GENERAR EL CERTIFICADO.'
+                    : 'PLEASE ENTER THE PROJECT AND CUSTOMER DATA BEFORE GENERATING THE CERTIFICATE.');
                 return;
             }
             document.body.classList.add('mode-certificate');
@@ -1283,6 +1299,7 @@
         for (let i = 0; i < listaCompleta.length; i++) { if (i < 10) { htmlIzquierda += listaCompleta[i]; } else { htmlDerecha += listaCompleta[i]; } }
         document.getElementById('columnaMaterialesIzquierda').innerHTML = htmlIzquierda;
         document.getElementById('columnaMaterialesDerecha').innerHTML = htmlDerecha;
+        if (typeof currentLang !== 'undefined' && currentLang === 'es') applyTranslations();
 
         const projName = document.getElementById('inProyecto').value.trim();
         const clientName = document.getElementById('inCliente').value.trim();
@@ -1464,7 +1481,9 @@
     function openChecklistModal() {
         const projName = document.getElementById('inProyecto').value.trim();
         if (!projName) {
-            document.getElementById('alertaProyecto').style.display = 'flex';
+            showProjectAlert(currentLang === 'es'
+                ? 'POR FAVOR INGRESE EL NOMBRE DEL PROYECTO EN DATOS DEL PROYECTO ANTES DE CREAR EL CHECKLIST.'
+                : 'PLEASE ENTER THE PROJECT NAME IN PROJECT DETAILS BEFORE CREATING THE CHECKLIST.');
             return;
         }
         const d = window.lastChecklistData || {};
@@ -1576,6 +1595,113 @@
             setTimeout(() => document.body.classList.remove('mode-checklist'), 500);
         }, 80);
     }
+
+    let currentLang = localStorage.getItem('artysta_lang') || 'en';
+    const I18N_MAP = {
+        en: {
+            'PROJECT DETAILS': 'PROJECT DETAILS', 'DATOS DEL PROYECTO': 'PROJECT DETAILS',
+            'NEEDED FOR CERT': 'NEEDED FOR CERT', 'REQUERIDO CERT.': 'NEEDED FOR CERT',
+            'STANDARD RINKS': 'STANDARD RINKS', 'PISTAS ESTÁNDAR': 'STANDARD RINKS',
+            'PERSONALIZE RINK SIZE': 'PERSONALIZE RINK SIZE', 'PERSONALIZAR TAMAÑO': 'PERSONALIZE RINK SIZE',
+            'MODIFY PANEL SIZE': 'MODIFY PANEL SIZE', 'MODIFICAR PANEL': 'MODIFY PANEL SIZE',
+            'DIMENSIONS & SITE SPACE': 'DIMENSIONS & SITE SPACE', 'MEDIDAS Y ESPACIO': 'DIMENSIONS & SITE SPACE',
+            'FOAM CALCULATOR': 'FOAM CALCULATOR', 'CALCULADORA FOAM': 'FOAM CALCULATOR',
+            'RINK OVERVIEW': 'RINK OVERVIEW', 'RESUMEN DE PISTA': 'RINK OVERVIEW',
+            'MATERIALS LIST': 'MATERIALS LIST', 'LISTA DE MATERIALES': 'MATERIALS LIST',
+            'CREATE CHECKLIST': 'CREATE CHECKLIST', 'CREAR CHECKLIST': 'CREATE CHECKLIST',
+            'ADD MORE MATERIALS': 'ADD MORE MATERIALS', 'AÑADIR MATERIALES': 'ADD MORE MATERIALS',
+            'COPY SUMMARY (WHATSAPP / EMAIL)': 'COPY SUMMARY (WHATSAPP / EMAIL)', 'COPIAR RESUMEN (WHATSAPP / EMAIL)': 'COPY SUMMARY (WHATSAPP / EMAIL)',
+            'SAVED PROJECTS': 'SAVED PROJECTS', 'PROYECTOS GUARDADOS': 'SAVED PROJECTS',
+            'PRINT / SAVE': 'PRINT / SAVE', 'IMPRIMIR / GUARDAR': 'PRINT / SAVE',
+            'INSTALLATION CERTIFICATE': 'INSTALLATION CERTIFICATE', 'CERTIFICADO DE INSTALACIÓN': 'INSTALLATION CERTIFICATE',
+            'MOVE GATE ↻': 'MOVE GATE ↻', 'MOVER PUERTA ↻': 'MOVE GATE ↻',
+            'MOVE GATE 1 ↻': 'MOVE GATE 1 ↻', 'MOVER PUERTA 1 ↻': 'MOVE GATE 1 ↻',
+            'MOVE GATE 2 ↻': 'MOVE GATE 2 ↻', 'MOVER PUERTA 2 ↻': 'MOVE GATE 2 ↻',
+            'PANEL AREA': 'PANEL AREA', 'ÁREA DE PANELES': 'PANEL AREA',
+            'MINIMUM REQUIRED SPACE': 'MINIMUM REQUIRED SPACE', 'ESPACIO MÍNIMO DE OBRA': 'MINIMUM REQUIRED SPACE',
+            'INSTALLED LENGTH': 'INSTALLED LENGTH', 'LARGO INSTALADO': 'INSTALLED LENGTH',
+            'INSTALLED WIDTH': 'INSTALLED WIDTH', 'ANCHO INSTALADO': 'INSTALLED WIDTH',
+            'TOTAL AREA': 'TOTAL AREA', 'ÁREA TOTAL': 'TOTAL AREA',
+            'TOTAL SITE LENGTH': 'TOTAL SITE LENGTH', 'LARGO TOTAL OBRA': 'TOTAL SITE LENGTH',
+            'TOTAL SITE WIDTH': 'TOTAL SITE WIDTH', 'ANCHO TOTAL OBRA': 'TOTAL SITE WIDTH',
+            'TOTAL SITE AREA': 'TOTAL SITE AREA', 'ÁREA TOTAL OBRA': 'TOTAL SITE AREA',
+            'TOTAL PANELS:': 'TOTAL PANELS:', 'TOTAL PANELES:': 'TOTAL PANELS:',
+            'TOTAL BARRIERS:': 'TOTAL BARRIERS:', 'TOTAL VALLAS:': 'TOTAL BARRIERS:',
+            'SKATER CAPACITY:': 'SKATER CAPACITY:', 'CAPACIDAD PATINADORES:': 'SKATER CAPACITY:',
+            'STANDARD BARRIERS:': 'STANDARD BARRIERS:', 'VALLAS ESTÁNDAR:': 'STANDARD BARRIERS:',
+            'CURVES:': 'CURVES:', 'CURVAS:': 'CURVES:',
+            'GATES:': 'GATES:', 'PUERTAS:': 'GATES:',
+            'BARRIER SUPPORTS:': 'BARRIER SUPPORTS:', 'SOPORTES VALLAS:': 'BARRIER SUPPORTS:',
+            'CURVE SUPPORTS:': 'CURVE SUPPORTS:', 'SOPORTES CURVAS:': 'CURVE SUPPORTS:'
+        },
+        es: {
+            'PROJECT DETAILS': 'DATOS DEL PROYECTO', 'DATOS DEL PROYECTO': 'DATOS DEL PROYECTO',
+            'NEEDED FOR CERT': 'REQUERIDO CERT.', 'REQUERIDO CERT.': 'REQUERIDO CERT.',
+            'STANDARD RINKS': 'PISTAS ESTÁNDAR', 'PISTAS ESTÁNDAR': 'PISTAS ESTÁNDAR',
+            'PERSONALIZE RINK SIZE': 'PERSONALIZAR TAMAÑO', 'PERSONALIZAR TAMAÑO': 'PERSONALIZAR TAMAÑO',
+            'MODIFY PANEL SIZE': 'MODIFICAR PANEL', 'MODIFICAR PANEL': 'MODIFICAR PANEL',
+            'DIMENSIONS & SITE SPACE': 'MEDIDAS Y ESPACIO', 'MEDIDAS Y ESPACIO': 'MEDIDAS Y ESPACIO',
+            'FOAM CALCULATOR': 'CALCULADORA FOAM', 'CALCULADORA FOAM': 'CALCULADORA FOAM',
+            'RINK OVERVIEW': 'RESUMEN DE PISTA', 'RESUMEN DE PISTA': 'RESUMEN DE PISTA',
+            'MATERIALS LIST': 'LISTA DE MATERIALES', 'LISTA DE MATERIALES': 'LISTA DE MATERIALES',
+            'CREATE CHECKLIST': 'CREAR CHECKLIST', 'CREAR CHECKLIST': 'CREAR CHECKLIST',
+            'ADD MORE MATERIALS': 'AÑADIR MATERIALES', 'AÑADIR MATERIALES': 'AÑADIR MATERIALES',
+            'COPY SUMMARY (WHATSAPP / EMAIL)': 'COPIAR RESUMEN (WHATSAPP / EMAIL)', 'COPIAR RESUMEN (WHATSAPP / EMAIL)': 'COPIAR RESUMEN (WHATSAPP / EMAIL)',
+            'SAVED PROJECTS': 'PROYECTOS GUARDADOS', 'PROYECTOS GUARDADOS': 'PROYECTOS GUARDADOS',
+            'PRINT / SAVE': 'IMPRIMIR / GUARDAR', 'IMPRIMIR / GUARDAR': 'IMPRIMIR / GUARDAR',
+            'INSTALLATION CERTIFICATE': 'CERTIFICADO DE INSTALACIÓN', 'CERTIFICADO DE INSTALACIÓN': 'CERTIFICADO DE INSTALACIÓN',
+            'MOVE GATE ↻': 'MOVER PUERTA ↻', 'MOVER PUERTA ↻': 'MOVER PUERTA ↻',
+            'MOVE GATE 1 ↻': 'MOVER PUERTA 1 ↻', 'MOVER PUERTA 1 ↻': 'MOVER PUERTA 1 ↻',
+            'MOVE GATE 2 ↻': 'MOVER PUERTA 2 ↻', 'MOVER PUERTA 2 ↻': 'MOVER PUERTA 2 ↻',
+            'PANEL AREA': 'ÁREA DE PANELES', 'ÁREA DE PANELES': 'ÁREA DE PANELES',
+            'MINIMUM REQUIRED SPACE': 'ESPACIO MÍNIMO DE OBRA', 'ESPACIO MÍNIMO DE OBRA': 'ESPACIO MÍNIMO DE OBRA',
+            'INSTALLED LENGTH': 'LARGO INSTALADO', 'LARGO INSTALADO': 'INSTALLED LENGTH',
+            'INSTALLED WIDTH': 'ANCHO INSTALADO', 'ANCHO INSTALADO': 'ANCHO INSTALADO',
+            'TOTAL AREA': 'ÁREA TOTAL', 'ÁREA TOTAL': 'ÁREA TOTAL',
+            'TOTAL SITE LENGTH': 'LARGO TOTAL OBRA', 'LARGO TOTAL OBRA': 'TOTAL SITE LENGTH',
+            'TOTAL SITE WIDTH': 'ANCHO TOTAL OBRA', 'ANCHO TOTAL OBRA': 'ANCHO TOTAL OBRA',
+            'TOTAL SITE AREA': 'ÁREA TOTAL OBRA', 'ÁREA TOTAL OBRA': 'ÁREA TOTAL OBRA',
+            'TOTAL PANELS:': 'TOTAL PANELES:', 'TOTAL PANELES:': 'TOTAL PANELES:',
+            'TOTAL BARRIERS:': 'TOTAL VALLAS:', 'TOTAL VALLAS:': 'TOTAL VALLAS:',
+            'SKATER CAPACITY:': 'CAPACIDAD PATINADORES:', 'CAPACIDAD PATINADORES:': 'CAPACIDAD PATINADORES:',
+            'STANDARD BARRIERS:': 'VALLAS ESTÁNDAR:', 'VALLAS ESTÁNDAR:': 'VALLAS ESTÁNDAR:',
+            'CURVES:': 'CURVAS:', 'CURVAS:': 'CURVAS:',
+            'GATES:': 'PUERTAS:', 'PUERTAS:': 'PUERTAS:',
+            'BARRIER SUPPORTS:': 'SOPORTES VALLAS:', 'SOPORTES VALLAS:': 'SOPORTES VALLAS:',
+            'CURVE SUPPORTS:': 'SOPORTES CURVAS:', 'SOPORTES CURVAS:': 'SOPORTES CURVAS:'
+        }
+    };
+    I18N_MAP.es['INSTALLED LENGTH'] = 'LARGO INSTALADO';
+    I18N_MAP.es['TOTAL SITE LENGTH'] = 'LARGO TOTAL OBRA';
+
+    function applyTranslations() {
+        const dict = I18N_MAP[currentLang] || I18N_MAP.en;
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walk.nextNode())) {
+            if (!node.parentElement || ['SCRIPT','STYLE','TEXTAREA'].includes(node.parentElement.tagName)) continue;
+            const raw = node.nodeValue;
+            const trimmed = raw.trim();
+            if (trimmed && dict[trimmed]) {
+                node.nodeValue = raw.replace(trimmed, dict[trimmed]);
+            }
+        }
+        const alTitle = document.getElementById('alertaProyectoTitle');
+        if (alTitle) alTitle.textContent = currentLang === 'es' ? '🚨 AVISO DEL SISTEMA' : '🚨 WARNING SYSTEM';
+    }
+    function setLanguage(lang) {
+        currentLang = lang === 'es' ? 'es' : 'en';
+        localStorage.setItem('artysta_lang', currentLang);
+        document.getElementById('btnLangEN')?.classList.toggle('active', currentLang === 'en');
+        document.getElementById('btnLangES')?.classList.toggle('active', currentLang === 'es');
+        applyTranslations();
+    }
+    setTimeout(() => {
+        document.querySelector('.brand-container')?.classList.add('brand-compact');
+    }, 7600);
+    window.addEventListener('DOMContentLoaded', () => {
+        if (currentLang === 'es') setLanguage('es');
+    });
 
     function autoCalcularEstanterias() {
         const paresPatines = parseInt(document.getElementById('inSkates').value) || 0;
