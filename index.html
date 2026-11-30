@@ -94,16 +94,16 @@
             49% { left: -14%; opacity: 0; transform: translateY(2px); }
             58% { opacity: 1; transform: translateY(0px); }
             75% { opacity: 1; transform: translateY(-3px); }
-            92%, 100% { left: 82%; opacity: 1; transform: translateY(0px); }
+            92%, 100% { left: 76%; opacity: 1; transform: translateY(0px); }
         }
         .skater-underline-streak {
             position: absolute;
-            bottom: 4px;
+            bottom: 9px;
             left: 17%;
             height: 2.5px;
             width: 0%;
             border-radius: 999px;
-            background: linear-gradient(90deg, rgba(0, 168, 120, 0.15) 0%, #34d399 65%, #a7f3d0 100%);
+            background: linear-gradient(90deg, rgba(0, 168, 120, 0.2) 0%, #34d399 65%, #a7f3d0 100%);
             box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
             pointer-events: none;
             z-index: 4;
@@ -112,7 +112,7 @@
         @keyframes streakDraw {
             0%, 62% { width: 0%; opacity: 0; }
             64% { width: 2%; opacity: 1; }
-            92%, 100% { width: 67%; opacity: 1; }
+            92%, 100% { width: 65%; opacity: 1; }
         }
         #splashScreen {
             position: fixed;
@@ -415,8 +415,7 @@
         <div class="brand-logo-wrap">
             <div class="skater-underline-streak"></div>
             <svg class="logo-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M 2 37 Q 18 37 32 36" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-                <path d="M 6 40 Q 19 40 28 39" stroke="#00a878" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+                <path d="M 0 36 Q 18 36 38 36" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
                 <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
                 <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
                 <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
@@ -523,6 +522,7 @@
                     </div>
                     <div class="canvas-pill-group" title="Move gate clockwise around the rink perimeter">
                         <button type="button" class="canvas-pill-btn active" id="btnMoveGate" onclick="moveGateClockwise()">MOVE GATE ↻</button>
+                        <button type="button" class="canvas-pill-btn active" id="btnMoveGate2" onclick="moveGate2Clockwise()" style="display:none; margin-left:4px;">MOVE GATE 2 ↻</button>
                     </div>
                 </div>
                 <canvas id="croquisPista" onclick="handleCanvasGateClick(event)"></canvas>
@@ -649,6 +649,7 @@
     <div class="modal-box">
         <div class="modal-header"><h2>RINK ACCESSORIES</h2></div>
         <div class="modal-body">
+            <div class="modal-row"><label>GATES:</label><input type="number" id="inGates" value="1" min="1" max="4" oninput="calcular(false)"></div>
             <div class="modal-row"><label>EXTRA PEGS:</label><input type="number" id="inPegs" value="0" min="0" step="50" oninput="forzarPasoCincuenta(this)"></div>
             <div class="modal-row"><label>SKATE PAIRS:</label><input type="number" id="inSkates" value="0" min="0" oninput="autoCalcularEstanterias()"></div>
             <div class="modal-row"><label>SKATE SHELVES:</label><input type="number" id="inShelves" value="0" min="0"></div>
@@ -743,6 +744,10 @@
     let gateSide = 'bottom';
     let gatePos = null;
     let gateSlotOnSide = 0;
+    let gate2Side = 'top';
+    let gate2Pos = null;
+    let gate2SlotOnSide = 0;
+    let gatesCount = 1;
     let unitMode = 'M';
     let lastCanvasBounds = null;
     let lastSummaryText = '';
@@ -756,6 +761,11 @@
         document.getElementById('btnView3D').classList.toggle('active', mode === '3d');
         calcular(false);
     }
+    function getGatesCount() {
+        const el = document.getElementById('inGates');
+        const v = el ? parseInt(el.value, 10) : 1;
+        return Number.isFinite(v) && v >= 1 ? v : 1;
+    }
     function getTotalGateSlots() {
         const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0;
         const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
@@ -766,26 +776,48 @@
         const aBase = Math.floor(Math.max(0, tAncho - 2.14) / 2);
         return { lBase, aBase, total: Math.max(1, (lBase + aBase) * 2) };
     }
+    function posToSideSlot(pos, lBase, aBase, total) {
+        const p = ((pos % total) + total) % total;
+        if (p < lBase) return { side: 'top', slot: p, pos: p };
+        if (p < lBase + aBase) return { side: 'right', slot: p - lBase, pos: p };
+        if (p < 2 * lBase + aBase) return { side: 'bottom', slot: (2 * lBase + aBase - 1) - p, pos: p };
+        return { side: 'left', slot: (total - 1) - p, pos: p };
+    }
     function resolveGatePlacement(lBase, aBase) {
         const total = Math.max(1, (lBase + aBase) * 2);
+        gatesCount = getGatesCount();
         if (gatePos === null) gatePos = lBase + aBase; // default: bottom-right
-        gatePos = ((gatePos % total) + total) % total;
-        if (gatePos < lBase) {
-            gateSide = 'top'; gateSlotOnSide = gatePos;
-        } else if (gatePos < lBase + aBase) {
-            gateSide = 'right'; gateSlotOnSide = gatePos - lBase;
-        } else if (gatePos < 2 * lBase + aBase) {
-            gateSide = 'bottom'; gateSlotOnSide = (2 * lBase + aBase - 1) - gatePos;
-        } else {
-            gateSide = 'left'; gateSlotOnSide = (total - 1) - gatePos;
+        const g1 = posToSideSlot(gatePos, lBase, aBase, total);
+        gatePos = g1.pos; gateSide = g1.side; gateSlotOnSide = g1.slot;
+
+        if (gatesCount >= 2) {
+            if (gate2Pos === null) gate2Pos = 0; // default: opposite top-left
+            let g2 = posToSideSlot(gate2Pos, lBase, aBase, total);
+            if (total > 1 && g2.pos === gatePos) g2 = posToSideSlot(g2.pos + 1, lBase, aBase, total);
+            gate2Pos = g2.pos; gate2Side = g2.side; gate2SlotOnSide = g2.slot;
         }
         const btn = document.getElementById('btnMoveGate');
-        if (btn) btn.textContent = 'MOVE GATE ↻';
+        if (btn) btn.textContent = gatesCount >= 2 ? 'MOVE GATE 1 ↻' : 'MOVE GATE ↻';
+        const btn2 = document.getElementById('btnMoveGate2');
+        if (btn2) btn2.style.display = gatesCount >= 2 ? 'inline-block' : 'none';
+    }
+    function getGateLabelAt(side, idx) {
+        if (side === gateSide && idx === gateSlotOnSide) return gatesCount >= 2 ? 'GATE 1' : 'GATE';
+        if (gatesCount >= 2 && side === gate2Side && idx === gate2SlotOnSide) return 'GATE 2';
+        return null;
     }
     function moveGateClockwise() {
         const { lBase, aBase, total } = getTotalGateSlots();
         if (gatePos === null) gatePos = lBase + aBase;
         gatePos = (gatePos + 1) % total;
+        if (gatesCount >= 2 && total > 1 && gatePos === gate2Pos) gatePos = (gatePos + 1) % total;
+        calcular(false);
+    }
+    function moveGate2Clockwise() {
+        const { lBase, aBase, total } = getTotalGateSlots();
+        if (gate2Pos === null) gate2Pos = 0;
+        gate2Pos = (gate2Pos + 1) % total;
+        if (total > 1 && gate2Pos === gatePos) gate2Pos = (gate2Pos + 1) % total;
         calcular(false);
     }
     function setUnitMode(unit) {
@@ -836,48 +868,48 @@
 
         // TOP SIDE
         let posX = sX + unMetro + sepPx;
-        const lTotalSlots = lSupEst + (activeGateSide === 'top' ? 1 : 0);
+        const lTotalSlots = lSupEst + (activeGateSide === 'top' ? 1 : 0) + (gatesCount >= 2 && gate2Side === 'top' ? 1 : 0);
         for(let i=0; i<lTotalSlots; i++) {
-            const isGate = (activeGateSide === 'top' && i === gateSlotOnSide);
-            ctx.strokeStyle = isGate ? gateColor : stdColor; ctx.lineWidth = isGate ? 5.5 : 4.5;
+            const gLbl = getGateLabelAt('top', i);
+            ctx.strokeStyle = gLbl ? gateColor : stdColor; ctx.lineWidth = gLbl ? 5.5 : 4.5;
             ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke();
-            if(isGate && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posX - unMetro, sY - 9); }
+            if(gLbl && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(gLbl, posX - unMetro, sY - 9); }
             posX += sepPx*2;
         }
         if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posX - (lEsp * scale / 2), sY - 9); }}
 
         // LEFT SIDE
         let posY = sY + unMetro + sepPx;
-        const aLeftTotal = aIzqEst + (activeGateSide === 'left' ? 1 : 0);
+        const aLeftTotal = aIzqEst + (activeGateSide === 'left' ? 1 : 0) + (gatesCount >= 2 && gate2Side === 'left' ? 1 : 0);
         for(let i=0; i<aLeftTotal; i++) {
-            const isGate = (activeGateSide === 'left' && i === gateSlotOnSide);
-            ctx.strokeStyle = isGate ? gateColor : stdColor; ctx.lineWidth = isGate ? 5.5 : 4.5;
+            const gLbl = getGateLabelAt('left', i);
+            ctx.strokeStyle = gLbl ? gateColor : stdColor; ctx.lineWidth = gLbl ? 5.5 : 4.5;
             ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke();
-            if(isGate && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX - 8, posY - unMetro); }
+            if(gLbl && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(gLbl, sX - 8, posY - unMetro); }
             posY += sepPx*2;
         }
         if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX - 8, posY - (aEsp * scale / 2)); }}
 
         // RIGHT SIDE
         let posYD = sY + unMetro + sepPx;
-        const aRightTotal = aDerEst + (activeGateSide === 'right' ? 1 : 0);
+        const aRightTotal = aDerEst + (activeGateSide === 'right' ? 1 : 0) + (gatesCount >= 2 && gate2Side === 'right' ? 1 : 0);
         for(let i=0; i<aRightTotal; i++) {
-            const isGate = (activeGateSide === 'right' && i === gateSlotOnSide);
-            ctx.strokeStyle = isGate ? gateColor : stdColor; ctx.lineWidth = isGate ? 5.5 : 4.5;
+            const gLbl = getGateLabelAt('right', i);
+            ctx.strokeStyle = gLbl ? gateColor : stdColor; ctx.lineWidth = gLbl ? 5.5 : 4.5;
             ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke();
-            if(isGate && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('GATE', sX + pistaW + 8, posYD - unMetro); }
+            if(gLbl && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(gLbl, sX + pistaW + 8, posYD - unMetro); }
             posYD += sepPx*2;
         }
         if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX + pistaW + 8, posYD - (aEsp * scale / 2)); }}
 
         // BOTTOM SIDE
         let posXInf = sX + unMetro + sepPx;
-        const lBotTotal = lInfEst + (activeGateSide === 'bottom' ? 1 : 0);
+        const lBotTotal = lInfEst + (activeGateSide === 'bottom' ? 1 : 0) + (gatesCount >= 2 && gate2Side === 'bottom' ? 1 : 0);
         for(let i=0; i<lBotTotal; i++) {
-            const isGate = (activeGateSide === 'bottom' && i === gateSlotOnSide);
-            ctx.strokeStyle = isGate ? gateColor : stdColor; ctx.lineWidth = isGate ? 5.5 : 4.5;
+            const gLbl = getGateLabelAt('bottom', i);
+            ctx.strokeStyle = gLbl ? gateColor : stdColor; ctx.lineWidth = gLbl ? 5.5 : 4.5;
             ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke();
-            if(isGate && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('GATE', posXInf - unMetro, sY + pistaH + 15); }
+            if(gLbl && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(gLbl, posXInf - unMetro, sY + pistaH + 15); }
             posXInf += sepPx*2;
         }
         if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posXInf - (lEsp * scale / 2), sY + pistaH + 26); }}
@@ -996,25 +1028,25 @@
         const gateFace = 'rgba(230, 57, 70, 0.92)';
 
         // Back corner (top-left) + top & left walls
-        let gateMid3D = null;
+        const gateLabels3D = [];
         drawCurveWall(rC, rC, Math.PI, 1.5 * Math.PI, stdFace);
 
         let cxTop = 1.04;
-        const lTop3D = lSupEst + (activeGateSide === 'top' ? 1 : 0);
+        const lTop3D = lSupEst + (activeGateSide === 'top' ? 1 : 0) + (gatesCount >= 2 && gate2Side === 'top' ? 1 : 0);
         for (let i = 0; i < lTop3D; i++) {
-            const g = (activeGateSide === 'top' && i === gateSlotOnSide);
-            drawWall(cxTop, 0, cxTop + 1.92, 0, g ? gateFace : stdFace);
-            if (g) gateMid3D = iso(cxTop + 0.96, 0, wallH + 10);
+            const gLbl = getGateLabelAt('top', i);
+            drawWall(cxTop, 0, cxTop + 1.92, 0, gLbl ? gateFace : stdFace);
+            if (gLbl) gateLabels3D.push({ lbl: gLbl, pt: iso(cxTop + 0.96, 0, wallH + 10) });
             cxTop += 2.0;
         }
         if (lEsp > 0) { drawWall(cxTop, 0, cxTop + lEsp, 0, espFace); }
 
         let cyLeft = 1.04;
-        const aLeft3D = aIzqEst + (activeGateSide === 'left' ? 1 : 0);
+        const aLeft3D = aIzqEst + (activeGateSide === 'left' ? 1 : 0) + (gatesCount >= 2 && gate2Side === 'left' ? 1 : 0);
         for (let i = 0; i < aLeft3D; i++) {
-            const g = (activeGateSide === 'left' && i === gateSlotOnSide);
-            drawWall(0, cyLeft, 0, cyLeft + 1.92, g ? gateFace : stdFace);
-            if (g) gateMid3D = iso(0, cyLeft + 0.96, wallH + 10);
+            const gLbl = getGateLabelAt('left', i);
+            drawWall(0, cyLeft, 0, cyLeft + 1.92, gLbl ? gateFace : stdFace);
+            if (gLbl) gateLabels3D.push({ lbl: gLbl, pt: iso(0, cyLeft + 0.96, wallH + 10) });
             cyLeft += 2.0;
         }
         if (aEsp > 0) { drawWall(0, cyLeft, 0, cyLeft + aEsp, espFace); }
@@ -1025,21 +1057,21 @@
 
         // Front walls (right & bottom)
         let cyRight = 1.04;
-        const aRight3D = aDerEst + (activeGateSide === 'right' ? 1 : 0);
+        const aRight3D = aDerEst + (activeGateSide === 'right' ? 1 : 0) + (gatesCount >= 2 && gate2Side === 'right' ? 1 : 0);
         for (let i = 0; i < aRight3D; i++) {
-            const g = (activeGateSide === 'right' && i === gateSlotOnSide);
-            drawWall(realW, cyRight, realW, cyRight + 1.92, g ? gateFace : stdFace);
-            if (g) gateMid3D = iso(realW, cyRight + 0.96, -14);
+            const gLbl = getGateLabelAt('right', i);
+            drawWall(realW, cyRight, realW, cyRight + 1.92, gLbl ? gateFace : stdFace);
+            if (gLbl) gateLabels3D.push({ lbl: gLbl, pt: iso(realW, cyRight + 0.96, -14) });
             cyRight += 2.0;
         }
         if (aEsp > 0) { drawWall(realW, cyRight, realW, cyRight + aEsp, espFace); }
 
         let cxBot = 1.04;
-        const lBot3D = lInfEst + (activeGateSide === 'bottom' ? 1 : 0);
+        const lBot3D = lInfEst + (activeGateSide === 'bottom' ? 1 : 0) + (gatesCount >= 2 && gate2Side === 'bottom' ? 1 : 0);
         for (let i = 0; i < lBot3D; i++) {
-            const g = (activeGateSide === 'bottom' && i === gateSlotOnSide);
-            drawWall(cxBot, realH, cxBot + 1.92, realH, g ? gateFace : stdFace);
-            if (g) gateMid3D = iso(cxBot + 0.96, realH, -14);
+            const gLbl = getGateLabelAt('bottom', i);
+            drawWall(cxBot, realH, cxBot + 1.92, realH, gLbl ? gateFace : stdFace);
+            if (gLbl) gateLabels3D.push({ lbl: gLbl, pt: iso(cxBot + 0.96, realH, -14) });
             cxBot += 2.0;
         }
         if (lEsp > 0) { drawWall(cxBot, realH, cxBot + lEsp, realH, espFace); }
@@ -1047,10 +1079,10 @@
         // Front-most corner (bottom-right)
         drawCurveWall(realW - rC, realH - rC, 0, 0.5 * Math.PI, stdFace);
 
-        if (gateMid3D) {
+        gateLabels3D.forEach(item => {
             ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10.5px Ubuntu'; ctx.textAlign = 'center';
-            ctx.fillText('GATE', gateMid3D[0], gateMid3D[1]);
-        }
+            ctx.fillText(item.lbl, item.pt[0], item.pt[1]);
+        });
 
         const lblL = iso(realW / 2, realH, -30);
         const lblW = iso(realW, realH / 2, -22);
@@ -1069,10 +1101,10 @@
         const lBaseEst = Math.floor(spaceLargoRecto / 2); const lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
         const aBaseEst = Math.floor(spaceAnchoRecto / 2); const aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
         resolveGatePlacement(lBaseEst, aBaseEst);
-        const lSupEst = gateSide === 'top' ? Math.max(0, lBaseEst - 1) : lBaseEst;
-        const lInfEst = gateSide === 'bottom' ? Math.max(0, lBaseEst - 1) : lBaseEst;
-        const aIzqEst = gateSide === 'left' ? Math.max(0, aBaseEst - 1) : aBaseEst;
-        const aDerEst = gateSide === 'right' ? Math.max(0, aBaseEst - 1) : aBaseEst;
+        const lSupEst = lBaseEst - (gateSide === 'top' ? 1 : 0) - (gatesCount >= 2 && gate2Side === 'top' ? 1 : 0);
+        const lInfEst = lBaseEst - (gateSide === 'bottom' ? 1 : 0) - (gatesCount >= 2 && gate2Side === 'bottom' ? 1 : 0);
+        const aIzqEst = aBaseEst - (gateSide === 'left' ? 1 : 0) - (gatesCount >= 2 && gate2Side === 'left' ? 1 : 0);
+        const aDerEst = aBaseEst - (gateSide === 'right' ? 1 : 0) - (gatesCount >= 2 && gate2Side === 'right' ? 1 : 0);
         dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, true, largoPanelVal, anchoPanelVal, gateSide);
     }
 </script>
@@ -1124,13 +1156,13 @@
         const lBaseEst = Math.floor(spaceLargoRecto / 2); const lEsp = Math.round((spaceLargoRecto % 2) * 100) / 100;
         const aBaseEst = Math.floor(spaceAnchoRecto / 2); const aEsp = Math.round((spaceAnchoRecto % 2) * 100) / 100;
         resolveGatePlacement(lBaseEst, aBaseEst);
-        const lSupEst = gateSide === 'top' ? Math.max(0, lBaseEst - 1) : lBaseEst;
-        const lInfEst = gateSide === 'bottom' ? Math.max(0, lBaseEst - 1) : lBaseEst;
-        const aIzqEst = gateSide === 'left' ? Math.max(0, aBaseEst - 1) : aBaseEst;
-        const aDerEst = gateSide === 'right' ? Math.max(0, aBaseEst - 1) : aBaseEst;
-        const totEst = lSupEst + lInfEst + aIzqEst + aDerEst;
+        const lSupEst = lBaseEst - (gateSide === 'top' ? 1 : 0) - (gatesCount >= 2 && gate2Side === 'top' ? 1 : 0);
+        const lInfEst = lBaseEst - (gateSide === 'bottom' ? 1 : 0) - (gatesCount >= 2 && gate2Side === 'bottom' ? 1 : 0);
+        const aIzqEst = aBaseEst - (gateSide === 'left' ? 1 : 0) - (gatesCount >= 2 && gate2Side === 'left' ? 1 : 0);
+        const aDerEst = aBaseEst - (gateSide === 'right' ? 1 : 0) - (gatesCount >= 2 && gate2Side === 'right' ? 1 : 0);
+        const totEst = Math.max(0, lSupEst) + Math.max(0, lInfEst) + Math.max(0, aIzqEst) + Math.max(0, aDerEst);
         const resumenEspLargo = fmtLen(lEsp); const resumenEspAncho = fmtLen(aEsp);
-        const granTotalVallas = totEst + 4 + 1 + 2 + 2; const totalSoportes = totEst + 1;
+        const granTotalVallas = totEst + 4 + gatesCount + 2 + 2; const totalSoportes = totEst + gatesCount;
         const skaterCapacity = Math.max(1, Math.floor(m2Totales / 4));
 
         let unionesLargo = Math.max(0, pLargo - 1) * pAncho * 4;
@@ -1145,7 +1177,7 @@
         let listaCompleta = [];
         listaCompleta.push('<div class="card-row"><span>STANDARD BARRIERS:</span><span class="val">' + totEst + '</span></div>');
         listaCompleta.push('<div class="card-row"><span>CURVES:</span><span class="val">4</span></div>');
-        listaCompleta.push('<div class="card-row"><span>GATES (' + gateSide.toUpperCase() + '):</span><span class="val">1</span></div>');
+        listaCompleta.push('<div class="card-row"><span>GATES:</span><span class="val">' + gatesCount + '</span></div>');
         listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS LENGTH X2:</span><span class="val">' + resumenEspLargo + '</span></div>');
         listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS WIDTH X2:</span><span class="val">' + resumenEspAncho + '</span></div>');
         listaCompleta.push('<div class="card-row"><span>BARRIER SUPPORTS:</span><span class="val">' + totalSoportes + '</span></div>');
@@ -1257,6 +1289,8 @@
             largoPanel: document.getElementById('largoPanelMedida').value,
             anchoPanel: document.getElementById('anchoPanelMedida').value,
             gatePos,
+            gate2Pos,
+            gates: getGatesCount(),
             gateSide,
             unitMode,
             cliente: document.getElementById('inCliente').value,
@@ -1289,6 +1323,8 @@
         document.getElementById('inSkates').value = item.skates || 80;
         document.getElementById('inShelves').value = item.shelves || 2;
         if (typeof item.gatePos === 'number') gatePos = item.gatePos;
+        if (typeof item.gate2Pos === 'number') gate2Pos = item.gate2Pos;
+        if (document.getElementById('inGates')) document.getElementById('inGates').value = item.gates || 1;
         if (item.unitMode) setUnitMode(item.unitMode);
         actualizarMembrete();
         calcular(false);
