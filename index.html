@@ -575,6 +575,13 @@
                         <label style="font-size:12px; margin-bottom: 6px;">PROJECT / VENUE DETAILS:</label>
                         <textarea id="inProyecto" class="textarea-medium" placeholder="Project Name&#10;Project Location&#10;Country"></textarea>
                     </div>
+                    <div class="input-row" style="margin-bottom: 12px;">
+                        <label style="font-size:12px;">DEAL TYPE:</label>
+                        <select id="inOperacion" onchange="syncDealTypeFromProject()">
+                            <option value="RENTAL">RENTAL</option>
+                            <option value="SALE">SALE</option>
+                        </select>
+                    </div>
                     <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">SALES REP:</label><input type="text" id="inComercial" oninput="actualizarMembrete()"></div>
                     <div class="input-row" style="margin-bottom: 12px;">
                         <label style="font-size:12px;">INSTALLATION ENVIRONMENT:</label>
@@ -1307,7 +1314,8 @@
         if (hdrSpecs) {
             const envVal = document.getElementById('inEntorno')?.value || 'INDOOR';
             const panVal = document.getElementById('inTipoPanel')?.value || 'LITE';
-            hdrSpecs.textContent = pLargo + ' × ' + pAncho + ' • ' + fmtLen(tLargo) + ' × ' + fmtLen(tAncho) + ' • ' + fmtArea(m2Totales) + ' • ' + envVal + ' • ' + panVal;
+            const dealVal = document.getElementById('inOperacion')?.value || 'RENTAL';
+            hdrSpecs.textContent = pLargo + ' × ' + pAncho + ' • ' + fmtLen(tLargo) + ' × ' + fmtLen(tAncho) + ' • ' + fmtArea(m2Totales) + ' • ' + envVal + ' • ' + panVal + ' • ' + dealVal;
         }
         actualizarPresetActivo(pLargo, pAncho);
         const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
@@ -1485,6 +1493,7 @@
             proyecto: document.getElementById('inProyecto').value,
             comercial: document.getElementById('inComercial').value,
             entorno: document.getElementById('inEntorno').value,
+            operacion: document.getElementById('inOperacion')?.value || 'RENTAL',
             tipoPanel: document.getElementById('inTipoPanel').value,
             instalador: document.getElementById('inInstalador').value,
             notas: document.getElementById('inNotas').value,
@@ -1505,6 +1514,10 @@
         document.getElementById('inProyecto').value = item.proyecto || '';
         document.getElementById('inComercial').value = item.comercial || '';
         document.getElementById('inEntorno').value = item.entorno || 'INDOOR';
+        if (document.getElementById('inOperacion')) {
+            document.getElementById('inOperacion').value = item.operacion || 'RENTAL';
+            syncDealTypeFromProject();
+        }
         document.getElementById('inTipoPanel').value = item.tipoPanel || 'LITE';
         document.getElementById('inInstalador').value = item.instalador || '';
         document.getElementById('inNotas').value = item.notas || '';
@@ -1550,9 +1563,16 @@
     SKATE_SIZES.forEach(s => { skateSizeData[s] = { qty: 0, isNew: false, isUsed: false, packed: false }; });
 
     function setChecklistDealType(type) {
-        checklistDealType = type;
-        document.getElementById('btnChkRental').classList.toggle('active', type === 'RENTAL');
-        document.getElementById('btnChkSale').classList.toggle('active', type === 'SALE');
+        checklistDealType = type === 'SALE' ? 'SALE' : 'RENTAL';
+        const opEl = document.getElementById('inOperacion');
+        if (opEl && opEl.value !== checklistDealType) opEl.value = checklistDealType;
+        document.getElementById('btnChkRental')?.classList.toggle('active', checklistDealType === 'RENTAL');
+        document.getElementById('btnChkSale')?.classList.toggle('active', checklistDealType === 'SALE');
+        calcular(false);
+    }
+    function syncDealTypeFromProject() {
+        const opEl = document.getElementById('inOperacion');
+        if (opEl) setChecklistDealType(opEl.value);
     }
     function updateSkateAssignedTotal() {
         let sum = 0;
@@ -1691,6 +1711,7 @@
             'CUSTOMER DETAILS:': 'CUSTOMER DETAILS:', 'DATOS DEL CLIENTE:': 'CUSTOMER DETAILS:',
             'PROJECT / VENUE DETAILS:': 'PROJECT / VENUE DETAILS:', 'DATOS DEL PROYECTO / RECINTO:': 'PROJECT / VENUE DETAILS:',
             'SALES REP:': 'SALES REP:', 'COMERCIAL:': 'SALES REP:',
+            'DEAL TYPE:': 'DEAL TYPE:', 'TIPO DE OPERACIÓN:': 'DEAL TYPE:',
             'INSTALLATION ENVIRONMENT:': 'INSTALLATION ENVIRONMENT:', 'ENTORNO DE INSTALACIÓN:': 'INSTALLATION ENVIRONMENT:',
             'PANEL TYPE:': 'PANEL TYPE:', 'TIPO DE PANEL:': 'PANEL TYPE:',
             'TECHNICIAN:': 'TECHNICIAN:', 'TÉCNICO:': 'TECHNICIAN:',
@@ -1755,6 +1776,7 @@
             'CUSTOMER DETAILS:': 'DATOS DEL CLIENTE:', 'DATOS DEL CLIENTE:': 'DATOS DEL CLIENTE:',
             'PROJECT / VENUE DETAILS:': 'DATOS DEL PROYECTO / RECINTO:', 'DATOS DEL PROYECTO / RECINTO:': 'DATOS DEL PROYECTO / RECINTO:',
             'SALES REP:': 'COMERCIAL:', 'COMERCIAL:': 'COMERCIAL:',
+            'DEAL TYPE:': 'TIPO DE OPERACIÓN:', 'TIPO DE OPERACIÓN:': 'TIPO DE OPERACIÓN:',
             'INSTALLATION ENVIRONMENT:': 'ENTORNO DE INSTALACIÓN:', 'ENTORNO DE INSTALACIÓN:': 'ENTORNO DE INSTALACIÓN:',
             'PANEL TYPE:': 'TIPO DE PANEL:', 'TIPO DE PANEL:': 'TIPO DE PANEL:',
             'TECHNICIAN:': 'TÉCNICO:', 'TÉCNICO:': 'TÉCNICO:',
