@@ -1,4 +1,4 @@
-const CACHE_NAME = 'artysta-rink-v18';
+const CACHE_NAME = 'artysta-rink-v19';
 const ASSETS = ['./', './index.html', './artysta-logo.svg', './manifest.json'];
 
 self.addEventListener('install', (e) => {

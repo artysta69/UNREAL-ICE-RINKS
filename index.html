@@ -18,14 +18,48 @@
     <style>
         :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00a878; --accent-dark: #00855e; --accent-bg: rgba(0, 168, 120, 0.14); --bg: #05080f; --card-bg: #111722; --surface: #161e2e; --border: rgba(255, 255, 255, 0.11); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
-        body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
-        .app-container { width: 100%; max-width: 540px; background: rgba(14, 19, 29, 0.90); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid rgba(255, 255, 255, 0.12); }
-        .brand-container { position: relative; overflow: hidden; text-align: center; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; transition: padding 0.7s cubic-bezier(0.22, 1, 0.36, 1), margin 0.7s ease; }
+        body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; transition: background 0.4s ease; }
+        body[data-theme="ice"] { --accent: #0284c7; --accent-dark: #0369a1; --accent-bg: rgba(2, 132, 199, 0.16); background: radial-gradient(circle at top, #0c2340 0%, #040914 70%); }
+        body[data-theme="gold"] { --accent: #d97706; --accent-dark: #b45309; --accent-bg: rgba(217, 119, 6, 0.16); background: radial-gradient(circle at top, #271a06 0%, #090704 70%); }
+        body[data-theme="crimson"] { --accent: #dc2626; --accent-dark: #b91c1c; --accent-bg: rgba(220, 38, 38, 0.16); background: radial-gradient(circle at top, #2d0b10 0%, #090406 70%); }
+        body[data-theme="betis"] {
+            --accent: #00954C; --accent-dark: #006b36; --accent-bg: rgba(0, 149, 76, 0.22);
+            --surface: #0b2417; --border: rgba(255, 255, 255, 0.22);
+            background: radial-gradient(circle at top, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.72) 85%),
+                        repeating-linear-gradient(90deg, #007A3D 0px, #007A3D 52px, #e8f5ee 52px, #e8f5ee 104px);
+        }
+        body[data-theme="betis"] .app-container {
+            background: rgba(6, 26, 16, 0.93);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(0, 149, 76, 0.25);
+        }
+        body[data-theme="betis"] .app-container::before {
+            content: '';
+            display: block;
+            height: 5px;
+            margin: -26px -26px 14px -26px;
+            border-radius: 24px 24px 0 0;
+            background: repeating-linear-gradient(90deg, #00954C 0px, #00954C 28px, #ffffff 28px, #ffffff 56px);
+        }
+        .betis-badge { display: none; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; padding: 4px 10px; border-radius: 999px; background: linear-gradient(90deg, #00954C, #006b36); color: #ffffff; border: 1px solid #d4af37; box-shadow: 0 0 12px rgba(212, 175, 55, 0.35); white-space: nowrap; }
+        body[data-theme="betis"] .betis-badge { display: inline-flex; align-items: center; gap: 4px; }
+        .app-container { width: 100%; max-width: 540px; background: rgba(14, 19, 29, 0.90); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden; }
+        .brand-container { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; transition: padding 0.75s cubic-bezier(0.22, 1, 0.36, 1), margin 0.75s ease; }
+        .brand-spacer-left { flex: 1; min-width: 0; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+        .brand-spacer-right { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
         .brand-container.brand-compact { padding-bottom: 8px; margin-bottom: 12px; }
+        .brand-container.brand-compact .brand-spacer-left { flex: 0; }
         .brand-container.brand-compact .brand-logo { height: 58px; }
         .brand-container.brand-compact .logo-skater { width: 22px; height: 15px; bottom: 2px; }
         .brand-container.brand-compact .skater-underline-streak { bottom: 3px; height: 1.5px; }
-        .lang-switch { position: absolute; top: 2px; right: 2px; z-index: 20; }
+        .theme-switcher { opacity: 0; pointer-events: none; transition: opacity 0.5s ease 0.25s; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+        .brand-container.brand-compact .theme-switcher { opacity: 1; pointer-events: auto; }
+        .theme-dot { width: 16px; height: 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.4); cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; padding: 0; }
+        .theme-dot:hover { transform: scale(1.15); }
+        .theme-dot.active { border: 2px solid #ffffff; transform: scale(1.18); box-shadow: 0 0 8px rgba(255,255,255,0.55); }
+        .theme-betis-btn { font-size: 9.5px; font-weight: 700; padding: 3px 7px; border-radius: 999px; border: 1.5px solid rgba(212,175,55,0.6); background: linear-gradient(90deg, #00954C 50%, #ffffff 50%); color: #052e16; cursor: pointer; letter-spacing: 0.4px; text-shadow: 0 0 3px #fff; }
+        .theme-betis-btn.active { border-color: #facc15; box-shadow: 0 0 10px rgba(212,175,55,0.75); transform: scale(1.05); }
+        .lang-switch { z-index: 20; }
         .brand-main { font-size: 40px; letter-spacing: -1px; color: #f1f5f9; text-transform: uppercase; }
         .brand-bold { font-weight: 700; color: #f1f5f9; }
         .brand-ice { font-weight: 400; color: var(--accent); animation: iceGlow 3s ease-in-out infinite; }
@@ -432,10 +466,7 @@
     </div>
 
     <div class="brand-container">
-        <div class="lang-switch canvas-pill-group" title="Language / Idioma">
-            <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
-            <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
-        </div>
+        <div class="brand-spacer-left"></div>
         <div class="brand-logo-wrap">
             <div class="skater-underline-streak"></div>
             <svg class="logo-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -479,6 +510,22 @@
                 </g>
                 <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
             </svg>
+        </div>
+        <div class="brand-spacer-right">
+            <div style="display:flex; align-items:center; gap:6px;">
+                <span class="betis-badge">👑 MUCHO BETIS</span>
+                <div class="lang-switch canvas-pill-group" title="Language / Idioma">
+                    <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
+                    <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
+                </div>
+            </div>
+            <div class="theme-switcher canvas-pill-group" title="Color Theme">
+                <button type="button" class="theme-dot active" id="themeBtnEmerald" style="background:#00a878;" onclick="setTheme('emerald')" title="Emerald"></button>
+                <button type="button" class="theme-dot" id="themeBtnIce" style="background:#0284c7;" onclick="setTheme('ice')" title="Ice Blue"></button>
+                <button type="button" class="theme-dot" id="themeBtnGold" style="background:#d97706;" onclick="setTheme('gold')" title="Gold"></button>
+                <button type="button" class="theme-dot" id="themeBtnCrimson" style="background:#dc2626;" onclick="setTheme('crimson')" title="Crimson"></button>
+                <button type="button" class="theme-betis-btn" id="themeBtnBetis" onclick="setTheme('betis')" title="Real Betis FC">BETIS</button>
+            </div>
         </div>
     </div>
 
@@ -1696,10 +1743,23 @@
         document.getElementById('btnLangES')?.classList.toggle('active', currentLang === 'es');
         applyTranslations();
     }
+    function setTheme(theme) {
+        const valid = ['emerald','ice','gold','crimson','betis'];
+        const t = valid.includes(theme) ? theme : 'emerald';
+        document.body.setAttribute('data-theme', t);
+        localStorage.setItem('artysta_theme', t);
+        document.getElementById('themeBtnEmerald')?.classList.toggle('active', t === 'emerald');
+        document.getElementById('themeBtnIce')?.classList.toggle('active', t === 'ice');
+        document.getElementById('themeBtnGold')?.classList.toggle('active', t === 'gold');
+        document.getElementById('themeBtnCrimson')?.classList.toggle('active', t === 'crimson');
+        document.getElementById('themeBtnBetis')?.classList.toggle('active', t === 'betis');
+    }
     setTimeout(() => {
         document.querySelector('.brand-container')?.classList.add('brand-compact');
     }, 7600);
     window.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('artysta_theme');
+        if (savedTheme) setTheme(savedTheme);
         if (currentLang === 'es') setLanguage('es');
     });
 
