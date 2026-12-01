@@ -16,14 +16,48 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00a878; --accent-bright: #34d399; --accent-dark: #00855e; --accent-bg: rgba(0, 168, 120, 0.14); --bg: #05080f; --app-bg: rgba(14, 19, 29, 0.90); --card-bg: #111722; --surface: #161e2e; --surface-hover: #1c2638; --border: rgba(255, 255, 255, 0.11); }
+        :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00a878; --accent-bright: #34d399; --accent-dark: #00855e; --accent-fg: #ffffff; --accent-bg: rgba(0, 168, 120, 0.14); --bg: #05080f; --app-bg: rgba(14, 19, 29, 0.90); --card-bg: #111722; --surface: #161e2e; --surface-hover: #1c2638; --border: rgba(255, 255, 255, 0.11); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
         body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; transition: background 0.4s ease; }
-        body[data-theme="ice"] { --accent: #0284c7; --accent-bright: #38bdf8; --accent-dark: #0369a1; --accent-bg: rgba(2, 132, 199, 0.18); --app-bg: rgba(9, 21, 38, 0.92); --surface: #10243e; --surface-hover: #163254; --border: rgba(56, 189, 248, 0.22); background: radial-gradient(circle at top, #0c2d54 0%, #040914 70%); }
-        body[data-theme="gold"] { --accent: #d97706; --accent-bright: #fbbf24; --accent-dark: #b45309; --accent-bg: rgba(217, 119, 6, 0.18); --app-bg: rgba(28, 20, 8, 0.92); --surface: #261b0b; --surface-hover: #362610; --border: rgba(251, 191, 36, 0.24); background: radial-gradient(circle at top, #3b2607 0%, #090704 70%); }
-        body[data-theme="crimson"] { --accent: #dc2626; --accent-bright: #f87171; --accent-dark: #b91c1c; --accent-bg: rgba(220, 38, 38, 0.18); --app-bg: rgba(30, 10, 14, 0.92); --surface: #291016; --surface-hover: #3a161e; --border: rgba(248, 113, 113, 0.24); background: radial-gradient(circle at top, #420e16 0%, #090406 70%); }
+        body[data-theme="ice"] { --accent: #0284c7; --accent-bright: #38bdf8; --accent-dark: #0369a1; --accent-fg: #ffffff; --accent-bg: rgba(2, 132, 199, 0.18); --app-bg: rgba(9, 21, 38, 0.92); --surface: #10243e; --surface-hover: #163254; --border: rgba(56, 189, 248, 0.22); background: radial-gradient(circle at top, #0c2d54 0%, #040914 70%); }
+        body[data-theme="gold"] { --accent: #d97706; --accent-bright: #fbbf24; --accent-dark: #b45309; --accent-fg: #ffffff; --accent-bg: rgba(217, 119, 6, 0.18); --app-bg: rgba(28, 20, 8, 0.92); --surface: #261b0b; --surface-hover: #362610; --border: rgba(251, 191, 36, 0.24); background: radial-gradient(circle at top, #3b2607 0%, #090704 70%); }
+        body[data-theme="crimson"] { --accent: #dc2626; --accent-bright: #f87171; --accent-dark: #b91c1c; --accent-fg: #ffffff; --accent-bg: rgba(220, 38, 38, 0.18); --app-bg: rgba(30, 10, 14, 0.92); --surface: #291016; --surface-hover: #3a161e; --border: rgba(248, 113, 113, 0.24); background: radial-gradient(circle at top, #420e16 0%, #090406 70%); }
+        body[data-theme="starwars"] {
+            --accent: #FFE81F; --accent-bright: #fff480; --accent-dark: #c9b200; --accent-fg: #05070d; --accent-bg: rgba(255, 232, 31, 0.16);
+            --app-bg: rgba(8, 11, 20, 0.94); --surface: #0f1524; --surface-hover: #182238; --border: rgba(255, 232, 31, 0.32);
+            background-color: #03050a;
+            background-image:
+                radial-gradient(1.5px 1.5px at 14% 18%, #ffffff 80%, transparent 100%),
+                radial-gradient(1px 1px at 38% 12%, #FFE81F 80%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 72% 24%, #ffffff 80%, transparent 100%),
+                radial-gradient(1px 1px at 88% 9%, #cbd5e1 80%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 22% 65%, #ffffff 80%, transparent 100%),
+                radial-gradient(1px 1px at 64% 78%, #FFE81F 80%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 84% 58%, #ffffff 80%, transparent 100%),
+                radial-gradient(circle at top, #13192b 0%, #03050a 75%);
+        }
+        body[data-theme="starwars"] .app-container {
+            border: 1.5px solid rgba(255, 232, 31, 0.45);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 36px rgba(255, 232, 31, 0.14);
+        }
+        body[data-theme="futbol"] {
+            background: radial-gradient(circle at top, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0.72) 85%),
+                        repeating-linear-gradient(90deg, var(--team-c1, #007A3D) 0px, var(--team-c1, #007A3D) 52px, var(--team-c2, #f1f5f9) 52px, var(--team-c2, #f1f5f9) 104px);
+        }
+        body[data-theme="futbol"] .app-container {
+            border: 2px solid var(--border);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 38px var(--accent-bg);
+        }
+        body[data-theme="futbol"] .app-container::before {
+            content: '';
+            display: block;
+            height: 6px;
+            margin: -26px -26px 14px -26px;
+            border-radius: 24px 24px 0 0;
+            background: repeating-linear-gradient(90deg, var(--team-c1, #00954C) 0px, var(--team-c1, #00954C) 28px, var(--team-c2, #ffffff) 28px, var(--team-c2, #ffffff) 56px);
+        }
         body[data-theme="betis"] {
-            --accent: #00954C; --accent-bright: #4ade80; --accent-dark: #006b36; --accent-bg: rgba(0, 149, 76, 0.24);
+            --accent: #00954C; --accent-bright: #4ade80; --accent-dark: #006b36; --accent-fg: #ffffff; --accent-bg: rgba(0, 149, 76, 0.24);
             --app-bg: rgba(5, 28, 16, 0.94); --surface: #0a331e; --surface-hover: #11472b; --border: rgba(255, 255, 255, 0.26);
             background: radial-gradient(circle at top, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.68) 85%),
                         repeating-linear-gradient(90deg, #007A3D 0px, #007A3D 52px, #f1f5f9 52px, #f1f5f9 104px);
@@ -44,6 +78,7 @@
             border-radius: 24px 24px 0 0;
             background: repeating-linear-gradient(90deg, #00954C 0px, #00954C 28px, #ffffff 28px, #ffffff 56px);
         }
+        .preset-btn.active, .canvas-pill-btn.active, .btn-custom-alert-ok, #btnLearningMode.active { color: var(--accent-fg) !important; }
         .betis-badge, .header-betis-banner { display: none !important; }
         .app-container { width: 100%; max-width: 540px; background: var(--app-bg); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid var(--border); overflow: hidden; transition: background 0.35s ease, border-color 0.35s ease; }
         .brand-container { position: relative; overflow: visible; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; transition: padding 0.75s cubic-bezier(0.22, 1, 0.36, 1), margin 0.75s ease; }
@@ -1817,12 +1852,11 @@
             'SETTINGS': 'SETTINGS', 'AJUSTES': 'SETTINGS',
             'DEFAULT SALES REP:': 'DEFAULT SALES REP:', 'COMERCIAL POR DEFECTO:': 'DEFAULT SALES REP:',
             'COLOR SCHEME': 'COLOR SCHEME', 'TEMA DE COLOR': 'COLOR SCHEME',
+            'CUSTOM': 'CUSTOM', 'PERSONALIZADO': 'CUSTOM',
+            'ACCENT': 'ACCENT', 'ACENTO': 'ACCENT',
+            'BACKGROUND': 'BACKGROUND', 'FONDO': 'BACKGROUND',
             'INSTALL APP': 'INSTALL APP', 'INSTALAR APP': 'INSTALL APP',
             'LEARNING MODE': 'LEARNING MODE', 'MODO APRENDIZAJE': 'LEARNING MODE',
-            'INSTALL ANDROID': 'INSTALL ANDROID', 'INSTALAR ANDROID': 'INSTALL ANDROID',
-            'INSTALL iOS': 'INSTALL iOS', 'INSTALAR iOS': 'INSTALL iOS',
-            'INSTALL MAC': 'INSTALL MAC', 'INSTALAR MAC': 'INSTALL MAC',
-            'INSTALL PC (WIN)': 'INSTALL PC (WIN)', 'INSTALAR PC (WIN)': 'INSTALL PC (WIN)',
             'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
@@ -1905,12 +1939,11 @@
             'SETTINGS': 'AJUSTES', 'AJUSTES': 'AJUSTES',
             'DEFAULT SALES REP:': 'COMERCIAL POR DEFECTO:', 'COMERCIAL POR DEFECTO:': 'COMERCIAL POR DEFECTO:',
             'COLOR SCHEME': 'TEMA DE COLOR', 'TEMA DE COLOR': 'TEMA DE COLOR',
+            'CUSTOM': 'PERSONALIZADO', 'PERSONALIZADO': 'PERSONALIZADO',
+            'ACCENT': 'ACENTO', 'ACENTO': 'ACENTO',
+            'BACKGROUND': 'FONDO', 'FONDO': 'FONDO',
             'INSTALL APP': 'INSTALAR APP', 'INSTALAR APP': 'INSTALAR APP',
             'LEARNING MODE': 'MODO APRENDIZAJE', 'MODO APRENDIZAJE': 'MODO APRENDIZAJE',
-            'INSTALL ANDROID': 'INSTALAR ANDROID', 'INSTALAR ANDROID': 'INSTALAR ANDROID',
-            'INSTALL iOS': 'INSTALAR iOS', 'INSTALAR iOS': 'INSTALAR iOS',
-            'INSTALL MAC': 'INSTALAR MAC', 'INSTALAR MAC': 'INSTALAR MAC',
-            'INSTALL PC (WIN)': 'INSTALAR PC (WIN)', 'INSTALAR PC (WIN)': 'INSTALAR PC (WIN)',
             'No saved projects yet.': 'Aún no hay proyectos guardados.', 'Aún no hay proyectos guardados.': 'Aún no hay proyectos guardados.'
         }
     };
@@ -1992,22 +2025,148 @@
         if (typeof calcular === 'function') calcular(false);
         applyTranslations();
     }
+    const LALIGA_TEAMS = [
+        { id: 'sevilla', name: 'SEVILLA FC', c1: '#D50032', c2: '#ffffff', accent: '#D50032', bright: '#fb7185' },
+        { id: 'betis', name: 'REAL BETIS', c1: '#00954C', c2: '#ffffff', accent: '#00954C', bright: '#4ade80' },
+        { id: 'madrid', name: 'REAL MADRID', c1: '#ffffff', c2: '#FEBE10', accent: '#FEBE10', bright: '#fde047' },
+        { id: 'barca', name: 'FC BARCELONA', c1: '#004D98', c2: '#A50044', accent: '#A50044', bright: '#f43f5e' },
+        { id: 'atleti', name: 'ATLÉTICO', c1: '#CB3524', c2: '#ffffff', accent: '#CB3524', bright: '#f87171' },
+        { id: 'athletic', name: 'ATHLETIC CLUB', c1: '#EE2523', c2: '#ffffff', accent: '#EE2523', bright: '#f87171' },
+        { id: 'realsoc', name: 'REAL SOCIEDAD', c1: '#0067B1', c2: '#ffffff', accent: '#0067B1', bright: '#38bdf8' },
+        { id: 'villarreal', name: 'VILLARREAL', c1: '#FFE667', c2: '#005187', accent: '#F2C500', bright: '#fde047' },
+        { id: 'valencia', name: 'VALENCIA CF', c1: '#ffffff', c2: '#111827', accent: '#f97316', bright: '#fb923c' },
+        { id: 'osasuna', name: 'OSASUNA', c1: '#D91A21', c2: '#0A346F', accent: '#D91A21', bright: '#f87171' },
+        { id: 'celta', name: 'RC CELTA', c1: '#8AC3EE', c2: '#ffffff', accent: '#38bdf8', bright: '#7dd3fc' },
+        { id: 'mallorca', name: 'MALLORCA', c1: '#E20613', c2: '#111827', accent: '#E20613', bright: '#f87171' },
+        { id: 'rayo', name: 'RAYO VALLECANO', c1: '#ffffff', c2: '#E53027', accent: '#E53027', bright: '#f87171' },
+        { id: 'getafe', name: 'GETAFE CF', c1: '#005999', c2: '#ffffff', accent: '#0284c7', bright: '#38bdf8' },
+        { id: 'espanyol', name: 'ESPANYOL', c1: '#007FC8', c2: '#ffffff', accent: '#007FC8', bright: '#38bdf8' },
+        { id: 'girona', name: 'GIRONA FC', c1: '#CD122D', c2: '#ffffff', accent: '#CD122D', bright: '#fb7185' },
+        { id: 'alaves', name: 'ALAVÉS', c1: '#0057A6', c2: '#ffffff', accent: '#0057A6', bright: '#60a5fa' },
+        { id: 'laspalmas', name: 'LAS PALMAS', c1: '#FFE400', c2: '#005BA9', accent: '#FACC15', bright: '#fde047' },
+        { id: 'leganes', name: 'CD LEGANÉS', c1: '#005CA9', c2: '#ffffff', accent: '#005CA9', bright: '#38bdf8' },
+        { id: 'valladolid', name: 'VALLADOLID', c1: '#5E2785', c2: '#ffffff', accent: '#7c3aed', bright: '#a78bfa' }
+    ];
+    function _hexToRgb(hex) {
+        const h = (hex || '#00a878').replace('#', '');
+        const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+        const n = parseInt(full, 16) || 0;
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function _isLightHex(hex) {
+        const [r, g, b] = _hexToRgb(hex);
+        return (0.299 * r + 0.587 * g + 0.114 * b) > 168;
+    }
+    function _mixHex(hex, amt) {
+        const [r, g, b] = _hexToRgb(hex);
+        const f = v => Math.max(0, Math.min(255, Math.round(v + (amt > 0 ? (255 - v) * amt : v * amt))));
+        return '#' + [f(r), f(g), f(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+    function _clearCustomThemeVars() {
+        const st = document.body.style;
+        ['--accent','--accent-bright','--accent-dark','--accent-fg','--accent-bg','--app-bg','--surface','--surface-hover','--border','--team-c1','--team-c2','background'].forEach(p => st.removeProperty(p));
+    }
+    function _markThemeButtons(activeId) {
+        ['themeBtnEmerald','themeBtnIce','themeBtnGold','themeBtnCrimson','themeBtnStarWars','themeBtnFutbol','themeBtnCustom'].forEach(id => {
+            document.getElementById(id)?.classList.toggle('active', id === activeId);
+        });
+    }
+    function renderFutbolTeams() {
+        const grid = document.getElementById('futbolTeamGrid');
+        if (!grid) return;
+        const activeTeam = localStorage.getItem('artysta_futbol_team') || 'betis';
+        const isFutbol = document.body.getAttribute('data-theme') === 'futbol';
+        grid.innerHTML = LALIGA_TEAMS.map(t => {
+            const sel = isFutbol && activeTeam === t.id;
+            return `<button type="button" onclick="applyFutbolTeam('${t.id}')" style="display:flex; align-items:center; gap:7px; background:${sel ? '#1e293b' : '#161e2e'}; color:#f1f5f9; border:1.5px solid ${sel ? t.bright : 'rgba(255,255,255,0.1)'}; border-radius:8px; padding:7px 8px; font-size:10.5px; font-weight:700; cursor:pointer; text-align:left;"><span class="theme-swatch" style="flex-shrink:0; background:linear-gradient(90deg,${t.c1} 50%,${t.c2} 50%);"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.name}</span></button>`;
+        }).join('');
+    }
+    function toggleFutbolPanel() {
+        const fp = document.getElementById('futbolTeamPanel');
+        const cp = document.getElementById('customThemePanel');
+        if (cp) cp.style.display = 'none';
+        if (!fp) return;
+        const show = fp.style.display === 'none';
+        fp.style.display = show ? 'block' : 'none';
+        if (show) renderFutbolTeams();
+    }
+    function toggleCustomPanel() {
+        const cp = document.getElementById('customThemePanel');
+        const fp = document.getElementById('futbolTeamPanel');
+        if (fp) fp.style.display = 'none';
+        if (!cp) return;
+        const show = cp.style.display === 'none';
+        cp.style.display = show ? 'block' : 'none';
+        if (show) applyCustomTheme();
+    }
+    function applyFutbolTeam(teamId) {
+        const team = LALIGA_TEAMS.find(t => t.id === teamId) || LALIGA_TEAMS[1];
+        _clearCustomThemeVars();
+        const [r, g, b] = _hexToRgb(team.accent);
+        const st = document.body.style;
+        st.setProperty('--team-c1', team.c1);
+        st.setProperty('--team-c2', team.c2);
+        st.setProperty('--accent', team.accent);
+        st.setProperty('--accent-bright', team.bright);
+        st.setProperty('--accent-dark', _mixHex(team.accent, -0.3));
+        st.setProperty('--accent-fg', _isLightHex(team.accent) ? '#05070d' : '#ffffff');
+        st.setProperty('--accent-bg', `rgba(${r}, ${g}, ${b}, 0.22)`);
+        st.setProperty('--app-bg', `rgba(${Math.round(r*0.09)+8}, ${Math.round(g*0.09)+10}, ${Math.round(b*0.09)+16}, 0.94)`);
+        st.setProperty('--surface', `rgb(${Math.round(r*0.14)+12}, ${Math.round(g*0.14)+15}, ${Math.round(b*0.14)+24})`);
+        st.setProperty('--surface-hover', `rgb(${Math.round(r*0.2)+18}, ${Math.round(g*0.2)+22}, ${Math.round(b*0.2)+34})`);
+        st.setProperty('--border', `rgba(${r}, ${g}, ${b}, 0.34)`);
+        document.body.setAttribute('data-theme', 'futbol');
+        localStorage.setItem('artysta_theme', 'futbol');
+        localStorage.setItem('artysta_futbol_team', team.id);
+        const sw = document.getElementById('futbolActiveSwatch');
+        if (sw) sw.style.background = `linear-gradient(90deg,${team.c1} 50%,${team.c2} 50%)`;
+        _markThemeButtons('themeBtnFutbol');
+        renderFutbolTeams();
+    }
+    function applyCustomTheme() {
+        const acc = document.getElementById('inCustomAccent')?.value || localStorage.getItem('artysta_custom_accent') || '#00a878';
+        const bg = document.getElementById('inCustomBg')?.value || localStorage.getItem('artysta_custom_bg') || '#0b1322';
+        _clearCustomThemeVars();
+        const [r, g, b] = _hexToRgb(acc);
+        const [br, bgG, bb] = _hexToRgb(bg);
+        const st = document.body.style;
+        st.setProperty('--accent', acc);
+        st.setProperty('--accent-bright', _mixHex(acc, 0.32));
+        st.setProperty('--accent-dark', _mixHex(acc, -0.32));
+        st.setProperty('--accent-fg', _isLightHex(acc) ? '#05070d' : '#ffffff');
+        st.setProperty('--accent-bg', `rgba(${r}, ${g}, ${b}, 0.18)`);
+        st.setProperty('--app-bg', `rgba(${br}, ${bgG}, ${bb}, 0.93)`);
+        st.setProperty('--surface', _mixHex(bg, 0.08));
+        st.setProperty('--surface-hover', _mixHex(bg, 0.15));
+        st.setProperty('--border', `rgba(${r}, ${g}, ${b}, 0.30)`);
+        st.setProperty('background', `radial-gradient(circle at top, ${_mixHex(bg, 0.18)} 0%, ${_mixHex(bg, -0.55)} 75%)`);
+        document.body.setAttribute('data-theme', 'custom');
+        localStorage.setItem('artysta_theme', 'custom');
+        localStorage.setItem('artysta_custom_accent', acc);
+        localStorage.setItem('artysta_custom_bg', bg);
+        _markThemeButtons('themeBtnCustom');
+    }
     function setTheme(theme) {
-        const valid = ['emerald','ice','gold','crimson','betis'];
+        if (theme === 'betis') return applyFutbolTeam('betis');
+        if (theme === 'futbol') return applyFutbolTeam(localStorage.getItem('artysta_futbol_team') || 'betis');
+        if (theme === 'custom') return applyCustomTheme();
+        const valid = ['emerald','ice','gold','crimson','starwars'];
         const t = valid.includes(theme) ? theme : 'emerald';
+        _clearCustomThemeVars();
         document.body.setAttribute('data-theme', t);
         localStorage.setItem('artysta_theme', t);
-        document.getElementById('themeBtnEmerald')?.classList.toggle('active', t === 'emerald');
-        document.getElementById('themeBtnIce')?.classList.toggle('active', t === 'ice');
-        document.getElementById('themeBtnGold')?.classList.toggle('active', t === 'gold');
-        document.getElementById('themeBtnCrimson')?.classList.toggle('active', t === 'crimson');
-        document.getElementById('themeBtnBetis')?.classList.toggle('active', t === 'betis');
+        const map = { emerald:'themeBtnEmerald', ice:'themeBtnIce', gold:'themeBtnGold', crimson:'themeBtnCrimson', starwars:'themeBtnStarWars' };
+        _markThemeButtons(map[t]);
     }
     setTimeout(() => {
         document.querySelector('.brand-container')?.classList.add('brand-compact');
     }, 7600);
     window.addEventListener('DOMContentLoaded', () => {
         const savedTheme = localStorage.getItem('artysta_theme');
+        const ca = localStorage.getItem('artysta_custom_accent');
+        const cb = localStorage.getItem('artysta_custom_bg');
+        if (ca && document.getElementById('inCustomAccent')) document.getElementById('inCustomAccent').value = ca;
+        if (cb && document.getElementById('inCustomBg')) document.getElementById('inCustomBg').value = cb;
         if (savedTheme) setTheme(savedTheme);
         if (currentLang === 'es') setLanguage('es');
     });
@@ -2323,28 +2482,45 @@
                     <button type="button" class="theme-opt-btn active" id="themeBtnEmerald" onclick="setTheme('emerald')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#00a878;"></span>EMERALD</button>
                     <button type="button" class="theme-opt-btn" id="themeBtnIce" onclick="setTheme('ice')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#0284c7;"></span>ICE BLUE</button>
                     <button type="button" class="theme-opt-btn" id="themeBtnGold" onclick="setTheme('gold')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#d97706;"></span>GOLD</button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnCrimson" onclick="setTheme('crimson')" style="flex:1 1 45%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#dc2626;"></span>CRIMSON</button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnBetis" onclick="setTheme('betis')" style="flex:1 1 45%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(90deg,#00954C 50%,#fff 50%);"></span>BETIS</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnCrimson" onclick="setTheme('crimson')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#dc2626;"></span>CRIMSON</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnStarWars" onclick="setTheme('starwars')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#05070d 45%,#FFE81F 55%);"></span>STAR WARS</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnFutbol" onclick="toggleFutbolPanel()" style="flex:1 1 45%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" id="futbolActiveSwatch" style="background:linear-gradient(90deg,#00954C 50%,#fff 50%);"></span><span>FÚTBOL</span></button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnCustom" onclick="toggleCustomPanel()" style="flex:1 1 45%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:conic-gradient(#ef4444,#f59e0b,#10b981,#3b82f6,#a855f7,#ef4444);"></span><span>CUSTOM</span></button>
+                </div>
+                <div id="customThemePanel" style="display:none; margin-top:10px; background:#0f1623; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 12px;">
+                    <div style="display:flex; gap:12px; align-items:center; justify-content:space-between;">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; color:#cbd5e1; cursor:pointer; flex:1;">
+                            <input type="color" id="inCustomAccent" value="#00a878" oninput="applyCustomTheme()" style="width:36px; height:32px; border:none; background:none; cursor:pointer; padding:0;">
+                            <span>ACCENT</span>
+                        </label>
+                        <label style="display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; color:#cbd5e1; cursor:pointer; flex:1;">
+                            <input type="color" id="inCustomBg" value="#0b1322" oninput="applyCustomTheme()" style="width:36px; height:32px; border:none; background:none; cursor:pointer; padding:0;">
+                            <span>BACKGROUND</span>
+                        </label>
+                    </div>
+                </div>
+                <div id="futbolTeamPanel" style="display:none; margin-top:10px; background:#0f1623; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px; max-height:190px; overflow-y:auto;">
+                    <div id="futbolTeamGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:6px;"></div>
                 </div>
             </div>
             <div>
                 <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:8px; letter-spacing:0.6px;">INSTALL APP</div>
                 <div class="install-grid-2x2" style="margin-top:0;">
-                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallAndroid" onclick="installAppForOS('android')" style="gap:6px;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.88 10.77 3.84 12.82 3.55 15h16.9c-.29-2.18-1.33-4.23-2.85-5.52zM9 12.75a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7zm6 0a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7z"/></svg>
-                        <span>INSTALL ANDROID</span>
+                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallAndroid" onclick="installAppForOS('android')" style="gap:8px; padding:11px 10px;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.88 10.77 3.84 12.82 3.55 15h16.9c-.29-2.18-1.33-4.23-2.85-5.52zM9 12.75a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7zm6 0a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7z"/></svg>
+                        <span>ANDROID</span>
                     </button>
-                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallIOS" onclick="installAppForOS('ios')" style="gap:6px;">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/></svg>
-                        <span>INSTALL iOS</span>
+                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallIOS" onclick="installAppForOS('ios')" style="gap:8px; padding:11px 10px;">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/></svg>
+                        <span>iOS</span>
                     </button>
-                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallMac" onclick="installAppForOS('mac')" style="gap:6px;">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/></svg>
-                        <span>INSTALL MAC</span>
+                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallMac" onclick="installAppForOS('mac')" style="gap:8px; padding:11px 10px;">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/></svg>
+                        <span>MAC</span>
                     </button>
-                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallPC" onclick="installAppForOS('pc')" style="gap:6px;">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="#00ADEF" aria-hidden="true"><path d="M3 5.5l7.5-1.03v7.03H3V5.5zm8.5-1.17L21 3v8.5h-9.5V4.33zM3 12.5h7.5v7.03L3 18.5V12.5zm8.5 0H21V21l-9.5-1.33V12.5z"/></svg>
-                        <span>INSTALL PC (WIN)</span>
+                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallPC" onclick="installAppForOS('pc')" style="gap:8px; padding:11px 10px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#00ADEF" aria-hidden="true"><path d="M3 5.5l7.5-1.03v7.03H3V5.5zm8.5-1.17L21 3v8.5h-9.5V4.33zM3 12.5h7.5v7.03L3 18.5V12.5zm8.5 0H21V21l-9.5-1.33V12.5z"/></svg>
+                        <span>PC (WIN)</span>
                     </button>
                 </div>
             </div>
