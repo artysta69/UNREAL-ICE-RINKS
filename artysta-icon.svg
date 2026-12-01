@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="artystaTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="55%" stop-color="#00b2a9"/>
+      <stop offset="100%" stop-color="#008f88"/>
+    </linearGradient>
+    <linearGradient id="artystaBlade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d4ca"/>
+      <stop offset="100%" stop-color="#0097a7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#000000"/>
+  <g transform="translate(256, 290) scale(5.6)">
+    <path d="M 0 -34 L 26 20 L 14 20 L 0 -10 L -14 20 L -26 20 Z" fill="url(#artystaTeal)"/>
+    <path d="M -32 8 Q 0 18 34 2 Q 8 24 -32 14 Z" fill="url(#artystaBlade)"/>
+    <circle cx="0" cy="-26" r="2.2" fill="#ffffff" opacity="0.85"/>
+  </g>
+</svg>
