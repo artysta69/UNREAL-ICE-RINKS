@@ -1,5 +1,5 @@
 {
-  "name": "RINKSYS Rink Configurator",
+  "name": "RINKSYS — Rink System Management",
   "short_name": "RINKSYS",
   "description": "Synthetic Ice Rink Configurator & Foam Calculator",
   "start_url": "./index.html",
