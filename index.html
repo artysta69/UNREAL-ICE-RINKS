@@ -144,12 +144,12 @@
         .brand-container .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 3.0s linear 4.0s 1 forwards;
+            animation: emblemASpin 2.4s linear 0.2s 1 forwards;
         }
         .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 2.6s linear 0.8s 1 forwards;
+            animation: emblemASpin 2.4s linear 0.2s 1 forwards;
         }
         @keyframes emblemASpin {
             0%, 34% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
@@ -158,25 +158,25 @@
             74%, 100% { transform: scale(1) rotateY(360deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
         }
         .brand-container .artysta-letter {
-            animation: letterFlash 3.0s ease-in-out 1 forwards;
+            animation: letterFlash 2.4s ease-in-out 1 forwards;
         }
         .artysta-letter {
-            animation: letterFlash 2.6s ease-in-out 1 forwards;
+            animation: letterFlash 2.4s ease-in-out 1 forwards;
         }
-        .brand-container .artysta-letter.l1 { animation-delay: 4.00s; }
-        .brand-container .artysta-letter.l2 { animation-delay: 4.08s; }
-        .brand-container .artysta-letter.l3 { animation-delay: 4.16s; }
-        .brand-container .artysta-letter.l4 { animation-delay: 4.24s; }
-        .brand-container .artysta-letter.l5 { animation-delay: 4.32s; }
-        .brand-container .artysta-letter.l6 { animation-delay: 4.40s; }
-        .brand-container .artysta-letter.l7 { animation-delay: 4.48s; }
-        .artysta-letter.l1 { animation-delay: 0.80s; }
-        .artysta-letter.l2 { animation-delay: 0.86s; }
-        .artysta-letter.l3 { animation-delay: 0.92s; }
-        .artysta-letter.l4 { animation-delay: 0.98s; }
-        .artysta-letter.l5 { animation-delay: 1.04s; }
-        .artysta-letter.l6 { animation-delay: 1.10s; }
-        .artysta-letter.l7 { animation-delay: 1.16s; }
+        .brand-container .artysta-letter.l1 { animation-delay: 0.20s; }
+        .brand-container .artysta-letter.l2 { animation-delay: 0.26s; }
+        .brand-container .artysta-letter.l3 { animation-delay: 0.32s; }
+        .brand-container .artysta-letter.l4 { animation-delay: 0.38s; }
+        .brand-container .artysta-letter.l5 { animation-delay: 0.44s; }
+        .brand-container .artysta-letter.l6 { animation-delay: 0.50s; }
+        .brand-container .artysta-letter.l7 { animation-delay: 0.56s; }
+        .artysta-letter.l1 { animation-delay: 0.20s; }
+        .artysta-letter.l2 { animation-delay: 0.26s; }
+        .artysta-letter.l3 { animation-delay: 0.32s; }
+        .artysta-letter.l4 { animation-delay: 0.38s; }
+        .artysta-letter.l5 { animation-delay: 0.44s; }
+        .artysta-letter.l6 { animation-delay: 0.50s; }
+        .artysta-letter.l7 { animation-delay: 0.56s; }
         @keyframes letterFlash {
             0%, 34% { fill: #f8fafc; filter: none; }
             44% { fill: #a7f3d0; filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
@@ -192,7 +192,7 @@
             pointer-events: none;
             z-index: 5;
             filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.7));
-            animation: skaterSingleRun 3.0s ease-out 4.0s forwards;
+            animation: skaterSingleRun 2.2s ease-out 0.15s forwards;
         }
         @keyframes skaterSingleRun {
             0% { left: -14%; opacity: 0; transform: translateY(2px); }
@@ -212,7 +212,7 @@
             box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
             pointer-events: none;
             z-index: 4;
-            animation: streakDrawSingle 3.0s ease-out 4.0s forwards;
+            animation: streakDrawSingle 2.2s ease-out 0.15s forwards;
         }
         @keyframes streakDrawSingle {
             0%, 34% { width: 0%; opacity: 0; }
@@ -478,62 +478,6 @@
   Contact: genewitsman@gmail.com
 -->
 <body>
-<div id="splashScreen" onclick="dismissSplash()">
-    <div class="splash-logo-stage">
-        <div class="splash-streak"></div>
-        <svg class="splash-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M 0 36 Q 18 36 38 36" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-            <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
-            <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
-            <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
-            <path d="M 44 14 L 54 12 L 54 14 L 44 16 Z" fill="#f8fafc"/>
-            <path d="M 38 24 L 43 32 L 40 35 L 35 25 Z" fill="#f8fafc"/>
-            <path d="M 36 24 L 24 29 L 25 31 L 37 26 Z" fill="#f8fafc"/>
-            <path d="M 38 36 L 48 36" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
-            <path d="M 21 31 L 27 29" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <svg class="splash-logo-svg" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ARTYSTA">
-            <defs>
-                <linearGradient id="splashTeal" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#34d399"/>
-                    <stop offset="55%" stop-color="#00a878"/>
-                    <stop offset="100%" stop-color="#00855e"/>
-                </linearGradient>
-                <linearGradient id="splashBlade" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#34d399"/>
-                    <stop offset="100%" stop-color="#008862"/>
-                </linearGradient>
-            </defs>
-            <g transform="translate(210, 42)">
-                <g class="artysta-emblem-a">
-                    <path d="M 0 -34 L 26 20 L 14 20 L 0 -10 L -14 20 L -26 20 Z" fill="url(#splashTeal)"/>
-                    <path d="M -32 8 Q 0 18 34 2 Q 8 24 -32 14 Z" fill="url(#splashBlade)"/>
-                    <circle cx="0" cy="-26" r="2.2" fill="#ffffff" opacity="0.85"/>
-                </g>
-            </g>
-            <g font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#f8fafc">
-                <text class="artysta-letter l1" x="108" y="106">A</text>
-                <text class="artysta-letter l2" x="142" y="106">R</text>
-                <text class="artysta-letter l3" x="176" y="106">T</text>
-                <text class="artysta-letter l4" x="210" y="106">Y</text>
-                <text class="artysta-letter l5" x="244" y="106">S</text>
-                <text class="artysta-letter l6" x="278" y="106">T</text>
-                <text class="artysta-letter l7" x="312" y="106">A</text>
-            </g>
-            <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
-        </svg>
-    </div>
-</div>
-<script>
-    function dismissSplash() {
-        const s = document.getElementById('splashScreen');
-        if (s && !s.classList.contains('splash-hide')) {
-            s.classList.add('splash-hide');
-            setTimeout(() => { s.style.display = 'none'; }, 700);
-        }
-    }
-    setTimeout(dismissSplash, 4100);
-</script>
 <div class="app-container">
     <div class="print-header-block" id="bloqueCabeceraComercial">
         <div class="print-logo-centered">
@@ -553,7 +497,7 @@
         </div>
     </div>
 
-    <div class="brand-container">
+    <div class="brand-container brand-compact">
         <div class="brand-spacer-left"></div>
         <div class="brand-logo-wrap">
             <div class="skater-underline-streak"></div>
@@ -2161,9 +2105,6 @@
         const map = { emerald:'themeBtnEmerald', ice:'themeBtnIce', gold:'themeBtnGold', crimson:'themeBtnCrimson', starwars:'themeBtnStarWars' };
         _markThemeButtons(map[t]);
     }
-    setTimeout(() => {
-        document.querySelector('.brand-container')?.classList.add('brand-compact');
-    }, 7600);
     window.addEventListener('DOMContentLoaded', () => {
         const savedTheme = localStorage.getItem('artysta_theme');
         const ca = localStorage.getItem('artysta_custom_accent');
