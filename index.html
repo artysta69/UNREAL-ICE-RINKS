@@ -901,13 +901,10 @@
     function scheduleWeatherUpdate(valProyecto) {
         clearTimeout(_weatherTimer);
         const lines = (valProyecto || '').split('\n').map(s => s.trim()).filter(Boolean);
-        if (lines.length < 2) {
-            if (!lines.length) { _lastWeatherState = null; _lastWeatherQuery = ''; _renderWeatherTicker(); }
-            return;
-        }
-        const query = lines.slice(1).join(', ').replace(/\b\d{4,6}\b/g, '').trim();
-        if (!query || query.length < 2 || query === _lastWeatherQuery) return;
-        _weatherTimer = setTimeout(() => fetchWeatherForLocation(query), 900);
+        if (!lines.length) { _lastWeatherState = null; _lastWeatherQuery = ''; _renderWeatherTicker(); return; }
+        const raw = (lines.length >= 2 ? lines.slice(1) : lines).join(', ').trim();
+        if (raw.length < 3 || raw === _lastWeatherQuery) return;
+        _weatherTimer = setTimeout(() => fetchWeatherForLocation(raw), 800);
     }
     async function fetchWeatherForLocation(query, directLat, directLon, directLabel) {
         try {
@@ -915,8 +912,21 @@
             let lat = directLat, lon = directLon, label = directLabel || '';
             if (lat == null || lon == null) {
                 const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-                const candidates = [query, query.split(',').slice(-2).join(',').trim(), query.split(',')[0].trim()].filter(Boolean);
+                const cleaned = query.replace(/\b\d{4,6}\b/g, '').replace(/\s+/g, ' ').trim();
+                const parts = cleaned.split(/[\n,]+/).map(s => s.trim()).filter(s => s.length >= 2);
+                const candidates = [];
+                // Try city-first candidates (from individual segments, last words, and full string)
+                parts.forEach(p => candidates.push(p));
+                for (let i = parts.length - 1; i >= 0; i--) {
+                    const words = parts[i].split(/\s+/);
+                    if (words.length > 1) candidates.push(words[words.length - 1]);
+                }
+                if (cleaned) candidates.push(cleaned);
+                const seen = new Set();
                 for (const q of candidates) {
+                    const key = q.toLowerCase();
+                    if (!q || q.length < 3 || seen.has(key)) continue;
+                    seen.add(key);
                     const gRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=${isEs ? 'es' : 'en'}`);
                     if (!gRes.ok) continue;
                     const gData = await gRes.json();
@@ -925,6 +935,18 @@
                         lat = r.latitude; lon = r.longitude;
                         label = [r.name, r.country_code].filter(Boolean).join(', ');
                         break;
+                    }
+                }
+                // Fallback to OpenStreetMap Nominatim for full pasted street addresses
+                if (lat == null || lon == null) {
+                    const nRes = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`);
+                    if (nRes.ok) {
+                        const nData = await nRes.json();
+                        if (nData && nData.length) {
+                            lat = parseFloat(nData[0].lat);
+                            lon = parseFloat(nData[0].lon);
+                            label = (nData[0].name || query.split(',')[0]).toUpperCase();
+                        }
                     }
                 }
             }
