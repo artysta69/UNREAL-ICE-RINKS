@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RINK CONFIGURATOR | ARTYSTA</title>
-    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=35">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=35">
-    <link rel="icon" type="image/svg+xml" href="artysta-icon.svg?v=35">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=35">
-    <link rel="manifest" href="manifest.json?v=35">
+    <title>RINK CONFIGURATOR | RINKSYS</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=58">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=58">
+    <link rel="icon" type="image/svg+xml" href="rinksys-icon.svg?v=58">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=58">
+    <link rel="manifest" href="manifest.json?v=58">
     <meta name="theme-color" content="#05080f">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="ARTYSTA">
+    <meta name="apple-mobile-web-app-title" content="RINKSYS">
     <meta name="author" content="Gene Witsman">
     <meta name="copyright" content="© 2026 Gene Witsman — UNREAL ICE RINKS. All rights reserved. Unauthorized reproduction or redistribution is prohibited.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,6 +188,14 @@
             0%, 34% { fill: #f8fafc; filter: none; }
             44% { fill: #a7f3d0; filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
             58%, 100% { fill: #f8fafc; filter: none; }
+        }
+        .artysta-letter.letter-sys {
+            animation-name: letterFlashTeal;
+        }
+        @keyframes letterFlashTeal {
+            0%, 34% { fill: #2dd4bf; filter: none; }
+            44% { fill: #ffffff; filter: drop-shadow(0 0 12px rgba(45, 212, 191, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
+            58%, 100% { fill: #2dd4bf; filter: none; }
         }
         .logo-skater {
             position: absolute;
@@ -529,33 +537,23 @@
                 <path d="M 38 36 L 48 36" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
                 <path d="M 21 31 L 27 29" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
-            <svg class="brand-logo" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ARTYSTA">
-                <defs>
-                    <linearGradient id="artystaTeal" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#34d399"/>
-                        <stop offset="55%" stop-color="#00a878"/>
-                        <stop offset="100%" stop-color="#00855e"/>
-                    </linearGradient>
-                    <linearGradient id="artystaBlade" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#34d399"/>
-                        <stop offset="100%" stop-color="#008862"/>
-                    </linearGradient>
-                </defs>
-                <g transform="translate(210, 42)">
+            <svg class="brand-logo" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RINKSYS">
+                <g transform="translate(210, 38) scale(0.24) translate(-255, -253)">
                     <g class="artysta-emblem-a">
-                        <path d="M 0 -34 L 26 20 L 14 20 L 0 -10 L -14 20 L -26 20 Z" fill="url(#artystaTeal)"/>
-                        <path d="M -32 8 Q 0 18 34 2 Q 8 24 -32 14 Z" fill="url(#artystaBlade)"/>
-                        <circle cx="0" cy="-26" r="2.2" fill="#ffffff" opacity="0.85"/>
+                        <path d="M 150 116 L 260 116 C 338 116, 344 242, 262 242 L 210 242 C 166 242, 154 270, 154 322 L 154 390" fill="none" stroke="#2dd4bf" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round"/>
+                        <path d="M 274 242 C 282 296, 314 344, 360 348" fill="none" stroke="#2dd4bf" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round"/>
+                        <path d="M 176 150 L 254 150 C 292 150, 294 206, 258 220" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="butt" stroke-linejoin="round"/>
+                        <path d="M 192 390 L 192 322 C 192 288, 204 278, 238 278 L 266 278 C 284 328, 316 382, 360 386" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="butt" stroke-linejoin="round"/>
                     </g>
                 </g>
-                <g font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#f8fafc">
-                    <text class="artysta-letter l1" x="108" y="106">A</text>
-                    <text class="artysta-letter l2" x="142" y="106">R</text>
-                    <text class="artysta-letter l3" x="176" y="106">T</text>
-                    <text class="artysta-letter l4" x="210" y="106">Y</text>
-                    <text class="artysta-letter l5" x="244" y="106">S</text>
-                    <text class="artysta-letter l6" x="278" y="106">T</text>
-                    <text class="artysta-letter l7" x="312" y="106">A</text>
+                <g font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="700" text-anchor="middle">
+                    <text class="artysta-letter l1" x="108" y="106" fill="#f8fafc">R</text>
+                    <text class="artysta-letter l2" x="142" y="106" fill="#f8fafc">I</text>
+                    <text class="artysta-letter l3" x="176" y="106" fill="#f8fafc">N</text>
+                    <text class="artysta-letter l4" x="210" y="106" fill="#f8fafc">K</text>
+                    <text class="artysta-letter letter-sys l5" x="244" y="106" fill="#2dd4bf">S</text>
+                    <text class="artysta-letter letter-sys l6" x="278" y="106" fill="#2dd4bf">Y</text>
+                    <text class="artysta-letter letter-sys l7" x="312" y="106" fill="#2dd4bf">S</text>
                 </g>
                 <text x="210" y="128" text-anchor="middle" font-family="Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" letter-spacing="5.5" fill="#94a3b8">RINK CONFIGURATOR</text>
             </svg>
@@ -1236,22 +1234,41 @@
     }
 
     function drawCenterIceLogo(ctx, targetW) {
-        const s = targetW / 120;
+        const s = targetW / 320;
         const { accent, dark } = getDrawingThemeColors();
         ctx.save();
         ctx.globalAlpha = 0.52;
         ctx.scale(s, s);
-        ctx.translate(0, 22);
-        // Emblem A only
-        ctx.fillStyle = dark;
+        ctx.translate(-255, -253);
+        ctx.lineCap = 'butt';
+        ctx.lineJoin = 'round';
+        // Outer dual-curve ribbon R
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 24;
         ctx.beginPath();
-        ctx.moveTo(0, -48); ctx.lineTo(24, 2); ctx.lineTo(13, 2); ctx.lineTo(0, -25); ctx.lineTo(-13, 2); ctx.lineTo(-24, 2);
-        ctx.closePath(); ctx.fill();
-        // Curved ice-blade slash
-        ctx.fillStyle = accent;
+        ctx.moveTo(150, 116); ctx.lineTo(260, 116);
+        ctx.bezierCurveTo(338, 116, 344, 242, 262, 242);
+        ctx.lineTo(210, 242);
+        ctx.bezierCurveTo(166, 242, 154, 270, 154, 322);
+        ctx.lineTo(154, 390);
+        ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(-29, -8); ctx.quadraticCurveTo(0, 2, 31, -14); ctx.quadraticCurveTo(8, 7, -29, -2);
-        ctx.closePath(); ctx.fill();
+        ctx.moveTo(274, 242);
+        ctx.bezierCurveTo(282, 296, 314, 344, 360, 348);
+        ctx.stroke();
+        // Inner parallel ribbon R
+        ctx.strokeStyle = dark;
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.moveTo(176, 150); ctx.lineTo(254, 150);
+        ctx.bezierCurveTo(292, 150, 294, 206, 258, 220);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(192, 390); ctx.lineTo(192, 322);
+        ctx.bezierCurveTo(192, 288, 204, 278, 238, 278);
+        ctx.lineTo(266, 278);
+        ctx.bezierCurveTo(284, 328, 316, 382, 360, 386);
+        ctx.stroke();
         ctx.restore();
     }
 
@@ -1860,7 +1877,7 @@
 
         const projName = document.getElementById('inProyecto').value.trim();
         const clientName = document.getElementById('inCliente').value.trim();
-        let summaryLines = ['*ARTYSTA RINK CONFIGURATOR*'];
+        let summaryLines = ['*RINKSYS RINK CONFIGURATOR*'];
         if (projName) summaryLines.push('Project: ' + projName.split('\n')[0]);
         if (clientName) summaryLines.push('Client: ' + clientName.split('\n')[0]);
         summaryLines.push('Panels: ' + pLargo + ' x ' + pAncho + ' (' + totalPlacasPista + ' PCS)');
@@ -2604,7 +2621,7 @@
         }
         document.getElementById('checklistPrintView').innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #0f172a; padding-bottom:4px; margin-bottom:6px; font-size:10px; font-weight:700;">
-                <div>ARTYSTA — WAREHOUSE CHECKLIST</div>
+                <div>RINKSYS — WAREHOUSE CHECKLIST</div>
                 <div>RENTAL [${checklistDealType === 'RENTAL' ? 'X' : ' '}] &nbsp;&nbsp; SALE [${checklistDealType === 'SALE' ? 'X' : ' '}] &nbsp;&nbsp;|&nbsp;&nbsp; DATE: ${dStr}</div>
             </div>
             <div style="text-align:center; border:2px solid #0f172a; padding:6px 10px; margin-bottom:8px; background:#f8fafc;">
@@ -3683,16 +3700,16 @@
         }
         const guides = {
             android: {
-                en: ['INSTALL ON ANDROID', 'In Chrome or Edge on Android: tap the ⋮ menu (top-right) and choose "Install app" or "Add to Home screen". ARTYSTA will install as a full-screen offline app!'],
-                es: ['INSTALAR EN ANDROID', 'En Chrome o Edge en Android: pulsa el menú ⋮ (arriba a la derecha) y elige "Instalar aplicación" o "Añadir a pantalla de inicio". ¡ARTYSTA se instalará como app completa y funcionará sin conexión!']
+                en: ['INSTALL ON ANDROID', 'In Chrome or Edge on Android: tap the ⋮ menu (top-right) and choose "Install app" or "Add to Home screen". RINKSYS will install as a full-screen offline app!'],
+                es: ['INSTALAR EN ANDROID', 'En Chrome o Edge en Android: pulsa el menú ⋮ (arriba a la derecha) y elige "Instalar aplicación" o "Añadir a pantalla de inicio". ¡RINKSYS se instalará como app completa y funcionará sin conexión!']
             },
             ios: {
                 en: ['INSTALL ON iOS (iPHONE / iPAD)', 'Apple requires installing via Safari: open this page in Safari, tap the Share button (⬆️ at bottom/top), then tap "Add to Home Screen" → "Add".'],
                 es: ['INSTALAR EN iOS (iPHONE / iPAD)', 'Apple requiere instalar desde Safari: abre esta página en Safari, pulsa el botón Compartir (⬆️) y selecciona "Añadir a pantalla de inicio" → "Añadir".']
             },
             mac: {
-                en: ['INSTALL ON MACBOOK', '• In Chrome/Edge: click the Install icon (⊕) in the right side of the address bar → "Install".\n• In Safari (macOS Sonoma+): click File → "Add to Dock..." to install ARTYSTA as a standalone Mac app!'],
-                es: ['INSTALAR EN MACBOOK', '• En Chrome/Edge: haz clic en el icono Instalar (⊕) a la derecha de la barra de direcciones → "Instalar".\n• En Safari (macOS Sonoma+): ve a Archivo → "Añadir al Dock..." para instalar ARTYSTA como app independiente en tu Mac.']
+                en: ['INSTALL ON MACBOOK', '• In Chrome/Edge: click the Install icon (⊕) in the right side of the address bar → "Install".\n• In Safari (macOS Sonoma+): click File → "Add to Dock..." to install RINKSYS as a standalone Mac app!'],
+                es: ['INSTALAR EN MACBOOK', '• En Chrome/Edge: haz clic en el icono Instalar (⊕) a la derecha de la barra de direcciones → "Instalar".\n• En Safari (macOS Sonoma+): ve a Archivo → "Añadir al Dock..." para instalar RINKSYS como app independiente en tu Mac.']
             },
             pc: {
                 en: ['INSTALL ON PC (WINDOWS INTEL/AMD)', 'Open this page in Chrome or Edge on Windows, click the Install icon (⊕) in the address bar (or ⋮ → Apps → "Install this site as an app"). Works on all Intel & AMD PCs!'],
@@ -3819,16 +3836,16 @@
             },
             {
                 match: () => id === 'btnInstallAndroid' || id === 'btnInstallIOS' || id === 'btnInstallMac' || id === 'btnInstallPC',
-                en: ['INSTALL APP (ANDROID / iOS / MAC / PC)', 'Installs ARTYSTA as a standalone offline app on your device. Triggers the 1-click browser installer on Android/Chrome/Edge (Windows & Mac) or shows the exact 2-step guide for iOS Safari & Mac Safari.'],
-                es: ['INSTALAR APP (ANDROID / iOS / MAC / PC)', 'Instala ARTYSTA como aplicación independiente y sin conexión en tu dispositivo. Lanza la instalación directa en 1 clic en Android/Chrome/Edge (Windows y Mac) o muestra los pasos exactos para iOS Safari y Mac Safari.']
+                en: ['INSTALL APP (ANDROID / iOS / MAC / PC)', 'Installs RINKSYS as a standalone offline app on your device. Triggers the 1-click browser installer on Android/Chrome/Edge (Windows & Mac) or shows the exact 2-step guide for iOS Safari & Mac Safari.'],
+                es: ['INSTALAR APP (ANDROID / iOS / MAC / PC)', 'Instala RINKSYS como aplicación independiente y sin conexión en tu dispositivo. Lanza la instalación directa en 1 clic en Android/Chrome/Edge (Windows y Mac) o muestra los pasos exactos para iOS Safari y Mac Safari.']
             }
         ];
 
         const found = docs.find(d => d.match());
         if (found) return isEs ? found.es : found.en;
         return isEs
-            ? [txt || 'BOTÓN', 'Ejecuta la acción "' + txt + '" dentro del configurador ARTYSTA.']
-            : [txt || 'BUTTON', 'Triggers the "' + txt + '" action inside the ARTYSTA configurator.'];
+            ? [txt || 'BOTÓN', 'Ejecuta la acción "' + txt + '" dentro del configurador RINKSYS.']
+            : [txt || 'BUTTON', 'Triggers the "' + txt + '" action inside the RINKSYS configurator.'];
     }
     document.addEventListener('click', function(e) {
         if (!learningModeActive) return;
