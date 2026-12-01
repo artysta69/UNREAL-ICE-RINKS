@@ -2260,7 +2260,7 @@
     const dObj = new Date();
     document.getElementById('lblPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
     document.getElementById('certPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
-    setTimeout(function() { autoCalcularEstanterias(); calcular(false); }, 150);
+    setTimeout(function() { cargarPreset(10, 10, 80); }, 150);
 </script>
 
 <div id="checklistPrintView"></div>
