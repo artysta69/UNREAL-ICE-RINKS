@@ -734,7 +734,8 @@
             </button>
             <div class="accordion-content" id="contentMaterialsList">
                 <div class="total-box" style="margin-top: 0;">
-                    <div id="materialsEditToolbar" style="display:flex; justify-content:flex-end; align-items:center; gap:6px; margin-bottom:10px;">
+                    <div id="materialsEditToolbar" style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                        <button type="button" id="btnAddMoreMaterials" onclick="toggleModal(true)" style="margin-right:auto; background:rgba(0,178,169,0.14); color:var(--accent-bright); border:1px solid rgba(0,178,169,0.45); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">ADD MORE MATERIALS</button>
                         <button type="button" id="btnResetMaterials" onclick="resetMaterialOverrides()" style="display:none; background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">RESET</button>
                         <button type="button" id="btnEditMaterials" onclick="toggleMaterialsEditMode()" style="background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:4px 12px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EDIT</button>
                     </div>
@@ -745,7 +746,6 @@
                 </div>
             </div>
             <div class="action-tools-row">
-                <button class="trigger-acc-btn" onclick="toggleModal(true)">ADD MORE MATERIALS</button>
                 <button class="trigger-acc-btn" onclick="openChecklistModal()">CREATE CHECKLIST</button>
                 <button class="trigger-acc-btn" id="btnCopySummary" onclick="copySummary()">COPY SUMMARY (WHATSAPP / EMAIL)</button>
                 <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
