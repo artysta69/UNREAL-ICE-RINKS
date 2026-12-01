@@ -359,19 +359,21 @@
         .chk-print-table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
         .chk-print-table th, .chk-print-table td { border: 1px solid #0f172a; padding: 2.5px 5px; color: #000000; }
         .chk-print-table th { background: #e2e8f0; font-weight: 700; text-transform: uppercase; }
-        .tour-highlight { outline: 3px solid var(--accent-bright) !important; outline-offset: 4px; box-shadow: 0 0 24px rgba(52, 211, 153, 0.5) !important; border-radius: 14px; transition: outline 0.25s ease; }
-        #tourCard {
-            position: fixed; bottom: 20px; right: 20px; z-index: 99998; width: min(92vw, 370px);
-            background: rgba(14, 19, 29, 0.96); backdrop-filter: blur(16px);
-            border: 2px solid var(--accent); border-radius: 18px; padding: 18px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.75); display: none; color: #f1f5f9;
+        body.learning-mode-on .app-container button:not(#btnLearningMode):not(.learn-exit-btn) {
+            cursor: help !important;
         }
-        .tour-step-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: var(--accent-bright); text-transform: uppercase; margin-bottom: 4px; }
-        .tour-title { font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 6px; text-transform: uppercase; }
-        .tour-body { font-size: 12.5px; color: #cbd5e1; line-height: 1.48; margin-bottom: 14px; }
-        .tour-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .tour-btn { background: var(--surface); color: #f1f5f9; border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-transform: uppercase; }
-        .tour-btn-primary { background: var(--accent); color: #ffffff; border: none; }
+        body.learning-mode-on .app-container button:not(#btnLearningMode):not(.learn-exit-btn):hover {
+            outline: 2px dashed var(--accent-bright) !important;
+            outline-offset: 2px;
+        }
+        #learningBanner {
+            display: none; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 99990;
+            background: rgba(14, 19, 29, 0.96); border: 2px solid var(--accent); border-radius: 999px;
+            padding: 8px 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.65); backdrop-filter: blur(12px);
+            align-items: center; gap: 12px; font-size: 11.5px; font-weight: 700; color: #f1f5f9; white-space: nowrap;
+        }
+        body.learning-mode-on #learningBanner { display: flex; }
+        #btnLearningMode.active { background: var(--accent); color: #ffffff; border-color: var(--accent-bright); box-shadow: 0 0 12px rgba(52, 211, 153, 0.45); }
 
         @media (min-width: 920px) {
             body { padding: 32px 24px; }
@@ -396,7 +398,7 @@
         }
 
         @media print {
-            #splashScreen, .canvas-toolbar, #tourCard { display: none !important; }
+            #splashScreen, .canvas-toolbar, #learningBanner, #learningModal { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
@@ -562,7 +564,7 @@
         <div class="brand-spacer-right">
             <div style="display:flex; align-items:center; gap:6px;">
                 <span class="betis-badge">👑 ¡MUSHO BETIS!</span>
-                <button type="button" id="btnHelpTour" onclick="startAppTour()" class="canvas-pill-group" style="color:#f1f5f9; font-size:11px; font-weight:700; padding:5px 10px; cursor:pointer;" title="Tutorial / Ayuda">?</button>
+                <button type="button" id="btnLearningMode" onclick="toggleLearningMode()" class="canvas-pill-group" style="color:#f1f5f9; font-size:10px; font-weight:700; padding:5px 10px; cursor:pointer; text-transform:uppercase;" title="Learning Mode / Modo Aprendizaje">LEARNING MODE</button>
                 <div class="lang-switch canvas-pill-group" title="Language / Idioma">
                     <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
                     <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
@@ -1809,6 +1811,7 @@
             'CLOSE': 'CLOSE', 'CERRAR': 'CLOSE',
             'SAVE': 'SAVE', 'GUARDAR': 'SAVE',
             'LOAD': 'LOAD', 'CARGAR': 'LOAD',
+            'LEARNING MODE': 'LEARNING MODE', 'MODO APRENDIZAJE': 'LEARNING MODE',
             'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
@@ -1887,6 +1890,7 @@
             'CLOSE': 'CERRAR', 'CERRAR': 'CERRAR',
             'SAVE': 'GUARDAR', 'GUARDAR': 'GUARDAR',
             'LOAD': 'CARGAR', 'CARGAR': 'CARGAR',
+            'LEARNING MODE': 'MODO APRENDIZAJE', 'MODO APRENDIZAJE': 'MODO APRENDIZAJE',
             'No saved projects yet.': 'Aún no hay proyectos guardados.', 'Aún no hay proyectos guardados.': 'Aún no hay proyectos guardados.'
         }
     };
@@ -2259,139 +2263,152 @@
     `;
   }
 </script>
-<div id="tourCard">
-    <div class="tour-step-badge" id="tourStepBadge">PASO 1 / 6</div>
-    <div class="tour-title" id="tourTitle"></div>
-    <div class="tour-body" id="tourBody"></div>
-    <button type="button" id="tourAutoDemoBtn" onclick="startAutoDemo()" style="width:100%; background:rgba(0,168,120,0.16); color:var(--accent-bright); border:1.5px solid var(--accent); border-radius:10px; padding:8px 10px; font-size:11.5px; font-weight:700; cursor:pointer; text-transform:uppercase; margin-bottom:10px;">▶ VER TUTORIAL AUTOMÁTICO CON VOZ (ES)</button>
-    <div class="tour-actions">
-        <button type="button" class="tour-btn" id="tourCloseBtn" onclick="closeAppTour()">CERRAR</button>
-        <div style="display:flex; gap:6px;">
-            <button type="button" class="tour-btn" id="tourPrevBtn" onclick="prevTourStep()">←</button>
-            <button type="button" class="tour-btn tour-btn-primary" id="tourNextBtn" onclick="nextTourStep()">SIGUIENTE →</button>
+<div id="learningBanner">
+    <span id="learningBannerText">🎓 LEARNING MODE ON — CLICK ANY BUTTON TO LEARN WHAT IT DOES</span>
+    <button type="button" class="learn-exit-btn" onclick="toggleLearningMode()" style="background:var(--accent); color:#fff; border:none; border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EXIT</button>
+</div>
+<div id="learningModal" class="modal-overlay" onclick="if(event.target===this) closeLearningModal()">
+    <div class="modal-box" style="max-width:460px;">
+        <div class="modal-header">
+            <h2 id="learnModalTitle" style="color:var(--accent-bright);">BUTTON GUIDE</h2>
+            <button type="button" class="learn-exit-btn" onclick="closeLearningModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body" style="padding:20px;">
+            <div id="learnModalBody" style="font-size:13.5px; line-height:1.55; color:#e2e8f0;"></div>
+        </div>
+        <div class="modal-footer" style="gap:8px;">
+            <button type="button" class="learn-exit-btn" onclick="toggleLearningMode(); closeLearningModal();" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:9px 14px; font-size:11.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EXIT LEARNING MODE</button>
+            <button type="button" class="btn-custom-alert-ok learn-exit-btn" onclick="closeLearningModal()">OK</button>
         </div>
     </div>
 </div>
 <script>
-    let tourStepIdx = 0;
-    const TOUR_STEPS = {
-        es: [
-            { sel: '.brand-spacer-right', title: '1. IDIOMA, TEMAS Y AYUDA', body: 'Cambia entre inglés (EN) y español (ES), o elige entre 5 temas de color (incluyendo el modo BETIS).' },
-            { sel: '#btnDatosProyecto', title: '2. DATOS DEL PROYECTO', body: 'Introduce el cliente, nombre del proyecto, si es ALQUILER o VENTA, INTERIOR/EXTERIOR y panel LITE o PRO.' },
-            { sel: '.controls-grid-2x2', title: '3. MEDIDAS DE PISTA Y FOAM', body: 'Elige una pista estándar arriba, o usa Personalizar Tamaño, Modificar Panel, Medidas y la Calculadora Foam aquí.' },
-            { sel: '.canvas-container', title: '4. PLANO 2D / 3D Y PUERTA', body: 'Alterna entre vista 2D y 3D y pulsa MOVER PUERTA ↻ para mover la entrada en sentido horario por todo el perímetro.' },
-            { sel: '#columnaOverview', title: '5. RESUMEN Y LISTA DE MATERIALES', body: 'Consulta paneles, vallas y capacidad de patinadores en tiempo real, y despliega Lista de Materiales para ver todo el desglose.' },
-            { sel: '.action-tools-row', title: '6. CHECKLIST, WHATSAPP Y CERTIFICADO', body: 'Añade materiales extra, genera el Checklist de Almacén con tallas de patines, copia el resumen, guarda proyectos o imprime el Certificado.' }
-        ],
-        en: [
-            { sel: '.brand-spacer-right', title: '1. LANGUAGE, THEMES & HELP', body: 'Switch between English (EN) and Spanish (ES), or pick from 5 color themes including BETIS mode.' },
-            { sel: '#btnDatosProyecto', title: '2. PROJECT DETAILS', body: 'Enter customer and project details, choose RENTAL or SALE, INDOOR/OUTDOOR, and LITE or PRO panels.' },
-            { sel: '.controls-grid-2x2', title: '3. RINK SIZE & FOAM CALCULATOR', body: 'Pick a Standard Rink above, or customize panel counts, panel dimensions, site space, and open the Foam Calculator here.' },
-            { sel: '.canvas-container', title: '4. 2D / 3D VIEW & MOVABLE GATE', body: 'Switch between 2D Blueprint and 3D Isometric view, and click MOVE GATE ↻ to step the gate clockwise around the rink.' },
-            { sel: '#columnaOverview', title: '5. RINK OVERVIEW & MATERIALS', body: 'See total panels, barriers, and skater capacity live, and expand Materials List for the complete hardware breakdown.' },
-            { sel: '.action-tools-row', title: '6. CHECKLIST, COPY & CERTIFICATE', body: 'Add extra materials, create a printable Warehouse Checklist with skate sizes, copy a WhatsApp summary, save projects, or print the Certificate.' }
-        ]
-    };
-    function clearTourHighlight() {
-        document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+    let learningModeActive = false;
+    function toggleLearningMode() {
+        learningModeActive = !learningModeActive;
+        document.body.classList.toggle('learning-mode-on', learningModeActive);
+        document.getElementById('btnLearningMode')?.classList.toggle('active', learningModeActive);
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const bt = document.getElementById('learningBannerText');
+        if (bt) bt.textContent = isEs
+            ? '🎓 MODO APRENDIZAJE ACTIVO — HAZ CLIC EN CUALQUIER BOTÓN PARA VER SU FUNCIÓN'
+            : '🎓 LEARNING MODE ON — CLICK ANY BUTTON TO LEARN WHAT IT DOES';
     }
-    function renderTourStep() {
-        clearTourHighlight();
-        const langKey = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'es';
-        const steps = TOUR_STEPS[langKey];
-        const step = steps[tourStepIdx];
-        if (!step) return;
-        const target = document.querySelector(step.sel);
-        if (target) {
-            target.classList.add('tour-highlight');
-            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        document.getElementById('tourStepBadge').textContent = (langKey === 'es' ? 'PASO ' : 'STEP ') + (tourStepIdx + 1) + ' / ' + steps.length;
-        document.getElementById('tourTitle').textContent = step.title;
-        document.getElementById('tourBody').textContent = step.body;
-        document.getElementById('tourCloseBtn').textContent = langKey === 'es' ? 'CERRAR' : 'CLOSE';
-        document.getElementById('tourPrevBtn').style.display = tourStepIdx > 0 ? 'inline-block' : 'none';
-        document.getElementById('tourNextBtn').textContent = tourStepIdx === steps.length - 1 ? (langKey === 'es' ? 'FINALIZAR' : 'FINISH') : (langKey === 'es' ? 'SIGUIENTE →' : 'NEXT →');
+    function closeLearningModal() {
+        document.getElementById('learningModal').style.display = 'none';
     }
-    function startAppTour() {
-        tourStepIdx = 0;
-        document.getElementById('tourCard').style.display = 'block';
-        renderTourStep();
-    }
-    function nextTourStep() {
-        const langKey = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'es';
-        if (tourStepIdx < TOUR_STEPS[langKey].length - 1) {
-            tourStepIdx++;
-            renderTourStep();
-        } else {
-            closeAppTour();
-        }
-    }
-    function prevTourStep() {
-        if (tourStepIdx > 0) { tourStepIdx--; renderTourStep(); }
-    }
-    let demoAudio = null;
-    let demoTimers = [];
-    function stopAutoDemo() {
-        demoTimers.forEach(t => clearTimeout(t));
-        demoTimers = [];
-        if (demoAudio) { try { demoAudio.pause(); demoAudio.currentTime = 0; } catch(_) {} demoAudio = null; }
-        const btn = document.getElementById('tourAutoDemoBtn');
-        if (btn) btn.textContent = '▶ VER TUTORIAL AUTOMÁTICO CON VOZ (ES)';
-    }
-    function startAutoDemo() {
-        if (demoAudio) { stopAutoDemo(); return; }
-        const btn = document.getElementById('tourAutoDemoBtn');
-        if (btn) btn.textContent = '⏹ DETENER TUTORIAL';
-        demoAudio = new Audio('tutorial_es.m4a');
-        demoAudio.play().catch(() => {});
-        const origTheme = document.body.getAttribute('data-theme') || 'emerald';
-        const q = (ms, fn) => demoTimers.push(setTimeout(fn, ms));
+    function getLearningInfo(btn) {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const id = btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const txt = (btn.textContent || '').trim();
 
-        tourStepIdx = 0; renderTourStep();
-        q(6000, () => { setLanguage('es'); setTheme('betis'); });
-        q(10500, () => { setTheme(origTheme); });
-        q(12000, () => {
-            tourStepIdx = 1; renderTourStep();
-            toggleAccordion('contentDatosProyecto', true);
-            const p = document.getElementById('inProyecto');
-            if (p && !p.value.trim()) { p.value = 'PISTA DEMO ARTYSTA'; actualizarMembrete(); }
-        });
-        q(21500, () => {
-            toggleAccordion('contentDatosProyecto', false);
-            tourStepIdx = 2; renderTourStep();
-            toggleAccordion('contentStandardRinks', true);
-            cargarPreset(10, 10, 80);
-        });
-        q(28500, () => {
-            toggleAccordion('contentStandardRinks', false);
-            tourStepIdx = 3; renderTourStep();
-            setViewMode('3d');
-        });
-        q(32000, () => { moveGateClockwise(); });
-        q(34500, () => { moveGateClockwise(); setViewMode('2d'); });
-        q(37500, () => {
-            tourStepIdx = 4; renderTourStep();
-            toggleAccordion('contentMaterialsList', true);
-        });
-        q(44000, () => {
-            tourStepIdx = 5; renderTourStep();
-            openFoamCalculator();
-        });
-        q(48500, () => {
-            closeFoamCalculator();
-            openChecklistModal();
-        });
-        q(53000, () => {
-            closeChecklistModal();
-            stopAutoDemo();
-        });
+        const docs = [
+            {
+                match: () => id === 'btnDatosProyecto' || oc.includes('contentDatosProyecto'),
+                en: ['PROJECT DETAILS', 'Opens the client and venue form. Enter Customer Details, Project/Venue Name, Deal Type (Rental or Sale), Sales Rep, Installation Environment (Indoor/Outdoor), Panel Type (LITE or PRO), Technician, and Additional Notes. Filling Customer + Project unlocks the Installation Certificate and Warehouse Checklist.'],
+                es: ['DATOS DEL PROYECTO', 'Abre el formulario del cliente y recinto. Introduce los datos del cliente, nombre del proyecto, tipo de operación (Alquiler o Venta), comercial, entorno (Interior/Exterior), tipo de panel (LITE o PRO), técnico y notas adicionales. Completar Cliente y Proyecto desbloquea el Certificado de Instalación y el Checklist.']
+            },
+            {
+                match: () => oc.includes('contentStandardRinks') || btn.classList.contains('preset-btn'),
+                en: ['STANDARD RINKS', 'Quick-select preset buttons (50 M² up to 350 M²). Clicking any preset automatically sets the standard panel grid (1.980 m × 0.980 m), updates recommended skate pairs & shelves, and recalculates all barriers, supports, pegs, and drawings immediately.'],
+                es: ['PISTAS ESTÁNDAR', 'Botones rápidos con medidas predefinidas (de 50 M² a 350 M²). Al pulsar uno, ajusta automáticamente los paneles estándar (1.980 m × 0.980 m), calcula los pares de patines y estanterías recomendadas, y actualiza al instante vallas, soportes, tacos y planos.']
+            },
+            {
+                match: () => id === 'btnView2D' || id === 'btnView3D',
+                en: ['2D / 3D VIEW TOGGLE', 'Switches the rink preview between the flat 2D Technical Blueprint (with exact special-barrier lengths on all 4 sides) and the 3D Isometric View (showing raised perimeter dasher boards, corners, gates, and center-ice branding).'],
+                es: ['VISTA 2D / 3D', 'Alterna el dibujo entre el Plano Técnico 2D (con las medidas exactas de las vallas especiales en los 4 lados) y la Vista Isométrica 3D (mostrando las vallas elevadas, curvas, puertas y el logo central en el hielo).']
+            },
+            {
+                match: () => id === 'btnMoveGate' || id === 'btnMoveGate2',
+                en: ['MOVE GATE ↻', 'Steps the red gate clockwise one standard barrier slot at a time around the entire rink perimeter (Bottom → Left → Top → Right) so you can place the entrance exactly where the venue needs it. If you add 2+ gates in Add More Materials, a second MOVE GATE 2 ↻ button appears.'],
+                es: ['MOVER PUERTA ↻', 'Desplaza la puerta roja en sentido horario, posición por posición, por todo el perímetro de la pista (Abajo → Izquierda → Arriba → Derecha) para ubicar la entrada exactamente donde la necesite el recinto. Si añades 2 o más puertas en Añadir Materiales, aparecerá un segundo botón MOVER PUERTA 2 ↻.']
+            },
+            {
+                match: () => oc.includes('contentPersonalizedSize'),
+                en: ['PERSONALIZE RINK SIZE', 'Lets you enter any custom number of Panels Long Side and Panels Short Side. The app automatically recalculates installed dimensions, required site space, pegs, standard & special barriers, and skate estimates.'],
+                es: ['PERSONALIZAR TAMAÑO', 'Permite introducir cualquier cantidad personalizada de paneles en el lado largo y lado corto. La app recalcula al instante las dimensiones reales, espacio mínimo de obra, tacos, vallas estándar/especiales y patines estimados.']
+            },
+            {
+                match: () => oc.includes('contentConfigPista'),
+                en: ['MODIFY PANEL SIZE', 'Allows you to override the individual panel dimensions (default 1.980 m × 0.980 m) if you are quoting non-standard or custom-cut panels. Standard rink presets reset these back to 1.980 × 0.980 m.'],
+                es: ['MODIFICAR PANEL', 'Permite cambiar las medidas individuales de cada panel (por defecto 1.980 m × 0.980 m) en caso de usar paneles especiales o cortados a medida. Los botones de Pistas Estándar restablecen 1.980 × 0.980 m.']
+            },
+            {
+                match: () => oc.includes('contentMedidasObra'),
+                en: ['DIMENSIONS & SITE SPACE', 'Shows the exact Installed Panel Area (Length, Width, M²) and the Minimum Required Site Space (adding +0.60 m total clearance for barrier supports and expansion).'],
+                es: ['MEDIDAS Y ESPACIO', 'Muestra el Área Exacta de Paneles (Largo, Ancho y M²) y el Espacio Mínimo de Obra necesario (añadiendo +0.60 m de margen para soportes de vallas y dilatación).']
+            },
+            {
+                match: () => id === 'btnFoamCalculator',
+                en: ['FOAM CALCULATOR', 'Opens the underlayment Foam Roll Planner (50 m × 1.20 m rolls). Calculates how many strips & rolls are needed along the longest side, shows support margins, and can optimize strip spacing to save an extra roll when close to the 50 m limit.'],
+                es: ['CALCULADORA FOAM', 'Abre el planificador de rollos de foam aislante (rollos de 50 m × 1.20 m). Calcula cuántas tiras y rollos se necesitan en el lado más largo, muestra los márgenes de apoyo y optimiza la separación para ahorrar un rollo cuando sea posible.']
+            },
+            {
+                match: () => oc.includes('contentMaterialsList'),
+                en: ['MATERIALS LIST', 'Expands the complete hardware & accessory breakdown: standard barriers, curves, gates, special-size barriers, barrier/curve supports, internal pegs, skates, shelves, and any added extras.'],
+                es: ['LISTA DE MATERIALES', 'Despliega el desglose completo de material y accesorios: vallas estándar, curvas, puertas, vallas especiales, soportes de vallas y curvas, tacos de unión, patines, estanterías y extras añadidos.']
+            },
+            {
+                match: () => oc.includes('toggleModal(true)'),
+                en: ['ADD MORE MATERIALS', 'Opens the Rink Accessories menu where you can set the number of Gates (1–4), Extra Pegs, Skate Pairs, Skate Shelves, Sharpener, Rubber Floor, Installation Kit, Skating Aids, Unreal Snow, Glide Booster, Bumper Cars, or custom items.'],
+                es: ['AÑADIR MATERIALES', 'Abre el menú de Accesorios de Pista donde puedes ajustar Puertas (1–4), Tacos Extra, Pares de Patines, Estanterías, Afiladora, Suelo de Goma, Kit de Instalación, Andadores, Nieve Unreal, Glide Booster, Bumper Cars o artículos personalizados.']
+            },
+            {
+                match: () => oc.includes('openChecklistModal'),
+                en: ['CREATE CHECKLIST', 'Generates an interactive & printable Warehouse Checklist (requires Project Name). Lists all materials & screws on the left and a complete Skate Size table (25–47, adjustable 25-29 / 30-35 / 36-40, Double Blade) with New/Used/Packed checkboxes on the right.'],
+                es: ['CREAR CHECKLIST', 'Genera un Checklist de Almacén interactivo e imprimible (requiere Nombre del Proyecto). Lista todos los materiales y tornillería a la izquierda y la tabla completa de tallas de patines (25–47, ajustables 25-29 / 30-35 / 36-40, Doble Cuchilla) con casillas Nuevo/Usado/Listo a la derecha.']
+            },
+            {
+                match: () => id === 'btnCopySummary',
+                en: ['COPY SUMMARY (WHATSAPP / EMAIL)', 'Copies a clean formatted summary of the project, rink dimensions, skater capacity, barrier breakdown, and skate counts straight to your clipboard for fast pasting into WhatsApp or Email.'],
+                es: ['COPIAR RESUMEN (WHATSAPP / EMAIL)', 'Copia al portapapeles un resumen completo con el proyecto, medidas de pista, capacidad de patinadores, desglose de vallas y patines, listo para pegar en WhatsApp o correo electrónico.']
+            },
+            {
+                match: () => oc.includes('openProjectsModal'),
+                en: ['SAVED PROJECTS', 'Saves your current rink configuration (including client details, panel dimensions, gate positions, and deal type) locally on your device so you can reload or switch between client quotes anytime.'],
+                es: ['PROYECTOS GUARDADOS', 'Guarda la configuración actual de la pista (datos del cliente, medidas de paneles, posición de puertas y alquiler/venta) en tu dispositivo para poder cargarla o cambiar entre presupuestos cuando quieras.']
+            },
+            {
+                match: () => btn.classList.contains('btn-interfaz-rojo'),
+                en: ['PRINT / SAVE', 'Prints or exports a clean PDF specification sheet containing the customer/project header, technical 2D drawing, and the complete materials list on a white printable layout.'],
+                es: ['IMPRIMIR / GUARDAR', 'Imprime o guarda en PDF una ficha técnica limpia con la cabecera del cliente y proyecto, el plano técnico 2D y la lista completa de materiales en formato blanco listo para imprimir.']
+            },
+            {
+                match: () => btn.classList.contains('btn-interfaz-turquesa'),
+                en: ['INSTALLATION CERTIFICATE', 'Generates the official printable Rink Installation Certificate (requires Customer & Project Details) with verified configuration specs, technical drawing, and signature lines for technician and customer.'],
+                es: ['CERTIFICADO DE INSTALACIÓN', 'Genera el Certificado Oficial de Instalación imprimible (requiere Datos del Cliente y Proyecto) con la configuración verificada, plano técnico y líneas de firma para el técnico y el cliente.']
+            },
+            {
+                match: () => id === 'btnLangEN' || id === 'btnLangES',
+                en: ['LANGUAGE SWITCH (EN / ES)', 'Switches the entire application — including menus, drawings, Foam Calculator, and Warehouse Checklist — between English and Spanish (keeping LITE and PRO panel names unchanged).'],
+                es: ['SELECTOR DE IDIOMA (EN / ES)', 'Cambia toda la aplicación — incluyendo menús, planos, Calculadora Foam y Checklist de Almacén — entre inglés y español (manteniendo LITE y PRO sin traducir).']
+            },
+            {
+                match: () => btn.classList.contains('theme-dot') || btn.classList.contains('theme-betis-btn'),
+                en: ['COLOR THEMES (INCLUDING BETIS)', 'Switches the app color scheme between Emerald, Ice Blue, Gold, Crimson, and the special Real Betis FC (BETIS) Verdiblanco edition.'],
+                es: ['TEMAS DE COLOR (INCLUYENDO BETIS)', 'Cambia el esquema de color de la app entre Esmeralda, Azul Hielo, Oro, Carmesí y la edición especial Verdiblanca del Real Betis FC (BETIS).']
+            }
+        ];
+
+        const found = docs.find(d => d.match());
+        if (found) return isEs ? found.es : found.en;
+        return isEs
+            ? [txt || 'BOTÓN', 'Ejecuta la acción "' + txt + '" dentro del configurador ARTYSTA.']
+            : [txt || 'BUTTON', 'Triggers the "' + txt + '" action inside the ARTYSTA configurator.'];
     }
-    function closeAppTour() {
-        stopAutoDemo();
-        clearTourHighlight();
-        document.getElementById('tourCard').style.display = 'none';
-    }
+    document.addEventListener('click', function(e) {
+        if (!learningModeActive) return;
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn.id === 'btnLearningMode' || btn.classList.contains('learn-exit-btn')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const [title, desc] = getLearningInfo(btn);
+        document.getElementById('learnModalTitle').textContent = title;
+        document.getElementById('learnModalBody').textContent = desc;
+        document.getElementById('learningModal').style.display = 'flex';
+    }, true);
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
