@@ -941,31 +941,42 @@
         moveGateClockwise();
     }
 
+    function getDrawingThemeColors() {
+        const cs = getComputedStyle(document.body);
+        const accent = (cs.getPropertyValue('--accent') || '#00a878').trim();
+        const bright = (cs.getPropertyValue('--accent-bright') || '#34d399').trim();
+        const dark = (cs.getPropertyValue('--accent-dark') || '#00855e').trim();
+        const teamC2 = (cs.getPropertyValue('--team-c2') || '').trim();
+        const t = document.body.getAttribute('data-theme') || 'emerald';
+        let esp = bright || accent;
+        let gate = dark || '#e63946';
+        if (t === 'futbol' && teamC2) {
+            esp = accent;
+            gate = teamC2;
+        } else if (t === 'starwars') {
+            esp = '#FFE81F';
+            gate = '#ef4444';
+        }
+        return { esp, gate, accent, dark };
+    }
+
     function drawCenterIceLogo(ctx, targetW) {
-        const s = targetW / 180;
+        const s = targetW / 120;
+        const { accent, dark } = getDrawingThemeColors();
         ctx.save();
-        ctx.globalAlpha = 0.45;
+        ctx.globalAlpha = 0.52;
         ctx.scale(s, s);
-        // Emblem A
-        ctx.fillStyle = '#00855e';
+        ctx.translate(0, 22);
+        // Emblem A only
+        ctx.fillStyle = dark;
         ctx.beginPath();
         ctx.moveTo(0, -48); ctx.lineTo(24, 2); ctx.lineTo(13, 2); ctx.lineTo(0, -25); ctx.lineTo(-13, 2); ctx.lineTo(-24, 2);
         ctx.closePath(); ctx.fill();
         // Curved ice-blade slash
-        ctx.fillStyle = '#00a878';
+        ctx.fillStyle = accent;
         ctx.beginPath();
         ctx.moveTo(-29, -8); ctx.quadraticCurveTo(0, 2, 31, -14); ctx.quadraticCurveTo(8, 7, -29, -2);
         ctx.closePath(); ctx.fill();
-        // Wordmark ARTYSTA
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 28px Ubuntu, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'alphabetic';
-        ctx.fillText('ARTYSTA', 0, 34);
-        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        ctx.fillStyle = '#334155';
-        ctx.font = 'bold 8.5px Ubuntu, sans-serif';
-        ctx.fillText(isEs ? 'CONFIGURADOR DE PISTAS' : 'RINK CONFIGURATOR', 0, 48);
         ctx.restore();
     }
 
@@ -1001,10 +1012,11 @@
         }
         
         const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5;
+        const themeCols = getDrawingThemeColors();
         const stdColor = isCert ? '#0f172a' : '#020617';
-        const espColor = isCert ? '#00b2a9' : '#3b82f6';
+        const espColor = isCert ? '#00b2a9' : themeCols.esp;
         const espTextColor = isCert ? '#0f172a' : '#ffffff';
-        const gateColor = '#e63946';
+        const gateColor = isCert ? '#e63946' : themeCols.gate;
 
         ctx.strokeStyle = isCert ? '#000000' : '#0b1120'; ctx.lineWidth = 4.5;
         ctx.beginPath(); ctx.arc(sX + unMetro, sY + unMetro, unMetro - 0.5, Math.PI + 0.05, 1.5 * Math.PI - 0.05); ctx.stroke();
@@ -1179,9 +1191,10 @@
             ctx.stroke();
         }
 
+        const themeCols3D = getDrawingThemeColors();
         const stdFace = 'rgba(15, 23, 42, 0.82)';
-        const espFace = 'rgba(37, 99, 235, 0.88)';
-        const gateFace = 'rgba(230, 57, 70, 0.92)';
+        const espFace = themeCols3D.esp;
+        const gateFace = themeCols3D.gate;
 
         // Back corner (top-left) + top & left walls
         const gateLabels3D = [];
@@ -1798,6 +1811,7 @@
             'PRINT': 'PRINT', 'IMPRIMIR': 'PRINT',
             'SETTINGS': 'SETTINGS', 'AJUSTES': 'SETTINGS',
             'DEFAULT SALES REP:': 'DEFAULT SALES REP:', 'COMERCIAL POR DEFECTO:': 'DEFAULT SALES REP:',
+            'DEFAULT INSTALLER:': 'DEFAULT INSTALLER:', 'TÉCNICO POR DEFECTO:': 'DEFAULT INSTALLER:',
             'COLOR SCHEME': 'COLOR SCHEME', 'TEMA DE COLOR': 'COLOR SCHEME',
             'CUSTOM': 'CUSTOM', 'PERSONALIZADO': 'CUSTOM',
             'ACCENT': 'ACCENT', 'ACENTO': 'ACCENT',
@@ -1885,6 +1899,7 @@
             'PRINT': 'IMPRIMIR', 'IMPRIMIR': 'IMPRIMIR',
             'SETTINGS': 'AJUSTES', 'AJUSTES': 'AJUSTES',
             'DEFAULT SALES REP:': 'COMERCIAL POR DEFECTO:', 'COMERCIAL POR DEFECTO:': 'COMERCIAL POR DEFECTO:',
+            'DEFAULT INSTALLER:': 'TÉCNICO POR DEFECTO:', 'TÉCNICO POR DEFECTO:': 'TÉCNICO POR DEFECTO:',
             'COLOR SCHEME': 'TEMA DE COLOR', 'TEMA DE COLOR': 'TEMA DE COLOR',
             'CUSTOM': 'PERSONALIZADO', 'PERSONALIZADO': 'PERSONALIZADO',
             'ACCENT': 'ACENTO', 'ACENTO': 'ACENTO',
@@ -2069,6 +2084,7 @@
         if (sw) sw.style.background = `linear-gradient(90deg,${team.c1} 50%,${team.c2} 50%)`;
         _markThemeButtons('themeBtnFutbol');
         renderFutbolTeams();
+        if (typeof calcular === 'function') calcular(false);
     }
     function applyCustomTheme() {
         const acc = document.getElementById('inCustomAccent')?.value || localStorage.getItem('artysta_custom_accent') || '#00a878';
@@ -2092,8 +2108,42 @@
         localStorage.setItem('artysta_custom_accent', acc);
         localStorage.setItem('artysta_custom_bg', bg);
         _markThemeButtons('themeBtnCustom');
+        if (typeof calcular === 'function') calcular(false);
     }
-    function setTheme(theme) {
+    function playR2D2Sound() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const ctx = new AC();
+            if (ctx.state === 'suspended') ctx.resume();
+            const seq = [
+                { t: 0.00, d: 0.11, f1: 1450, f2: 2650, type: 'sine' },
+                { t: 0.12, d: 0.09, f1: 2200, f2: 980,  type: 'triangle' },
+                { t: 0.23, d: 0.16, f1: 1750, f2: 3150, type: 'sine' },
+                { t: 0.41, d: 0.07, f1: 1120, f2: 2350, type: 'sine' },
+                { t: 0.50, d: 0.14, f1: 2850, f2: 1280, type: 'triangle' },
+                { t: 0.67, d: 0.19, f1: 1580, f2: 2950, type: 'sine' },
+                { t: 0.88, d: 0.12, f1: 2400, f2: 1650, type: 'sine' }
+            ];
+            const now = ctx.currentTime;
+            seq.forEach(n => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = n.type;
+                osc.frequency.setValueAtTime(n.f1, now + n.t);
+                osc.frequency.exponentialRampToValueAtTime(n.f2, now + n.t + n.d);
+                g.gain.setValueAtTime(0.001, now + n.t);
+                g.gain.linearRampToValueAtTime(0.18, now + n.t + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+                osc.connect(g);
+                g.connect(ctx.destination);
+                osc.start(now + n.t);
+                osc.stop(now + n.t + n.d + 0.02);
+            });
+            setTimeout(() => { try { ctx.close(); } catch(_) {} }, 1300);
+        } catch(_) {}
+    }
+    function setTheme(theme, playAudio) {
         if (theme === 'betis') return applyFutbolTeam('betis');
         if (theme === 'futbol') return applyFutbolTeam(localStorage.getItem('artysta_futbol_team') || 'betis');
         if (theme === 'custom') return applyCustomTheme();
@@ -2104,6 +2154,8 @@
         localStorage.setItem('artysta_theme', t);
         const map = { emerald:'themeBtnEmerald', ice:'themeBtnIce', gold:'themeBtnGold', crimson:'themeBtnCrimson', starwars:'themeBtnStarWars' };
         _markThemeButtons(map[t]);
+        if (t === 'starwars' && playAudio) playR2D2Sound();
+        if (typeof calcular === 'function') calcular(false);
     }
     window.addEventListener('DOMContentLoaded', () => {
         const savedTheme = localStorage.getItem('artysta_theme');
@@ -2128,13 +2180,19 @@
         document.getElementById('largoPanelMedida').value = '1.980';
         document.getElementById('anchoPanelMedida').value = '0.980';
         const savedRep = localStorage.getItem('artysta_default_sales_rep') || '';
+        const savedInst = localStorage.getItem('artysta_default_installer') || '';
         const inDefRep = document.getElementById('inDefaultSalesRep');
+        const inDefInst = document.getElementById('inDefaultInstaller');
         const inCom = document.getElementById('inComercial');
+        const inInst = document.getElementById('inInstalador');
         if (inDefRep && savedRep) inDefRep.value = savedRep;
+        if (inDefInst && savedInst) inDefInst.value = savedInst;
         if (inCom && !inCom.value.trim() && savedRep) inCom.value = savedRep;
+        if (inInst && !inInst.value.trim() && savedInst) inInst.value = savedInst;
         document.getElementById('inCliente').addEventListener('input', actualizarMembrete);
         document.getElementById('inProyecto').addEventListener('input', actualizarMembrete);
         document.getElementById('inComercial').addEventListener('input', actualizarMembrete);
+        document.getElementById('inInstalador').addEventListener('input', actualizarMembrete);
         actualizarMembrete();
     });
     const dObj = new Date();
@@ -2421,13 +2479,17 @@
                 <input type="text" id="inDefaultSalesRep" placeholder="YOUR NAME" oninput="saveDefaultSalesRep(this.value)" style="width:100%; box-sizing:border-box; background:#0f1623; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:10px 12px; font-size:13px; font-weight:700;">
             </div>
             <div>
+                <label for="inDefaultInstaller" style="display:block; font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:6px; letter-spacing:0.6px;">DEFAULT INSTALLER:</label>
+                <input type="text" id="inDefaultInstaller" placeholder="INSTALLER NAME" oninput="saveDefaultInstaller(this.value)" style="width:100%; box-sizing:border-box; background:#0f1623; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:10px 12px; font-size:13px; font-weight:700;">
+            </div>
+            <div>
                 <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:8px; letter-spacing:0.6px;">COLOR SCHEME</div>
                 <div style="display:flex; flex-wrap:wrap; gap:6px;">
                     <button type="button" class="theme-opt-btn active" id="themeBtnEmerald" onclick="setTheme('emerald')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#00a878;"></span>EMERALD</button>
                     <button type="button" class="theme-opt-btn" id="themeBtnIce" onclick="setTheme('ice')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#0284c7;"></span>ICE BLUE</button>
                     <button type="button" class="theme-opt-btn" id="themeBtnGold" onclick="setTheme('gold')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#d97706;"></span>GOLD</button>
                     <button type="button" class="theme-opt-btn" id="themeBtnCrimson" onclick="setTheme('crimson')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#dc2626;"></span>CRIMSON</button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnStarWars" onclick="setTheme('starwars')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#05070d 45%,#FFE81F 55%);"></span>STAR WARS</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnStarWars" onclick="setTheme('starwars', true)" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#05070d 45%,#FFE81F 55%);"></span>STAR WARS</button>
                     <button type="button" class="theme-opt-btn" id="themeBtnFutbol" onclick="toggleFutbolPanel()" style="flex:1 1 45%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" id="futbolActiveSwatch" style="background:linear-gradient(90deg,#00954C 50%,#fff 50%);"></span><span>FÚTBOL</span></button>
                     <button type="button" class="theme-opt-btn" id="themeBtnCustom" onclick="toggleCustomPanel()" style="flex:1 1 45%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:conic-gradient(#ef4444,#f59e0b,#10b981,#3b82f6,#a855f7,#ef4444);"></span><span>CUSTOM</span></button>
                 </div>
@@ -2482,8 +2544,11 @@
 <script>
     function openSettingsModal() {
         const savedRep = localStorage.getItem('artysta_default_sales_rep') || '';
+        const savedInst = localStorage.getItem('artysta_default_installer') || '';
         const inDef = document.getElementById('inDefaultSalesRep');
+        const inDefInst = document.getElementById('inDefaultInstaller');
         if (inDef) inDef.value = savedRep;
+        if (inDefInst) inDefInst.value = savedInst;
         document.getElementById('settingsModal').style.display = 'flex';
     }
     function closeSettingsModal() {
@@ -2495,6 +2560,15 @@
         const inCom = document.getElementById('inComercial');
         if (inCom) {
             inCom.value = clean;
+            actualizarMembrete();
+        }
+    }
+    function saveDefaultInstaller(val) {
+        const clean = (val || '').toUpperCase();
+        localStorage.setItem('artysta_default_installer', clean);
+        const inInst = document.getElementById('inInstalador');
+        if (inInst) {
+            inInst.value = clean;
             actualizarMembrete();
         }
     }
