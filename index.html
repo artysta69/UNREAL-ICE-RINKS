@@ -482,6 +482,7 @@
             .total-box .val, .total-box .card-row .val { color: #000000 !important; font-size: 11.5px !important; font-weight: 700 !important; }
             .grand-total-middle { border-bottom: none !important; padding-bottom: 2px !important; }
             .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #000000 !important; font-weight: 700 !important; }
+            #canvasOverviewBar, #canvasOverviewBar * { color: #0f172a !important; border-top-color: #cbd5e1 !important; }
         }
     </style>
 </head>
@@ -575,7 +576,6 @@
         <div class="workspace-left">
             <button class="accordion-btn-compact" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
                 <span>PROJECT DETAILS</span>
-                <span class="status-pill" id="projectStatusPill" style="margin-right: 16px;">REQUIRED FOR CERTIFICATE</span>
                 <span class="arrow-indicator-right">▼</span>
             </button>
             <div class="accordion-content" id="contentDatosProyecto">
@@ -585,12 +585,18 @@
                         <textarea id="inCliente" class="textarea-large" placeholder="Name&#10;Address&#10;City / Country&#10;Contact Person&#10;Phone"></textarea>
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
-                        <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                        <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
                             <label style="font-size:12px; margin-bottom:0;">PROJECT / VENUE DETAILS:</label>
-                            <button type="button" id="btnGpsLocation" onclick="fillProjectGpsLocation()" style="display:inline-flex; align-items:center; gap:5px; background:var(--surface); color:var(--accent-bright); border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                <span>USE GPS</span>
-                            </button>
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <button type="button" id="btnGpsLocation" onclick="fillProjectGpsLocation()" style="display:inline-flex; align-items:center; gap:5px; background:var(--surface); color:var(--accent-bright); border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>USE GPS</span>
+                                </button>
+                                <button type="button" id="btnGpsNavigate" onclick="navigateToProjectLocation()" style="display:inline-flex; align-items:center; gap:5px; background:var(--surface); color:var(--accent-bright); border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                                    <span>NAVIGATE</span>
+                                </button>
+                            </div>
                         </div>
                         <textarea id="inProyecto" class="textarea-medium" placeholder="Project Name&#10;Project Location&#10;Country"></textarea>
                     </div>
@@ -653,6 +659,11 @@
                     </div>
                 </div>
                 <canvas id="croquisPista" onclick="handleCanvasGateClick(event)"></canvas>
+                <div id="canvasOverviewBar" style="display:flex; width:100%; justify-content:space-around; align-items:center; gap:8px; padding:8px 10px 2px 10px; margin-top:4px; border-top:1px solid var(--border); font-size:11.5px; font-weight:700; color:var(--primary); letter-spacing:0.4px; flex-wrap:wrap;">
+                    <span><span style="color:var(--secondary);">PANELS:</span> <strong id="ovPanels" style="color:var(--accent-bright);">100</strong></span>
+                    <span><span style="color:var(--secondary);">BARRIERS:</span> <strong id="ovBarriers" style="color:var(--accent-bright);">30</strong></span>
+                    <span><span style="color:var(--secondary);">CAPACITY:</span> <strong id="ovCapacity" style="color:var(--accent-bright);">~48</strong></span>
+                </div>
             </div>
             <div class="kpi-strip" id="kpiStrip">
                 <div class="kpi-chip">
@@ -711,10 +722,6 @@
         </div>
 
         <div class="workspace-right">
-            <div class="section-title">RINK OVERVIEW</div>
-            <div class="total-box" style="margin-bottom: 16px;">
-                <div id="columnaOverview"></div>
-            </div>
             <button class="accordion-btn-compact" style="margin: 0 0 8px 0;" onclick="toggleAccordion('contentMaterialsList')">
                 <span>MATERIALS LIST</span>
                 <span class="arrow-indicator-right">▼</span>
@@ -1058,6 +1065,21 @@
                 'GPS'
             );
         }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+    }
+    function navigateToProjectLocation() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const raw = (document.getElementById('inProyecto')?.value || '').trim();
+        const lines = raw.split('\n').map(s => s.trim()).filter(Boolean);
+        if (!lines.length) {
+            mostrarAlertaPersonalizada(
+                isEs ? 'Introduce primero la ubicación del proyecto para abrir el navegador GPS.' : 'Please enter the project location first to open GPS navigation.',
+                isEs ? 'NAVEGACIÓN GPS' : 'GPS NAVIGATION'
+            );
+            return;
+        }
+        const dest = (lines.length >= 2 ? lines.slice(1).join(', ') : lines[0]).replace(/^GPS:\s*/i, '').trim();
+        const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
+        window.open(url, '_blank', 'noopener');
     }
 </script>
 <script>
@@ -1713,10 +1735,12 @@
         let unionesAncho = Math.max(0, pAncho - 1) * pLargo * 2;
         let totalPegsCalculados = unionesLargo + unionesAncho;
 
-        document.getElementById('columnaOverview').innerHTML =
-            '<div class="card-row fila-destacada-turquesa"><span>TOTAL PANELS:</span><span class="val">' + totalPlacasPista + ' PCS</span></div>' +
-            '<div class="card-row fila-destacada-turquesa"><span>TOTAL BARRIERS:</span><span class="val">' + granTotalVallas + ' PCS</span></div>' +
-            '<div class="card-row fila-destacada-turquesa"><span>SKATER CAPACITY:</span><span class="val">~' + skaterCapacity + ' SKATERS</span></div>';
+        const ovP = document.getElementById('ovPanels');
+        const ovB = document.getElementById('ovBarriers');
+        const ovC = document.getElementById('ovCapacity');
+        if (ovP) ovP.textContent = totalPlacasPista;
+        if (ovB) ovB.textContent = granTotalVallas;
+        if (ovC) ovC.textContent = '~' + skaterCapacity;
 
         let listaCompleta = [];
         listaCompleta.push('<div class="card-row"><span>STANDARD BARRIERS:</span><span class="val">' + totEst + '</span></div>');
@@ -2291,6 +2315,10 @@
             'TECHNICIAN:': 'TECHNICIAN:', 'TÉCNICO:': 'TECHNICIAN:',
             'ADDITIONAL INFORMATION:': 'ADDITIONAL INFORMATION:', 'INFORMACIÓN ADICIONAL:': 'ADDITIONAL INFORMATION:',
             'USE GPS': 'USE GPS', 'USAR GPS': 'USE GPS',
+            'NAVIGATE': 'NAVIGATE', 'NAVEGAR': 'NAVIGATE',
+            'PANELS:': 'PANELS:', 'PANELES:': 'PANELS:',
+            'BARRIERS:': 'BARRIERS:', 'VALLAS:': 'BARRIERS:',
+            'CAPACITY:': 'CAPACITY:', 'CAPACIDAD:': 'CAPACITY:',
             'STANDARD RINKS': 'STANDARD RINKS', 'PISTAS ESTÁNDAR': 'STANDARD RINKS',
             'PERSONALIZE RINK SIZE': 'PERSONALIZE RINK SIZE', 'PERSONALIZAR TAMAÑO': 'PERSONALIZE RINK SIZE',
             'PANELS LONG SIDE:': 'PANELS LONG SIDE:', 'PANELES LADO LARGO:': 'PANELS LONG SIDE:',
@@ -2395,6 +2423,10 @@
             'TECHNICIAN:': 'TÉCNICO:', 'TÉCNICO:': 'TÉCNICO:',
             'ADDITIONAL INFORMATION:': 'INFORMACIÓN ADICIONAL:', 'INFORMACIÓN ADICIONAL:': 'INFORMACIÓN ADICIONAL:',
             'USE GPS': 'USAR GPS', 'USAR GPS': 'USAR GPS',
+            'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
+            'PANELS:': 'PANELES:', 'PANELES:': 'PANELES:',
+            'BARRIERS:': 'VALLAS:', 'VALLAS:': 'VALLAS:',
+            'CAPACITY:': 'CAPACIDAD:', 'CAPACIDAD:': 'CAPACIDAD:',
             'STANDARD RINKS': 'PISTAS ESTÁNDAR', 'PISTAS ESTÁNDAR': 'PISTAS ESTÁNDAR',
             'PERSONALIZE RINK SIZE': 'PERSONALIZAR TAMAÑO', 'PERSONALIZAR TAMAÑO': 'PERSONALIZAR TAMAÑO',
             'PANELS LONG SIDE:': 'PANELES LADO LARGO:', 'PANELES LADO LARGO:': 'PANELES LADO LARGO:',
