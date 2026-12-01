@@ -566,22 +566,9 @@
             <div class="header-proj-specs" id="headerProjSpecs">20M × 10M • 200 M² • LITE • RENTAL</div>
         </div>
         <div class="brand-spacer-right">
-            <div style="display:flex; align-items:center; gap:6px;">
-                <button type="button" id="btnLearningMode" onclick="toggleLearningMode()" class="canvas-pill-group" style="color:#f1f5f9; font-size:10px; font-weight:700; padding:5px 10px; cursor:pointer; text-transform:uppercase;" title="Learning Mode / Modo Aprendizaje">LEARNING MODE</button>
-                <div class="lang-switch canvas-pill-group" title="Language / Idioma">
-                    <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
-                    <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
-                </div>
-            </div>
-            <div class="theme-menu-wrap">
-                <button type="button" id="btnThemeMenu" onclick="toggleThemeMenu()" class="canvas-pill-group" style="color:#f1f5f9; font-size:10px; font-weight:700; padding:5px 11px; cursor:pointer; text-transform:uppercase; gap:5px;">🎨 THEME ▾</button>
-                <div class="theme-menu-dropdown" id="themeMenuDropdown">
-                    <button type="button" class="theme-opt-btn active" id="themeBtnEmerald" onclick="setTheme('emerald'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:#00a878;"></span>EMERALD</button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnIce" onclick="setTheme('ice'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:#0284c7;"></span>ICE BLUE</button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnGold" onclick="setTheme('gold'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:#d97706;"></span>GOLD</button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnCrimson" onclick="setTheme('crimson'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:#dc2626;"></span>CRIMSON</button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnBetis" onclick="setTheme('betis'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:linear-gradient(90deg,#00954C 50%,#fff 50%);"></span>BETIS</button>
-                </div>
+            <div class="lang-switch canvas-pill-group" title="Language / Idioma">
+                <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
+                <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
             </div>
         </div>
     </div>
@@ -741,14 +728,11 @@
                 <button class="trigger-acc-btn" id="btnCopySummary" onclick="copySummary()">COPY SUMMARY (WHATSAPP / EMAIL)</button>
                 <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
             </div>
-            <button class="btn-interfaz-rojo" onclick="lanzarImpresionControlada(false)">PRINT / SAVE</button>
             <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
-            <div class="install-grid-2x2">
-                <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallAndroid" onclick="installAppForOS('android')">📱 INSTALL ANDROID</button>
-                <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallIOS" onclick="installAppForOS('ios')">🍎 INSTALL iOS</button>
-                <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallMac" onclick="installAppForOS('mac')">💻 INSTALL MAC</button>
-                <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallPC" onclick="installAppForOS('pc')">🖥️ INSTALL PC (WIN)</button>
-            </div>
+            <button type="button" id="btnSettings" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px; margin-top:2px;" onclick="openSettingsModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>SETTINGS</span>
+            </button>
         </div>
     </div>
     <div id="pieFirmaGene">©️ 2026 GENE WITSMAN &nbsp;&nbsp;|&nbsp;&nbsp; <span>VERSION 3.0</span></div>
@@ -1574,6 +1558,10 @@
         calcular(false);
         closeProjectsModal();
     }
+    function printSavedProject(id) {
+        loadSavedProject(id);
+        setTimeout(() => lanzarImpresionControlada(false), 120);
+    }
     function deleteSavedProject(id) {
         const list = getSavedProjects().filter(p => p.id !== id);
         localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
@@ -1582,9 +1570,10 @@
     function renderSavedProjectsList() {
         const container = document.getElementById('savedProjectsList');
         if (!container) return;
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const list = getSavedProjects();
         if (!list.length) {
-            container.innerHTML = '<div style="color:#94a3b8; font-size:12.5px; text-align:center; padding:18px 0;">No saved projects yet.</div>';
+            container.innerHTML = '<div style="color:#94a3b8; font-size:12.5px; text-align:center; padding:18px 0;">' + (isEs ? 'Aún no hay proyectos guardados.' : 'No saved projects yet.') + '</div>';
             return;
         }
         container.innerHTML = list.map(p => `
@@ -1594,7 +1583,8 @@
                     <div style="font-size:11px; color:#94a3b8;">${p.pLargo}×${p.pAncho} Panels • Gate: ${(p.gateSide||'bottom').toUpperCase()} • ${p.savedAt}</div>
                 </div>
                 <div style="display:flex; gap:6px; flex-shrink:0;">
-                    <button type="button" onclick="loadSavedProject(${p.id})" style="background:#00a878; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">LOAD</button>
+                    <button type="button" onclick="loadSavedProject(${p.id})" style="background:#00a878; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'CARGAR' : 'LOAD'}</button>
+                    <button type="button" onclick="printSavedProject(${p.id})" style="background:#e63946; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'IMPRIMIR' : 'PRINT'}</button>
                     <button type="button" onclick="deleteSavedProject(${p.id})" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:6px 9px; font-size:11px; font-weight:700; cursor:pointer;">✕</button>
                 </div>
             </div>
@@ -1823,12 +1813,16 @@
             'CLOSE': 'CLOSE', 'CERRAR': 'CLOSE',
             'SAVE': 'SAVE', 'GUARDAR': 'SAVE',
             'LOAD': 'LOAD', 'CARGAR': 'LOAD',
+            'PRINT': 'PRINT', 'IMPRIMIR': 'PRINT',
+            'SETTINGS': 'SETTINGS', 'AJUSTES': 'SETTINGS',
+            'DEFAULT SALES REP:': 'DEFAULT SALES REP:', 'COMERCIAL POR DEFECTO:': 'DEFAULT SALES REP:',
+            'COLOR SCHEME': 'COLOR SCHEME', 'TEMA DE COLOR': 'COLOR SCHEME',
+            'INSTALL APP': 'INSTALL APP', 'INSTALAR APP': 'INSTALL APP',
             'LEARNING MODE': 'LEARNING MODE', 'MODO APRENDIZAJE': 'LEARNING MODE',
-            '🎨 THEME ▾': '🎨 THEME ▾', '🎨 TEMA ▾': '🎨 THEME ▾',
-            '📱 INSTALL ANDROID': '📱 INSTALL ANDROID', '📱 INSTALAR ANDROID': '📱 INSTALL ANDROID',
-            '🍎 INSTALL iOS': '🍎 INSTALL iOS', '🍎 INSTALAR iOS': '🍎 INSTALL iOS',
-            '💻 INSTALL MAC': '💻 INSTALL MAC', '💻 INSTALAR MAC': '💻 INSTALL MAC',
-            '🖥️ INSTALL PC (WIN)': '🖥️ INSTALL PC (WIN)', '🖥️ INSTALAR PC (WIN)': '🖥️ INSTALL PC (WIN)',
+            'INSTALL ANDROID': 'INSTALL ANDROID', 'INSTALAR ANDROID': 'INSTALL ANDROID',
+            'INSTALL iOS': 'INSTALL iOS', 'INSTALAR iOS': 'INSTALL iOS',
+            'INSTALL MAC': 'INSTALL MAC', 'INSTALAR MAC': 'INSTALL MAC',
+            'INSTALL PC (WIN)': 'INSTALL PC (WIN)', 'INSTALAR PC (WIN)': 'INSTALL PC (WIN)',
             'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
@@ -1907,12 +1901,16 @@
             'CLOSE': 'CERRAR', 'CERRAR': 'CERRAR',
             'SAVE': 'GUARDAR', 'GUARDAR': 'GUARDAR',
             'LOAD': 'CARGAR', 'CARGAR': 'CARGAR',
+            'PRINT': 'IMPRIMIR', 'IMPRIMIR': 'IMPRIMIR',
+            'SETTINGS': 'AJUSTES', 'AJUSTES': 'AJUSTES',
+            'DEFAULT SALES REP:': 'COMERCIAL POR DEFECTO:', 'COMERCIAL POR DEFECTO:': 'COMERCIAL POR DEFECTO:',
+            'COLOR SCHEME': 'TEMA DE COLOR', 'TEMA DE COLOR': 'TEMA DE COLOR',
+            'INSTALL APP': 'INSTALAR APP', 'INSTALAR APP': 'INSTALAR APP',
             'LEARNING MODE': 'MODO APRENDIZAJE', 'MODO APRENDIZAJE': 'MODO APRENDIZAJE',
-            '🎨 THEME ▾': '🎨 TEMA ▾', '🎨 TEMA ▾': '🎨 TEMA ▾',
-            '📱 INSTALL ANDROID': '📱 INSTALAR ANDROID', '📱 INSTALAR ANDROID': '📱 INSTALAR ANDROID',
-            '🍎 INSTALL iOS': '🍎 INSTALAR iOS', '🍎 INSTALAR iOS': '🍎 INSTALAR iOS',
-            '💻 INSTALL MAC': '💻 INSTALAR MAC', '💻 INSTALAR MAC': '💻 INSTALAR MAC',
-            '🖥️ INSTALL PC (WIN)': '🖥️ INSTALAR PC (WIN)', '🖥️ INSTALAR PC (WIN)': '🖥️ INSTALAR PC (WIN)',
+            'INSTALL ANDROID': 'INSTALAR ANDROID', 'INSTALAR ANDROID': 'INSTALAR ANDROID',
+            'INSTALL iOS': 'INSTALAR iOS', 'INSTALAR iOS': 'INSTALAR iOS',
+            'INSTALL MAC': 'INSTALAR MAC', 'INSTALAR MAC': 'INSTALAR MAC',
+            'INSTALL PC (WIN)': 'INSTALAR PC (WIN)', 'INSTALAR PC (WIN)': 'INSTALAR PC (WIN)',
             'No saved projects yet.': 'Aún no hay proyectos guardados.', 'Aún no hay proyectos guardados.': 'Aún no hay proyectos guardados.'
         }
     };
@@ -2026,6 +2024,11 @@
     window.addEventListener('DOMContentLoaded', function() {
         document.getElementById('largoPanelMedida').value = '1.980';
         document.getElementById('anchoPanelMedida').value = '0.980';
+        const savedRep = localStorage.getItem('artysta_default_sales_rep') || '';
+        const inDefRep = document.getElementById('inDefaultSalesRep');
+        const inCom = document.getElementById('inComercial');
+        if (inDefRep && savedRep) inDefRep.value = savedRep;
+        if (inCom && !inCom.value.trim() && savedRep) inCom.value = savedRep;
         document.getElementById('inCliente').addEventListener('input', actualizarMembrete);
         document.getElementById('inProyecto').addEventListener('input', actualizarMembrete);
         document.getElementById('inComercial').addEventListener('input', actualizarMembrete);
@@ -2299,26 +2302,86 @@
             <div id="learnModalBody" style="font-size:13.5px; line-height:1.55; color:#e2e8f0;"></div>
         </div>
         <div class="modal-footer" style="gap:8px;">
-            <button type="button" class="learn-exit-btn" onclick="toggleLearningMode(); closeLearningModal();" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:9px 14px; font-size:11.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EXIT LEARNING MODE</button>
             <button type="button" class="btn-custom-alert-ok learn-exit-btn" onclick="closeLearningModal()">OK</button>
         </div>
     </div>
 </div>
+<div id="settingsModal" class="modal-overlay" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-box" style="max-width:480px;">
+        <div class="modal-header">
+            <h2 style="color:var(--accent-bright);">SETTINGS</h2>
+            <button type="button" onclick="closeSettingsModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body" style="padding:18px 20px; display:flex; flex-direction:column; gap:18px;">
+            <div>
+                <label for="inDefaultSalesRep" style="display:block; font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:6px; letter-spacing:0.6px;">DEFAULT SALES REP:</label>
+                <input type="text" id="inDefaultSalesRep" placeholder="YOUR NAME" oninput="saveDefaultSalesRep(this.value)" style="width:100%; box-sizing:border-box; background:#0f1623; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:10px 12px; font-size:13px; font-weight:700;">
+            </div>
+            <div>
+                <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:8px; letter-spacing:0.6px;">COLOR SCHEME</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <button type="button" class="theme-opt-btn active" id="themeBtnEmerald" onclick="setTheme('emerald')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#00a878;"></span>EMERALD</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnIce" onclick="setTheme('ice')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#0284c7;"></span>ICE BLUE</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnGold" onclick="setTheme('gold')" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#d97706;"></span>GOLD</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnCrimson" onclick="setTheme('crimson')" style="flex:1 1 45%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:#dc2626;"></span>CRIMSON</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnBetis" onclick="setTheme('betis')" style="flex:1 1 45%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(90deg,#00954C 50%,#fff 50%);"></span>BETIS</button>
+                </div>
+            </div>
+            <div>
+                <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:8px; letter-spacing:0.6px;">INSTALL APP</div>
+                <div class="install-grid-2x2" style="margin-top:0;">
+                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallAndroid" onclick="installAppForOS('android')" style="gap:6px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.88 10.77 3.84 12.82 3.55 15h16.9c-.29-2.18-1.33-4.23-2.85-5.52zM9 12.75a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7zm6 0a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7z"/></svg>
+                        <span>INSTALL ANDROID</span>
+                    </button>
+                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallIOS" onclick="installAppForOS('ios')" style="gap:6px;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/></svg>
+                        <span>INSTALL iOS</span>
+                    </button>
+                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallMac" onclick="installAppForOS('mac')" style="gap:6px;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/></svg>
+                        <span>INSTALL MAC</span>
+                    </button>
+                    <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallPC" onclick="installAppForOS('pc')" style="gap:6px;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="#00ADEF" aria-hidden="true"><path d="M3 5.5l7.5-1.03v7.03H3V5.5zm8.5-1.17L21 3v8.5h-9.5V4.33zM3 12.5h7.5v7.03L3 18.5V12.5zm8.5 0H21V21l-9.5-1.33V12.5z"/></svg>
+                        <span>INSTALL PC (WIN)</span>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="btnLearningMode" onclick="toggleLearningMode(); if(learningModeActive) closeSettingsModal();" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px;" title="Learning Mode / Modo Aprendizaje">
+                    <span>LEARNING MODE</span>
+                </button>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-custom-alert-ok" onclick="closeSettingsModal()">CLOSE</button>
+        </div>
+    </div>
+</div>
 <script>
+    function openSettingsModal() {
+        const savedRep = localStorage.getItem('artysta_default_sales_rep') || '';
+        const inDef = document.getElementById('inDefaultSalesRep');
+        if (inDef) inDef.value = savedRep;
+        document.getElementById('settingsModal').style.display = 'flex';
+    }
+    function closeSettingsModal() {
+        document.getElementById('settingsModal').style.display = 'none';
+    }
+    function saveDefaultSalesRep(val) {
+        const clean = (val || '').toUpperCase();
+        localStorage.setItem('artysta_default_sales_rep', clean);
+        const inCom = document.getElementById('inComercial');
+        if (inCom) {
+            inCom.value = clean;
+            actualizarMembrete();
+        }
+    }
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-    });
-    function toggleThemeMenu(force) {
-        const dd = document.getElementById('themeMenuDropdown');
-        if (!dd) return;
-        const next = typeof force === 'boolean' ? force : !dd.classList.contains('open');
-        dd.classList.toggle('open', next);
-    }
-    document.addEventListener('click', (e) => {
-        const wrap = document.querySelector('.theme-menu-wrap');
-        if (wrap && !wrap.contains(e.target)) toggleThemeMenu(false);
     });
     async function installAppForOS(os) {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
@@ -2440,9 +2503,9 @@
                 es: ['PROYECTOS GUARDADOS', 'Guarda la configuración actual de la pista (datos del cliente, medidas de paneles, posición de puertas y alquiler/venta) en tu dispositivo para poder cargarla o cambiar entre presupuestos cuando quieras.']
             },
             {
-                match: () => btn.classList.contains('btn-interfaz-rojo'),
-                en: ['PRINT / SAVE', 'Prints or exports a clean PDF specification sheet containing the customer/project header, technical 2D drawing, and the complete materials list on a white printable layout.'],
-                es: ['IMPRIMIR / GUARDAR', 'Imprime o guarda en PDF una ficha técnica limpia con la cabecera del cliente y proyecto, el plano técnico 2D y la lista completa de materiales en formato blanco listo para imprimir.']
+                match: () => id === 'btnSettings' || oc.includes('openSettingsModal'),
+                en: ['SETTINGS', 'Opens Settings where you can save your default Sales Rep name (autofills Project Details), pick a Color Scheme (Emerald, Ice Blue, Gold, Crimson, BETIS), install the app on Android/iOS/Mac/PC, and toggle Learning Mode.'],
+                es: ['AJUSTES', 'Abre los Ajustes donde puedes guardar tu nombre de Comercial por defecto (se rellena automáticamente en Datos del Proyecto), elegir el Tema de Color (Esmeralda, Azul Hielo, Oro, Carmesí, BETIS), instalar la app en Android/iOS/Mac/PC y activar el Modo Aprendizaje.']
             },
             {
                 match: () => btn.classList.contains('btn-interfaz-turquesa'),
