@@ -129,6 +129,9 @@
         }
         .header-proj-title { font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: 0.9px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
         .header-proj-specs { font-size: 10.5px; font-weight: 700; color: var(--accent-bright); letter-spacing: 0.6px; text-transform: uppercase; background: var(--surface); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+        .header-weather-ticker { display: none; width: 100%; max-width: 340px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 0; font-size: 10px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.5px; white-space: nowrap; }
+        .header-weather-track { display: inline-block; padding-left: 100%; animation: weatherRoll 14s linear infinite; }
+        @keyframes weatherRoll { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
         .install-grid-2x2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 10px; width: 100%; }
         .install-os-btn { padding: 11px 8px !important; font-size: 11px !important; letter-spacing: 0.4px !important; }
         .lang-switch { z-index: 20; }
@@ -499,7 +502,7 @@
         </div>
     </div>
 
-    <div class="brand-container brand-compact">
+    <div class="brand-container">
         <div class="brand-spacer-left"></div>
         <div class="brand-logo-wrap">
             <div class="skater-underline-streak"></div>
@@ -548,6 +551,7 @@
         <div class="header-center-badge" id="headerCenterBadge">
             <div class="header-proj-title" id="headerProjTitle">NEW RINK PROJECT</div>
             <div class="header-proj-specs" id="headerProjSpecs">20M × 10M • 200 M² • LITE • RENTAL</div>
+            <div class="header-weather-ticker" id="headerWeatherTicker"><span class="header-weather-track" id="headerWeatherTrack"></span></div>
         </div>
         <div class="brand-spacer-right">
             <div class="lang-switch canvas-pill-group" title="Language / Idioma">
@@ -860,6 +864,84 @@
         if (hdrTitle) {
             hdrTitle.textContent = valProyecto ? valProyecto.split('\n')[0].toUpperCase() : (typeof currentLang !== 'undefined' && currentLang === 'es' ? 'NUEVO PROYECTO' : 'NEW RINK PROJECT');
         }
+        if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto);
+    }
+    let _weatherTimer = null;
+    let _lastWeatherQuery = '';
+    let _lastWeatherState = null;
+    function _wmoInfo(code, isEs) {
+        if (code === 0) return ['☀️', isEs ? 'DESPEJADO' : 'CLEAR SKY'];
+        if (code <= 3) return ['⛅', isEs ? 'PARCIALMENTE NUBLADO' : 'PARTLY CLOUDY'];
+        if (code <= 48) return ['🌫️', isEs ? 'NIEBLA' : 'FOGGY'];
+        if (code <= 67) return ['🌧️', isEs ? 'LLUVIA' : 'RAIN'];
+        if (code <= 77) return ['❄️', isEs ? 'NIEVE' : 'SNOW'];
+        if (code <= 82) return ['🌦️', isEs ? 'CHUBASCOS' : 'SHOWERS'];
+        return ['⛈️', isEs ? 'TORMENTA' : 'STORM'];
+    }
+    function _renderWeatherTicker() {
+        const box = document.getElementById('headerWeatherTicker');
+        const track = document.getElementById('headerWeatherTrack');
+        if (!box || !track) return;
+        if (!_lastWeatherState) { box.style.display = 'none'; return; }
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const { temp, wind, code, tz, label } = _lastWeatherState;
+        const [icon, desc] = _wmoInfo(code, isEs);
+        let timeStr = '';
+        try {
+            timeStr = new Intl.DateTimeFormat('es-ES', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+        } catch(_) {}
+        const windLbl = isEs ? 'VIENTO' : 'WIND';
+        const parts = [`${icon} ${Math.round(temp)}°C`, desc, `${windLbl} ${Math.round(wind)} KM/H`];
+        if (timeStr) parts.push(`${timeStr} LOCAL`);
+        if (label) parts.push(label.toUpperCase());
+        track.textContent = parts.join('  •  ');
+        box.style.display = 'block';
+    }
+    setInterval(() => { if (_lastWeatherState) _renderWeatherTicker(); }, 30000);
+    function scheduleWeatherUpdate(valProyecto) {
+        clearTimeout(_weatherTimer);
+        const lines = (valProyecto || '').split('\n').map(s => s.trim()).filter(Boolean);
+        if (lines.length < 2) {
+            if (!lines.length) { _lastWeatherState = null; _lastWeatherQuery = ''; _renderWeatherTicker(); }
+            return;
+        }
+        const query = lines.slice(1).join(', ').replace(/\b\d{4,6}\b/g, '').trim();
+        if (!query || query.length < 2 || query === _lastWeatherQuery) return;
+        _weatherTimer = setTimeout(() => fetchWeatherForLocation(query), 900);
+    }
+    async function fetchWeatherForLocation(query, directLat, directLon, directLabel) {
+        try {
+            _lastWeatherQuery = query || `${directLat},${directLon}`;
+            let lat = directLat, lon = directLon, label = directLabel || '';
+            if (lat == null || lon == null) {
+                const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+                const candidates = [query, query.split(',').slice(-2).join(',').trim(), query.split(',')[0].trim()].filter(Boolean);
+                for (const q of candidates) {
+                    const gRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=${isEs ? 'es' : 'en'}`);
+                    if (!gRes.ok) continue;
+                    const gData = await gRes.json();
+                    if (gData.results && gData.results.length) {
+                        const r = gData.results[0];
+                        lat = r.latitude; lon = r.longitude;
+                        label = [r.name, r.country_code].filter(Boolean).join(', ');
+                        break;
+                    }
+                }
+            }
+            if (lat == null || lon == null) return;
+            const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`);
+            if (!wRes.ok) return;
+            const wData = await wRes.json();
+            if (!wData.current) return;
+            _lastWeatherState = {
+                temp: wData.current.temperature_2m,
+                wind: wData.current.wind_speed_10m,
+                code: wData.current.weather_code,
+                tz: wData.timezone || 'UTC',
+                label
+            };
+            _renderWeatherTicker();
+        } catch(_) {}
     }
     function fillProjectGpsLocation() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
@@ -901,6 +983,7 @@
             const out = [venueName, locLine, countryLine].filter(Boolean).join('\n');
             if (ta) ta.value = out;
             actualizarMembrete();
+            if (typeof fetchWeatherForLocation === 'function') fetchWeatherForLocation(null, lat, lon, venueName);
             resetBtn();
         }, (err) => {
             resetBtn();
@@ -2219,6 +2302,9 @@
         if (t === 'starwars' && playAudio) playR2D2Sound();
         if (typeof calcular === 'function') calcular(false);
     }
+    setTimeout(() => {
+        document.querySelector('.brand-container')?.classList.add('brand-compact');
+    }, 2800);
     window.addEventListener('DOMContentLoaded', () => {
         const savedTheme = localStorage.getItem('artysta_theme');
         const ca = localStorage.getItem('artysta_custom_accent');
