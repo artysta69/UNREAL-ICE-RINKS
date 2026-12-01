@@ -44,25 +44,31 @@
             border-radius: 24px 24px 0 0;
             background: repeating-linear-gradient(90deg, #00954C 0px, #00954C 28px, #ffffff 28px, #ffffff 56px);
         }
-        .betis-badge { display: none; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; padding: 4px 10px; border-radius: 999px; background: linear-gradient(90deg, #00954C, #006b36); color: #ffffff; border: 1px solid #d4af37; box-shadow: 0 0 12px rgba(212, 175, 55, 0.35); white-space: nowrap; }
-        body[data-theme="betis"] .betis-badge { display: inline-flex; align-items: center; gap: 4px; }
+        .betis-badge, .header-betis-banner { display: none !important; }
         .app-container { width: 100%; max-width: 540px; background: var(--app-bg); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid var(--border); overflow: hidden; transition: background 0.35s ease, border-color 0.35s ease; }
-        .brand-container { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; transition: padding 0.75s cubic-bezier(0.22, 1, 0.36, 1), margin 0.75s ease; }
+        .brand-container { position: relative; overflow: visible; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; transition: padding 0.75s cubic-bezier(0.22, 1, 0.36, 1), margin 0.75s ease; }
         .brand-spacer-left { flex: 1; min-width: 0; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
         .brand-spacer-right { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-        .brand-container.brand-compact { padding-bottom: 8px; margin-bottom: 12px; }
+        .brand-container.brand-compact { padding-bottom: 10px; margin-bottom: 12px; }
         .brand-container.brand-compact .brand-spacer-left { flex: 0; }
         .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 210px; text-align: left; }
         .brand-container.brand-compact .brand-spacer-right { flex: 0 0 210px; }
-        @media (max-width: 720px) {
-            .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 auto; }
-            .brand-container.brand-compact .brand-spacer-right { flex: 1; }
-        }
         .brand-container.brand-compact .brand-logo { height: 58px; }
         .brand-container.brand-compact .logo-skater { width: 22px; height: 15px; bottom: 2px; }
         .brand-container.brand-compact .skater-underline-streak { bottom: 3px; height: 1.5px; }
-        .theme-switcher { opacity: 0; pointer-events: none; transition: opacity 0.5s ease 0.25s; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
-        .brand-container.brand-compact .theme-switcher { opacity: 1; pointer-events: auto; }
+        .theme-menu-wrap { position: relative; display: inline-block; }
+        .theme-menu-dropdown {
+            display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 9999;
+            min-width: 155px; background: rgba(14, 19, 29, 0.98); border: 1.5px solid var(--accent);
+            border-radius: 14px; padding: 6px; box-shadow: 0 14px 34px rgba(0,0,0,0.7); backdrop-filter: blur(12px);
+        }
+        .theme-menu-dropdown.open { display: flex; flex-direction: column; gap: 4px; }
+        .theme-opt-btn {
+            display: flex; align-items: center; gap: 8px; width: 100%; background: transparent; border: 1px solid transparent;
+            color: #f1f5f9; font-size: 11px; font-weight: 700; padding: 7px 10px; border-radius: 9px; cursor: pointer; text-transform: uppercase; text-align: left;
+        }
+        .theme-opt-btn:hover, .theme-opt-btn.active { background: var(--surface-hover); border-color: var(--accent); color: var(--accent-bright); }
+        .theme-swatch { width: 13px; height: 13px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.5); flex-shrink: 0; }
         .header-center-badge {
             flex: 1;
             min-width: 0;
@@ -78,16 +84,15 @@
             padding: 0 8px;
         }
         .brand-container.brand-compact .header-center-badge { display: flex; opacity: 1; }
-        @media (max-width: 720px) { .brand-container.brand-compact .header-center-badge { display: none; } }
+        @media (max-width: 720px) {
+            .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 auto; order: 1; }
+            .brand-container.brand-compact .brand-spacer-right { flex: 1; order: 2; }
+            .brand-container.brand-compact .header-center-badge { order: 3; flex: 0 0 100%; margin-top: 6px; padding: 0; }
+        }
         .header-proj-title { font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: 0.9px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-        .header-proj-specs { font-size: 10.5px; font-weight: 700; color: var(--accent-bright); letter-spacing: 0.6px; text-transform: uppercase; background: var(--surface); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
-        .header-betis-banner { display: none; font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #00954C 0%, #006b36 100%); color: #ffffff; border: 1.5px solid #d4af37; box-shadow: 0 0 14px rgba(212, 175, 55, 0.4); white-space: nowrap; }
-        body[data-theme="betis"] .header-betis-banner { display: inline-flex; align-items: center; gap: 5px; }
-        .theme-dot { width: 16px; height: 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.4); cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; padding: 0; }
-        .theme-dot:hover { transform: scale(1.15); }
-        .theme-dot.active { border: 2px solid #ffffff; transform: scale(1.18); box-shadow: 0 0 8px rgba(255,255,255,0.55); }
-        .theme-betis-btn { font-size: 9.5px; font-weight: 700; padding: 3px 7px; border-radius: 999px; border: 1.5px solid rgba(212,175,55,0.6); background: linear-gradient(90deg, #00954C 50%, #ffffff 50%); color: #052e16; cursor: pointer; letter-spacing: 0.4px; text-shadow: 0 0 3px #fff; }
-        .theme-betis-btn.active { border-color: #facc15; box-shadow: 0 0 10px rgba(212,175,55,0.75); transform: scale(1.05); }
+        .header-proj-specs { font-size: 10.5px; font-weight: 700; color: var(--accent-bright); letter-spacing: 0.6px; text-transform: uppercase; background: var(--surface); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+        .install-grid-2x2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 10px; width: 100%; }
+        .install-os-btn { padding: 11px 8px !important; font-size: 11px !important; letter-spacing: 0.4px !important; }
         .lang-switch { z-index: 20; }
         .brand-main { font-size: 40px; letter-spacing: -1px; color: #f1f5f9; text-transform: uppercase; }
         .brand-bold { font-weight: 700; color: #f1f5f9; }
@@ -398,7 +403,7 @@
         }
 
         @media print {
-            #splashScreen, .canvas-toolbar, #learningBanner, #learningModal { display: none !important; }
+            #splashScreen, .canvas-toolbar, #learningBanner, #learningModal, .install-grid-2x2 { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
@@ -558,24 +563,25 @@
         </div>
         <div class="header-center-badge" id="headerCenterBadge">
             <div class="header-proj-title" id="headerProjTitle">NEW RINK PROJECT</div>
-            <div class="header-proj-specs" id="headerProjSpecs">10 × 10 • 19.80 × 9.80 M • 194.04 M² • INDOOR • LITE</div>
-            <div class="header-betis-banner">⚽ ¡MUSHO BETIS! • VERDIBLANCO EDITION</div>
+            <div class="header-proj-specs" id="headerProjSpecs">20M × 10M • 200 M² • LITE • RENTAL</div>
         </div>
         <div class="brand-spacer-right">
             <div style="display:flex; align-items:center; gap:6px;">
-                <span class="betis-badge">👑 ¡MUSHO BETIS!</span>
                 <button type="button" id="btnLearningMode" onclick="toggleLearningMode()" class="canvas-pill-group" style="color:#f1f5f9; font-size:10px; font-weight:700; padding:5px 10px; cursor:pointer; text-transform:uppercase;" title="Learning Mode / Modo Aprendizaje">LEARNING MODE</button>
                 <div class="lang-switch canvas-pill-group" title="Language / Idioma">
                     <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
                     <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
                 </div>
             </div>
-            <div class="theme-switcher canvas-pill-group" title="Color Theme">
-                <button type="button" class="theme-dot active" id="themeBtnEmerald" style="background:#00a878;" onclick="setTheme('emerald')" title="Emerald"></button>
-                <button type="button" class="theme-dot" id="themeBtnIce" style="background:#0284c7;" onclick="setTheme('ice')" title="Ice Blue"></button>
-                <button type="button" class="theme-dot" id="themeBtnGold" style="background:#d97706;" onclick="setTheme('gold')" title="Gold"></button>
-                <button type="button" class="theme-dot" id="themeBtnCrimson" style="background:#dc2626;" onclick="setTheme('crimson')" title="Crimson"></button>
-                <button type="button" class="theme-betis-btn" id="themeBtnBetis" onclick="setTheme('betis')" title="Real Betis FC">BETIS</button>
+            <div class="theme-menu-wrap">
+                <button type="button" id="btnThemeMenu" onclick="toggleThemeMenu()" class="canvas-pill-group" style="color:#f1f5f9; font-size:10px; font-weight:700; padding:5px 11px; cursor:pointer; text-transform:uppercase; gap:5px;">🎨 THEME ▾</button>
+                <div class="theme-menu-dropdown" id="themeMenuDropdown">
+                    <button type="button" class="theme-opt-btn active" id="themeBtnEmerald" onclick="setTheme('emerald'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:#00a878;"></span>EMERALD</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnIce" onclick="setTheme('ice'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:#0284c7;"></span>ICE BLUE</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnGold" onclick="setTheme('gold'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:#d97706;"></span>GOLD</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnCrimson" onclick="setTheme('crimson'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:#dc2626;"></span>CRIMSON</button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnBetis" onclick="setTheme('betis'); toggleThemeMenu(false);"><span class="theme-swatch" style="background:linear-gradient(90deg,#00954C 50%,#fff 50%);"></span>BETIS</button>
+                </div>
             </div>
         </div>
     </div>
@@ -737,6 +743,12 @@
             </div>
             <button class="btn-interfaz-rojo" onclick="lanzarImpresionControlada(false)">PRINT / SAVE</button>
             <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
+            <div class="install-grid-2x2">
+                <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallAndroid" onclick="installAppForOS('android')">📱 INSTALL ANDROID</button>
+                <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallIOS" onclick="installAppForOS('ios')">🍎 INSTALL iOS</button>
+                <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallMac" onclick="installAppForOS('mac')">💻 INSTALL MAC</button>
+                <button type="button" class="trigger-acc-btn install-os-btn" id="btnInstallPC" onclick="installAppForOS('pc')">🖥️ INSTALL PC (WIN)</button>
+            </div>
         </div>
     </div>
     <div id="pieFirmaGene">©️ 2026 GENE WITSMAN &nbsp;&nbsp;|&nbsp;&nbsp; <span>VERSION 3.0</span></div>
@@ -1812,6 +1824,11 @@
             'SAVE': 'SAVE', 'GUARDAR': 'SAVE',
             'LOAD': 'LOAD', 'CARGAR': 'LOAD',
             'LEARNING MODE': 'LEARNING MODE', 'MODO APRENDIZAJE': 'LEARNING MODE',
+            '🎨 THEME ▾': '🎨 THEME ▾', '🎨 TEMA ▾': '🎨 THEME ▾',
+            '📱 INSTALL ANDROID': '📱 INSTALL ANDROID', '📱 INSTALAR ANDROID': '📱 INSTALL ANDROID',
+            '🍎 INSTALL iOS': '🍎 INSTALL iOS', '🍎 INSTALAR iOS': '🍎 INSTALL iOS',
+            '💻 INSTALL MAC': '💻 INSTALL MAC', '💻 INSTALAR MAC': '💻 INSTALL MAC',
+            '🖥️ INSTALL PC (WIN)': '🖥️ INSTALL PC (WIN)', '🖥️ INSTALAR PC (WIN)': '🖥️ INSTALL PC (WIN)',
             'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
@@ -1891,6 +1908,11 @@
             'SAVE': 'GUARDAR', 'GUARDAR': 'GUARDAR',
             'LOAD': 'CARGAR', 'CARGAR': 'CARGAR',
             'LEARNING MODE': 'MODO APRENDIZAJE', 'MODO APRENDIZAJE': 'MODO APRENDIZAJE',
+            '🎨 THEME ▾': '🎨 TEMA ▾', '🎨 TEMA ▾': '🎨 TEMA ▾',
+            '📱 INSTALL ANDROID': '📱 INSTALAR ANDROID', '📱 INSTALAR ANDROID': '📱 INSTALAR ANDROID',
+            '🍎 INSTALL iOS': '🍎 INSTALAR iOS', '🍎 INSTALAR iOS': '🍎 INSTALAR iOS',
+            '💻 INSTALL MAC': '💻 INSTALAR MAC', '💻 INSTALAR MAC': '💻 INSTALAR MAC',
+            '🖥️ INSTALL PC (WIN)': '🖥️ INSTALAR PC (WIN)', '🖥️ INSTALAR PC (WIN)': '🖥️ INSTALAR PC (WIN)',
             'No saved projects yet.': 'Aún no hay proyectos guardados.', 'Aún no hay proyectos guardados.': 'Aún no hay proyectos guardados.'
         }
     };
@@ -2283,6 +2305,54 @@
     </div>
 </div>
 <script>
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+    });
+    function toggleThemeMenu(force) {
+        const dd = document.getElementById('themeMenuDropdown');
+        if (!dd) return;
+        const next = typeof force === 'boolean' ? force : !dd.classList.contains('open');
+        dd.classList.toggle('open', next);
+    }
+    document.addEventListener('click', (e) => {
+        const wrap = document.querySelector('.theme-menu-wrap');
+        if (wrap && !wrap.contains(e.target)) toggleThemeMenu(false);
+    });
+    async function installAppForOS(os) {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        if ((os === 'android' || os === 'mac' || os === 'pc') && deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            return;
+        }
+        const guides = {
+            android: {
+                en: ['INSTALL ON ANDROID', 'In Chrome or Edge on Android: tap the ⋮ menu (top-right) and choose "Install app" or "Add to Home screen". ARTYSTA will install as a full-screen offline app!'],
+                es: ['INSTALAR EN ANDROID', 'En Chrome o Edge en Android: pulsa el menú ⋮ (arriba a la derecha) y elige "Instalar aplicación" o "Añadir a pantalla de inicio". ¡ARTYSTA se instalará como app completa y funcionará sin conexión!']
+            },
+            ios: {
+                en: ['INSTALL ON iOS (iPHONE / iPAD)', 'Apple requires installing via Safari: open this page in Safari, tap the Share button (⬆️ at bottom/top), then tap "Add to Home Screen" → "Add".'],
+                es: ['INSTALAR EN iOS (iPHONE / iPAD)', 'Apple requiere instalar desde Safari: abre esta página en Safari, pulsa el botón Compartir (⬆️) y selecciona "Añadir a pantalla de inicio" → "Añadir".']
+            },
+            mac: {
+                en: ['INSTALL ON MACBOOK', '• In Chrome/Edge: click the Install icon (⊕) in the right side of the address bar → "Install".\n• In Safari (macOS Sonoma+): click File → "Add to Dock..." to install ARTYSTA as a standalone Mac app!'],
+                es: ['INSTALAR EN MACBOOK', '• En Chrome/Edge: haz clic en el icono Instalar (⊕) a la derecha de la barra de direcciones → "Instalar".\n• En Safari (macOS Sonoma+): ve a Archivo → "Añadir al Dock..." para instalar ARTYSTA como app independiente en tu Mac.']
+            },
+            pc: {
+                en: ['INSTALL ON PC (WINDOWS INTEL/AMD)', 'Open this page in Chrome or Edge on Windows, click the Install icon (⊕) in the address bar (or ⋮ → Apps → "Install this site as an app"). Works on all Intel & AMD PCs!'],
+                es: ['INSTALAR EN PC (WINDOWS INTEL/AMD)', 'Abre esta página en Chrome o Edge en Windows y haz clic en el icono Instalar (⊕) en la barra de direcciones (o ⋮ → Aplicaciones → "Instalar este sitio como aplicación"). ¡Compatible con cualquier PC Intel o AMD!']
+            }
+        };
+        const g = guides[os] || guides.android;
+        const [title, msg] = isEs ? g.es : g.en;
+        document.getElementById('learnModalTitle').textContent = title;
+        document.getElementById('learnModalBody').style.whiteSpace = 'pre-line';
+        document.getElementById('learnModalBody').textContent = msg;
+        document.getElementById('learningModal').style.display = 'flex';
+    }
     let learningModeActive = false;
     function toggleLearningMode() {
         learningModeActive = !learningModeActive;
@@ -2385,9 +2455,14 @@
                 es: ['SELECTOR DE IDIOMA (EN / ES)', 'Cambia toda la aplicación — incluyendo menús, planos, Calculadora Foam y Checklist de Almacén — entre inglés y español (manteniendo LITE y PRO sin traducir).']
             },
             {
-                match: () => btn.classList.contains('theme-dot') || btn.classList.contains('theme-betis-btn'),
-                en: ['COLOR THEMES (INCLUDING BETIS)', 'Switches the app color scheme between Emerald, Ice Blue, Gold, Crimson, and the special Real Betis FC (BETIS) Verdiblanco edition.'],
-                es: ['TEMAS DE COLOR (INCLUYENDO BETIS)', 'Cambia el esquema de color de la app entre Esmeralda, Azul Hielo, Oro, Carmesí y la edición especial Verdiblanca del Real Betis FC (BETIS).']
+                match: () => id === 'btnThemeMenu' || btn.classList.contains('theme-opt-btn'),
+                en: ['COLOR THEMES (INCLUDING BETIS)', 'Opens the color theme menu to switch the entire app between Emerald, Ice Blue, Gold, Crimson, and Real Betis FC (BETIS).'],
+                es: ['TEMAS DE COLOR (INCLUYENDO BETIS)', 'Abre el menú de temas de color para cambiar toda la app entre Esmeralda, Azul Hielo, Oro, Carmesí y Real Betis FC (BETIS).']
+            },
+            {
+                match: () => id === 'btnInstallAndroid' || id === 'btnInstallIOS' || id === 'btnInstallMac' || id === 'btnInstallPC',
+                en: ['INSTALL APP (ANDROID / iOS / MAC / PC)', 'Installs ARTYSTA as a standalone offline app on your device. Triggers the 1-click browser installer on Android/Chrome/Edge (Windows & Mac) or shows the exact 2-step guide for iOS Safari & Mac Safari.'],
+                es: ['INSTALAR APP (ANDROID / iOS / MAC / PC)', 'Instala ARTYSTA como aplicación independiente y sin conexión en tu dispositivo. Lanza la instalación directa en 1 clic en Android/Chrome/Edge (Windows y Mac) o muestra los pasos exactos para iOS Safari y Mac Safari.']
             }
         ];
 
