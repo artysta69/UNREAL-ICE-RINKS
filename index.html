@@ -571,7 +571,13 @@
                         <textarea id="inCliente" class="textarea-large" placeholder="Name&#10;Address&#10;City / Country&#10;Contact Person&#10;Phone"></textarea>
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
-                        <label style="font-size:12px; margin-bottom: 6px;">PROJECT / VENUE DETAILS:</label>
+                        <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                            <label style="font-size:12px; margin-bottom:0;">PROJECT / VENUE DETAILS:</label>
+                            <button type="button" id="btnGpsLocation" onclick="fillProjectGpsLocation()" style="display:inline-flex; align-items:center; gap:5px; background:var(--surface); color:var(--accent-bright); border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <span>USE GPS</span>
+                            </button>
+                        </div>
                         <textarea id="inProyecto" class="textarea-medium" placeholder="Project Name&#10;Project Location&#10;Country"></textarea>
                     </div>
                     <div class="input-row" style="margin-bottom: 12px;">
@@ -854,6 +860,55 @@
         if (hdrTitle) {
             hdrTitle.textContent = valProyecto ? valProyecto.split('\n')[0].toUpperCase() : (typeof currentLang !== 'undefined' && currentLang === 'es' ? 'NUEVO PROYECTO' : 'NEW RINK PROJECT');
         }
+    }
+    function fillProjectGpsLocation() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        if (!navigator.geolocation) {
+            mostrarAlertaPersonalizada(isEs ? 'Tu navegador o dispositivo no soporta GPS.' : 'GPS / Geolocation is not supported on this device.', 'GPS');
+            return;
+        }
+        const btn = document.getElementById('btnGpsLocation');
+        const lbl = btn ? btn.querySelector('span') : null;
+        if (lbl) lbl.textContent = isEs ? 'BUSCANDO...' : 'LOCATING...';
+        if (btn) btn.disabled = true;
+        const resetBtn = () => {
+            if (btn) btn.disabled = false;
+            if (lbl) lbl.textContent = isEs ? 'USAR GPS' : 'USE GPS';
+        };
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+            const lat = pos.coords.latitude.toFixed(5);
+            const lon = pos.coords.longitude.toFixed(5);
+            const ta = document.getElementById('inProyecto');
+            const existingLines = (ta ? ta.value : '').split('\n').map(s => s.trim()).filter(Boolean);
+            let venueName = existingLines[0] || '';
+            let locLine = `GPS: ${lat}, ${lon}`;
+            let countryLine = '';
+            try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=${isEs ? 'es' : 'en'}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const a = data.address || {};
+                    const place = a.stadium || a.sports_centre || a.park || a.attraction || a.mall || a.plaza || a.square || '';
+                    const street = [a.road, a.house_number].filter(Boolean).join(' ');
+                    const city = a.city || a.town || a.village || a.municipality || a.county || '';
+                    const parts = [street, a.postcode, city].filter(Boolean);
+                    if (!venueName) venueName = (place || city || `GPS ${lat}, ${lon}`).toUpperCase();
+                    if (parts.length) locLine = parts.join(', ').toUpperCase();
+                    if (a.country) countryLine = a.country.toUpperCase();
+                }
+            } catch(_) {}
+            if (!venueName) venueName = `GPS ${lat}, ${lon}`;
+            const out = [venueName, locLine, countryLine].filter(Boolean).join('\n');
+            if (ta) ta.value = out;
+            actualizarMembrete();
+            resetBtn();
+        }, (err) => {
+            resetBtn();
+            mostrarAlertaPersonalizada(
+                isEs ? 'No se pudo obtener la ubicación GPS. Activa los permisos de ubicación e inténtalo de nuevo.' : 'Could not get GPS location. Please allow location access and try again.',
+                'GPS'
+            );
+        }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
     }
 </script>
 <script>
@@ -1749,6 +1804,7 @@
             'PANEL TYPE:': 'PANEL TYPE:', 'TIPO DE PANEL:': 'PANEL TYPE:',
             'TECHNICIAN:': 'TECHNICIAN:', 'TÉCNICO:': 'TECHNICIAN:',
             'ADDITIONAL INFORMATION:': 'ADDITIONAL INFORMATION:', 'INFORMACIÓN ADICIONAL:': 'ADDITIONAL INFORMATION:',
+            'USE GPS': 'USE GPS', 'USAR GPS': 'USE GPS',
             'STANDARD RINKS': 'STANDARD RINKS', 'PISTAS ESTÁNDAR': 'STANDARD RINKS',
             'PERSONALIZE RINK SIZE': 'PERSONALIZE RINK SIZE', 'PERSONALIZAR TAMAÑO': 'PERSONALIZE RINK SIZE',
             'PANELS LONG SIDE:': 'PANELS LONG SIDE:', 'PANELES LADO LARGO:': 'PANELS LONG SIDE:',
@@ -1837,6 +1893,7 @@
             'PANEL TYPE:': 'TIPO DE PANEL:', 'TIPO DE PANEL:': 'TIPO DE PANEL:',
             'TECHNICIAN:': 'TÉCNICO:', 'TÉCNICO:': 'TÉCNICO:',
             'ADDITIONAL INFORMATION:': 'INFORMACIÓN ADICIONAL:', 'INFORMACIÓN ADICIONAL:': 'INFORMACIÓN ADICIONAL:',
+            'USE GPS': 'USAR GPS', 'USAR GPS': 'USAR GPS',
             'STANDARD RINKS': 'PISTAS ESTÁNDAR', 'PISTAS ESTÁNDAR': 'PISTAS ESTÁNDAR',
             'PERSONALIZE RINK SIZE': 'PERSONALIZAR TAMAÑO', 'PERSONALIZAR TAMAÑO': 'PERSONALIZAR TAMAÑO',
             'PANELS LONG SIDE:': 'PANELES LADO LARGO:', 'PANELES LADO LARGO:': 'PANELES LADO LARGO:',
