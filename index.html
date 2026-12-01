@@ -26,67 +26,50 @@
         :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00a878; --accent-bright: #34d399; --accent-dark: #00855e; --accent-fg: #ffffff; --accent-bg: rgba(0, 168, 120, 0.14); --bg: #05080f; --app-bg: rgba(14, 19, 29, 0.90); --card-bg: #111722; --surface: #161e2e; --surface-hover: #1c2638; --border: rgba(255, 255, 255, 0.11); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
         body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; transition: background 0.4s ease; }
-        body[data-theme="ice"] { --accent: #0284c7; --accent-bright: #38bdf8; --accent-dark: #0369a1; --accent-fg: #ffffff; --accent-bg: rgba(2, 132, 199, 0.18); --app-bg: rgba(9, 21, 38, 0.92); --surface: #10243e; --surface-hover: #163254; --border: rgba(56, 189, 248, 0.22); background: radial-gradient(circle at top, #0c2d54 0%, #040914 70%); }
-        body[data-theme="gold"] { --accent: #d97706; --accent-bright: #fbbf24; --accent-dark: #b45309; --accent-fg: #ffffff; --accent-bg: rgba(217, 119, 6, 0.18); --app-bg: rgba(28, 20, 8, 0.92); --surface: #261b0b; --surface-hover: #362610; --border: rgba(251, 191, 36, 0.24); background: radial-gradient(circle at top, #3b2607 0%, #090704 70%); }
-        body[data-theme="crimson"] { --accent: #dc2626; --accent-bright: #f87171; --accent-dark: #b91c1c; --accent-fg: #ffffff; --accent-bg: rgba(220, 38, 38, 0.18); --app-bg: rgba(30, 10, 14, 0.92); --surface: #291016; --surface-hover: #3a161e; --border: rgba(248, 113, 113, 0.24); background: radial-gradient(circle at top, #420e16 0%, #090406 70%); }
-        body[data-theme="starwars"] {
-            --accent: #FFE81F; --accent-bright: #fff480; --accent-dark: #c9b200; --accent-fg: #05070d; --accent-bg: rgba(255, 232, 31, 0.16);
-            --app-bg: rgba(8, 11, 20, 0.94); --surface: #0f1524; --surface-hover: #182238; --border: rgba(255, 232, 31, 0.32);
-            background-color: #03050a;
-            background-image:
-                radial-gradient(1.5px 1.5px at 14% 18%, #ffffff 80%, transparent 100%),
-                radial-gradient(1px 1px at 38% 12%, #FFE81F 80%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 72% 24%, #ffffff 80%, transparent 100%),
-                radial-gradient(1px 1px at 88% 9%, #cbd5e1 80%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 22% 65%, #ffffff 80%, transparent 100%),
-                radial-gradient(1px 1px at 64% 78%, #FFE81F 80%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 84% 58%, #ffffff 80%, transparent 100%),
-                radial-gradient(circle at top, #13192b 0%, #03050a 75%);
-        }
-        body[data-theme="starwars"] .app-container {
-            border: 1.5px solid rgba(255, 232, 31, 0.45);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 36px rgba(255, 232, 31, 0.14);
-        }
-        body[data-theme="futbol"] {
-            background: radial-gradient(circle at top, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0.72) 85%),
-                        repeating-linear-gradient(90deg, var(--team-c1, #007A3D) 0px, var(--team-c1, #007A3D) 52px, var(--team-c2, #f1f5f9) 52px, var(--team-c2, #f1f5f9) 104px);
-        }
-        body[data-theme="futbol"] .app-container {
-            border: 2px solid var(--border);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 38px var(--accent-bg);
-        }
-        body[data-theme="futbol"] .app-container::before {
-            content: '';
-            display: block;
-            height: 6px;
-            margin: -26px -26px 14px -26px;
-            border-radius: 24px 24px 0 0;
-            background: repeating-linear-gradient(90deg, var(--team-c1, #00954C) 0px, var(--team-c1, #00954C) 28px, var(--team-c2, #ffffff) 28px, var(--team-c2, #ffffff) 56px);
-        }
-        body[data-theme="betis"] {
-            --accent: #00954C; --accent-bright: #4ade80; --accent-dark: #006b36; --accent-fg: #ffffff; --accent-bg: rgba(0, 149, 76, 0.24);
-            --app-bg: rgba(5, 28, 16, 0.94); --surface: #0a331e; --surface-hover: #11472b; --border: rgba(255, 255, 255, 0.26);
-            background: radial-gradient(circle at top, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.68) 85%),
-                        repeating-linear-gradient(90deg, #007A3D 0px, #007A3D 52px, #f1f5f9 52px, #f1f5f9 104px);
-        }
-        body[data-theme="betis"] .app-container {
-            border: 2px solid rgba(212, 175, 55, 0.72);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 149, 76, 0.35);
-        }
-        body[data-theme="betis"] .total-box {
-            background: linear-gradient(180deg, rgba(0, 149, 76, 0.18) 0%, rgba(6, 26, 16, 0.95) 100%) !important;
-            border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
-        }
-        body[data-theme="betis"] .app-container::before {
-            content: '';
-            display: block;
-            height: 6px;
-            margin: -26px -26px 14px -26px;
-            border-radius: 24px 24px 0 0;
-            background: repeating-linear-gradient(90deg, #00954C 0px, #00954C 28px, #ffffff 28px, #ffffff 56px);
-        }
+        body[data-theme="night"] { --accent: #00a878; --accent-bright: #2dd4bf; --accent-dark: #00855e; --accent-fg: #ffffff; --accent-bg: rgba(0, 168, 120, 0.16); --app-bg: rgba(14, 19, 29, 0.92); --card-bg: #111722; --surface: #161e2e; --surface-hover: #1c2638; --border: rgba(255, 255, 255, 0.11); background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); }
+        body[data-theme="daytime"] { --primary: #0f172a; --secondary: #475569; --accent: #0d9488; --accent-bright: #0f766e; --accent-dark: #115e59; --accent-fg: #ffffff; --accent-bg: rgba(13, 148, 136, 0.14); --app-bg: rgba(255, 255, 255, 0.96); --card-bg: #f8fafc; --surface: #f1f5f9; --surface-hover: #e2e8f0; --border: rgba(15, 23, 42, 0.14); background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%); }
+        body[data-theme="sunlight"] { --primary: #000000; --secondary: #1e293b; --accent: #0369a1; --accent-bright: #075985; --accent-dark: #0c4a6e; --accent-fg: #ffffff; --accent-bg: rgba(3, 105, 161, 0.16); --app-bg: #ffffff; --card-bg: #ffffff; --surface: #f8fafc; --surface-hover: #e2e8f0; --border: #0f172a; background: #ffffff; }
+        body[data-theme="glacier"] { --accent: #0284c7; --accent-bright: #38bdf8; --accent-dark: #0369a1; --accent-fg: #ffffff; --accent-bg: rgba(2, 132, 199, 0.18); --app-bg: rgba(9, 21, 38, 0.93); --card-bg: #0c1b30; --surface: #10243e; --surface-hover: #163254; --border: rgba(56, 189, 248, 0.22); background: radial-gradient(circle at top, #0c2d54 0%, #040b16 70%); }
+        body[data-theme="amber"] { --accent: #d97706; --accent-bright: #fbbf24; --accent-dark: #b45309; --accent-fg: #ffffff; --accent-bg: rgba(217, 119, 6, 0.18); --app-bg: rgba(24, 20, 16, 0.94); --card-bg: #1c1712; --surface: #261f18; --surface-hover: #33291f; --border: rgba(251, 191, 36, 0.24); background: radial-gradient(circle at top, #332412 0%, #0c0a09 70%); }
+        body.theme-light .app-container { box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12); }
+        body.theme-light .brand-logo text.artysta-letter:not(.letter-sys) { fill: #0f172a !important; animation: none !important; }
+        body.theme-light .brand-logo text.artysta-letter.letter-sys { fill: var(--accent) !important; animation: none !important; }
+        body.theme-light .brand-logo .artysta-emblem-a path[stroke="#ffffff"] { stroke: #0f172a !important; }
+        body.theme-light .brand-logo .artysta-emblem-a path[stroke="#2dd4bf"] { stroke: var(--accent) !important; }
+        body.theme-light .logo-skater path[fill="#f8fafc"], body.theme-light .logo-skater circle[fill="#f8fafc"] { fill: #0f172a !important; }
+        body.theme-light .header-weather-ticker { color: var(--primary); }
+        body.theme-light input[type='text'], body.theme-light input[type='number'], body.theme-light select, body.theme-light textarea, body.theme-light .modal-body input[type='number'], body.theme-light .modal-body input[type='text'] { background: #ffffff !important; color: var(--primary) !important; border-color: var(--border) !important; }
+        body.theme-light .card { background: var(--card-bg); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+        body.theme-light .card-row-dotted span:first-child, body.theme-light .card-row-dotted .val { background: var(--card-bg); }
+        body.theme-light .card-row-dotted .dotted-line-fill { border-bottom-color: rgba(15, 23, 42, 0.22); }
+        body.theme-light .canvas-container { background: #f8fafc !important; box-shadow: inset 0 0 14px rgba(15, 23, 42, 0.06); }
+        body.theme-light .canvas-pill-group { background: rgba(226, 232, 240, 0.94); border-color: var(--border); }
+        body.theme-light .canvas-pill-label, body.theme-light .canvas-pill-btn { color: var(--primary); }
+        body.theme-light .canvas-pill-btn.active { color: var(--accent-fg) !important; }
+        body.theme-light .accordion-btn.is-open, body.theme-light .accordion-btn-compact.is-open { color: var(--accent-dark); }
+        body.theme-light .preset-btn, body.theme-light .trigger-acc-btn, body.theme-light .btn-interfaz-rojo, body.theme-light .btn-interfaz-turquesa { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important; }
+        body.theme-light .trigger-acc-btn-foam { color: var(--accent-dark) !important; }
+        body.theme-light .add-row-btn { color: var(--accent-dark); }
+        body.theme-light .total-box { background: var(--card-bg) !important; color: var(--primary) !important; border-color: var(--border) !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); }
+        body.theme-light .total-box * { color: var(--primary) !important; }
+        body.theme-light .total-box .card-row.fila-destacada-turquesa *, body.theme-light .total-box .card-row.fila-destacada-turquesa .val { color: var(--accent-dark) !important; }
+        body.theme-light .total-box button { color: var(--accent-dark) !important; }
+        body.theme-light #btnResetMaterials { background: rgba(220, 38, 38, 0.10) !important; color: #b91c1c !important; border-color: rgba(220, 38, 38, 0.4) !important; }
+        body.theme-light .grand-total-middle { border-bottom-color: rgba(15, 23, 42, 0.22) !important; }
+        body.theme-light .grand-total-middle * { color: var(--primary) !important; }
+        body.theme-light .modal-overlay, body.theme-light .custom-alert-overlay { background: rgba(15, 23, 42, 0.45); }
+        body.theme-light .modal-box, body.theme-light .custom-alert-box { background: #ffffff !important; color: var(--primary) !important; box-shadow: 0 18px 46px rgba(15, 23, 42, 0.22); }
+        body.theme-light .theme-opt-btn { background: var(--surface) !important; color: var(--primary) !important; border-color: var(--border) !important; }
+        body.theme-light .theme-opt-btn.active { background: var(--accent-bg) !important; border-color: var(--accent) !important; color: var(--accent-dark) !important; }
+        body.theme-light #customThemePanel { background: var(--surface) !important; border-color: var(--border) !important; }
+        body.theme-light #settingsModal label, body.theme-light #settingsModal span[style*="#e2e8f0"], body.theme-light #settingsModal div[style*="#94a3b8"] { color: var(--secondary) !important; }
+        body.theme-light #settingsModal .modal-body > div:first-child { background: var(--surface) !important; border-color: var(--border) !important; }
+        body.theme-light .chk-table th { background: var(--surface); color: var(--secondary); border-bottom-color: var(--border); }
+        body.theme-light .chk-table td { color: var(--primary); border-bottom-color: var(--border); }
+        body.theme-light #learningBanner { background: rgba(255, 255, 255, 0.97); color: var(--primary); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18); }
+        body.theme-light #pieFirmaGene, body.theme-light #pieFirmaGene span { color: var(--secondary) !important; }
+        body[data-theme="sunlight"] .app-container, body[data-theme="sunlight"] .card, body[data-theme="sunlight"] .input-group, body[data-theme="sunlight"] .canvas-container, body[data-theme="sunlight"] .total-box, body[data-theme="sunlight"] .preset-btn, body[data-theme="sunlight"] .accordion-btn, body[data-theme="sunlight"] .accordion-btn-compact, body[data-theme="sunlight"] .trigger-acc-btn, body[data-theme="sunlight"] .btn-interfaz-turquesa { border-width: 1.5px; box-shadow: none !important; }
         .preset-btn.active, .canvas-pill-btn.active, .btn-custom-alert-ok, #btnLearningMode.active { color: var(--accent-fg) !important; }
-        .betis-badge, .header-betis-banner { display: none !important; }
         .app-container { width: 100%; max-width: 540px; background: var(--app-bg); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid var(--border); overflow: hidden; transition: background 0.35s ease, border-color 0.35s ease; }
         .brand-container { position: relative; overflow: visible; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; transition: padding 0.75s cubic-bezier(0.22, 1, 0.36, 1), margin 0.75s ease; }
         .brand-spacer-left { flex: 1; min-width: 0; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -1220,18 +1203,17 @@
         const accent = (cs.getPropertyValue('--accent') || '#00a878').trim();
         const bright = (cs.getPropertyValue('--accent-bright') || '#34d399').trim();
         const dark = (cs.getPropertyValue('--accent-dark') || '#00855e').trim();
-        const teamC2 = (cs.getPropertyValue('--team-c2') || '').trim();
-        const t = document.body.getAttribute('data-theme') || 'emerald';
-        let esp = bright || accent;
-        let gate = dark || '#e63946';
-        if (t === 'futbol' && teamC2) {
-            esp = accent;
-            gate = teamC2;
-        } else if (t === 'starwars') {
-            esp = '#FFE81F';
-            gate = '#ef4444';
-        }
-        return { esp, gate, accent, dark };
+        const isLight = document.body.classList.contains('theme-light');
+        return {
+            esp: bright || accent,
+            gate: '#e63946',
+            accent,
+            dark,
+            isLight,
+            labelColor: isLight ? '#0f172a' : '#ffffff',
+            dimLabelColor: isLight ? '#0f172a' : 'rgba(255, 255, 255, 0.9)',
+            iceBg: isLight ? '#dbeafe' : '#cfd6df'
+        };
     }
 
     function drawCenterIceLogo(ctx, targetW) {
@@ -1290,7 +1272,8 @@
         const sY = padTop + ((logH - padTop - padBot) - pistaH) / 2;
         if (!isCert) lastCanvasBounds = { sX, sY, pistaW, pistaH, logW, logH };
 
-        ctx.fillStyle = isCert ? '#ffffff' : '#cfd6df';
+        const themeCols = getDrawingThemeColors();
+        ctx.fillStyle = isCert ? '#ffffff' : themeCols.iceBg;
         ctx.fillRect(sX, sY, pistaW, pistaH);
         ctx.strokeStyle = isCert ? '#e2e8f0' : '#64748b';
         ctx.lineWidth = 1.0;
@@ -1305,10 +1288,9 @@
         }
         
         const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5;
-        const themeCols = getDrawingThemeColors();
         const stdColor = isCert ? '#0f172a' : '#020617';
         const espColor = isCert ? '#00b2a9' : themeCols.esp;
-        const espTextColor = isCert ? '#0f172a' : '#ffffff';
+        const espTextColor = isCert ? '#0f172a' : themeCols.labelColor;
         const gateColor = isCert ? '#e63946' : themeCols.gate;
 
         ctx.strokeStyle = isCert ? '#000000' : '#0b1120'; ctx.lineWidth = 4.5;
@@ -1324,7 +1306,7 @@
             const gLbl = getGateLabelAt('top', i);
             ctx.strokeStyle = gLbl ? gateColor : stdColor; ctx.lineWidth = gLbl ? 5.5 : 4.5;
             ctx.beginPath(); ctx.moveTo(posX, sY); posX += (dosMetros - sepPx*2); ctx.lineTo(posX, sY); ctx.stroke();
-            if(gLbl && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(gLbl, posX - unMetro, sY - 9); }
+            if(gLbl && !isCert) { ctx.fillStyle = themeCols.labelColor; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(gLbl, posX - unMetro, sY - 9); }
             posX += sepPx*2;
         }
         if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posX, sY); posX += (lEsp * scale - sepPx); ctx.lineTo(posX, sY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posX - (lEsp * scale / 2), sY - 9); }}
@@ -1336,7 +1318,7 @@
             const gLbl = getGateLabelAt('left', i);
             ctx.strokeStyle = gLbl ? gateColor : stdColor; ctx.lineWidth = gLbl ? 5.5 : 4.5;
             ctx.beginPath(); ctx.moveTo(sX, posY); posY += (dosMetros - sepPx*2); ctx.lineTo(sX, posY); ctx.stroke();
-            if(gLbl && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(gLbl, sX - 8, posY - unMetro); }
+            if(gLbl && !isCert) { ctx.fillStyle = themeCols.labelColor; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(gLbl, sX - 8, posY - unMetro); }
             posY += sepPx*2;
         }
         if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX, posY); posY += (aEsp * scale - sepPx); ctx.lineTo(sX, posY); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX - 8, posY - (aEsp * scale / 2)); }}
@@ -1348,7 +1330,7 @@
             const gLbl = getGateLabelAt('right', i);
             ctx.strokeStyle = gLbl ? gateColor : stdColor; ctx.lineWidth = gLbl ? 5.5 : 4.5;
             ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (dosMetros - sepPx*2); ctx.lineTo(sX + pistaW, posYD); ctx.stroke();
-            if(gLbl && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(gLbl, sX + pistaW + 8, posYD - unMetro); }
+            if(gLbl && !isCert) { ctx.fillStyle = themeCols.labelColor; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(gLbl, sX + pistaW + 8, posYD - unMetro); }
             posYD += sepPx*2;
         }
         if(aEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(sX + pistaW, posYD); posYD += (aEsp * scale - sepPx); ctx.lineTo(sX + pistaW, posYD); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(fmtLen(aEsp), sX + pistaW + 8, posYD - (aEsp * scale / 2)); }}
@@ -1360,14 +1342,14 @@
             const gLbl = getGateLabelAt('bottom', i);
             ctx.strokeStyle = gLbl ? gateColor : stdColor; ctx.lineWidth = gLbl ? 5.5 : 4.5;
             ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (dosMetros - sepPx*2); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke();
-            if(gLbl && !isCert) { ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(gLbl, posXInf - unMetro, sY + pistaH + 15); }
+            if(gLbl && !isCert) { ctx.fillStyle = themeCols.labelColor; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(gLbl, posXInf - unMetro, sY + pistaH + 15); }
             posXInf += sepPx*2;
         }
         if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posXInf - (lEsp * scale / 2), sY + pistaH + 26); }}
         
         if(!isCert) {
             const pWord = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'PANELES' : 'PANELS';
-            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = themeCols.labelColor; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
             ctx.fillText(pLargo + ' X ' + pAncho + ' ' + pWord, logW / 2, Math.max(18, sY - 30));
         }
     }
@@ -1560,18 +1542,18 @@
         walls3D.sort((a, b) => a.depth - b.depth).forEach(w => w.draw());
 
         gateLabels3D.forEach(item => {
-            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10.5px Ubuntu'; ctx.textAlign = 'center';
+            ctx.fillStyle = themeCols3D.labelColor; ctx.font = 'bold 10.5px Ubuntu'; ctx.textAlign = 'center';
             ctx.fillText(item.lbl, item.pt[0], item.pt[1]);
         });
 
         const lblL = iso(realW / 2, realH, -30);
         const lblW = iso(realW, realH / 2, -22);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center';
+        ctx.fillStyle = themeCols3D.dimLabelColor; ctx.font = 'bold 11px Ubuntu'; ctx.textAlign = 'center';
         ctx.fillText(fmtLen(realW), lblL[0], lblL[1]);
         ctx.fillText(fmtLen(realH), lblW[0] + 18, lblW[1]);
 
         const isEs3D = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center';
+        ctx.fillStyle = themeCols3D.labelColor; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center';
         ctx.fillText(pLargo + ' X ' + pAncho + (isEs3D ? ' PANELES — VISTA 3D' : ' PANELS — 3D VIEW'), logW / 2, 22);
     }
 
@@ -2747,7 +2729,12 @@
             'SETTINGS': 'SETTINGS', 'AJUSTES': 'SETTINGS',
             'DEFAULT SALES REP:': 'DEFAULT SALES REP:', 'COMERCIAL POR DEFECTO:': 'DEFAULT SALES REP:',
             'DEFAULT INSTALLER:': 'DEFAULT INSTALLER:', 'TÉCNICO POR DEFECTO:': 'DEFAULT INSTALLER:',
-            'COLOR SCHEME': 'COLOR SCHEME', 'TEMA DE COLOR': 'COLOR SCHEME',
+            'COLOR THEMES': 'COLOR THEMES', 'TEMAS DE COLOR': 'COLOR THEMES',
+            'NIGHT': 'NIGHT', 'NOCHE': 'NIGHT',
+            'DAYTIME': 'DAYTIME', 'DÍA': 'DAYTIME',
+            'SUNLIGHT': 'SUNLIGHT', 'SOL': 'SUNLIGHT',
+            'GLACIER': 'GLACIER', 'GLACIAR': 'GLACIER',
+            'AMBER': 'AMBER', 'ÁMBAR': 'AMBER',
             'CUSTOM': 'CUSTOM', 'PERSONALIZADO': 'CUSTOM',
             'ACCENT': 'ACCENT', 'ACENTO': 'ACCENT',
             'BACKGROUND': 'BACKGROUND', 'FONDO': 'BACKGROUND',
@@ -2859,7 +2846,12 @@
             'SETTINGS': 'AJUSTES', 'AJUSTES': 'AJUSTES',
             'DEFAULT SALES REP:': 'COMERCIAL POR DEFECTO:', 'COMERCIAL POR DEFECTO:': 'COMERCIAL POR DEFECTO:',
             'DEFAULT INSTALLER:': 'TÉCNICO POR DEFECTO:', 'TÉCNICO POR DEFECTO:': 'TÉCNICO POR DEFECTO:',
-            'COLOR SCHEME': 'TEMA DE COLOR', 'TEMA DE COLOR': 'TEMA DE COLOR',
+            'COLOR THEMES': 'TEMAS DE COLOR', 'TEMAS DE COLOR': 'TEMAS DE COLOR',
+            'NIGHT': 'NOCHE', 'NOCHE': 'NOCHE',
+            'DAYTIME': 'DÍA', 'DÍA': 'DÍA',
+            'SUNLIGHT': 'SOL', 'SOL': 'SOL',
+            'GLACIER': 'GLACIAR', 'GLACIAR': 'GLACIAR',
+            'AMBER': 'ÁMBAR', 'ÁMBAR': 'ÁMBAR',
             'CUSTOM': 'PERSONALIZADO', 'PERSONALIZADO': 'PERSONALIZADO',
             'ACCENT': 'ACENTO', 'ACENTO': 'ACENTO',
             'BACKGROUND': 'FONDO', 'FONDO': 'FONDO',
@@ -2957,28 +2949,6 @@
         if (typeof calcular === 'function') calcular(false);
         applyTranslations();
     }
-    const LALIGA_TEAMS = [
-        { id: 'barca', pos: 1, name: 'FC BARCELONA', c1: '#004D98', c2: '#A50044', accent: '#A50044', bright: '#f43f5e' },
-        { id: 'atleti', pos: 2, name: 'ATLÉTICO', c1: '#CB3524', c2: '#ffffff', accent: '#CB3524', bright: '#f87171' },
-        { id: 'madrid', pos: 3, name: 'REAL MADRID', c1: '#ffffff', c2: '#FEBE10', accent: '#FEBE10', bright: '#fde047' },
-        { id: 'betis', pos: 4, name: 'REAL BETIS', c1: '#00954C', c2: '#ffffff', accent: '#00954C', bright: '#4ade80' },
-        { id: 'sevilla', pos: 5, name: 'SEVILLA FC', c1: '#D50032', c2: '#ffffff', accent: '#D50032', bright: '#fb7185' },
-        { id: 'realsoc', pos: 6, name: 'REAL SOCIEDAD', c1: '#0067B1', c2: '#ffffff', accent: '#0067B1', bright: '#38bdf8' },
-        { id: 'racing', pos: 7, name: 'RACING SANTANDER', c1: '#009640', c2: '#ffffff', accent: '#009640', bright: '#4ade80' },
-        { id: 'athletic', pos: 8, name: 'ATHLETIC CLUB', c1: '#EE2523', c2: '#ffffff', accent: '#EE2523', bright: '#f87171' },
-        { id: 'alaves', pos: 9, name: 'ALAVÉS', c1: '#0057A6', c2: '#ffffff', accent: '#0057A6', bright: '#60a5fa' },
-        { id: 'villarreal', pos: 10, name: 'VILLARREAL', c1: '#FFE667', c2: '#005187', accent: '#F2C500', bright: '#fde047' },
-        { id: 'espanyol', pos: 11, name: 'ESPANYOL', c1: '#007FC8', c2: '#ffffff', accent: '#007FC8', bright: '#38bdf8' },
-        { id: 'osasuna', pos: 12, name: 'OSASUNA', c1: '#D91A21', c2: '#0A346F', accent: '#D91A21', bright: '#f87171' },
-        { id: 'depor', pos: 13, name: 'DEPORTIVO', c1: '#005CA9', c2: '#ffffff', accent: '#005CA9', bright: '#38bdf8' },
-        { id: 'rayo', pos: 14, name: 'RAYO VALLECANO', c1: '#ffffff', c2: '#E53027', accent: '#E53027', bright: '#f87171' },
-        { id: 'celta', pos: 15, name: 'RC CELTA', c1: '#8AC3EE', c2: '#ffffff', accent: '#38bdf8', bright: '#7dd3fc' },
-        { id: 'valencia', pos: 16, name: 'VALENCIA CF', c1: '#ffffff', c2: '#111827', accent: '#f97316', bright: '#fb923c' },
-        { id: 'getafe', pos: 17, name: 'GETAFE CF', c1: '#005999', c2: '#ffffff', accent: '#0284c7', bright: '#38bdf8' },
-        { id: 'levante', pos: 18, name: 'LEVANTE UD', c1: '#004D98', c2: '#B51924', accent: '#B51924', bright: '#fb7185' },
-        { id: 'elche', pos: 19, name: 'ELCHE CF', c1: '#ffffff', c2: '#00843D', accent: '#00843D', bright: '#4ade80' },
-        { id: 'malaga', pos: 20, name: 'MÁLAGA CF', c1: '#009BE0', c2: '#ffffff', accent: '#009BE0', bright: '#38bdf8' }
-    ];
     function _hexToRgb(hex) {
         const h = (hex || '#00a878').replace('#', '');
         const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
@@ -2996,65 +2966,19 @@
     }
     function _clearCustomThemeVars() {
         const st = document.body.style;
-        ['--accent','--accent-bright','--accent-dark','--accent-fg','--accent-bg','--app-bg','--surface','--surface-hover','--border','--team-c1','--team-c2','background'].forEach(p => st.removeProperty(p));
+        ['--primary','--secondary','--card-bg','--accent','--accent-bright','--accent-dark','--accent-fg','--accent-bg','--app-bg','--surface','--surface-hover','--border','--team-c1','--team-c2','background'].forEach(p => st.removeProperty(p));
     }
     function _markThemeButtons(activeId) {
-        ['themeBtnEmerald','themeBtnIce','themeBtnGold','themeBtnCrimson','themeBtnStarWars','themeBtnFutbol','themeBtnCustom'].forEach(id => {
+        ['themeBtnNight','themeBtnDaytime','themeBtnSunlight','themeBtnGlacier','themeBtnAmber','themeBtnCustom'].forEach(id => {
             document.getElementById(id)?.classList.toggle('active', id === activeId);
         });
     }
-    function renderFutbolTeams() {
-        const grid = document.getElementById('futbolTeamGrid');
-        if (!grid) return;
-        const activeTeam = localStorage.getItem('artysta_futbol_team') || 'betis';
-        const isFutbol = document.body.getAttribute('data-theme') === 'futbol';
-        grid.innerHTML = LALIGA_TEAMS.map(t => {
-            const sel = isFutbol && activeTeam === t.id;
-            return `<button type="button" onclick="applyFutbolTeam('${t.id}')" style="display:flex; align-items:center; gap:7px; background:${sel ? '#1e293b' : '#161e2e'}; color:#f1f5f9; border:1.5px solid ${sel ? t.bright : 'rgba(255,255,255,0.1)'}; border-radius:8px; padding:7px 8px; font-size:10.5px; font-weight:700; cursor:pointer; text-align:left;"><span style="color:#94a3b8; font-size:9.5px; min-width:15px;">${t.pos}.</span><span class="theme-swatch" style="flex-shrink:0; background:linear-gradient(90deg,${t.c1} 50%,${t.c2} 50%);"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.name}</span></button>`;
-        }).join('');
-    }
-    function toggleFutbolPanel() {
-        const fp = document.getElementById('futbolTeamPanel');
-        const cp = document.getElementById('customThemePanel');
-        if (cp) cp.style.display = 'none';
-        if (!fp) return;
-        const show = fp.style.display === 'none';
-        fp.style.display = show ? 'block' : 'none';
-        if (show) renderFutbolTeams();
-    }
     function toggleCustomPanel() {
         const cp = document.getElementById('customThemePanel');
-        const fp = document.getElementById('futbolTeamPanel');
-        if (fp) fp.style.display = 'none';
         if (!cp) return;
         const show = cp.style.display === 'none';
         cp.style.display = show ? 'block' : 'none';
         if (show) applyCustomTheme();
-    }
-    function applyFutbolTeam(teamId) {
-        const team = LALIGA_TEAMS.find(t => t.id === teamId) || LALIGA_TEAMS[3];
-        _clearCustomThemeVars();
-        const [r, g, b] = _hexToRgb(team.accent);
-        const st = document.body.style;
-        st.setProperty('--team-c1', team.c1);
-        st.setProperty('--team-c2', team.c2);
-        st.setProperty('--accent', team.accent);
-        st.setProperty('--accent-bright', team.bright);
-        st.setProperty('--accent-dark', _mixHex(team.accent, -0.3));
-        st.setProperty('--accent-fg', _isLightHex(team.accent) ? '#05070d' : '#ffffff');
-        st.setProperty('--accent-bg', `rgba(${r}, ${g}, ${b}, 0.22)`);
-        st.setProperty('--app-bg', `rgba(${Math.round(r*0.09)+8}, ${Math.round(g*0.09)+10}, ${Math.round(b*0.09)+16}, 0.94)`);
-        st.setProperty('--surface', `rgb(${Math.round(r*0.14)+12}, ${Math.round(g*0.14)+15}, ${Math.round(b*0.14)+24})`);
-        st.setProperty('--surface-hover', `rgb(${Math.round(r*0.2)+18}, ${Math.round(g*0.2)+22}, ${Math.round(b*0.2)+34})`);
-        st.setProperty('--border', `rgba(${r}, ${g}, ${b}, 0.34)`);
-        document.body.setAttribute('data-theme', 'futbol');
-        localStorage.setItem('artysta_theme', 'futbol');
-        localStorage.setItem('artysta_futbol_team', team.id);
-        const sw = document.getElementById('futbolActiveSwatch');
-        if (sw) sw.style.background = `linear-gradient(90deg,${team.c1} 50%,${team.c2} 50%)`;
-        _markThemeButtons('themeBtnFutbol');
-        renderFutbolTeams();
-        if (typeof calcular === 'function') calcular(false);
     }
     function applyCustomTheme() {
         const acc = document.getElementById('inCustomAccent')?.value || localStorage.getItem('artysta_custom_accent') || '#00a878';
@@ -3062,69 +2986,50 @@
         _clearCustomThemeVars();
         const [r, g, b] = _hexToRgb(acc);
         const [br, bgG, bb] = _hexToRgb(bg);
+        const isLight = _isLightHex(bg);
+        document.body.classList.toggle('theme-light', isLight);
         const st = document.body.style;
+        st.setProperty('--primary', isLight ? '#0f172a' : '#f1f5f9');
+        st.setProperty('--secondary', isLight ? '#475569' : '#94a3b8');
+        st.setProperty('--card-bg', isLight ? _mixHex(bg, 0.55) : _mixHex(bg, 0.04));
         st.setProperty('--accent', acc);
-        st.setProperty('--accent-bright', _mixHex(acc, 0.32));
+        st.setProperty('--accent-bright', isLight ? _mixHex(acc, -0.18) : _mixHex(acc, 0.32));
         st.setProperty('--accent-dark', _mixHex(acc, -0.32));
         st.setProperty('--accent-fg', _isLightHex(acc) ? '#05070d' : '#ffffff');
         st.setProperty('--accent-bg', `rgba(${r}, ${g}, ${b}, 0.18)`);
-        st.setProperty('--app-bg', `rgba(${br}, ${bgG}, ${bb}, 0.93)`);
-        st.setProperty('--surface', _mixHex(bg, 0.08));
-        st.setProperty('--surface-hover', _mixHex(bg, 0.15));
-        st.setProperty('--border', `rgba(${r}, ${g}, ${b}, 0.30)`);
-        st.setProperty('background', `radial-gradient(circle at top, ${_mixHex(bg, 0.18)} 0%, ${_mixHex(bg, -0.55)} 75%)`);
+        st.setProperty('--app-bg', `rgba(${br}, ${bgG}, ${bb}, 0.94)`);
+        st.setProperty('--surface', isLight ? _mixHex(bg, -0.06) : _mixHex(bg, 0.08));
+        st.setProperty('--surface-hover', isLight ? _mixHex(bg, -0.12) : _mixHex(bg, 0.15));
+        st.setProperty('--border', isLight ? 'rgba(15, 23, 42, 0.16)' : `rgba(${r}, ${g}, ${b}, 0.30)`);
+        st.setProperty('background', isLight
+            ? `linear-gradient(180deg, ${_mixHex(bg, 0.15)} 0%, ${_mixHex(bg, -0.10)} 100%)`
+            : `radial-gradient(circle at top, ${_mixHex(bg, 0.18)} 0%, ${_mixHex(bg, -0.55)} 75%)`);
         document.body.setAttribute('data-theme', 'custom');
         localStorage.setItem('artysta_theme', 'custom');
         localStorage.setItem('artysta_custom_accent', acc);
         localStorage.setItem('artysta_custom_bg', bg);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', bg);
         _markThemeButtons('themeBtnCustom');
         if (typeof calcular === 'function') calcular(false);
     }
-    function playR2D2Sound() {
-        try {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            const ctx = new AC();
-            if (ctx.state === 'suspended') ctx.resume();
-            const seq = [
-                { t: 0.00, d: 0.11, f1: 1450, f2: 2650, type: 'sine' },
-                { t: 0.12, d: 0.09, f1: 2200, f2: 980,  type: 'triangle' },
-                { t: 0.23, d: 0.16, f1: 1750, f2: 3150, type: 'sine' },
-                { t: 0.41, d: 0.07, f1: 1120, f2: 2350, type: 'sine' },
-                { t: 0.50, d: 0.14, f1: 2850, f2: 1280, type: 'triangle' },
-                { t: 0.67, d: 0.19, f1: 1580, f2: 2950, type: 'sine' },
-                { t: 0.88, d: 0.12, f1: 2400, f2: 1650, type: 'sine' }
-            ];
-            const now = ctx.currentTime;
-            seq.forEach(n => {
-                const osc = ctx.createOscillator();
-                const g = ctx.createGain();
-                osc.type = n.type;
-                osc.frequency.setValueAtTime(n.f1, now + n.t);
-                osc.frequency.exponentialRampToValueAtTime(n.f2, now + n.t + n.d);
-                g.gain.setValueAtTime(0.001, now + n.t);
-                g.gain.linearRampToValueAtTime(0.18, now + n.t + 0.015);
-                g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-                osc.connect(g);
-                g.connect(ctx.destination);
-                osc.start(now + n.t);
-                osc.stop(now + n.t + n.d + 0.02);
-            });
-            setTimeout(() => { try { ctx.close(); } catch(_) {} }, 1300);
-        } catch(_) {}
-    }
-    function setTheme(theme, playAudio) {
-        if (theme === 'betis') return applyFutbolTeam('betis');
-        if (theme === 'futbol') return applyFutbolTeam(localStorage.getItem('artysta_futbol_team') || 'betis');
+    function setTheme(theme) {
         if (theme === 'custom') return applyCustomTheme();
-        const valid = ['emerald','ice','gold','crimson','starwars'];
-        const t = valid.includes(theme) ? theme : 'emerald';
+        const cp = document.getElementById('customThemePanel');
+        if (cp) cp.style.display = 'none';
+        const legacy = { ice: 'glacier', gold: 'amber' };
+        const candidate = legacy[theme] || theme;
+        const valid = ['night','daytime','sunlight','glacier','amber'];
+        const t = valid.includes(candidate) ? candidate : 'night';
         _clearCustomThemeVars();
         document.body.setAttribute('data-theme', t);
+        document.body.classList.toggle('theme-light', t === 'daytime' || t === 'sunlight');
         localStorage.setItem('artysta_theme', t);
-        const map = { emerald:'themeBtnEmerald', ice:'themeBtnIce', gold:'themeBtnGold', crimson:'themeBtnCrimson', starwars:'themeBtnStarWars' };
+        const metaColors = { night:'#05080f', daytime:'#e2e8f0', sunlight:'#ffffff', glacier:'#040b16', amber:'#0c0a09' };
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', metaColors[t] || '#05080f');
+        const map = { night:'themeBtnNight', daytime:'themeBtnDaytime', sunlight:'themeBtnSunlight', glacier:'themeBtnGlacier', amber:'themeBtnAmber' };
         _markThemeButtons(map[t]);
-        if (t === 'starwars' && playAudio) playR2D2Sound();
         if (typeof calcular === 'function') calcular(false);
     }
     setTimeout(() => {
@@ -3136,7 +3041,7 @@
         const cb = localStorage.getItem('artysta_custom_bg');
         if (ca && document.getElementById('inCustomAccent')) document.getElementById('inCustomAccent').value = ca;
         if (cb && document.getElementById('inCustomBg')) document.getElementById('inCustomBg').value = cb;
-        if (savedTheme) setTheme(savedTheme);
+        setTheme(savedTheme || 'night');
         if (currentLang === 'es') setLanguage('es');
     });
 
@@ -3476,11 +3381,14 @@
                 <input type="text" id="inDefaultInstaller" placeholder="INSTALLER NAME" oninput="saveDefaultInstaller(this.value)" style="width:100%; box-sizing:border-box; background:#0f1623; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:10px 12px; font-size:13px; font-weight:700;">
             </div>
             <div>
-                <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:8px; letter-spacing:0.6px;">COLOR SCHEME</div>
-                <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                    <button type="button" class="theme-opt-btn" id="themeBtnStarWars" onclick="setTheme('starwars', true)" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#05070d 45%,#FFE81F 55%);"></span>STAR WARS</button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnFutbol" onclick="toggleFutbolPanel()" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" id="futbolActiveSwatch" style="background:linear-gradient(90deg,#00954C 50%,#fff 50%);"></span><span>FÚTBOL</span></button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnCustom" onclick="toggleCustomPanel()" style="flex:1 1 30%; background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 10px; justify-content:center;"><span class="theme-swatch" style="background:conic-gradient(#ef4444,#f59e0b,#10b981,#3b82f6,#a855f7,#ef4444);"></span><span>CUSTOM</span></button>
+                <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:8px; letter-spacing:0.6px;">COLOR THEMES</div>
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
+                    <button type="button" class="theme-opt-btn" id="themeBtnNight" onclick="setTheme('night')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#05080f 45%,#2dd4bf 55%);"></span><span>NIGHT</span></button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnDaytime" onclick="setTheme('daytime')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#f8fafc 45%,#0d9488 55%);"></span><span>DAYTIME</span></button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnSunlight" onclick="setTheme('sunlight')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#ffffff 45%,#0369a1 55%);"></span><span>SUNLIGHT</span></button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnGlacier" onclick="setTheme('glacier')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#071629 45%,#38bdf8 55%);"></span><span>GLACIER</span></button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnAmber" onclick="setTheme('amber')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#181410 45%,#f59e0b 55%);"></span><span>AMBER</span></button>
+                    <button type="button" class="theme-opt-btn" id="themeBtnCustom" onclick="toggleCustomPanel()" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:conic-gradient(#ef4444,#f59e0b,#10b981,#3b82f6,#a855f7,#ef4444);"></span><span>CUSTOM</span></button>
                 </div>
                 <div id="customThemePanel" style="display:none; margin-top:10px; background:#0f1623; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 12px;">
                     <div style="display:flex; gap:12px; align-items:center; justify-content:space-between;">
@@ -3493,9 +3401,6 @@
                             <span>BACKGROUND</span>
                         </label>
                     </div>
-                </div>
-                <div id="futbolTeamPanel" style="display:none; margin-top:10px; background:#0f1623; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px; max-height:190px; overflow-y:auto;">
-                    <div id="futbolTeamGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:6px;"></div>
                 </div>
             </div>
             <div>
@@ -3817,8 +3722,8 @@
             },
             {
                 match: () => id === 'btnSettings' || oc.includes('openSettingsModal'),
-                en: ['SETTINGS', 'Opens Settings where you can save your default Sales Rep name (autofills Project Details), pick a Color Scheme (Emerald, Ice Blue, Gold, Crimson, BETIS), install the app on Android/iOS/Mac/PC, and toggle Learning Mode.'],
-                es: ['AJUSTES', 'Abre los Ajustes donde puedes guardar tu nombre de Comercial por defecto (se rellena automáticamente en Datos del Proyecto), elegir el Tema de Color (Esmeralda, Azul Hielo, Oro, Carmesí, BETIS), instalar la app en Android/iOS/Mac/PC y activar el Modo Aprendizaje.']
+                en: ['SETTINGS', 'Opens Settings where you can save your default Sales Rep & Installer names, pick a Color Theme (Night, Daytime, Sunlight, Glacier, Amber, or Custom), install the app on Android/iOS/Mac/PC, and toggle Learning Mode.'],
+                es: ['AJUSTES', 'Abre los Ajustes donde puedes guardar tus nombres de Comercial y Técnico por defecto, elegir un Tema de Color (Noche, Día, Sol, Glaciar, Ámbar o Personalizado), instalar la app en Android/iOS/Mac/PC y activar el Modo Aprendizaje.']
             },
             {
                 match: () => btn.classList.contains('btn-interfaz-turquesa'),
@@ -3832,8 +3737,8 @@
             },
             {
                 match: () => id === 'btnThemeMenu' || btn.classList.contains('theme-opt-btn'),
-                en: ['COLOR THEMES (INCLUDING BETIS)', 'Opens the color theme menu to switch the entire app between Emerald, Ice Blue, Gold, Crimson, and Real Betis FC (BETIS).'],
-                es: ['TEMAS DE COLOR (INCLUYENDO BETIS)', 'Abre el menú de temas de color para cambiar toda la app entre Esmeralda, Azul Hielo, Oro, Carmesí y Real Betis FC (BETIS).']
+                en: ['COLOR THEMES', 'Switches the entire app between Night, Daytime, Sunlight, Glacier, Amber, and Custom color themes for indoor or bright outdoor readability.'],
+                es: ['TEMAS DE COLOR', 'Cambia toda la aplicación entre los temas de color Noche, Día, Sol, Glaciar, Ámbar y Personalizado para mejor lectura en interior o exterior.']
             },
             {
                 match: () => id === 'btnInstallAndroid' || id === 'btnInstallIOS' || id === 'btnInstallMac' || id === 'btnInstallPC',
