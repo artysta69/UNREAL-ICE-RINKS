@@ -21,6 +21,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
         :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00a878; --accent-bright: #34d399; --accent-dark: #00855e; --accent-fg: #ffffff; --accent-bg: rgba(0, 168, 120, 0.14); --bg: #05080f; --app-bg: rgba(14, 19, 29, 0.90); --card-bg: #111722; --surface: #161e2e; --surface-hover: #1c2638; --border: rgba(255, 255, 255, 0.11); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
@@ -740,6 +741,8 @@
                 <button class="trigger-acc-btn" id="btnCopySummary" onclick="copySummary()">COPY SUMMARY (WHATSAPP / EMAIL)</button>
                 <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
                 <button class="trigger-acc-btn" id="btnShareLink" onclick="openShareModal()">SHARE LINK / QR</button>
+                <button type="button" class="trigger-acc-btn" id="btnImportProforma" onclick="document.getElementById('inProformaPdf').click()">IMPORT PROFORMA (PDF)</button>
+                <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
             </div>
             <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
             <button type="button" id="btnSettings" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px; margin-top:2px;" onclick="openSettingsModal()">
@@ -2155,6 +2158,225 @@
         }).join('');
     }
     initFirebaseCloud();
+    async function importProformaPdf(input) {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const file = input && input.files && input.files[0];
+        if (!file) return;
+        if (typeof pdfjsLib === 'undefined') {
+            mostrarAlertaPersonalizada(
+                isEs ? 'El lector de PDF no está cargado (verifica tu conexión a internet).' : 'PDF reader library not loaded (check your internet connection).',
+                'PDF'
+            );
+            input.value = '';
+            return;
+        }
+        try {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            const buf = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            const allItems = [];
+            const allLines = [];
+            for (let p = 1; p <= pdf.numPages; p++) {
+                const page = await pdf.getPage(p);
+                const vp = page.getViewport({ scale: 1 });
+                const tc = await page.getTextContent();
+                const pageItems = tc.items
+                    .filter(it => it.str && it.str.trim())
+                    .map(it => ({ page: p, str: it.str.trim(), x: it.transform[4], y: it.transform[5], w: vp.width }));
+                allItems.push(...pageItems);
+
+                const rows = [];
+                pageItems.slice().sort((a, b) => b.y - a.y || a.x - b.x).forEach(it => {
+                    let row = rows.find(r => Math.abs(r.y - it.y) <= 3.5);
+                    if (!row) { row = { y: it.y, parts: [] }; rows.push(row); }
+                    row.parts.push(it);
+                });
+                rows.forEach(r => {
+                    r.parts.sort((a, b) => a.x - b.x);
+                    const text = r.parts.map(pt => pt.str).join(' ').replace(/\s+/g, ' ').trim();
+                    if (text) allLines.push({ page: p, y: r.y, text });
+                });
+            }
+
+            const fullText = allLines.map(l => l.text).join('\n');
+            const p1Items = allItems.filter(it => it.page === 1);
+            const p1Lines = allLines.filter(l => l.page === 1);
+
+            // 1) Proforma Number
+            const profMatch = fullText.match(/(?:proforma|factura\s*proforma)[^\d\n]*(\d{3,8})/i);
+            const proformaNum = profMatch ? profMatch[1] : '';
+
+            // 2) Customer Details (right column between "Datos del cliente" and "Concepto")
+            const hdrItem = p1Items.find(it => /datos\s+del\s+cliente|customer\s+details|client\s+details/i.test(it.str));
+            const tblItem = p1Items.find(it => /^(concepto|description|item)\b/i.test(it.str));
+            let customerLines = [];
+            if (hdrItem) {
+                const yTop = hdrItem.y - 2;
+                const yBot = tblItem ? tblItem.y + 4 : yTop - 160;
+                const custItems = p1Items.filter(it => it.x > hdrItem.w * 0.45 && it.y < yTop && it.y > yBot);
+                const cRows = [];
+                custItems.sort((a, b) => b.y - a.y || a.x - b.x).forEach(it => {
+                    let row = cRows.find(r => Math.abs(r.y - it.y) <= 3.5);
+                    if (!row) { row = { y: it.y, parts: [] }; cRows.push(row); }
+                    row.parts.push(it);
+                });
+                customerLines = cRows.map(r => r.parts.sort((a, b) => a.x - b.x).map(pt => pt.str).join(' ').trim()).filter(Boolean);
+            }
+
+            // 3) Venue / Project Name, City, Country
+            const clientName = customerLines[0] || file.name.replace(/\.pdf$/i, '');
+            const cityLine = customerLines.find(l => /\b\d{4,6}\b/.test(l)) || (customerLines.length >= 3 ? customerLines[customerLines.length - 2] : '') || '';
+            const countryLine = customerLines.length >= 2 ? customerLines[customerLines.length - 1] : '';
+            const projTitle = (proformaNum ? `PROFORMA ${proformaNum} - ` : '') + clientName;
+
+            // 4) Deal Type (Rental vs Sale) & Panel Type (LITE vs PRO)
+            const bodyBeforeSub = fullText.split(/\bsubtotal\b/i)[0] || fullText;
+            const isSale = /\b(venta|sale|compra|purchase)\b/i.test(bodyBeforeSub) && !/\b(alquiler|rental)\b/i.test(bodyBeforeSub);
+            const dealType = isSale ? 'SALE' : 'RENTAL';
+            const panelType = /\bpanel(?:es)?\b[^\n]*\bpro\b|\bice\s*pro\b/i.test(bodyBeforeSub) ? 'PRO' : 'LITE';
+
+            // 5) Dimensions -> pLargo x pAncho (standard nominal 2m x 1m panels -> 1.980 x 0.980 actual)
+            let pLargo = 0, pAncho = 0;
+            const dimMatch = bodyBeforeSub.match(/(\d+(?:[.,]\d+)?)\s*m?\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*m\b/i);
+            if (dimMatch) {
+                const d1 = parseFloat(dimMatch[1].replace(',', '.'));
+                const d2 = parseFloat(dimMatch[2].replace(',', '.'));
+                const dimL = Math.max(d1, d2);
+                const dimW = Math.min(d1, d2);
+                pLargo = Math.max(1, Math.round(dimL / 2));
+                pAncho = Math.max(1, Math.round(dimW / 1));
+            } else {
+                const panelLine = p1Lines.find(l => /paneles\s+de\s+hielo|ice\s+panels|paneles\b/i.test(l.text));
+                const m2Match = bodyBeforeSub.match(/(\d+(?:[.,]\d+)?)\s*m2\b/i);
+                let totalPanels = 0;
+                if (panelLine) {
+                    const qm = panelLine.text.match(/(\d+)\s*$/);
+                    if (qm) totalPanels = parseInt(qm[1], 10);
+                } else if (m2Match) {
+                    totalPanels = Math.round(parseFloat(m2Match[1].replace(',', '.')) / 2);
+                }
+                if (totalPanels > 0) {
+                    let bestL = totalPanels, bestW = 1, bestScore = 1e9;
+                    for (let w = 1; w <= Math.sqrt(totalPanels); w++) {
+                        if (totalPanels % w === 0) {
+                            const l = totalPanels / w;
+                            const score = Math.abs((l * 2) - w);
+                            if (score < bestScore) { bestScore = score; bestL = l; bestW = w; }
+                        }
+                    }
+                    pLargo = bestL; pAncho = bestW;
+                }
+            }
+
+            // 6) Materials / Accessories
+            const subIdx = allLines.findIndex(l => /\bsubtotal\b/i.test(l.text));
+            const topBound = subIdx > -1 ? allLines.slice(0, subIdx) : allLines;
+            const detIdx = topBound.findIndex(l => /detalle\s+del\s+material|material\s+inclu[ií]do|included\s+material/i.test(l.text));
+            const tblIdx = topBound.findIndex(l => /^(concepto|description|item)\b/i.test(l.text));
+            const scanLines = detIdx > -1 ? topBound.slice(detIdx + 1) : (tblIdx > -1 ? topBound.slice(tblIdx + 1) : topBound);
+
+            const acc = { skates: 0, shelves: 0, sharpener: 0, rubber: 0, kit: 0, aids: 0, snow: 0, glide: 0, bumperA: 0, bumperC: 0, gates: 1 };
+            const extractQty = (txt) => {
+                const noPrice = txt.replace(/\d+(?:[.,]\d+)*\s*[€$]/g, ' ').replace(/\([^)]*\)/g, ' ');
+                const nums = noPrice.match(/\b\d+\b/g);
+                return nums && nums.length ? parseInt(nums[0], 10) : 0;
+            };
+            scanLines.forEach(l => {
+                const t = l.text;
+                const q = extractQty(t);
+                if (!q) return;
+                if (/(patines|skates)/i.test(t) && !/(estanter|shelv|andador|aid)/i.test(t)) acc.skates += q;
+                else if (/(estanter|shelv)/i.test(t)) acc.shelves += q;
+                else if (/(afiladora|sharpener)/i.test(t)) acc.sharpener += q;
+                else if (/(suelo\s*(de\s*)?goma|rubber\s*floor)/i.test(t)) acc.rubber += q;
+                else if (/(kit\s*(de\s*)?instalaci|installation\s*kit)/i.test(t)) acc.kit += q;
+                else if (/(andador|ping[uü]ino|oso|skating\s*aid|bobby)/i.test(t)) acc.aids += q;
+                else if (/(nieve|unreal\s*snow)/i.test(t)) acc.snow += q;
+                else if (/(glide\s*booster|lubricante)/i.test(t)) acc.glide += q;
+                else if (/bumper.*(peque[ñn]|ni[ñn]|infantil|child|kid)/i.test(t)) acc.bumperC += q;
+                else if (/bumper.*(grande|adult)/i.test(t) || /\bbumper/i.test(t)) acc.bumperA += q;
+                else if (/(puerta|gate)/i.test(t)) acc.gates = Math.min(4, Math.max(1, q));
+            });
+
+            // 7) Notes (Rental period, setup/teardown dates, supervision)
+            const noteLines = [];
+            if (proformaNum) noteLines.push(`PROFORMA #${proformaNum}`);
+            topBound.forEach(l => {
+                if (/(periodo\s+de\s+alquiler|rental\s+period|montaje:|desmontaje:|setup:|teardown:|supervisi[oó]n)/i.test(l.text)) {
+                    noteLines.push(l.text.replace(/\s+1$/, '').trim());
+                }
+            });
+
+            // 8) Apply everything into the configurator cleanly
+            activeSavedProjectId = null;
+            if (customerLines.length) document.getElementById('inCliente').value = customerLines.join('\n').toUpperCase();
+            document.getElementById('inProyecto').value = [projTitle, cityLine, countryLine].filter(Boolean).join('\n').toUpperCase();
+            if (document.getElementById('inOperacion')) {
+                document.getElementById('inOperacion').value = dealType;
+                syncDealTypeFromProject();
+            }
+            document.getElementById('inTipoPanel').value = panelType;
+            document.getElementById('inNotas').value = noteLines.join('\n').toUpperCase();
+
+            if (pLargo > 0 && pAncho > 0) {
+                document.getElementById('panelesLargo').value = pLargo;
+                document.getElementById('panelesAncho').value = pAncho;
+                document.getElementById('largoPanelMedida').value = '1.980';
+                document.getElementById('anchoPanelMedida').value = '0.980';
+            }
+
+            document.getElementById('inGates').value = acc.gates;
+            document.getElementById('inPegs').value = 0;
+            document.getElementById('inSkates').value = acc.skates;
+            document.getElementById('inShelves').value = acc.shelves;
+            document.getElementById('inSharpener').value = acc.sharpener;
+            document.getElementById('inRubber').value = acc.rubber;
+            document.getElementById('inKit').value = acc.kit;
+            document.getElementById('inAids').value = acc.aids;
+            document.getElementById('inSnow').value = acc.snow;
+            document.getElementById('inGlide').value = acc.glide;
+            document.getElementById('inBumperA').value = acc.bumperA;
+            document.getElementById('inBumperC').value = acc.bumperC;
+            if (acc.skates > 0 && acc.shelves === 0) autoCalcularEstanterias();
+
+            actualizarMembrete();
+            calcular(false);
+            toggleAccordion('contentDatosProyecto', true);
+            toggleAccordion('contentMaterialsList', true);
+
+            const importedAcc = [];
+            if (acc.skates) importedAcc.push(`${isEs ? 'Patines' : 'Skates'}: ${acc.skates}`);
+            if (acc.bumperC) importedAcc.push(`${isEs ? 'Bumpers Infantiles' : 'Child Bumpers'}: ${acc.bumperC}`);
+            if (acc.bumperA) importedAcc.push(`${isEs ? 'Bumpers Adulto' : 'Adult Bumpers'}: ${acc.bumperA}`);
+            if (acc.kit) importedAcc.push(`${isEs ? 'Kit Instalación' : 'Install Kit'}: ${acc.kit}`);
+            if (acc.aids) importedAcc.push(`${isEs ? 'Andadores' : 'Skating Aids'}: ${acc.aids}`);
+            if (acc.sharpener) importedAcc.push(`${isEs ? 'Afiladora' : 'Sharpener'}: ${acc.sharpener}`);
+            if (acc.rubber) importedAcc.push(`${isEs ? 'Suelo Goma' : 'Rubber Floor'}: ${acc.rubber}`);
+            if (acc.snow) importedAcc.push(`${isEs ? 'Nieve' : 'Snow'}: ${acc.snow}`);
+            if (acc.glide) importedAcc.push(`Glide Booster: ${acc.glide}`);
+
+            const summaryMsg = [
+                `${isEs ? 'Cliente' : 'Client'}: ${clientName.toUpperCase()}`,
+                `${isEs ? 'Operación' : 'Deal Type'}: ${isEs ? (dealType === 'SALE' ? 'VENTA' : 'ALQUILER') : dealType} • ${panelType}`,
+                `${isEs ? 'Pista' : 'Rink'}: ${pLargo} × ${pAncho} (${pLargo * pAncho} ${isEs ? 'paneles' : 'panels'})`,
+                importedAcc.length ? `${isEs ? 'Accesorios' : 'Accessories'}: ${importedAcc.join(', ')}` : '',
+                '',
+                isEs ? 'Revisa los datos y pulsa PROYECTOS GUARDADOS → GUARDAR para subirlo a la nube.' : 'Review the details and open SAVED PROJECTS → SAVE to store it in the Team Cloud.'
+            ].filter(v => v !== null && v !== undefined).join('\n').replace(/\n{3,}/g, '\n\n');
+
+            document.getElementById('learnModalTitle').textContent = isEs ? 'PROFORMA IMPORTADA' : 'PROFORMA IMPORTED';
+            document.getElementById('learnModalBody').style.whiteSpace = 'pre-line';
+            document.getElementById('learnModalBody').textContent = summaryMsg;
+            document.getElementById('learningModal').style.display = 'flex';
+        } catch (err) {
+            mostrarAlertaPersonalizada(
+                isEs ? 'No se pudo leer este archivo PDF. Asegúrate de que sea un PDF válido de proforma.' : 'Could not parse this PDF file. Please select a valid proforma PDF.',
+                'PDF'
+            );
+        } finally {
+            input.value = '';
+        }
+    }
     const SKATE_SIZES = ['25','26','27','28','29','25-29','30','31','32','33','34','35','30-35','36','37','38','39','40','36-40','41','42','43','44','45','46','47','DOUBLE BLADE'];
     let checklistDealType = 'RENTAL';
     let skateSizeData = {};
@@ -2346,6 +2568,7 @@
             'GENERATE CERTIFICATE': 'GENERATE CERTIFICATE', 'GENERAR CERTIFICADO': 'GENERATE CERTIFICATE',
             'SHARE PROJECT LINK': 'SHARE PROJECT LINK', 'COMPARTIR ENLACE DEL PROYECTO': 'SHARE PROJECT LINK',
             'COPY LINK': 'COPY LINK', 'COPIAR ENLACE': 'COPY LINK',
+            'IMPORT PROFORMA (PDF)': 'IMPORT PROFORMA (PDF)', 'IMPORTAR PROFORMA (PDF)': 'IMPORT PROFORMA (PDF)',
             'PRINT / SAVE': 'PRINT / SAVE', 'IMPRIMIR / GUARDAR': 'PRINT / SAVE',
             'INSTALLATION CERTIFICATE': 'INSTALLATION CERTIFICATE', 'CERTIFICADO DE INSTALACIÓN': 'INSTALLATION CERTIFICATE',
             'MOVE GATE ↻': 'MOVE GATE ↻', 'MOVER PUERTA ↻': 'MOVE GATE ↻',
@@ -2454,6 +2677,7 @@
             'GENERATE CERTIFICATE': 'GENERAR CERTIFICADO', 'GENERAR CERTIFICADO': 'GENERAR CERTIFICADO',
             'SHARE PROJECT LINK': 'COMPARTIR ENLACE DEL PROYECTO', 'COMPARTIR ENLACE DEL PROYECTO': 'COMPARTIR ENLACE DEL PROYECTO',
             'COPY LINK': 'COPIAR ENLACE', 'COPIAR ENLACE': 'COPIAR ENLACE',
+            'IMPORT PROFORMA (PDF)': 'IMPORTAR PROFORMA (PDF)', 'IMPORTAR PROFORMA (PDF)': 'IMPORTAR PROFORMA (PDF)',
             'PRINT / SAVE': 'IMPRIMIR / GUARDAR', 'IMPRIMIR / GUARDAR': 'IMPRIMIR / GUARDAR',
             'INSTALLATION CERTIFICATE': 'CERTIFICADO DE INSTALACIÓN', 'CERTIFICADO DE INSTALACIÓN': 'CERTIFICADO DE INSTALACIÓN',
             'MOVE GATE ↻': 'MOVER PUERTA ↻', 'MOVER PUERTA ↻': 'MOVER PUERTA ↻',
@@ -3454,6 +3678,11 @@
                 match: () => oc.includes('openProjectsModal'),
                 en: ['SAVED PROJECTS', 'Saves your current rink configuration (including client details, panel dimensions, gate positions, and deal type) locally on your device so you can reload or switch between client quotes anytime.'],
                 es: ['PROYECTOS GUARDADOS', 'Guarda la configuración actual de la pista (datos del cliente, medidas de paneles, posición de puertas y alquiler/venta) en tu dispositivo para poder cargarla o cambiar entre presupuestos cuando quieras.']
+            },
+            {
+                match: () => id === 'btnImportProforma',
+                en: ['IMPORT PROFORMA (PDF)', 'Reads an Unreal Ice Proforma PDF directly and automatically fills Customer Details, Project Name & Location, Rental/Sale, Panel Dimensions, and included Accessories (Bumpers, Skates, Installation Kit, etc.).'],
+                es: ['IMPORTAR PROFORMA (PDF)', 'Lee directamente un PDF de Proforma de Unreal Ice y rellena automáticamente los Datos del Cliente, Nombre/Ubicación, Alquiler/Venta, Medidas de Paneles y Accesorios incluidos (Bumpers, Patines, Kit de Instalación, etc.).']
             },
             {
                 match: () => id === 'btnSettings' || oc.includes('openSettingsModal'),
