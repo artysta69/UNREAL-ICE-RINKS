@@ -905,6 +905,7 @@
             hdrTitle.textContent = valProyecto ? valProyecto.split('\n')[0].toUpperCase() : (typeof currentLang !== 'undefined' && currentLang === 'es' ? 'NUEVO PROYECTO' : 'NEW RINK PROJECT');
         }
         if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto);
+        if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
     }
     let _weatherTimer = null;
     let _lastWeatherQuery = '';
@@ -1781,6 +1782,7 @@
         summaryLines.push('Total Barriers: ' + granTotalVallas + ' PCS (Std: ' + totEst + ', Curves: 4, Gate: 1 [' + gateSide.toUpperCase() + '], Spec L×2: ' + resumenEspLargo + ', Spec W×2: ' + resumenEspAncho + ')');
         if (sk > 0) summaryLines.push('Skate Pairs: ' + sk + (sh > 0 ? ' | Shelves: ' + sh : ''));
         lastSummaryText = summaryLines.join('\n');
+        if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
 
         const mainCanvas = document.getElementById('croquisPista');
         if (viewMode === '3d') {
@@ -1834,24 +1836,15 @@
         }
     }
     const PROJECTS_STORAGE_KEY = 'artysta_saved_projects_v1';
+    let activeSavedProjectId = null;
+    let _isLoadingProject = false;
+    let _autoSaveTimer = null;
     function getSavedProjects() {
         try { return JSON.parse(localStorage.getItem(PROJECTS_STORAGE_KEY) || '[]'); } catch { return []; }
     }
-    function openProjectsModal() {
-        renderSavedProjectsList();
-        const projInput = document.getElementById('saveProjectNameInput');
-        if (projInput) {
-            const projVal = document.getElementById('inProyecto').value.trim().split('\n')[0];
-            projInput.value = projVal || (document.getElementById('panelesLargo').value + 'x' + document.getElementById('panelesAncho').value + ' Rink');
-        }
-        document.getElementById('projectsModal').style.display = 'flex';
-    }
-    function closeProjectsModal() { document.getElementById('projectsModal').style.display = 'none'; }
-    function saveCurrentProject() {
-        const name = (document.getElementById('saveProjectNameInput').value || '').trim() || 'Untitled Rink';
-        const list = getSavedProjects();
-        list.unshift({
-            id: Date.now(),
+    function _collectProjectData(id, name) {
+        return {
+            id,
             name,
             savedAt: new Date().toLocaleDateString(),
             pLargo: document.getElementById('panelesLargo').value,
@@ -1872,14 +1865,55 @@
             instalador: document.getElementById('inInstalador').value,
             notas: document.getElementById('inNotas').value,
             skates: document.getElementById('inSkates').value,
-            shelves: document.getElementById('inShelves').value
-        });
+            shelves: document.getElementById('inShelves').value,
+            pegs: document.getElementById('inPegs')?.value || 0,
+            sharpener: document.getElementById('inSharpener')?.value || 1,
+            rubber: document.getElementById('inRubber')?.value || 0,
+            kit: document.getElementById('inKit')?.value || 1,
+            aids: document.getElementById('inAids')?.value || 0,
+            snow: document.getElementById('inSnow')?.value || 0,
+            glide: document.getElementById('inGlide')?.value || 0,
+            bumperA: document.getElementById('inBumperA')?.value || 0,
+            bumperC: document.getElementById('inBumperC')?.value || 0
+        };
+    }
+    function scheduleAutoSaveProject() {
+        if (_isLoadingProject || activeSavedProjectId === null) return;
+        clearTimeout(_autoSaveTimer);
+        _autoSaveTimer = setTimeout(() => {
+            const list = getSavedProjects();
+            const idx = list.findIndex(p => p.id === activeSavedProjectId);
+            if (idx === -1) return;
+            const projTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0];
+            const keepName = projTitle || list[idx].name;
+            list[idx] = _collectProjectData(activeSavedProjectId, keepName);
+            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+        }, 300);
+    }
+    function openProjectsModal() {
+        renderSavedProjectsList();
+        const projInput = document.getElementById('saveProjectNameInput');
+        if (projInput) {
+            const projVal = document.getElementById('inProyecto').value.trim().split('\n')[0];
+            projInput.value = projVal || (document.getElementById('panelesLargo').value + 'x' + document.getElementById('panelesAncho').value + ' Rink');
+        }
+        document.getElementById('projectsModal').style.display = 'flex';
+    }
+    function closeProjectsModal() { document.getElementById('projectsModal').style.display = 'none'; }
+    function saveCurrentProject() {
+        const name = (document.getElementById('saveProjectNameInput').value || '').trim() || 'Untitled Rink';
+        const list = getSavedProjects();
+        const newId = Date.now();
+        list.unshift(_collectProjectData(newId, name));
+        activeSavedProjectId = newId;
         localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
         renderSavedProjectsList();
     }
     function loadSavedProject(id) {
         const item = getSavedProjects().find(p => p.id === id);
         if (!item) return;
+        _isLoadingProject = true;
+        activeSavedProjectId = id;
         document.getElementById('panelesLargo').value = item.pLargo;
         document.getElementById('panelesAncho').value = item.pAncho;
         document.getElementById('largoPanelMedida').value = item.largoPanel;
@@ -1897,12 +1931,22 @@
         document.getElementById('inNotas').value = item.notas || '';
         document.getElementById('inSkates').value = item.skates || 80;
         document.getElementById('inShelves').value = item.shelves || 2;
+        if (item.pegs != null && document.getElementById('inPegs')) document.getElementById('inPegs').value = item.pegs;
+        if (item.sharpener != null && document.getElementById('inSharpener')) document.getElementById('inSharpener').value = item.sharpener;
+        if (item.rubber != null && document.getElementById('inRubber')) document.getElementById('inRubber').value = item.rubber;
+        if (item.kit != null && document.getElementById('inKit')) document.getElementById('inKit').value = item.kit;
+        if (item.aids != null && document.getElementById('inAids')) document.getElementById('inAids').value = item.aids;
+        if (item.snow != null && document.getElementById('inSnow')) document.getElementById('inSnow').value = item.snow;
+        if (item.glide != null && document.getElementById('inGlide')) document.getElementById('inGlide').value = item.glide;
+        if (item.bumperA != null && document.getElementById('inBumperA')) document.getElementById('inBumperA').value = item.bumperA;
+        if (item.bumperC != null && document.getElementById('inBumperC')) document.getElementById('inBumperC').value = item.bumperC;
         if (typeof item.gatePos === 'number') gatePos = item.gatePos;
         if (typeof item.gate2Pos === 'number') gate2Pos = item.gate2Pos;
         if (document.getElementById('inGates')) document.getElementById('inGates').value = item.gates || 1;
         if (item.unitMode) setUnitMode(item.unitMode);
         actualizarMembrete();
         calcular(false);
+        _isLoadingProject = false;
         closeProjectsModal();
     }
     function printSavedProject(id) {
@@ -1910,6 +1954,7 @@
         setTimeout(() => lanzarImpresionControlada(false), 120);
     }
     function deleteSavedProject(id) {
+        if (activeSavedProjectId === id) activeSavedProjectId = null;
         const list = getSavedProjects().filter(p => p.id !== id);
         localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
         renderSavedProjectsList();
