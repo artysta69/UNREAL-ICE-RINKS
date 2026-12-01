@@ -476,7 +476,7 @@
                 border-radius: 12px !important; padding: 18px 22px !important;
             }
             body.mode-certificate .print-certificate-view canvas { max-height: 360px !important; width: auto !important; max-width: 100% !important; }
-            .brand-container, .preset-group, .kpi-strip, .action-tools-row, .input-group, .btn-interfaz-rojo, .btn-interfaz-turquesa, .trigger-acc-btn, .section-title, .accordion-btn, .accordion-btn-compact, .card, .modal-overlay, .custom-alert-overlay, #foamModal, #materialsEditToolbar { display: none !important; }
+            .brand-container, .preset-group, .kpi-strip, .action-tools-row, .input-group, .btn-interfaz-rojo, .btn-interfaz-turquesa, .trigger-acc-btn, .section-title, .accordion-btn, .accordion-btn-compact, .card, .modal-overlay, .custom-alert-overlay, #foamModal, #materialsEditToolbar, #materialsFooterToolbar { display: none !important; }
             .app-container { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
             .workspace-grid, .workspace-left, .workspace-right { display: block !important; position: static !important; width: 100% !important; }
             .ocultar-fila-vacia-print { display: none !important; }
@@ -743,11 +743,13 @@
                         <div class="materials-col" id="columnaMaterialesIzquierda"></div>
                         <div class="materials-col" id="columnaMaterialesDerecha"></div>
                     </div>
+                    <div id="materialsFooterToolbar" style="display:flex; justify-content:center; align-items:center; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+                        <button type="button" id="btnCopySummary" onclick="copySummary()" style="width:100%; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 12px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">COPY LIST</button>
+                    </div>
                 </div>
             </div>
             <div class="action-tools-row">
                 <button class="trigger-acc-btn" onclick="openChecklistModal()">CREATE CHECKLIST</button>
-                <button class="trigger-acc-btn" id="btnCopySummary" onclick="copySummary()">COPY SUMMARY (WHATSAPP / EMAIL)</button>
                 <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
                 <button class="trigger-acc-btn" id="btnShareLink" onclick="openShareModal()">SHARE LINK / QR</button>
             </div>
@@ -2678,7 +2680,7 @@
             'MATERIALS LIST': 'MATERIALS LIST', 'LISTA DE MATERIALES': 'MATERIALS LIST',
             'CREATE CHECKLIST': 'CREATE CHECKLIST', 'CREAR CHECKLIST': 'CREATE CHECKLIST',
             'ADD MORE MATERIALS': 'ADD MORE MATERIALS', 'AÑADIR MATERIALES': 'ADD MORE MATERIALS',
-            'COPY SUMMARY (WHATSAPP / EMAIL)': 'COPY SUMMARY (WHATSAPP / EMAIL)', 'COPIAR RESUMEN (WHATSAPP / EMAIL)': 'COPY SUMMARY (WHATSAPP / EMAIL)',
+            'COPY LIST': 'COPY LIST', 'COPIAR LISTA': 'COPY LIST',
             'SAVED PROJECTS': 'SAVED PROJECTS', 'PROYECTOS GUARDADOS': 'SAVED PROJECTS',
             'SHARE LINK / QR': 'SHARE LINK / QR', 'COMPARTIR ENLACE / QR': 'SHARE LINK / QR',
             'ROTATE 3D ↻': 'ROTATE 3D ↻', 'ROTAR 3D ↻': 'ROTATE 3D ↻',
@@ -2790,7 +2792,7 @@
             'MATERIALS LIST': 'LISTA DE MATERIALES', 'LISTA DE MATERIALES': 'LISTA DE MATERIALES',
             'CREATE CHECKLIST': 'CREAR CHECKLIST', 'CREAR CHECKLIST': 'CREAR CHECKLIST',
             'ADD MORE MATERIALS': 'AÑADIR MATERIALES', 'AÑADIR MATERIALES': 'AÑADIR MATERIALES',
-            'COPY SUMMARY (WHATSAPP / EMAIL)': 'COPIAR RESUMEN (WHATSAPP / EMAIL)', 'COPIAR RESUMEN (WHATSAPP / EMAIL)': 'COPIAR RESUMEN (WHATSAPP / EMAIL)',
+            'COPY LIST': 'COPIAR LISTA', 'COPIAR LISTA': 'COPIAR LISTA',
             'SAVED PROJECTS': 'PROYECTOS GUARDADOS', 'PROYECTOS GUARDADOS': 'PROYECTOS GUARDADOS',
             'SHARE LINK / QR': 'COMPARTIR ENLACE / QR', 'COMPARTIR ENLACE / QR': 'COMPARTIR ENLACE / QR',
             'ROTATE 3D ↻': 'ROTAR 3D ↻', 'ROTAR 3D ↻': 'ROTAR 3D ↻',
@@ -3801,8 +3803,8 @@
             },
             {
                 match: () => id === 'btnCopySummary',
-                en: ['COPY SUMMARY (WHATSAPP / EMAIL)', 'Copies a clean formatted summary of the project, rink dimensions, skater capacity, barrier breakdown, and skate counts straight to your clipboard for fast pasting into WhatsApp or Email.'],
-                es: ['COPIAR RESUMEN (WHATSAPP / EMAIL)', 'Copia al portapapeles un resumen completo con el proyecto, medidas de pista, capacidad de patinadores, desglose de vallas y patines, listo para pegar en WhatsApp o correo electrónico.']
+                en: ['COPY LIST', 'Copies a clean formatted summary of the project, rink dimensions, skater capacity, barrier breakdown, and skate counts straight to your clipboard for fast pasting into WhatsApp or Email.'],
+                es: ['COPIAR LISTA', 'Copia al portapapeles un resumen completo con el proyecto, medidas de pista, capacidad de patinadores, desglose de vallas y patines, listo para pegar en WhatsApp o correo electrónico.']
             },
             {
                 match: () => oc.includes('openProjectsModal'),
