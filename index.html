@@ -743,15 +743,14 @@
                         <div class="materials-col" id="columnaMaterialesIzquierda"></div>
                         <div class="materials-col" id="columnaMaterialesDerecha"></div>
                     </div>
-                    <div id="materialsFooterToolbar" style="display:flex; justify-content:center; align-items:center; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
-                        <button type="button" id="btnCopySummary" onclick="copySummary()" style="width:100%; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 12px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">COPY LIST</button>
+                    <div id="materialsFooterToolbar" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+                        <button type="button" id="btnCopySummary" onclick="copySummary()" style="flex:1; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">COPY LIST</button>
+                        <button type="button" id="btnCreateChecklist" onclick="openChecklistModal()" style="flex:1; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CREATE CHECKLIST</button>
                     </div>
                 </div>
             </div>
             <div class="action-tools-row">
-                <button class="trigger-acc-btn" onclick="openChecklistModal()">CREATE CHECKLIST</button>
                 <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
-                <button class="trigger-acc-btn" id="btnShareLink" onclick="openShareModal()">SHARE LINK / QR</button>
             </div>
             <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
             <button type="button" id="btnSettings" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px; margin-top:2px;" onclick="openSettingsModal()">
