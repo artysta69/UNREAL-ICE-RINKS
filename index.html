@@ -2194,25 +2194,25 @@
                 rows.forEach(r => {
                     r.parts.sort((a, b) => a.x - b.x);
                     const text = r.parts.map(pt => pt.str).join(' ').replace(/\s+/g, ' ').trim();
-                    if (text) allLines.push({ page: p, y: r.y, text });
+                    if (text) allLines.push({ page: p, y: r.y, text, parts: r.parts, pageW: vp.width });
                 });
             }
 
             const fullText = allLines.map(l => l.text).join('\n');
             const p1Items = allItems.filter(it => it.page === 1);
-            const p1Lines = allLines.filter(l => l.page === 1);
 
             // 1) Proforma Number
-            const profMatch = fullText.match(/(?:proforma|factura\s*proforma)[^\d\n]*(\d{3,8})/i);
+            const profMatch = fullText.match(/(?:proforma(?:\s+invoice)?|factura\s*proforma)[^\d\n]*(\d{2,8})/i);
             const proformaNum = profMatch ? profMatch[1] : '';
 
-            // 2) Customer Details (right column between "Datos del cliente" and "Concepto")
-            const hdrItem = p1Items.find(it => /datos\s+del\s+cliente|customer\s+details|client\s+details/i.test(it.str));
-            const tblItem = p1Items.find(it => /^(concepto|description|item)\b/i.test(it.str));
+            // 2) Customer Details (right column between "Datos del cliente / Customer Data" and table header)
+            const hdrItem = p1Items.find(it => /datos\s+del\s+cliente|customer\s+data|customer\s+details|client\s+details/i.test(it.str));
+            const tblRow = allLines.find(r => r.parts.some(pt => /^(concepto|description|item|taric\s*code|quantity|cantidad|qty)$/i.test(pt.str)));
+            const tblItem = tblRow ? tblRow.parts[0] : null;
             let customerLines = [];
             if (hdrItem) {
                 const yTop = hdrItem.y - 2;
-                const yBot = tblItem ? tblItem.y + 4 : yTop - 160;
+                const yBot = (tblItem && tblRow.page === 1) ? tblItem.y + 4 : yTop - 180;
                 const custItems = p1Items.filter(it => it.x > hdrItem.w * 0.45 && it.y < yTop && it.y > yBot);
                 const cRows = [];
                 custItems.sort((a, b) => b.y - a.y || a.x - b.x).forEach(it => {
@@ -2223,44 +2223,71 @@
                 customerLines = cRows.map(r => r.parts.sort((a, b) => a.x - b.x).map(pt => pt.str).join(' ').trim()).filter(Boolean);
             }
 
-            // 3) Venue / Project Name, City, Country
+            // 3) Venue / Project Name, City, Country (avoid duplicate when last line combines City (Country))
             const clientName = customerLines[0] || file.name.replace(/\.pdf$/i, '');
-            const cityLine = customerLines.find(l => /\b\d{4,6}\b/.test(l)) || (customerLines.length >= 3 ? customerLines[customerLines.length - 2] : '') || '';
-            const countryLine = customerLines.length >= 2 ? customerLines[customerLines.length - 1] : '';
+            const lastCustLine = customerLines.length >= 2 ? customerLines[customerLines.length - 1] : '';
+            let cityLine = '', countryLine = '';
+            const parenMatch = lastCustLine.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+            if (parenMatch) {
+                cityLine = parenMatch[1].trim();
+                countryLine = parenMatch[2].trim();
+            } else {
+                cityLine = customerLines.find(l => /\b\d{4,6}\b/.test(l)) || (customerLines.length >= 3 ? customerLines[customerLines.length - 2] : '');
+                countryLine = lastCustLine && lastCustLine !== cityLine ? lastCustLine : '';
+            }
             const projTitle = (proformaNum ? `PROFORMA ${proformaNum} - ` : '') + clientName;
 
-            // 4) Deal Type (Rental vs Sale) & Panel Type (LITE vs PRO)
-            const bodyBeforeSub = fullText.split(/\bsubtotal\b/i)[0] || fullText;
-            const isSale = /\b(venta|sale|compra|purchase)\b/i.test(bodyBeforeSub) && !/\b(alquiler|rental)\b/i.test(bodyBeforeSub);
-            const dealType = isSale ? 'SALE' : 'RENTAL';
-            const panelType = /\bpanel(?:es)?\b[^\n]*\bpro\b|\bice\s*pro\b/i.test(bodyBeforeSub) ? 'PRO' : 'LITE';
+            // 4) Column bounds for strictly reading Item + Quantity (ignoring Taric, Price, Total)
+            const subIdx = allLines.findIndex(l => /\b(subtotal|before\s+taxes|base\s+imponible)\b/i.test(l.text));
+            const topBound = subIdx > -1 ? allLines.slice(0, subIdx) : allLines;
+            const bodyBeforeSub = topBound.map(l => l.text).join('\n');
 
-            // 5) Dimensions -> pLargo x pAncho (standard nominal 2m x 1m panels -> 1.980 x 0.980 actual)
+            const isSale = !/\b(alquiler|rental)\b/i.test(bodyBeforeSub);
+            const dealType = isSale ? 'SALE' : 'RENTAL';
+            const panelType = /\bpanel(?:es)?\b[^\n]*\bpro\b|\bice\s*pro\b|\bxtraice\s*pro\b/i.test(bodyBeforeSub) ? 'PRO' : 'LITE';
+
+            const detIdx = topBound.findIndex(l => /detalle\s+del\s+material|material\s+inclu[ií]do|included\s+material/i.test(l.text));
+            const tblIdx = tblRow ? topBound.indexOf(tblRow) : -1;
+            const scanLines = detIdx > -1 ? topBound.slice(detIdx + 1) : (tblIdx > -1 ? topBound.slice(tblIdx + 1) : topBound);
+
+            const qtyHdr = tblRow ? tblRow.parts.find(pt => /^(cantidad|quantity|qty)$/i.test(pt.str)) : null;
+            const priceHdr = tblRow ? tblRow.parts.find(pt => /^(precio|price)$/i.test(pt.str)) : null;
+            const totalHdr = tblRow ? tblRow.parts.find(pt => /^total$/i.test(pt.str)) : null;
+            const refW = (tblRow && tblRow.pageW) || 595;
+            const qtyMinX = qtyHdr ? (qtyHdr.x - 28) : (refW * 0.48);
+            const qtyMaxX = priceHdr ? (priceHdr.x - 14) : (totalHdr ? (totalHdr.x - 40) : (qtyHdr ? qtyHdr.x + 65 : refW * 0.68));
+
+            const parsedItems = scanLines.map(l => {
+                const leftParts = l.parts.filter(pt => pt.x < qtyMinX && !/^\d{4}(?:\.\d{2}){1,3}$/.test(pt.str));
+                const qtyParts = l.parts.filter(pt => pt.x >= qtyMinX && pt.x < qtyMaxX);
+                const itemText = leftParts.map(pt => pt.str).join(' ').replace(/\s+/g, ' ').trim();
+                let qty = 0;
+                for (const qp of qtyParts) {
+                    const m = qp.str.trim().match(/^\d+$/);
+                    if (m) { qty = parseInt(m[0], 10); break; }
+                }
+                return { itemText, qty, raw: l.text };
+            }).filter(r => r.itemText && r.qty > 0);
+
+            // 5) Dimensions -> pLargo x pAncho (standard 2m x 1m nominal -> 1.980 x 0.980 actual)
             let pLargo = 0, pAncho = 0;
             const dimMatch = bodyBeforeSub.match(/(\d+(?:[.,]\d+)?)\s*m?\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*m\b/i);
             if (dimMatch) {
                 const d1 = parseFloat(dimMatch[1].replace(',', '.'));
                 const d2 = parseFloat(dimMatch[2].replace(',', '.'));
-                const dimL = Math.max(d1, d2);
-                const dimW = Math.min(d1, d2);
-                pLargo = Math.max(1, Math.round(dimL / 2));
-                pAncho = Math.max(1, Math.round(dimW / 1));
+                pLargo = Math.max(1, Math.round(Math.max(d1, d2) / 2));
+                pAncho = Math.max(1, Math.round(Math.min(d1, d2) / 1));
             } else {
-                const panelLine = p1Lines.find(l => /paneles\s+de\s+hielo|ice\s+panels|paneles\b/i.test(l.text));
+                const panelRow = parsedItems.find(r => /(unreal\s*ice.*panel|paneles\s+de\s+hielo|ice\s+panels|\b(lite|pro)\s+panels?\b)/i.test(r.itemText));
                 const m2Match = bodyBeforeSub.match(/(\d+(?:[.,]\d+)?)\s*m2\b/i);
-                let totalPanels = 0;
-                if (panelLine) {
-                    const qm = panelLine.text.match(/(\d+)\s*$/);
-                    if (qm) totalPanels = parseInt(qm[1], 10);
-                } else if (m2Match) {
-                    totalPanels = Math.round(parseFloat(m2Match[1].replace(',', '.')) / 2);
-                }
+                let totalPanels = panelRow ? panelRow.qty : (m2Match ? Math.round(parseFloat(m2Match[1].replace(',', '.')) / 2) : 0);
                 if (totalPanels > 0) {
                     let bestL = totalPanels, bestW = 1, bestScore = 1e9;
-                    for (let w = 1; w <= Math.sqrt(totalPanels); w++) {
-                        if (totalPanels % w === 0) {
-                            const l = totalPanels / w;
-                            const score = Math.abs((l * 2) - w);
+                    for (let l = 1; l <= totalPanels; l++) {
+                        if (totalPanels % l === 0) {
+                            const w = totalPanels / l;
+                            const penalty = (l * 2 < w) ? 100 : 0;
+                            const score = Math.abs((l * 2) / w - 1.5) + penalty;
                             if (score < bestScore) { bestScore = score; bestL = l; bestW = w; }
                         }
                     }
@@ -2268,37 +2295,7 @@
                 }
             }
 
-            // 6) Materials / Accessories
-            const subIdx = allLines.findIndex(l => /\bsubtotal\b/i.test(l.text));
-            const topBound = subIdx > -1 ? allLines.slice(0, subIdx) : allLines;
-            const detIdx = topBound.findIndex(l => /detalle\s+del\s+material|material\s+inclu[ií]do|included\s+material/i.test(l.text));
-            const tblIdx = topBound.findIndex(l => /^(concepto|description|item)\b/i.test(l.text));
-            const scanLines = detIdx > -1 ? topBound.slice(detIdx + 1) : (tblIdx > -1 ? topBound.slice(tblIdx + 1) : topBound);
-
-            const acc = { skates: 0, shelves: 0, sharpener: 0, rubber: 0, kit: 0, aids: 0, snow: 0, glide: 0, bumperA: 0, bumperC: 0, gates: 1 };
-            const extractQty = (txt) => {
-                const noPrice = txt.replace(/\d+(?:[.,]\d+)*\s*[€$]/g, ' ').replace(/\([^)]*\)/g, ' ');
-                const nums = noPrice.match(/\b\d+\b/g);
-                return nums && nums.length ? parseInt(nums[0], 10) : 0;
-            };
-            scanLines.forEach(l => {
-                const t = l.text;
-                const q = extractQty(t);
-                if (!q) return;
-                if (/(patines|skates)/i.test(t) && !/(estanter|shelv|andador|aid)/i.test(t)) acc.skates += q;
-                else if (/(estanter|shelv)/i.test(t)) acc.shelves += q;
-                else if (/(afiladora|sharpener)/i.test(t)) acc.sharpener += q;
-                else if (/(suelo\s*(de\s*)?goma|rubber\s*floor)/i.test(t)) acc.rubber += q;
-                else if (/(kit\s*(de\s*)?instalaci|installation\s*kit)/i.test(t)) acc.kit += q;
-                else if (/(andador|ping[uü]ino|oso|skating\s*aid|bobby)/i.test(t)) acc.aids += q;
-                else if (/(nieve|unreal\s*snow)/i.test(t)) acc.snow += q;
-                else if (/(glide\s*booster|lubricante)/i.test(t)) acc.glide += q;
-                else if (/bumper.*(peque[ñn]|ni[ñn]|infantil|child|kid)/i.test(t)) acc.bumperC += q;
-                else if (/bumper.*(grande|adult)/i.test(t) || /\bbumper/i.test(t)) acc.bumperA += q;
-                else if (/(puerta|gate)/i.test(t)) acc.gates = Math.min(4, Math.max(1, q));
-            });
-
-            // 7) Notes (Rental period, setup/teardown dates, supervision)
+            // 6) Notes + Materials / Accessories (strictly from Item + Quantity columns)
             const noteLines = [];
             if (proformaNum) noteLines.push(`PROFORMA #${proformaNum}`);
             topBound.forEach(l => {
@@ -2307,7 +2304,30 @@
                 }
             });
 
-            // 8) Apply everything into the configurator cleanly
+            const acc = { skates: 0, shelves: 0, sharpener: 0, rubber: 0, kit: 0, aids: 0, snow: 0, glide: 0, bumperA: 0, bumperC: 0, gates: 1 };
+            const extraItems = [];
+            parsedItems.forEach(({ itemText, qty }) => {
+                if (/(unreal\s*ice.*panel|paneles\s+de\s+hielo|ice\s+panels|\b(lite|pro)\s+panels?\b)/i.test(itemText)) return;
+                if (/^(straight|curved|special|vallado|valla).*barrier|vallado\s+perimetral|barrier\s+base/i.test(itemText)) return;
+                if (/(pegs|tacos)/i.test(itemText)) return;
+                if (/(shipping|transporte|supervisi[oó]n|alquiler\s+pista)/i.test(itemText)) return;
+
+                if (/(patines|skates)/i.test(itemText) && !/(estanter|shelv|andador|aid)/i.test(itemText)) acc.skates += qty;
+                else if (/(estanter|shelv)/i.test(itemText)) acc.shelves += qty;
+                else if (/(afiladora|sharpener)/i.test(itemText)) acc.sharpener += qty;
+                else if (/(suelo\s*(de\s*)?goma|rubber\s*floor)/i.test(itemText)) acc.rubber += qty;
+                else if (/(kit\s*(de\s*)?instalaci|installation\s*kit)/i.test(itemText)) acc.kit += qty;
+                else if (/(andador|ping[uü]ino|oso|skating\s*aid|bobby)/i.test(itemText)) acc.aids += qty;
+                else if (/(nieve|unreal\s*snow)/i.test(itemText)) acc.snow += qty;
+                else if (/(glide\s*booster|lubricante)/i.test(itemText)) acc.glide += qty;
+                else if (/bumper.*(peque[ñn]|ni[ñn]|infantil|child|kid)/i.test(itemText)) acc.bumperC += qty;
+                else if (/bumper.*(grande|adult)/i.test(itemText) || /\bbumper/i.test(itemText)) acc.bumperA += qty;
+                else if (/(puerta|gate)/i.test(itemText)) acc.gates = Math.min(4, Math.max(1, qty));
+                else if (/foam/i.test(itemText)) noteLines.push(`${itemText.toUpperCase()}: ${qty}`);
+                else extraItems.push({ name: itemText.toUpperCase(), qty });
+            });
+
+            // 7) Apply everything into the configurator cleanly
             activeSavedProjectId = null;
             if (customerLines.length) document.getElementById('inCliente').value = customerLines.join('\n').toUpperCase();
             document.getElementById('inProyecto').value = [projTitle, cityLine, countryLine].filter(Boolean).join('\n').toUpperCase();
@@ -2339,6 +2359,19 @@
             document.getElementById('inBumperC').value = acc.bumperC;
             if (acc.skates > 0 && acc.shelves === 0) autoCalcularEstanterias();
 
+            const extrasCont = document.getElementById('containerLineasOtros');
+            if (extrasCont) { extrasCont.innerHTML = ''; contadorLineasOtros = 0; }
+            extraItems.forEach(ex => {
+                agregarNuevaLineaOtro();
+                const row = document.getElementById('rowOtro_' + contadorLineasOtros);
+                if (row) {
+                    const nEl = row.querySelector('.oNomInput');
+                    const qEl = row.querySelector('.oCantInput');
+                    if (nEl) nEl.value = ex.name;
+                    if (qEl) qEl.value = ex.qty;
+                }
+            });
+
             actualizarMembrete();
             calcular(false);
             toggleAccordion('contentDatosProyecto', true);
@@ -2346,6 +2379,7 @@
 
             const importedAcc = [];
             if (acc.skates) importedAcc.push(`${isEs ? 'Patines' : 'Skates'}: ${acc.skates}`);
+            if (acc.gates > 1) importedAcc.push(`${isEs ? 'Puertas' : 'Gates'}: ${acc.gates}`);
             if (acc.bumperC) importedAcc.push(`${isEs ? 'Bumpers Infantiles' : 'Child Bumpers'}: ${acc.bumperC}`);
             if (acc.bumperA) importedAcc.push(`${isEs ? 'Bumpers Adulto' : 'Adult Bumpers'}: ${acc.bumperA}`);
             if (acc.kit) importedAcc.push(`${isEs ? 'Kit Instalación' : 'Install Kit'}: ${acc.kit}`);
@@ -2354,6 +2388,7 @@
             if (acc.rubber) importedAcc.push(`${isEs ? 'Suelo Goma' : 'Rubber Floor'}: ${acc.rubber}`);
             if (acc.snow) importedAcc.push(`${isEs ? 'Nieve' : 'Snow'}: ${acc.snow}`);
             if (acc.glide) importedAcc.push(`Glide Booster: ${acc.glide}`);
+            extraItems.forEach(ex => importedAcc.push(`${ex.name}: ${ex.qty}`));
 
             const summaryMsg = [
                 `${isEs ? 'Cliente' : 'Client'}: ${clientName.toUpperCase()}`,
