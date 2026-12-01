@@ -2102,7 +2102,7 @@
         const isFutbol = document.body.getAttribute('data-theme') === 'futbol';
         grid.innerHTML = LALIGA_TEAMS.map(t => {
             const sel = isFutbol && activeTeam === t.id;
-            return `<button type="button" onclick="applyFutbolTeam('${t.id}', true)" style="display:flex; align-items:center; gap:7px; background:${sel ? '#1e293b' : '#161e2e'}; color:#f1f5f9; border:1.5px solid ${sel ? t.bright : 'rgba(255,255,255,0.1)'}; border-radius:8px; padding:7px 8px; font-size:10.5px; font-weight:700; cursor:pointer; text-align:left;"><span style="color:#94a3b8; font-size:9.5px; min-width:15px;">${t.pos}.</span><span class="theme-swatch" style="flex-shrink:0; background:linear-gradient(90deg,${t.c1} 50%,${t.c2} 50%);"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.name}</span></button>`;
+            return `<button type="button" onclick="applyFutbolTeam('${t.id}')" style="display:flex; align-items:center; gap:7px; background:${sel ? '#1e293b' : '#161e2e'}; color:#f1f5f9; border:1.5px solid ${sel ? t.bright : 'rgba(255,255,255,0.1)'}; border-radius:8px; padding:7px 8px; font-size:10.5px; font-weight:700; cursor:pointer; text-align:left;"><span style="color:#94a3b8; font-size:9.5px; min-width:15px;">${t.pos}.</span><span class="theme-swatch" style="flex-shrink:0; background:linear-gradient(90deg,${t.c1} 50%,${t.c2} 50%);"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.name}</span></button>`;
         }).join('');
     }
     function toggleFutbolPanel() {
@@ -2123,44 +2123,7 @@
         cp.style.display = show ? 'block' : 'none';
         if (show) applyCustomTheme();
     }
-    function playBetisChant() {
-        try {
-            const audio = new Audio('./musho-betis.mp3');
-            audio.volume = 0.85;
-            audio.play().catch(() => {
-                // Fallback: stadium drum + crowd cheer + Spanish chant
-                try {
-                    const AC = window.AudioContext || window.webkitAudioContext;
-                    if (AC) {
-                        const ctx = new AC();
-                        if (ctx.state === 'suspended') ctx.resume();
-                        const now = ctx.currentTime;
-                        [0, 0.35, 0.70, 1.05, 1.35, 1.65].forEach((t) => {
-                            const osc = ctx.createOscillator();
-                            const g = ctx.createGain();
-                            osc.type = 'sine';
-                            osc.frequency.setValueAtTime(120, now + t);
-                            osc.frequency.exponentialRampToValueAtTime(45, now + t + 0.14);
-                            g.gain.setValueAtTime(0.32, now + t);
-                            g.gain.exponentialRampToValueAtTime(0.001, now + t + 0.16);
-                            osc.connect(g); g.connect(ctx.destination);
-                            osc.start(now + t); osc.stop(now + t + 0.18);
-                        });
-                        setTimeout(() => { try { ctx.close(); } catch(_) {} }, 2200);
-                    }
-                } catch(_) {}
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const u = new SpeechSynthesisUtterance('¡Musho Betis, musho Betis, eh, eh!');
-                    u.lang = 'es-ES';
-                    u.rate = 1.05;
-                    u.pitch = 1.0;
-                    window.speechSynthesis.speak(u);
-                }
-            });
-        } catch(_) {}
-    }
-    function applyFutbolTeam(teamId, playAudio) {
+    function applyFutbolTeam(teamId) {
         const team = LALIGA_TEAMS.find(t => t.id === teamId) || LALIGA_TEAMS[3];
         _clearCustomThemeVars();
         const [r, g, b] = _hexToRgb(team.accent);
@@ -2183,7 +2146,6 @@
         if (sw) sw.style.background = `linear-gradient(90deg,${team.c1} 50%,${team.c2} 50%)`;
         _markThemeButtons('themeBtnFutbol');
         renderFutbolTeams();
-        if (playAudio && team.id === 'betis') playBetisChant();
         if (typeof calcular === 'function') calcular(false);
     }
     function applyCustomTheme() {
