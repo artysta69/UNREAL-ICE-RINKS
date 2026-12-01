@@ -561,7 +561,7 @@
         <div class="workspace-left">
             <button class="accordion-btn-compact" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
                 <span>PROJECT DETAILS</span>
-                <span class="status-pill" id="projectStatusPill" style="margin-right: 16px;">NEEDED FOR CERT</span>
+                <span class="status-pill" id="projectStatusPill" style="margin-right: 16px;">REQUIRED FOR CERTIFICATE</span>
                 <span class="arrow-indicator-right">▼</span>
             </button>
             <div class="accordion-content" id="contentDatosProyecto">
@@ -844,7 +844,10 @@
         const statusPill = document.getElementById('projectStatusPill');
         if (statusPill) {
             const isReady = valCliente !== '' && valProyecto !== '';
-            statusPill.textContent = isReady ? '✓ READY' : 'NEEDED FOR CERT';
+            const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+            statusPill.textContent = isReady
+                ? (isEs ? '✓ LISTO' : '✓ READY')
+                : (isEs ? 'NECESARIO PARA CERTIFICACIÓN' : 'REQUIRED FOR CERTIFICATE');
             statusPill.classList.toggle('ready', isReady);
         }
         const hdrTitle = document.getElementById('headerProjTitle');
@@ -1736,7 +1739,7 @@
     const I18N_MAP = {
         en: {
             'PROJECT DETAILS': 'PROJECT DETAILS', 'DATOS DEL PROYECTO': 'PROJECT DETAILS',
-            'NEEDED FOR CERT': 'NEEDED FOR CERT', 'REQUERIDO CERT.': 'NEEDED FOR CERT',
+            'REQUIRED FOR CERTIFICATE': 'REQUIRED FOR CERTIFICATE', 'NECESARIO PARA CERTIFICACIÓN': 'REQUIRED FOR CERTIFICATE',
             '✓ READY': '✓ READY', '✓ LISTO': '✓ READY',
             'CUSTOMER DETAILS:': 'CUSTOMER DETAILS:', 'DATOS DEL CLIENTE:': 'CUSTOMER DETAILS:',
             'PROJECT / VENUE DETAILS:': 'PROJECT / VENUE DETAILS:', 'DATOS DEL PROYECTO / RECINTO:': 'PROJECT / VENUE DETAILS:',
@@ -1824,7 +1827,7 @@
         },
         es: {
             'PROJECT DETAILS': 'DATOS DEL PROYECTO', 'DATOS DEL PROYECTO': 'DATOS DEL PROYECTO',
-            'NEEDED FOR CERT': 'REQUERIDO CERT.', 'REQUERIDO CERT.': 'REQUERIDO CERT.',
+            'REQUIRED FOR CERTIFICATE': 'NECESARIO PARA CERTIFICACIÓN', 'NECESARIO PARA CERTIFICACIÓN': 'NECESARIO PARA CERTIFICACIÓN',
             '✓ READY': '✓ LISTO', '✓ LISTO': '✓ LISTO',
             'CUSTOMER DETAILS:': 'DATOS DEL CLIENTE:', 'DATOS DEL CLIENTE:': 'DATOS DEL CLIENTE:',
             'PROJECT / VENUE DETAILS:': 'DATOS DEL PROYECTO / RECINTO:', 'DATOS DEL PROYECTO / RECINTO:': 'DATOS DEL PROYECTO / RECINTO:',
