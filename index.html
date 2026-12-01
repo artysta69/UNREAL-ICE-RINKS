@@ -635,6 +635,7 @@
                     <div class="canvas-pill-group">
                         <button type="button" class="canvas-pill-btn active" id="btnView2D" onclick="setViewMode('2d')">2D</button>
                         <button type="button" class="canvas-pill-btn" id="btnView3D" onclick="setViewMode('3d')">3D</button>
+                        <button type="button" class="canvas-pill-btn" id="btnRotate3D" onclick="rotate3DView()" style="display:none; margin-left:4px;">ROTATE 3D ↻</button>
                     </div>
                     <div class="canvas-pill-group" title="Move gate clockwise around the rink perimeter">
                         <button type="button" class="canvas-pill-btn active" id="btnMoveGate" onclick="moveGateClockwise()">MOVE GATE ↻</button>
@@ -721,6 +722,7 @@
                 <button class="trigger-acc-btn" onclick="openChecklistModal()">CREATE CHECKLIST</button>
                 <button class="trigger-acc-btn" id="btnCopySummary" onclick="copySummary()">COPY SUMMARY (WHATSAPP / EMAIL)</button>
                 <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
+                <button class="trigger-acc-btn" id="btnShareLink" onclick="openShareModal()">SHARE LINK / QR</button>
             </div>
             <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
             <button type="button" id="btnSettings" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px; margin-top:2px;" onclick="openSettingsModal()">
@@ -761,8 +763,16 @@
     <div id="containerCanvasCertificado" class="canvas-container" style="margin-bottom: 5px; background:#ffffff !important; display:flex !important; justify-content:center !important;"></div>
     
     <div class="cert-signatures-block">
-        <div class="cert-sig-line">FIRMA DEL TÉCNICO AUTORIZADO<br><span style="font-size:8.5px; font-weight:400; color:#475569;">AUTHORIZED INSTALLER SIGNATURE</span></div>
-        <div class="cert-sig-line">CONFORMIDAD DEL CLIENTE<br><span style="font-size:8.5px; font-weight:400; color:#475569;">CUSTOMER ACCEPTANCE SIGNATURE</span></div>
+        <div>
+            <img id="certSigImgTech" alt="" style="display:none; max-height:54px; max-width:210px; margin:0 auto 4px auto; object-fit:contain;">
+            <div class="cert-sig-line">FIRMA DEL TÉCNICO AUTORIZADO<br><span style="font-size:8.5px; font-weight:400; color:#475569;">AUTHORIZED INSTALLER SIGNATURE</span></div>
+            <div id="certSigNameTech" style="margin-top:4px; font-size:10px; font-weight:700; color:#0f172a; text-transform:uppercase;"></div>
+        </div>
+        <div>
+            <img id="certSigImgClient" alt="" style="display:none; max-height:54px; max-width:210px; margin:0 auto 4px auto; object-fit:contain;">
+            <div class="cert-sig-line">CONFORMIDAD DEL CLIENTE<br><span style="font-size:8.5px; font-weight:400; color:#475569;">CUSTOMER ACCEPTANCE SIGNATURE</span></div>
+            <div id="certSigNameClient" style="margin-top:4px; font-size:10px; font-weight:700; color:#0f172a; text-transform:uppercase;"></div>
+        </div>
     </div>
 </div>
 <div class="modal-overlay" id="modalAccesorios">
@@ -1032,12 +1042,43 @@
     function fmtLen(m) { return unitMode === 'FT' ? (m * 3.28084).toFixed(2) + ' FT' : m.toFixed(2) + ' M'; }
     function fmtArea(m2) { return unitMode === 'FT' ? (m2 * 10.7639).toFixed(2) + ' SQ FT' : m2.toFixed(2) + ' M²'; }
 
+    let view3DRot = Math.PI / 4;
     function setViewMode(mode) {
         viewMode = mode;
         document.getElementById('btnView2D').classList.toggle('active', mode === '2d');
         document.getElementById('btnView3D').classList.toggle('active', mode === '3d');
+        const rotBtn = document.getElementById('btnRotate3D');
+        if (rotBtn) rotBtn.style.display = mode === '3d' ? 'inline-block' : 'none';
+        const c = document.getElementById('croquisPista');
+        if (c) c.style.cursor = mode === '3d' ? 'grab' : 'pointer';
         calcular(false);
     }
+    function rotate3DView() {
+        view3DRot += Math.PI / 2;
+        calcular(false);
+    }
+    (function bind3DDrag() {
+        const c = document.getElementById('croquisPista');
+        if (!c) return;
+        let dragging = false, lastX = 0;
+        c.addEventListener('pointerdown', (e) => {
+            if (viewMode !== '3d') return;
+            dragging = true; lastX = e.clientX;
+            c.style.cursor = 'grabbing';
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (!dragging || viewMode !== '3d') return;
+            const dx = e.clientX - lastX;
+            lastX = e.clientX;
+            view3DRot += dx * 0.012;
+            calcular(false);
+        });
+        window.addEventListener('pointerup', () => {
+            if (!dragging) return;
+            dragging = false;
+            if (viewMode === '3d') c.style.cursor = 'grab';
+        });
+    })();
     function getGatesCount() {
         const el = document.getElementById('inGates');
         const v = el ? parseInt(el.value, 10) : 1;
@@ -1252,15 +1293,17 @@
 
         const realW = pLargo * largoPanel;
         const realH = pAncho * anchoPanel;
-        const cosA = 0.86, sinA = 0.44;
-        const rawSpanX = (realW + realH) * cosA;
-        const rawSpanY = (realW + realH) * sinA;
-        const scale = Math.min((logW - 56) / rawSpanX, (logH - 90) / rawSpanY);
+        const cosR = Math.cos(view3DRot), sinR = Math.sin(view3DRot), tilt = 0.52;
+        const rotX = (mx, my) => (mx - realW / 2) * cosR - (my - realH / 2) * sinR;
+        const rotY = (mx, my) => (mx - realW / 2) * sinR + (my - realH / 2) * cosR;
+        const rawSpanX = Math.abs(realW * cosR) + Math.abs(realH * sinR);
+        const rawSpanY = (Math.abs(realW * sinR) + Math.abs(realH * cosR)) * tilt;
+        const scale = Math.min((logW - 64) / Math.max(1, rawSpanX), (logH - 96) / Math.max(1, rawSpanY));
         const cx = logW / 2;
-        const cy = 54 + (logH - 76 - rawSpanY * scale) / 2;
+        const cy = logH / 2 + 10;
         const iso = (mx, my, z = 0) => [
-            cx + (mx - my - (realW - realH) / 2) * cosA * scale,
-            cy + (mx + my) * sinA * scale - z
+            cx + rotX(mx, my) * scale,
+            cy + rotY(mx, my) * tilt * scale - z
         ];
 
         const rC = Math.min(1.0, realW / 2, realH / 2);
@@ -1321,39 +1364,53 @@
         const ctr3D = iso(realW / 2, realH / 2, 0);
         ctx.save();
         ctx.translate(ctr3D[0], ctr3D[1]);
-        ctx.transform(cosA * scale, sinA * scale, -cosA * scale, sinA * scale, 0, 0);
+        ctx.transform(cosR * scale, sinR * tilt * scale, -sinR * scale, cosR * tilt * scale, 0, 0);
         drawCenterIceLogo(ctx, Math.min(realW * 0.55, realH * 0.95));
         ctx.restore();
         ctx.restore();
 
-        // Helper to draw extruded 3D barrier segment with crisp white outline including top
+        // Helper to draw extruded 3D barrier segment with back-to-front depth sorting
         const wallH = 12;
+        const walls3D = [];
         function drawWall(x1, y1, x2, y2, faceCol) {
-            const p1 = iso(x1, y1, 0), p2 = iso(x2, y2, 0);
-            const t1 = iso(x1, y1, wallH), t2 = iso(x2, y2, wallH);
-            ctx.fillStyle = faceCol;
-            ctx.beginPath();
-            ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(t2[0], t2[1]); ctx.lineTo(t1[0], t1[1]);
-            ctx.closePath(); ctx.fill();
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round';
-            ctx.stroke();
+            const depth = rotY((x1 + x2) / 2, (y1 + y2) / 2);
+            walls3D.push({
+                depth,
+                draw: () => {
+                    const p1 = iso(x1, y1, 0), p2 = iso(x2, y2, 0);
+                    const t1 = iso(x1, y1, wallH), t2 = iso(x2, y2, wallH);
+                    ctx.fillStyle = faceCol;
+                    ctx.beginPath();
+                    ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(t2[0], t2[1]); ctx.lineTo(t1[0], t1[1]);
+                    ctx.closePath(); ctx.fill();
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round';
+                    ctx.stroke();
+                }
+            });
         }
         function drawCurveWall(ccx, ccy, a0, a1, faceCol, segs = 10) {
-            const bot = [], top = [];
-            for (let k = 0; k <= segs; k++) {
-                const a = a0 + (a1 - a0) * (k / segs);
-                const wx = ccx + rC * Math.cos(a), wy = ccy + rC * Math.sin(a);
-                bot.push(iso(wx, wy, 0));
-                top.push(iso(wx, wy, wallH));
-            }
-            ctx.fillStyle = faceCol;
-            ctx.beginPath();
-            ctx.moveTo(bot[0][0], bot[0][1]);
-            for (let k = 1; k <= segs; k++) ctx.lineTo(bot[k][0], bot[k][1]);
-            for (let k = segs; k >= 0; k--) ctx.lineTo(top[k][0], top[k][1]);
-            ctx.closePath(); ctx.fill();
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round';
-            ctx.stroke();
+            const midA = (a0 + a1) / 2;
+            const depth = rotY(ccx + rC * Math.cos(midA), ccy + rC * Math.sin(midA));
+            walls3D.push({
+                depth,
+                draw: () => {
+                    const bot = [], top = [];
+                    for (let k = 0; k <= segs; k++) {
+                        const a = a0 + (a1 - a0) * (k / segs);
+                        const wx = ccx + rC * Math.cos(a), wy = ccy + rC * Math.sin(a);
+                        bot.push(iso(wx, wy, 0));
+                        top.push(iso(wx, wy, wallH));
+                    }
+                    ctx.fillStyle = faceCol;
+                    ctx.beginPath();
+                    ctx.moveTo(bot[0][0], bot[0][1]);
+                    for (let k = 1; k <= segs; k++) ctx.lineTo(bot[k][0], bot[k][1]);
+                    for (let k = segs; k >= 0; k--) ctx.lineTo(top[k][0], top[k][1]);
+                    ctx.closePath(); ctx.fill();
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round';
+                    ctx.stroke();
+                }
+            });
         }
 
         const themeCols3D = getDrawingThemeColors();
@@ -1413,6 +1470,8 @@
         // Front-most corner (bottom-right)
         drawCurveWall(realW - rC, realH - rC, 0, 0.5 * Math.PI, stdFace);
 
+        walls3D.sort((a, b) => a.depth - b.depth).forEach(w => w.draw());
+
         gateLabels3D.forEach(item => {
             ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10.5px Ubuntu'; ctx.textAlign = 'center';
             ctx.fillText(item.lbl, item.pt[0], item.pt[1]);
@@ -1460,16 +1519,104 @@
                     : 'PLEASE ENTER THE PROJECT AND CUSTOMER DATA BEFORE GENERATING THE CERTIFICATE.');
                 return;
             }
-            document.body.classList.add('mode-certificate');
-            const targetCont = document.getElementById('containerCanvasCertificado');
-            targetCont.innerHTML = ''; const newCanvas = document.createElement('canvas');
-            const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0;
-            const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
-            dibujarCroquisRealistaEx(newCanvas, pLargo, pAncho); targetCont.appendChild(newCanvas);
+            openCertSignatureModal();
+            return;
         } else {
             document.body.classList.remove('mode-certificate');
         }
         setTimeout(function() { window.print(); }, 80);
+    }
+    const _sigPadState = { tech: false, client: false };
+    function _initSigPad(canvasId, key) {
+        const c = document.getElementById(canvasId);
+        if (!c || c._sigBound) return;
+        c._sigBound = true;
+        const ctx = c.getContext('2d');
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        let drawing = false;
+        const getPt = (e) => {
+            const r = c.getBoundingClientRect();
+            return [(e.clientX - r.left) * (c.width / r.width), (e.clientY - r.top) * (c.height / r.height)];
+        };
+        c.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            c.setPointerCapture(e.pointerId);
+            drawing = true;
+            _sigPadState[key] = true;
+            const [x, y] = getPt(e);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        });
+        c.addEventListener('pointermove', (e) => {
+            if (!drawing) return;
+            const [x, y] = getPt(e);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+        });
+        const stop = () => { drawing = false; };
+        c.addEventListener('pointerup', stop);
+        c.addEventListener('pointercancel', stop);
+    }
+    function clearSigPad(canvasId, key) {
+        const c = document.getElementById(canvasId);
+        if (!c) return;
+        c.getContext('2d').clearRect(0, 0, c.width, c.height);
+        _sigPadState[key] = false;
+    }
+    function openCertSignatureModal() {
+        const inTech = document.getElementById('inCertTechName');
+        const inCli = document.getElementById('inCertClientName');
+        const instVal = (document.getElementById('inInstalador')?.value || localStorage.getItem('artysta_default_installer') || '').trim();
+        const cliLines = (document.getElementById('inCliente')?.value || '').split('\n').map(s => s.trim()).filter(Boolean);
+        if (inTech && !inTech.value.trim()) inTech.value = instVal;
+        if (inCli && !inCli.value.trim()) inCli.value = cliLines[3] || cliLines[0] || '';
+        document.getElementById('certSignatureModal').style.display = 'flex';
+        _initSigPad('sigCanvasTech', 'tech');
+        _initSigPad('sigCanvasClient', 'client');
+    }
+    function closeCertSignatureModal() {
+        document.getElementById('certSignatureModal').style.display = 'none';
+    }
+    function confirmCertificateSignatures() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const techName = (document.getElementById('inCertTechName')?.value || '').trim();
+        const clientName = (document.getElementById('inCertClientName')?.value || '').trim();
+        if (!techName || !clientName) {
+            mostrarAlertaPersonalizada(
+                isEs ? 'Por favor introduce el nombre completo del técnico y del cliente.' : 'Please enter both the technician and client full names.',
+                isEs ? 'NOMBRES REQUERIDOS' : 'NAMES REQUIRED'
+            );
+            return;
+        }
+        document.getElementById('certSigNameTech').textContent = techName;
+        document.getElementById('certSigNameClient').textContent = clientName;
+        const imgTech = document.getElementById('certSigImgTech');
+        const imgClient = document.getElementById('certSigImgClient');
+        const cTech = document.getElementById('sigCanvasTech');
+        const cClient = document.getElementById('sigCanvasClient');
+        if (imgTech && cTech && _sigPadState.tech) {
+            imgTech.src = cTech.toDataURL('image/png');
+            imgTech.style.display = 'block';
+        } else if (imgTech) {
+            imgTech.style.display = 'none';
+        }
+        if (imgClient && cClient && _sigPadState.client) {
+            imgClient.src = cClient.toDataURL('image/png');
+            imgClient.style.display = 'block';
+        } else if (imgClient) {
+            imgClient.style.display = 'none';
+        }
+        closeCertSignatureModal();
+        document.body.classList.add('mode-certificate');
+        const targetCont = document.getElementById('containerCanvasCertificado');
+        targetCont.innerHTML = ''; const newCanvas = document.createElement('canvas');
+        const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0;
+        const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
+        dibujarCroquisRealistaEx(newCanvas, pLargo, pAncho); targetCont.appendChild(newCanvas);
+        setTimeout(function() { window.print(); }, 100);
     }
     function cerrarAlertProy() {
         document.getElementById('alertaProyecto').style.display = 'none';
@@ -1925,6 +2072,18 @@
             'ADD MORE MATERIALS': 'ADD MORE MATERIALS', 'AÑADIR MATERIALES': 'ADD MORE MATERIALS',
             'COPY SUMMARY (WHATSAPP / EMAIL)': 'COPY SUMMARY (WHATSAPP / EMAIL)', 'COPIAR RESUMEN (WHATSAPP / EMAIL)': 'COPY SUMMARY (WHATSAPP / EMAIL)',
             'SAVED PROJECTS': 'SAVED PROJECTS', 'PROYECTOS GUARDADOS': 'SAVED PROJECTS',
+            'SHARE LINK / QR': 'SHARE LINK / QR', 'COMPARTIR ENLACE / QR': 'SHARE LINK / QR',
+            'ROTATE 3D ↻': 'ROTATE 3D ↻', 'ROTAR 3D ↻': 'ROTATE 3D ↻',
+            'CERTIFICATE SIGNATURES': 'CERTIFICATE SIGNATURES', 'FIRMAS DEL CERTIFICADO': 'CERTIFICATE SIGNATURES',
+            'TECHNICIAN FULL NAME:': 'TECHNICIAN FULL NAME:', 'NOMBRE COMPLETO DEL TÉCNICO:': 'TECHNICIAN FULL NAME:',
+            'TECHNICIAN SIGNATURE': 'TECHNICIAN SIGNATURE', 'FIRMA DEL TÉCNICO': 'TECHNICIAN SIGNATURE',
+            'CLIENT FULL NAME:': 'CLIENT FULL NAME:', 'NOMBRE COMPLETO DEL CLIENTE:': 'CLIENT FULL NAME:',
+            'CLIENT SIGNATURE': 'CLIENT SIGNATURE', 'FIRMA DEL CLIENTE': 'CLIENT SIGNATURE',
+            'CLEAR': 'CLEAR', 'LIMPIAR': 'CLEAR',
+            'CANCEL': 'CANCEL', 'CANCELAR': 'CANCEL',
+            'GENERATE CERTIFICATE': 'GENERATE CERTIFICATE', 'GENERAR CERTIFICADO': 'GENERATE CERTIFICATE',
+            'SHARE PROJECT LINK': 'SHARE PROJECT LINK', 'COMPARTIR ENLACE DEL PROYECTO': 'SHARE PROJECT LINK',
+            'COPY LINK': 'COPY LINK', 'COPIAR ENLACE': 'COPY LINK',
             'PRINT / SAVE': 'PRINT / SAVE', 'IMPRIMIR / GUARDAR': 'PRINT / SAVE',
             'INSTALLATION CERTIFICATE': 'INSTALLATION CERTIFICATE', 'CERTIFICADO DE INSTALACIÓN': 'INSTALLATION CERTIFICATE',
             'MOVE GATE ↻': 'MOVE GATE ↻', 'MOVER PUERTA ↻': 'MOVE GATE ↻',
@@ -2014,6 +2173,18 @@
             'ADD MORE MATERIALS': 'AÑADIR MATERIALES', 'AÑADIR MATERIALES': 'AÑADIR MATERIALES',
             'COPY SUMMARY (WHATSAPP / EMAIL)': 'COPIAR RESUMEN (WHATSAPP / EMAIL)', 'COPIAR RESUMEN (WHATSAPP / EMAIL)': 'COPIAR RESUMEN (WHATSAPP / EMAIL)',
             'SAVED PROJECTS': 'PROYECTOS GUARDADOS', 'PROYECTOS GUARDADOS': 'PROYECTOS GUARDADOS',
+            'SHARE LINK / QR': 'COMPARTIR ENLACE / QR', 'COMPARTIR ENLACE / QR': 'COMPARTIR ENLACE / QR',
+            'ROTATE 3D ↻': 'ROTAR 3D ↻', 'ROTAR 3D ↻': 'ROTAR 3D ↻',
+            'CERTIFICATE SIGNATURES': 'FIRMAS DEL CERTIFICADO', 'FIRMAS DEL CERTIFICADO': 'FIRMAS DEL CERTIFICADO',
+            'TECHNICIAN FULL NAME:': 'NOMBRE COMPLETO DEL TÉCNICO:', 'NOMBRE COMPLETO DEL TÉCNICO:': 'NOMBRE COMPLETO DEL TÉCNICO:',
+            'TECHNICIAN SIGNATURE': 'FIRMA DEL TÉCNICO', 'FIRMA DEL TÉCNICO': 'FIRMA DEL TÉCNICO',
+            'CLIENT FULL NAME:': 'NOMBRE COMPLETO DEL CLIENTE:', 'NOMBRE COMPLETO DEL CLIENTE:': 'NOMBRE COMPLETO DEL CLIENTE:',
+            'CLIENT SIGNATURE': 'FIRMA DEL CLIENTE', 'FIRMA DEL CLIENTE': 'FIRMA DEL CLIENTE',
+            'CLEAR': 'LIMPIAR', 'LIMPIAR': 'LIMPIAR',
+            'CANCEL': 'CANCELAR', 'CANCELAR': 'CANCELAR',
+            'GENERATE CERTIFICATE': 'GENERAR CERTIFICADO', 'GENERAR CERTIFICADO': 'GENERAR CERTIFICADO',
+            'SHARE PROJECT LINK': 'COMPARTIR ENLACE DEL PROYECTO', 'COMPARTIR ENLACE DEL PROYECTO': 'COMPARTIR ENLACE DEL PROYECTO',
+            'COPY LINK': 'COPIAR ENLACE', 'COPIAR ENLACE': 'COPIAR ENLACE',
             'PRINT / SAVE': 'IMPRIMIR / GUARDAR', 'IMPRIMIR / GUARDAR': 'IMPRIMIR / GUARDAR',
             'INSTALLATION CERTIFICATE': 'CERTIFICADO DE INSTALACIÓN', 'CERTIFICADO DE INSTALACIÓN': 'CERTIFICADO DE INSTALACIÓN',
             'MOVE GATE ↻': 'MOVER PUERTA ↻', 'MOVER PUERTA ↻': 'MOVER PUERTA ↻',
@@ -2707,7 +2878,132 @@
         </div>
     </div>
 </div>
+<div id="certSignatureModal" class="modal-overlay" onclick="if(event.target===this) closeCertSignatureModal()">
+    <div class="modal-box" style="max-width:480px;">
+        <div class="modal-header">
+            <h2 style="color:var(--accent-bright);">CERTIFICATE SIGNATURES</h2>
+            <button type="button" onclick="closeCertSignatureModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body" style="padding:16px 20px; display:flex; flex-direction:column; gap:14px;">
+            <div>
+                <label for="inCertTechName" style="display:block; font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:5px;">TECHNICIAN FULL NAME:</label>
+                <input type="text" id="inCertTechName" placeholder="TECHNICIAN FULL NAME" style="width:100%; box-sizing:border-box; background:#0f1623; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:9px 12px; font-size:13px; font-weight:700;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0 4px 0;">
+                    <span style="font-size:10.5px; font-weight:700; color:#94a3b8;">TECHNICIAN SIGNATURE</span>
+                    <button type="button" onclick="clearSigPad('sigCanvasTech','tech')" style="background:#1c2638; color:#cbd5e1; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:3px 9px; font-size:10px; font-weight:700; cursor:pointer;">CLEAR</button>
+                </div>
+                <canvas id="sigCanvasTech" width="420" height="110" style="width:100%; height:95px; background:#ffffff; border-radius:10px; border:1.5px solid var(--border); touch-action:none; cursor:crosshair;"></canvas>
+            </div>
+            <div>
+                <label for="inCertClientName" style="display:block; font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:5px;">CLIENT FULL NAME:</label>
+                <input type="text" id="inCertClientName" placeholder="CLIENT FULL NAME" style="width:100%; box-sizing:border-box; background:#0f1623; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:9px 12px; font-size:13px; font-weight:700;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0 4px 0;">
+                    <span style="font-size:10.5px; font-weight:700; color:#94a3b8;">CLIENT SIGNATURE</span>
+                    <button type="button" onclick="clearSigPad('sigCanvasClient','client')" style="background:#1c2638; color:#cbd5e1; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:3px 9px; font-size:10px; font-weight:700; cursor:pointer;">CLEAR</button>
+                </div>
+                <canvas id="sigCanvasClient" width="420" height="110" style="width:100%; height:95px; background:#ffffff; border-radius:10px; border:1.5px solid var(--border); touch-action:none; cursor:crosshair;"></canvas>
+            </div>
+        </div>
+        <div class="modal-footer" style="gap:8px;">
+            <button type="button" onclick="closeCertSignatureModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:10px 16px; font-size:12px; font-weight:700; cursor:pointer;">CANCEL</button>
+            <button type="button" class="btn-custom-alert-ok" onclick="confirmCertificateSignatures()">GENERATE CERTIFICATE</button>
+        </div>
+    </div>
+</div>
+<div id="shareModal" class="modal-overlay" onclick="if(event.target===this) closeShareModal()">
+    <div class="modal-box" style="max-width:440px;">
+        <div class="modal-header">
+            <h2 style="color:var(--accent-bright);">SHARE PROJECT LINK</h2>
+            <button type="button" onclick="closeShareModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body" style="padding:18px 20px; display:flex; flex-direction:column; align-items:center; gap:14px;">
+            <img id="shareQrImg" alt="QR Code" style="width:180px; height:180px; background:#ffffff; padding:8px; border-radius:12px; border:2px solid var(--border);">
+            <input type="text" id="shareLinkInput" readonly onclick="this.select()" style="width:100%; box-sizing:border-box; background:#0f1623; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:9px 12px; font-size:11.5px; text-transform:none;">
+            <button type="button" id="btnCopyShareUrl" class="btn-custom-alert-ok" style="width:100%;" onclick="copyShareLink()">COPY LINK</button>
+        </div>
+        <div class="modal-footer">
+            <button type="button" onclick="closeShareModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:9px 16px; font-size:12px; font-weight:700; cursor:pointer;">CLOSE</button>
+        </div>
+    </div>
+</div>
 <script>
+    function buildShareConfigUrl() {
+        const cfg = {
+            pL: document.getElementById('panelesLargo').value,
+            pA: document.getElementById('panelesAncho').value,
+            lP: document.getElementById('largoPanelMedida').value,
+            aP: document.getElementById('anchoPanelMedida').value,
+            cl: document.getElementById('inCliente').value,
+            pr: document.getElementById('inProyecto').value,
+            co: document.getElementById('inComercial').value,
+            en: document.getElementById('inEntorno').value,
+            op: document.getElementById('inOperacion')?.value || 'RENTAL',
+            tp: document.getElementById('inTipoPanel').value,
+            in: document.getElementById('inInstalador').value,
+            no: document.getElementById('inNotas').value,
+            sk: document.getElementById('inSkates').value,
+            sh: document.getElementById('inShelves').value,
+            gt: document.getElementById('inGates')?.value || 1,
+            gp: gatePos,
+            g2: gate2Pos
+        };
+        const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+        return window.location.origin + window.location.pathname + '#cfg=' + b64;
+    }
+    function openShareModal() {
+        const url = buildShareConfigUrl();
+        const inp = document.getElementById('shareLinkInput');
+        const qr = document.getElementById('shareQrImg');
+        if (inp) inp.value = url;
+        if (qr) qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=' + encodeURIComponent(url);
+        document.getElementById('shareModal').style.display = 'flex';
+    }
+    function closeShareModal() {
+        document.getElementById('shareModal').style.display = 'none';
+    }
+    function copyShareLink() {
+        const inp = document.getElementById('shareLinkInput');
+        if (!inp) return;
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const btn = document.getElementById('btnCopyShareUrl');
+        const mark = () => {
+            if (!btn) return;
+            const orig = btn.textContent;
+            btn.textContent = isEs ? '¡ENLACE COPIADO!' : 'LINK COPIED!';
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(inp.value).then(mark).catch(() => { inp.select(); document.execCommand('copy'); mark(); });
+        } else {
+            inp.select(); document.execCommand('copy'); mark();
+        }
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+        if (window.location.hash && window.location.hash.startsWith('#cfg=')) {
+            try {
+                const raw = window.location.hash.slice(5);
+                const cfg = JSON.parse(decodeURIComponent(escape(atob(raw))));
+                if (cfg.pL) document.getElementById('panelesLargo').value = cfg.pL;
+                if (cfg.pA) document.getElementById('panelesAncho').value = cfg.pA;
+                if (cfg.lP) document.getElementById('largoPanelMedida').value = cfg.lP;
+                if (cfg.aP) document.getElementById('anchoPanelMedida').value = cfg.aP;
+                if (cfg.cl != null) document.getElementById('inCliente').value = cfg.cl;
+                if (cfg.pr != null) document.getElementById('inProyecto').value = cfg.pr;
+                if (cfg.co != null) document.getElementById('inComercial').value = cfg.co;
+                if (cfg.en) document.getElementById('inEntorno').value = cfg.en;
+                if (cfg.op && document.getElementById('inOperacion')) { document.getElementById('inOperacion').value = cfg.op; syncDealTypeFromProject(); }
+                if (cfg.tp) document.getElementById('inTipoPanel').value = cfg.tp;
+                if (cfg.in != null) document.getElementById('inInstalador').value = cfg.in;
+                if (cfg.no != null) document.getElementById('inNotas').value = cfg.no;
+                if (cfg.sk != null) document.getElementById('inSkates').value = cfg.sk;
+                if (cfg.sh != null) document.getElementById('inShelves').value = cfg.sh;
+                if (cfg.gt && document.getElementById('inGates')) document.getElementById('inGates').value = cfg.gt;
+                if (typeof cfg.gp === 'number') gatePos = cfg.gp;
+                if (typeof cfg.g2 === 'number') gate2Pos = cfg.g2;
+                setTimeout(() => { actualizarMembrete(); calcular(false); }, 200);
+            } catch(_) {}
+        }
+    });
     function openSettingsModal() {
         const savedRep = localStorage.getItem('artysta_default_sales_rep') || '';
         const savedInst = localStorage.getItem('artysta_default_installer') || '';
