@@ -468,7 +468,7 @@
                 border-radius: 12px !important; padding: 18px 22px !important;
             }
             body.mode-certificate .print-certificate-view canvas { max-height: 360px !important; width: auto !important; max-width: 100% !important; }
-            .brand-container, .preset-group, .kpi-strip, .action-tools-row, .input-group, .btn-interfaz-rojo, .btn-interfaz-turquesa, .trigger-acc-btn, .section-title, .accordion-btn, .accordion-btn-compact, .card, .modal-overlay, .custom-alert-overlay, #foamModal { display: none !important; }
+            .brand-container, .preset-group, .kpi-strip, .action-tools-row, .input-group, .btn-interfaz-rojo, .btn-interfaz-turquesa, .trigger-acc-btn, .section-title, .accordion-btn, .accordion-btn-compact, .card, .modal-overlay, .custom-alert-overlay, #foamModal, #materialsEditToolbar { display: none !important; }
             .app-container { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
             .workspace-grid, .workspace-left, .workspace-right { display: block !important; position: static !important; width: 100% !important; }
             .ocultar-fila-vacia-print { display: none !important; }
@@ -729,6 +729,10 @@
             </button>
             <div class="accordion-content" id="contentMaterialsList">
                 <div class="total-box" style="margin-top: 0;">
+                    <div id="materialsEditToolbar" style="display:flex; justify-content:flex-end; align-items:center; gap:6px; margin-bottom:10px;">
+                        <button type="button" id="btnResetMaterials" onclick="resetMaterialOverrides()" style="display:none; background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">RESET</button>
+                        <button type="button" id="btnEditMaterials" onclick="toggleMaterialsEditMode()" style="background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:4px 12px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EDIT</button>
+                    </div>
                     <div class="materials-print-container">
                         <div class="materials-col" id="columnaMaterialesIzquierda"></div>
                         <div class="materials-col" id="columnaMaterialesDerecha"></div>
@@ -874,7 +878,8 @@
             btn.classList.toggle('active', matches);
         });
     }
-    function cargarPreset(largo, ancho, patinesPreset) { 
+    function cargarPreset(largo, ancho, patinesPreset) {
+        materialOverrides = {}; materialsEditMode = false;
         document.getElementById('panelesLargo').value = largo; document.getElementById('panelesAncho').value = ancho;
         document.getElementById('largoPanelMedida').value = '1.980'; document.getElementById('anchoPanelMedida').value = '0.980';
         document.getElementById('inSkates').value = patinesPreset; autoCalcularEstanterias(); calcular(false); 
@@ -1568,6 +1573,7 @@
         document.getElementById('alertaProyecto').style.display = 'flex';
     }
     function lanzarImpresionControlada(isCertificateMode) {
+        if (materialsEditMode) { materialsEditMode = false; calcular(false); }
         document.body.classList.remove('mode-checklist');
         if(isCertificateMode) {
             const checkCliente = document.getElementById('inCliente').value.trim();
@@ -1690,6 +1696,30 @@
     }
 </script>
 <script>
+    let materialOverrides = {};
+    let materialsEditMode = false;
+    function toggleMaterialsEditMode() {
+        materialsEditMode = !materialsEditMode;
+        calcular(false);
+    }
+    function setMaterialOverride(key, rawVal) {
+        const clean = (rawVal || '').trim();
+        if (clean === '') {
+            materialOverrides[key] = null;
+        } else {
+            materialOverrides[key] = clean;
+        }
+        calcular(false);
+    }
+    function deleteMaterialRow(key) {
+        materialOverrides[key] = null;
+        calcular(false);
+    }
+    function resetMaterialOverrides() {
+        materialOverrides = {};
+        materialsEditMode = false;
+        calcular(false);
+    }
     function calcular(esEntradaManual) {
         const pLargo = parseInt(document.getElementById('panelesLargo').value) || 0; const pAncho = parseInt(document.getElementById('panelesAncho').value) || 0;
         const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
@@ -1738,21 +1768,13 @@
         let unionesAncho = Math.max(0, pAncho - 1) * pLargo * 2;
         let totalPegsCalculados = unionesLargo + unionesAncho;
 
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const ovP = document.getElementById('ovPanels');
         const ovB = document.getElementById('ovBarriers');
         const ovC = document.getElementById('ovCapacity');
         if (ovP) ovP.textContent = totalPlacasPista;
         if (ovB) ovB.textContent = granTotalVallas;
         if (ovC) ovC.textContent = '~' + skaterCapacity;
-
-        let listaCompleta = [];
-        listaCompleta.push('<div class="card-row"><span>STANDARD BARRIERS:</span><span class="val">' + totEst + '</span></div>');
-        listaCompleta.push('<div class="card-row"><span>CURVES:</span><span class="val">4</span></div>');
-        listaCompleta.push('<div class="card-row"><span>GATES:</span><span class="val">' + gatesCount + '</span></div>');
-        listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS LENGTH X2:</span><span class="val">' + resumenEspLargo + '</span></div>');
-        listaCompleta.push('<div class="card-row"><span>SPEC. BARRIERS WIDTH X2:</span><span class="val">' + resumenEspAncho + '</span></div>');
-        listaCompleta.push('<div class="card-row"><span>BARRIER SUPPORTS:</span><span class="val">' + totalSoportes + '</span></div>');
-        listaCompleta.push('<div class="card-row"><span>CURVE SUPPORTS:</span><span class="val">8</span></div>');
 
         const pgExtra = parseInt(document.getElementById('inPegs').value) || 0;
         let totalPegsFinal = totalPegsCalculados + pgExtra;
@@ -1770,20 +1792,30 @@
         const ba = parseInt(document.getElementById('inBumperA').value) || 0;
         const bc = parseInt(document.getElementById('inBumperC').value) || 0;
 
-        if(totalPegsFinal > 0) listaCompleta.push('<div class="card-row"><span>PEGS (INTERNAL UNIONS):</span><span class="val">' + totalPegsFinal + ' PCS</span></div>');
-        if(sk > 0) listaCompleta.push('<div class="card-row"><span>SKATE PAIRS:</span><span class="val">' + sk + ' PAIRS</span></div>');
+        const matItems = [
+            { key: 'stdBarriers', label: 'STANDARD BARRIERS:', rawVal: String(totEst), unit: '' },
+            { key: 'curves', label: 'CURVES:', rawVal: '4', unit: '' },
+            { key: 'gates', label: 'GATES:', rawVal: String(gatesCount), unit: '' },
+            { key: 'specL', label: 'SPEC. BARRIERS LENGTH X2:', rawVal: resumenEspLargo, unit: '' },
+            { key: 'specW', label: 'SPEC. BARRIERS WIDTH X2:', rawVal: resumenEspAncho, unit: '' },
+            { key: 'barrierSupports', label: 'BARRIER SUPPORTS:', rawVal: String(totalSoportes), unit: '' },
+            { key: 'curveSupports', label: 'CURVE SUPPORTS:', rawVal: '8', unit: '' }
+        ];
+        if(totalPegsFinal > 0) matItems.push({ key: 'pegs', label: 'PEGS (INTERNAL UNIONS):', rawVal: String(totalPegsFinal), unit: 'PCS' });
+        if(sk > 0) matItems.push({ key: 'skates', label: 'SKATE PAIRS:', rawVal: String(sk), unit: 'PAIRS' });
+        let cantShelves = 0;
         if(sh > 0 || sk > 0) {
-            let cantShelves = sh > 0 ? sh : Math.ceil(sk / 40);
-            listaCompleta.push('<div class="card-row"><span>SKATE SHELVES:</span><span class="val">' + cantShelves + ' PCS</span></div>');
+            cantShelves = sh > 0 ? sh : Math.ceil(sk / 40);
+            matItems.push({ key: 'shelves', label: 'SKATE SHELVES:', rawVal: String(cantShelves), unit: 'PCS' });
         }
-        if(sp > 0) listaCompleta.push('<div class="card-row"><span>SHARPENER:</span><span class="val">' + sp + ' PCS</span></div>');
-        if(rb > 0) listaCompleta.push('<div class="card-row"><span>RUBBER FLOOR (7.5M):</span><span class="val">' + rb + ' PCS</span></div>');
-        if(kt > 0) listaCompleta.push('<div class="card-row"><span>INSTALLATION KIT:</span><span class="val">' + kt + ' PCS</span></div>');
-        if(ad > 0) listaCompleta.push('<div class="card-row"><span>SKATING AIDS:</span><span class="val">' + ad + ' PCS</span></div>');
-        if(sn > 0) listaCompleta.push('<div class="card-row"><span>UNREAL SNOW (20KG):</span><span class="val">' + sn + ' PCS</span></div>');
-        if(gl > 0) listaCompleta.push('<div class="card-row"><span>GLIDE BOOSTER (5L):</span><span class="val">' + gl + ' PCS</span></div>');
-        if(ba > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (ADULT):</span><span class="val">' + ba + ' PCS</span></div>');
-        if(bc > 0) listaCompleta.push('<div class="card-row"><span>BUMPER CAR (CHILD):</span><span class="val">' + bc + ' PCS</span></div>');
+        if(sp > 0) matItems.push({ key: 'sharpener', label: 'SHARPENER:', rawVal: String(sp), unit: 'PCS' });
+        if(rb > 0) matItems.push({ key: 'rubber', label: 'RUBBER FLOOR (7.5M):', rawVal: String(rb), unit: 'PCS' });
+        if(kt > 0) matItems.push({ key: 'kit', label: 'INSTALLATION KIT:', rawVal: String(kt), unit: 'PCS' });
+        if(ad > 0) matItems.push({ key: 'aids', label: 'SKATING AIDS:', rawVal: String(ad), unit: 'PCS' });
+        if(sn > 0) matItems.push({ key: 'snow', label: 'UNREAL SNOW (20KG):', rawVal: String(sn), unit: 'PCS' });
+        if(gl > 0) matItems.push({ key: 'glide', label: 'GLIDE BOOSTER (5L):', rawVal: String(gl), unit: 'PCS' });
+        if(ba > 0) matItems.push({ key: 'bumperA', label: 'BUMPER CAR (ADULT):', rawVal: String(ba), unit: 'PCS' });
+        if(bc > 0) matItems.push({ key: 'bumperC', label: 'BUMPER CAR (CHILD):', rawVal: String(bc), unit: 'PCS' });
 
         const nombresExtra = document.getElementsByClassName('oNomInput');
         const cantsExtra = document.getElementsByClassName('oCantInput');
@@ -1791,9 +1823,30 @@
             const nom = nombresExtra[i].value.trim().toUpperCase(); const cant = parseInt(cantsExtra[i].value) || 0;
             if(nom !== '' && cant > 0) {
                 const nomSeguro = nom.replace(/[&<>"']/g, caracter => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[caracter]));
-                listaCompleta.push('<div class="card-row"><span>' + nomSeguro + ':</span><span class="val">' + cant + ' PCS</span></div>');
+                matItems.push({ key: 'extra_' + i, label: nomSeguro + ':', rawVal: String(cant), unit: 'PCS' });
             }
         }
+
+        let listaCompleta = [];
+        matItems.forEach(item => {
+            if (materialOverrides[item.key] === null) return;
+            const effVal = (materialOverrides[item.key] !== undefined) ? String(materialOverrides[item.key]) : item.rawVal;
+            const displayVal = (item.unit && !/[A-Za-z]/.test(effVal)) ? (effVal + ' ' + item.unit) : effVal;
+            if (materialsEditMode) {
+                const safeVal = effVal.replace(/"/g, '&quot;');
+                listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:5px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:76px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
+            } else {
+                listaCompleta.push('<div class="card-row"><span>' + item.label + '</span><span class="val">' + displayVal + '</span></div>');
+            }
+        });
+        const btnEdit = document.getElementById('btnEditMaterials');
+        const btnReset = document.getElementById('btnResetMaterials');
+        if (btnEdit) {
+            btnEdit.textContent = materialsEditMode ? (isEs ? 'LISTO' : 'DONE') : (isEs ? 'EDITAR' : 'EDIT');
+            btnEdit.style.background = materialsEditMode ? 'var(--accent)' : 'var(--surface-hover)';
+            btnEdit.style.color = materialsEditMode ? 'var(--accent-fg)' : 'var(--accent-bright)';
+        }
+        if (btnReset) btnReset.style.display = Object.keys(materialOverrides).length > 0 ? 'inline-block' : 'none';
         let htmlIzquierda = ''; let htmlDerecha = '';
         for (let i = 0; i < listaCompleta.length; i++) { if (i < 10) { htmlIzquierda += listaCompleta[i]; } else { htmlDerecha += listaCompleta[i]; } }
         document.getElementById('columnaMaterialesIzquierda').innerHTML = htmlIzquierda;
@@ -1841,6 +1894,7 @@
             glide: gl,
             bumperAdult: ba,
             bumperChild: bc,
+            overrides: { ...materialOverrides },
             screwsBarriers: totalSoportes,
             screwsCurves: 16,
             screwsShelves: sh * 16,
@@ -2024,7 +2078,8 @@
             snow: document.getElementById('inSnow')?.value || 0,
             glide: document.getElementById('inGlide')?.value || 0,
             bumperA: document.getElementById('inBumperA')?.value || 0,
-            bumperC: document.getElementById('inBumperC')?.value || 0
+            bumperC: document.getElementById('inBumperC')?.value || 0,
+            materialOverrides: { ...materialOverrides }
         };
     }
     function scheduleAutoSaveProject() {
@@ -2077,6 +2132,8 @@
         if (!item) return;
         _isLoadingProject = true;
         activeSavedProjectId = String(id);
+        materialOverrides = item.materialOverrides ? { ...item.materialOverrides } : {};
+        materialsEditMode = false;
         document.getElementById('panelesLargo').value = item.pLargo;
         document.getElementById('panelesAncho').value = item.pAncho;
         document.getElementById('largoPanelMedida').value = item.largoPanel;
@@ -2329,6 +2386,8 @@
 
             // 7) Apply everything into the configurator cleanly
             activeSavedProjectId = null;
+            materialOverrides = {};
+            materialsEditMode = false;
             if (customerLines.length) document.getElementById('inCliente').value = customerLines.join('\n').toUpperCase();
             document.getElementById('inProyecto').value = [projTitle, cityLine, countryLine].filter(Boolean).join('\n').toUpperCase();
             if (document.getElementById('inOperacion')) {
@@ -2451,30 +2510,38 @@
         const clientName = document.getElementById('inCliente').value.trim().split('\n')[0];
         document.getElementById('chkProjectHeader').textContent = projName.split('\n')[0].toUpperCase() + (clientName ? ' — ' + clientName.toUpperCase() : '');
 
-        const rows = [
-            { name: 'PANELS (' + (d.panelType || 'LITE') + ')', qty: (d.totalPanels || 0) + ' PCS' },
-            { name: 'PLUGS / PEGS', qty: (d.pegs || 0) + ' PCS' },
-            { name: 'STRAIGHT BARRIERS', qty: (d.straightBarriers || 0) + ' PCS' },
-            { name: 'GATE BARRIERS', qty: (d.gates || 1) + ' PCS' },
-            { name: 'SPECIAL SIZE BARRIERS', qty: '4 (' + (d.specBarriersText || '') + ')' },
-            { name: 'CURVE BARRIERS', qty: (d.curves || 4) + ' PCS' },
-            { name: 'BARRIER BASE WITH SUPPORT', qty: (d.barrierSupports || 0) + ' PCS' },
-            { name: 'SIMPLE BARRIER BASE (CURVES)', qty: (d.curveSupports || 8) + ' PCS' }
-        ];
-        if (d.shelves > 0) rows.push({ name: 'SKATE SHELVES', qty: d.shelves + ' PCS' });
-        if (d.skates > 0) rows.push({ name: 'SKATES TOTAL', qty: d.skates + ' PAIRS' });
-        if (d.sharpener > 0) rows.push({ name: 'SHARPENER', qty: d.sharpener + ' PCS' });
-        if (d.rubber > 0) rows.push({ name: 'RUBBER FLOORS (7.5M)', qty: d.rubber + ' PCS' });
-        if (d.kit > 0) rows.push({ name: 'INSTALLATION KIT', qty: d.kit + ' PCS' });
-        if (d.aids > 0) rows.push({ name: 'SKATING AIDS', qty: d.aids + ' PCS' });
-        if (d.snow > 0) rows.push({ name: 'UNREAL SNOW (20KG)', qty: d.snow + ' PCS' });
-        if (d.glide > 0) rows.push({ name: 'GLIDE BOOSTER (5L)', qty: d.glide + ' PCS' });
-        if (d.bumperAdult > 0) rows.push({ name: 'BUMPER CAR (ADULT)', qty: d.bumperAdult + ' PCS' });
-        if (d.bumperChild > 0) rows.push({ name: 'BUMPER CAR (CHILD)', qty: d.bumperChild + ' PCS' });
-        (d.extras || []).forEach(ex => rows.push({ name: ex.name, qty: ex.qty + ' PCS' }));
+        const ov = d.overrides || {};
+        const isDel = k => ov[k] === null;
+        const valOf = (k, def) => (ov[k] !== undefined && ov[k] !== null) ? ov[k] : def;
+        const unitQty = (k, def, unit) => {
+            const v = String(valOf(k, def));
+            return (unit && !/[A-Za-z]/.test(v)) ? (v + ' ' + unit) : v;
+        };
+        const rows = [];
+        rows.push({ name: 'PANELS (' + (d.panelType || 'LITE') + ')', qty: (d.totalPanels || 0) + ' PCS' });
+        if (!isDel('pegs')) rows.push({ name: 'PLUGS / PEGS', qty: unitQty('pegs', d.pegs || 0, 'PCS') });
+        if (!isDel('stdBarriers')) rows.push({ name: 'STRAIGHT BARRIERS', qty: unitQty('stdBarriers', d.straightBarriers || 0, 'PCS') });
+        if (!isDel('gates')) rows.push({ name: 'GATE BARRIERS', qty: unitQty('gates', d.gates || 1, 'PCS') });
+        if (!isDel('specL') || !isDel('specW')) rows.push({ name: 'SPECIAL SIZE BARRIERS', qty: '4 (' + (d.specBarriersText || '') + ')' });
+        if (!isDel('curves')) rows.push({ name: 'CURVE BARRIERS', qty: unitQty('curves', d.curves || 4, 'PCS') });
+        if (!isDel('barrierSupports')) rows.push({ name: 'BARRIER BASE WITH SUPPORT', qty: unitQty('barrierSupports', d.barrierSupports || 0, 'PCS') });
+        if (!isDel('curveSupports')) rows.push({ name: 'SIMPLE BARRIER BASE (CURVES)', qty: unitQty('curveSupports', d.curveSupports || 8, 'PCS') });
+        if (d.shelves > 0 && !isDel('shelves')) rows.push({ name: 'SKATE SHELVES', qty: unitQty('shelves', d.shelves, 'PCS') });
+        if (d.skates > 0 && !isDel('skates')) rows.push({ name: 'SKATES TOTAL', qty: unitQty('skates', d.skates, 'PAIRS') });
+        if (d.sharpener > 0 && !isDel('sharpener')) rows.push({ name: 'SHARPENER', qty: unitQty('sharpener', d.sharpener, 'PCS') });
+        if (d.rubber > 0 && !isDel('rubber')) rows.push({ name: 'RUBBER FLOORS (7.5M)', qty: unitQty('rubber', d.rubber, 'PCS') });
+        if (d.kit > 0 && !isDel('kit')) rows.push({ name: 'INSTALLATION KIT', qty: unitQty('kit', d.kit, 'PCS') });
+        if (d.aids > 0 && !isDel('aids')) rows.push({ name: 'SKATING AIDS', qty: unitQty('aids', d.aids, 'PCS') });
+        if (d.snow > 0 && !isDel('snow')) rows.push({ name: 'UNREAL SNOW (20KG)', qty: unitQty('snow', d.snow, 'PCS') });
+        if (d.glide > 0 && !isDel('glide')) rows.push({ name: 'GLIDE BOOSTER (5L)', qty: unitQty('glide', d.glide, 'PCS') });
+        if (d.bumperAdult > 0 && !isDel('bumperA')) rows.push({ name: 'BUMPER CAR (ADULT)', qty: unitQty('bumperA', d.bumperAdult, 'PCS') });
+        if (d.bumperChild > 0 && !isDel('bumperC')) rows.push({ name: 'BUMPER CAR (CHILD)', qty: unitQty('bumperC', d.bumperChild, 'PCS') });
+        (d.extras || []).forEach((ex, i) => {
+            if (!isDel('extra_' + i)) rows.push({ name: ex.name, qty: unitQty('extra_' + i, ex.qty, 'PCS') });
+        });
         rows.push({ name: 'SCREWS: BARRIERS 8×150', qty: (d.screwsBarriers || 0) + ' PCS' });
         rows.push({ name: 'SCREWS: CURVES 8×70', qty: (d.screwsCurves || 16) + ' PCS' });
-        if (d.shelves > 0) rows.push({ name: 'SCREWS: SHELVES 8×16', qty: (d.screwsShelves || 0) + ' PCS' });
+        if (d.shelves > 0 && !isDel('shelves')) rows.push({ name: 'SCREWS: SHELVES 8×16', qty: (d.screwsShelves || 0) + ' PCS' });
 
         window.lastChecklistRows = rows;
         document.getElementById('chkMaterialsBody').innerHTML = rows.map((r, i) => `
@@ -2666,6 +2733,9 @@
             '☁️ TEAM CLOUD SYNC': '☁️ TEAM CLOUD SYNC', '☁️ NUBE DE EQUIPO': '☁️ TEAM CLOUD SYNC',
             'CONNECT': 'CONNECT', 'CONECTAR': 'CONNECT',
             'SIGN OUT': 'SIGN OUT', 'DESCONECTAR': 'SIGN OUT',
+            'EDIT': 'EDIT', 'EDITAR': 'EDIT',
+            'DONE': 'DONE', 'LISTO': 'DONE',
+            'RESET': 'RESET', 'RESTABLECER': 'RESET',
             'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
@@ -2775,6 +2845,9 @@
             '☁️ TEAM CLOUD SYNC': '☁️ NUBE DE EQUIPO', '☁️ NUBE DE EQUIPO': '☁️ NUBE DE EQUIPO',
             'CONNECT': 'CONECTAR', 'CONECTAR': 'CONECTAR',
             'SIGN OUT': 'DESCONECTAR', 'DESCONECTAR': 'DESCONECTAR',
+            'EDIT': 'EDITAR', 'EDITAR': 'EDITAR',
+            'DONE': 'LISTO', 'LISTO': 'LISTO',
+            'RESET': 'RESTABLECER', 'RESTABLECER': 'RESTABLECER',
             'No saved projects yet.': 'Aún no hay proyectos guardados.', 'Aún no hay proyectos guardados.': 'Aún no hay proyectos guardados.'
         }
     };
