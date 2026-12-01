@@ -381,7 +381,7 @@
         .custom-alert-box { background: #141b28 !important; width: 100%; max-width: 420px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 25px 60px rgba(0,0,0,0.65); padding: 24px; text-align: center; }
         .custom-alert-title { font-size: 15px; font-weight: 700; color: #e63946; margin-bottom: 12px; letter-spacing: 0.6px; text-transform: uppercase; }
         .custom-alert-text { font-size: 13.5px; font-weight: 500; color: var(--primary); line-height: 1.5; margin-bottom: 20px; }
-        .btn-custom-alert-ok { background: var(--accent) !important; color: #ffffff !important; border: none !important; padding: 11px 34px !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 700 !important; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0, 178, 169, 0.25); }
+        .btn-custom-alert-ok { background: var(--accent) !important; color: var(--accent-fg) !important; border: none !important; padding: 11px 34px !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 700 !important; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0, 178, 169, 0.25); }
         .btn-custom-alert-ok:hover { background: var(--accent-dark) !important; }
         #pieFirmaGene { text-align: center !important; margin-top: 20px !important; font-size: 9px !important; color: #94a3b8 !important; font-weight: 400 !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; border-top: 1px solid var(--border) !important; padding-top: 12px !important; width: 100% !important; display: block !important; }
         #pieFirmaGene span { font-weight: 400 !important; color: #94a3b8 !important; font-size: 9px !important; }
@@ -2395,7 +2395,7 @@
     <span id="learningBannerText">🎓 LEARNING MODE ON — CLICK ANY BUTTON TO LEARN WHAT IT DOES</span>
     <button type="button" class="learn-exit-btn" onclick="toggleLearningMode()" style="background:var(--accent); color:#fff; border:none; border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EXIT</button>
 </div>
-<div id="learningModal" class="modal-overlay" onclick="if(event.target===this) closeLearningModal()">
+<div id="learningModal" class="modal-overlay" style="z-index: 2100;" onclick="if(event.target===this) closeLearningModal()">
     <div class="modal-box" style="max-width:460px;">
         <div class="modal-header">
             <h2 id="learnModalTitle" style="color:var(--accent-bright);">BUTTON GUIDE</h2>
