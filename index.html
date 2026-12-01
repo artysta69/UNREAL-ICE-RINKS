@@ -320,8 +320,14 @@
         .card-row-dotted span:first-child { background: #141b28; padding-right: 6px; position: relative; z-index: 2; }
         .card-row-dotted .val { background: #141b28; padding-left: 6px; font-weight: 700; position: relative; z-index: 2; text-align: right; }
         .card-row-dotted .dotted-line-fill { flex-grow: 1; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18); margin-bottom: 3px; margin-left: 2px; margin-right: 2px; position: relative; z-index: 1; }
-        .accordion-btn, .accordion-btn-compact { background: var(--surface); border: 1.5px solid var(--border); color: var(--primary); font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; width: 100%; padding: 12px 34px; border-radius: 12px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin: 8px 0 4px 0; transition: all 0.18s ease; text-align: center; text-transform: uppercase; line-height: 1.2; position: relative; }
-        .accordion-btn-compact { margin: 0 0 14px 0; }
+        .accordion-btn, .accordion-btn-compact { background: var(--surface); border: 1.5px solid var(--border); color: var(--primary); font-size: 12.5px; font-weight: 700; letter-spacing: 0.6px; width: 100%; min-height: 44px; padding: 12px 34px; border-radius: 12px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin: 8px 0 4px 0; transition: all 0.18s ease; text-align: center; text-transform: uppercase; line-height: 1.2; position: relative; }
+        .accordion-btn-compact { margin: 0 0 8px 0; }
+        .workspace-actions-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+        .workspace-right { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .acc-item { width: 100%; }
+        .acc-item > .accordion-btn-compact { margin: 0; }
+        .acc-item > .accordion-content { margin-top: 0; }
+        .acc-item > .accordion-content.is-open { margin-top: 6px; }
         .accordion-btn:hover, .accordion-btn-compact:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--accent-bright); transform: translateY(-1px); }
         .accordion-btn:hover .arrow-indicator-right, .accordion-btn-compact:hover .arrow-indicator-right { color: var(--accent-bright); }
         .accordion-btn.is-open, .accordion-btn-compact.is-open { background: var(--accent-bg); border-color: var(--accent); color: #ffffff; }
@@ -350,12 +356,13 @@
         .print-data-row strong { color: #000000; font-weight: 700; margin-left: 2px; display: block; margin-top: 2px; }
         .print-notes-row { font-size: 12px; margin-top: 10px; font-weight: 600; color: #2d3748; line-height: 1.4; text-align: left; border-top: 1px dashed #cbd5e1; padding-top: 8px; grid-column: span 2; display: none; white-space: pre-wrap; text-transform: uppercase; }
         .print-notes-row strong { color: #000000; font-weight: 700; display: block; margin-top: 2px; }
-        .action-tools-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+        .action-tools-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 0; }
         .controls-grid-2x2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 12px; align-items: stretch; width: 100%; }
         .controls-grid-2x2 .accordion-btn { margin: 0; font-size: 11px; padding: 11px 24px 11px 12px; height: 100%; width: 100%; min-width: 0; justify-content: center; text-align: center; }
         .controls-grid-2x2 #btnFoamCalculator { padding: 11px 12px; }
         .controls-grid-2x2 .accordion-content { grid-column: 1 / -1; margin-top: 0; }
-        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; background: var(--surface) !important; border: 1.5px solid var(--border) !important; color: var(--primary) !important; padding: 13px 14px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1 !important; }
+        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 44px !important; background: var(--surface) !important; border: 1.5px solid var(--border) !important; color: var(--primary) !important; padding: 12px 34px !important; border-radius: 12px !important; font-size: 12.5px !important; font-weight: 700 !important; letter-spacing: 0.6px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1.2 !important; }
+        .trigger-acc-btn.install-os-btn { padding: 11px 8px !important; font-size: 11px !important; letter-spacing: 0.4px !important; }
         .trigger-acc-btn:hover { background: var(--surface-hover) !important; border-color: var(--accent) !important; color: var(--accent-bright) !important; transform: translateY(-1px); }
         .trigger-acc-btn-foam { background: rgba(0, 178, 169, 0.14) !important; border-color: rgba(0, 178, 169, 0.45) !important; color: #2dd4bf !important; }
         .trigger-acc-btn-foam:hover { background: rgba(0, 178, 169, 0.24) !important; border-color: var(--accent) !important; }
@@ -371,9 +378,9 @@
         .modal-dyn-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; width: 100%; }
         .add-row-btn { background: var(--surface); border: 1.5px dashed var(--accent); color: #2dd4bf; width: 100%; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-align: center; text-transform: uppercase; margin-top: 12px; transition: all 0.18s ease; }
         .add-row-btn:hover { background: var(--accent-bg); }
-        .btn-interfaz-rojo { display: block; width: 100%; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 13px 14px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-rojo { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 44px !important; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 12px 34px !important; border-radius: 12px !important; font-size: 12.5px !important; font-weight: 700 !important; letter-spacing: 0.6px !important; margin: 0 !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1.2 !important; }
         .btn-interfaz-rojo:hover { background: var(--surface-hover) !important; border-color: var(--accent) !important; color: var(--accent-bright) !important; transform: translateY(-1px); }
-        .btn-interfaz-turquesa { display: block; width: 100%; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 13px 14px !important; border-radius: 12px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; margin-top: 10px !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1; }
+        .btn-interfaz-turquesa { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 44px !important; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 12px 34px !important; border-radius: 12px !important; font-size: 12.5px !important; font-weight: 700 !important; letter-spacing: 0.6px !important; margin: 0 !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1.2 !important; }
         .btn-interfaz-turquesa:hover { background: var(--surface-hover) !important; border-color: var(--accent) !important; color: var(--accent-bright) !important; transform: translateY(-1px); }
         .custom-alert-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 8, 15, 0.78); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
         .custom-alert-box { background: #141b28 !important; width: 100%; max-width: 420px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 25px 60px rgba(0,0,0,0.65); padding: 24px; text-align: center; }
@@ -423,7 +430,7 @@
             body { padding: 32px 24px; }
             .app-container { max-width: 1080px; padding: 30px 34px; }
             .workspace-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(350px, 0.88fr); gap: 28px; align-items: start; }
-            .workspace-right { position: sticky; top: 24px; }
+            .workspace-right { position: sticky; top: 24px; margin-top: 0; }
             .workspace-right .section-title:first-child { margin-top: 0; }
         }
 
@@ -624,7 +631,7 @@
                 <span class="arrow-indicator-right">▼</span>
             </button>
             <div class="accordion-content" id="contentStandardRinks">
-                <div class="preset-group" style="margin-bottom: 12px;">
+                <div class="preset-group" style="margin-bottom: 8px;">
                     <button class="preset-btn" data-l="5" data-w="5" onclick="cargarPreset(5, 5, 20)">50 M²</button>
                     <button class="preset-btn" data-l="7" data-w="7" onclick="cargarPreset(7, 7, 40)">98 M²</button>
                     <button class="preset-btn" data-l="5" data-w="10" onclick="cargarPreset(5, 10, 40)">100 M²</button>
@@ -633,6 +640,26 @@
                     <button class="preset-btn active" data-l="10" data-w="10" onclick="cargarPreset(10, 10, 80)">200 M²</button>
                     <button class="preset-btn" data-l="10" data-w="15" onclick="cargarPreset(10, 15, 120)">300 M²</button>
                     <button class="preset-btn" data-l="10" data-w="18" onclick="cargarPreset(10, 18, 140)">350 M²</button>
+                </div>
+                <div class="controls-grid-2x2" style="margin-top:0; margin-bottom:8px;">
+                    <button class="accordion-btn" onclick="toggleAccordion('contentPersonalizedSize')">
+                        <span>CUSTOM RINK SIZE</span><span class="arrow-indicator-right">▼</span>
+                    </button>
+                    <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
+                        <span>CUSTOM PANEL SIZE</span><span class="arrow-indicator-right">▼</span>
+                    </button>
+                </div>
+                <div class="accordion-content" id="contentPersonalizedSize">
+                    <div class="input-group" style="margin-bottom:8px;">
+                        <div class="input-row"><label style="color: var(--secondary);">PANELS LONG SIDE:</label><input type="number" id="panelesLargo" value="10" min="1" oninput="calcular(true)"></div>
+                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANELS SHORT SIDE:</label><input type="number" id="panelesAncho" value="10" min="1" oninput="calcular(true)"></div>
+                    </div>
+                </div>
+                <div class="accordion-content" id="contentConfigPista">
+                    <div class="input-group" style="margin-bottom:8px;">
+                        <div class="input-row"><label style="color: var(--secondary);">PANEL LENGTH (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" autocomplete="off" oninput="calcular(true)"></div>
+                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANEL WIDTH (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" autocomplete="off" oninput="calcular(true)"></div>
+                    </div>
                 </div>
             </div>
             <div class="canvas-container">
@@ -668,67 +695,52 @@
                     <span class="kpi-value" id="kpiSite">20.40 × 10.40 M</span>
                 </div>
             </div>
-            <div class="controls-grid-2x2">
-                <button class="accordion-btn" onclick="toggleAccordion('contentPersonalizedSize')">
-                    PERSONALIZE RINK SIZE <span class="arrow-indicator-right">▼</span>
-                </button>
-                <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
-                    MODIFY PANEL SIZE <span class="arrow-indicator-right">▼</span>
-                </button>
-                <div class="accordion-content" id="contentPersonalizedSize">
-                    <div class="input-group" style="margin-bottom:4px;">
-                        <div class="input-row"><label style="color: var(--secondary);">PANELS LONG SIDE:</label><input type="number" id="panelesLargo" value="10" min="1" oninput="calcular(true)"></div>
-                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANELS SHORT SIDE:</label><input type="number" id="panelesAncho" value="10" min="1" oninput="calcular(true)"></div>
+            <div class="workspace-actions-stack">
+                <div class="acc-item">
+                    <button class="accordion-btn-compact" onclick="toggleAccordion('contentMedidasObra')">
+                        <span>DIMENSIONS &amp; SITE SPACE</span>
+                        <span class="arrow-indicator-right">▼</span>
+                    </button>
+                    <div class="accordion-content" id="contentMedidasObra">
+                        <div class="card" style="margin-bottom: 6px; padding: 14px 18px;">
+                            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">PANEL AREA</div>
+                            <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
+                            <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
+                            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
+                        </div>
+                        <div class="card" style="padding: 14px 18px;">
+                            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
+                            <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
+                            <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
+                            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
+                        </div>
                     </div>
                 </div>
-                <div class="accordion-content" id="contentConfigPista">
-                    <div class="input-group" style="margin-bottom:4px;">
-                        <div class="input-row"><label style="color: var(--secondary);">PANEL LENGTH (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" autocomplete="off" oninput="calcular(true)"></div>
-                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANEL WIDTH (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" autocomplete="off" oninput="calcular(true)"></div>
-                    </div>
-                </div>
-                <button class="accordion-btn" onclick="toggleAccordion('contentMedidasObra')">
-                    DIMENSIONS & SITE SPACE <span class="arrow-indicator-right">▼</span>
-                </button>
-                <button type="button" id="btnFoamCalculator" class="accordion-btn" onclick="openFoamCalculator()">
-                    FOAM CALCULATOR
-                </button>
-                <div class="accordion-content" id="contentMedidasObra">
-                    <div class="card" style="margin-bottom: 6px; padding: 14px 18px;">
-                        <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">PANEL AREA</div>
-                        <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
-                        <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
-                        <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
-                    </div>
-                    <div class="card" style="padding: 14px 18px;">
-                        <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
-                        <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
-                        <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
-                        <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
-                    </div>
-                </div>
+                <button type="button" id="btnFoamCalculator" class="trigger-acc-btn" onclick="openFoamCalculator()">FOAM CALCULATOR</button>
             </div>
         </div>
 
         <div class="workspace-right">
-            <button class="accordion-btn-compact" style="margin: 0 0 8px 0;" onclick="toggleAccordion('contentMaterialsList')">
-                <span>MATERIALS LIST</span>
-                <span class="arrow-indicator-right">▼</span>
-            </button>
-            <div class="accordion-content" id="contentMaterialsList">
-                <div class="total-box" style="margin-top: 0;">
-                    <div id="materialsEditToolbar" style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-                        <button type="button" id="btnAddMoreMaterials" onclick="toggleModal(true)" style="margin-right:auto; background:rgba(0,178,169,0.14); color:var(--accent-bright); border:1px solid rgba(0,178,169,0.45); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">ADD MORE MATERIALS</button>
-                        <button type="button" id="btnResetMaterials" onclick="resetMaterialOverrides()" style="display:none; background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">RESET</button>
-                        <button type="button" id="btnEditMaterials" onclick="toggleMaterialsEditMode()" style="background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:4px 12px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EDIT</button>
-                    </div>
-                    <div class="materials-print-container">
-                        <div class="materials-col" id="columnaMaterialesIzquierda"></div>
-                        <div class="materials-col" id="columnaMaterialesDerecha"></div>
-                    </div>
-                    <div id="materialsFooterToolbar" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
-                        <button type="button" id="btnCopySummary" onclick="copySummary()" style="flex:1; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">COPY LIST</button>
-                        <button type="button" id="btnCreateChecklist" onclick="openChecklistModal()" style="flex:1; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CREATE CHECKLIST</button>
+            <div class="acc-item">
+                <button class="accordion-btn-compact" onclick="toggleAccordion('contentMaterialsList')">
+                    <span>MATERIALS LIST</span>
+                    <span class="arrow-indicator-right">▼</span>
+                </button>
+                <div class="accordion-content" id="contentMaterialsList">
+                    <div class="total-box" style="margin-top: 0;">
+                        <div id="materialsEditToolbar" style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                            <button type="button" id="btnAddMoreMaterials" onclick="toggleModal(true)" style="margin-right:auto; background:rgba(0,178,169,0.14); color:var(--accent-bright); border:1px solid rgba(0,178,169,0.45); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">ADD MORE MATERIALS</button>
+                            <button type="button" id="btnResetMaterials" onclick="resetMaterialOverrides()" style="display:none; background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">RESET</button>
+                            <button type="button" id="btnEditMaterials" onclick="toggleMaterialsEditMode()" style="background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:4px 12px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EDIT</button>
+                        </div>
+                        <div class="materials-print-container">
+                            <div class="materials-col" id="columnaMaterialesIzquierda"></div>
+                            <div class="materials-col" id="columnaMaterialesDerecha"></div>
+                        </div>
+                        <div id="materialsFooterToolbar" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+                            <button type="button" id="btnCopySummary" onclick="copySummary()" style="flex:1; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">COPY LIST</button>
+                            <button type="button" id="btnCreateChecklist" onclick="openChecklistModal()" style="flex:1; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CREATE CHECKLIST</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -736,7 +748,7 @@
                 <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
             </div>
             <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
-            <button type="button" id="btnSettings" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px; margin-top:2px;" onclick="openSettingsModal()">
+            <button type="button" id="btnSettings" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px;" onclick="openSettingsModal()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 <span>SETTINGS</span>
             </button>
@@ -2649,10 +2661,10 @@
             'BARRIERS:': 'BARRIERS:', 'VALLAS:': 'BARRIERS:',
             'CAPACITY:': 'CAPACITY:', 'CAPACIDAD:': 'CAPACITY:',
             'STANDARD RINKS': 'STANDARD RINKS', 'PISTAS ESTÁNDAR': 'STANDARD RINKS',
-            'PERSONALIZE RINK SIZE': 'PERSONALIZE RINK SIZE', 'PERSONALIZAR TAMAÑO': 'PERSONALIZE RINK SIZE',
+            'CUSTOM RINK SIZE': 'CUSTOM RINK SIZE', 'TAMAÑO DE PISTA': 'CUSTOM RINK SIZE',
             'PANELS LONG SIDE:': 'PANELS LONG SIDE:', 'PANELES LADO LARGO:': 'PANELS LONG SIDE:',
             'PANELS SHORT SIDE:': 'PANELS SHORT SIDE:', 'PANELES LADO CORTO:': 'PANELS SHORT SIDE:',
-            'MODIFY PANEL SIZE': 'MODIFY PANEL SIZE', 'MODIFICAR PANEL': 'MODIFY PANEL SIZE',
+            'CUSTOM PANEL SIZE': 'CUSTOM PANEL SIZE', 'TAMAÑO DE PANEL': 'CUSTOM PANEL SIZE',
             'PANEL LENGTH (M):': 'PANEL LENGTH (M):', 'LARGO PANEL (M):': 'PANEL LENGTH (M):',
             'PANEL WIDTH (M):': 'PANEL WIDTH (M):', 'ANCHO PANEL (M):': 'PANEL WIDTH (M):',
             'DIMENSIONS & SITE SPACE': 'DIMENSIONS & SITE SPACE', 'MEDIDAS Y ESPACIO': 'DIMENSIONS & SITE SPACE',
@@ -2766,10 +2778,10 @@
             'BARRIERS:': 'VALLAS:', 'VALLAS:': 'VALLAS:',
             'CAPACITY:': 'CAPACIDAD:', 'CAPACIDAD:': 'CAPACIDAD:',
             'STANDARD RINKS': 'PISTAS ESTÁNDAR', 'PISTAS ESTÁNDAR': 'PISTAS ESTÁNDAR',
-            'PERSONALIZE RINK SIZE': 'PERSONALIZAR TAMAÑO', 'PERSONALIZAR TAMAÑO': 'PERSONALIZAR TAMAÑO',
+            'CUSTOM RINK SIZE': 'TAMAÑO DE PISTA', 'TAMAÑO DE PISTA': 'TAMAÑO DE PISTA',
             'PANELS LONG SIDE:': 'PANELES LADO LARGO:', 'PANELES LADO LARGO:': 'PANELES LADO LARGO:',
             'PANELS SHORT SIDE:': 'PANELES LADO CORTO:', 'PANELES LADO CORTO:': 'PANELES LADO CORTO:',
-            'MODIFY PANEL SIZE': 'MODIFICAR PANEL', 'MODIFICAR PANEL': 'MODIFICAR PANEL',
+            'CUSTOM PANEL SIZE': 'TAMAÑO DE PANEL', 'TAMAÑO DE PANEL': 'TAMAÑO DE PANEL',
             'PANEL LENGTH (M):': 'LARGO PANEL (M):', 'LARGO PANEL (M):': 'LARGO PANEL (M):',
             'PANEL WIDTH (M):': 'ANCHO PANEL (M):', 'ANCHO PANEL (M):': 'ANCHO PANEL (M):',
             'DIMENSIONS & SITE SPACE': 'MEDIDAS Y ESPACIO', 'MEDIDAS Y ESPACIO': 'MEDIDAS Y ESPACIO',
@@ -3672,13 +3684,13 @@
             },
             {
                 match: () => oc.includes('contentPersonalizedSize'),
-                en: ['PERSONALIZE RINK SIZE', 'Lets you enter any custom number of Panels Long Side and Panels Short Side. The app automatically recalculates installed dimensions, required site space, pegs, standard & special barriers, and skate estimates.'],
-                es: ['PERSONALIZAR TAMAÑO', 'Permite introducir cualquier cantidad personalizada de paneles en el lado largo y lado corto. La app recalcula al instante las dimensiones reales, espacio mínimo de obra, tacos, vallas estándar/especiales y patines estimados.']
+                en: ['CUSTOM RINK SIZE', 'Lets you enter any custom number of Panels Long Side and Panels Short Side. The app automatically recalculates installed dimensions, required site space, pegs, standard & special barriers, and skate estimates.'],
+                es: ['TAMAÑO DE PISTA', 'Permite introducir cualquier cantidad personalizada de paneles en el lado largo y lado corto. La app recalcula al instante las dimensiones reales, espacio mínimo de obra, tacos, vallas estándar/especiales y patines estimados.']
             },
             {
                 match: () => oc.includes('contentConfigPista'),
-                en: ['MODIFY PANEL SIZE', 'Allows you to override the individual panel dimensions (default 1.980 m × 0.980 m) if you are quoting non-standard or custom-cut panels. Standard rink presets reset these back to 1.980 × 0.980 m.'],
-                es: ['MODIFICAR PANEL', 'Permite cambiar las medidas individuales de cada panel (por defecto 1.980 m × 0.980 m) en caso de usar paneles especiales o cortados a medida. Los botones de Pistas Estándar restablecen 1.980 × 0.980 m.']
+                en: ['CUSTOM PANEL SIZE', 'Allows you to override the individual panel dimensions (default 1.980 m × 0.980 m) if you are quoting non-standard or custom-cut panels. Standard rink presets reset these back to 1.980 × 0.980 m.'],
+                es: ['TAMAÑO DE PANEL', 'Permite cambiar las medidas individuales de cada panel (por defecto 1.980 m × 0.980 m) en caso de usar paneles especiales o cortados a medida. Los botones de Pistas Estándar restablecen 1.980 × 0.980 m.']
             },
             {
                 match: () => oc.includes('contentMedidasObra'),
