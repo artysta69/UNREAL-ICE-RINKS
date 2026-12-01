@@ -388,10 +388,11 @@
         .btn-custom-alert-ok:hover { background: var(--accent-dark) !important; }
         #pieFirmaGene { text-align: center !important; margin-top: 20px !important; font-size: 9px !important; color: #94a3b8 !important; font-weight: 400 !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; border-top: 1px solid var(--border) !important; padding-top: 12px !important; width: 100% !important; display: block !important; }
         #pieFirmaGene span { font-weight: 400 !important; color: #94a3b8 !important; font-size: 9px !important; }
-        .print-certificate-view { display: none; background: #ffffff; color: #000000; padding: 5px; }
-        .cert-title-subtitle { font-size: 18px !important; font-weight: 700 !important; color: #0f172a !important; margin-top: 8px !important; margin-bottom: 12px !important; letter-spacing: 0.5px !important; text-align: center !important; width: 100% !important; display: block !important; text-transform: uppercase !important; }
-        .cert-signatures-block { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 100px !important; text-align: center; width: 100%; page-break-inside: avoid !important; page-break-after: avoid !important; }
-        .cert-sig-line { border-top: 1.5px solid #000000; padding-top: 6px; font-size: 10.5px; font-weight: 700; color: #0f172a; margin-top: 0px; text-transform: uppercase; }
+        .print-certificate-view { display: none; background: #ffffff; color: #000000; padding: 18px 22px; }
+        .cert-title-subtitle { font-size: 16px !important; font-weight: 700 !important; color: #0f172a !important; margin-top: 6px !important; margin-bottom: 10px !important; letter-spacing: 1.2px !important; text-align: center !important; width: 100% !important; display: block !important; text-transform: uppercase !important; }
+        .cert-signatures-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px !important; text-align: center; width: 100%; page-break-inside: avoid !important; page-break-after: avoid !important; }
+        .cert-sig-card { border: 1.2px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; background: #ffffff; }
+        .cert-sig-line { border-top: 1.5px solid #000000; padding-top: 5px; font-size: 10px; font-weight: 700; color: #0f172a; margin-top: 0px; text-transform: uppercase; }
         .cert-data-block span { font-weight: 700 !important; color: #000000 !important; font-size: 11px !important; display: block; margin-bottom: 1px; text-transform: uppercase; }
         .cert-data-block textdata { font-weight: 400 !important; color: #2d3748 !important; display: inline-block; text-transform: uppercase; margin-bottom: 4px; }
         .chk-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
@@ -456,7 +457,13 @@
             body:not(.mode-certificate) .materials-print-container { display: grid !important; }
             body:not(.mode-certificate) #pieFirmaGene { display: block !important; margin-top: 15px !important; border-top: 1px solid #000000 !important; padding-top: 10px !important; color: #94a3b8 !important; font-size: 8px !important; font-weight: 400 !important; }
             body.mode-certificate .app-container, body.mode-certificate .print-header-block, body.mode-certificate .materials-print-container, body.mode-certificate #pieFirmaGene { display: none !important; }
-            body.mode-certificate .print-certificate-view { display: block !important; height: 100vh !important; overflow: hidden !important; }
+            body.mode-certificate .print-certificate-view {
+                display: flex !important; flex-direction: column !important; justify-content: space-between !important;
+                min-height: 272mm !important; height: 272mm !important; box-sizing: border-box !important; overflow: hidden !important;
+                border: 2.5px solid #0f172a !important; outline: 1.5px solid #00b2a9 !important; outline-offset: -8px !important;
+                border-radius: 12px !important; padding: 18px 22px !important;
+            }
+            body.mode-certificate .print-certificate-view canvas { max-height: 360px !important; width: auto !important; max-width: 100% !important; }
             .brand-container, .preset-group, .kpi-strip, .action-tools-row, .input-group, .btn-interfaz-rojo, .btn-interfaz-turquesa, .trigger-acc-btn, .section-title, .accordion-btn, .accordion-btn-compact, .card, .modal-overlay, .custom-alert-overlay, #foamModal { display: none !important; }
             .app-container { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
             .workspace-grid, .workspace-left, .workspace-right { display: block !important; position: static !important; width: 100% !important; }
@@ -735,43 +742,66 @@
 </div>
 
 <div class="print-certificate-view" id="vistaCertificadoImpresion">
-    <div class="cert-header">
-        <div class="print-logo-centered">
-            <div class="print-logo-main"><span style="font-weight:700; color:#1e293b;">UNREAL</span> <span style="font-weight:400; color:#00b2a9;">ICE</span></div>
-            <span class="print-logo-sub">RINKS</span>
+    <div>
+        <div class="cert-header" style="background:#f8fafc; border-bottom:1.5px solid #cbd5e1; border-radius:8px 8px 0 0; padding:10px 12px 6px 12px; margin-bottom:12px;">
+            <div class="print-logo-centered">
+                <div class="print-logo-main"><span style="font-weight:700; color:#1e293b;">UNREAL</span> <span style="font-weight:400; color:#00b2a9;">ICE</span></div>
+                <span class="print-logo-sub">RINKS</span>
+            </div>
+            <div class="cert-title-subtitle">OFFICIAL RINK INSTALLATION CERTIFICATE</div>
         </div>
-        <div class="cert-title-subtitle">RINK INSTALLATION CERTIFICATE</div>
+        <div class="print-grid-two-columns" style="margin-bottom: 10px; gap:14px;">
+            <div class="cert-data-block" style="border:1.2px solid #cbd5e1; border-radius:10px; overflow:hidden; line-height:1.45; font-size:11px;">
+                <div style="background:#0f172a; color:#ffffff; font-weight:700; font-size:10px; padding:5px 10px; letter-spacing:0.6px;">CUSTOMER &amp; VENUE DETAILS / CLIENTE Y RECINTO</div>
+                <div style="padding:9px 11px;">
+                    <span>NOMBRE DEL CLIENTE / CUSTOMER NAME:</span>
+                    <textdata id="certPrintCliente">-</textdata>
+                    <br>
+                    <span>LUGAR DE INSTALACIÓN / PLACE OF INSTALLATION:</span>
+                    <textdata id="certPrintProyecto">-</textdata>
+                </div>
+            </div>
+            <div class="cert-data-block" style="border:1.2px solid #cbd5e1; border-radius:10px; overflow:hidden; line-height:1.45; font-size:11px;">
+                <div style="background:#00b2a9; color:#ffffff; font-weight:700; font-size:10px; padding:5px 10px; letter-spacing:0.6px;">VERIFIED RINK SPECIFICATIONS / ESPECIFICACIONES</div>
+                <div style="padding:9px 11px;">
+                    <span>DIMENSIONES / DIMENSIONS:</span> <textdata id="certPrintDims" style="font-weight:700 !important; color:#0f172a !important;">-</textdata><br>
+                    <span>CONFIGURACIÓN / CONFIGURATION:</span> <textdata id="certPrintConfig" style="font-weight:400 !important; color:#000000 !important;"></textdata><br>
+                    <span>ENTORNO / PANEL TYPE:</span> <textdata id="certPrintEntorno">-</textdata> • <textdata id="certPrintTipoPanel">-</textdata><br>
+                    <span>TÉCNICO ASIGNADO / TECHNICIAN:</span> <textdata id="certPrintInstalador">-</textdata><br>
+                    <span>FECHA DE EMISIÓN / ISSUE DATE:</span> <textdata id="certPrintFecha">-</textdata>
+                </div>
+            </div>
+        </div>
     </div>
-    
-    <div class="print-grid-two-columns" style="margin-bottom: 8px; gap:12px;">
-        <div class="cert-data-block" style="border:1px solid #cbd5e1; padding:10px; border-radius:12px; line-height:1.5; font-size:11px;">
-            <span>NOMBRE DEL CLIENTE / CUSTOMER NAME:</span>
-            <textdata id="certPrintCliente">-</textdata>
-            <br>
-            <span>LUGAR DE INSTALACIÓN / PLACE OF INSTALLATION:</span>
-            <textdata id="certPrintProyecto">-</textdata>
-        </div>
-        <div class="cert-data-block" style="border:1px solid #cbd5e1; padding:10px; border-radius:12px; line-height:1.5; font-size:11px;">
-            <span>CONFIGURACIÓN / CONFIGURATION:</span> <textdata id="certPrintConfig" style="font-weight:400 !important; color:#000000 !important; margin-bottom:4px; display:inline-block;"></textdata><br>
-            <span>TIPO DE ENTORNO / ENVIRONMENT TYPE:</span> <textdata id="certPrintEntorno">-</textdata><br>
-            <span>TIPO DE PANEL / PANEL TYPE:</span> <textdata id="certPrintTipoPanel">-</textdata><br>
-            <span>TÉCNICO ASIGNADO / TECHNICIAN:</span> <textdata id="certPrintInstalador">-</textdata><br>
-            <span>FECHA DE EMISIÓN / DATE OF EMISSION:</span> <textdata id="certPrintFecha">-</textdata>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; margin:4px 0;">
+        <div class="section-title" style="text-align:center; margin-top:0; margin-bottom:6px; border-bottom:1.5px solid #0f172a; padding-bottom:3px; font-weight:700; font-size:11px; color:#0f172a;">PLANO TÉCNICO DE VERIFICACIÓN / VERIFIED TECHNICAL DRAWING</div>
+        <div style="background:#f8fafc; border:1.2px solid #cbd5e1; border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <div id="containerCanvasCertificado" class="canvas-container" style="margin:0 !important; padding:0 !important; background:transparent !important; display:flex !important; justify-content:center !important;"></div>
+            <div style="display:flex; gap:20px; justify-content:center; margin-top:6px; font-size:9.5px; font-weight:700; color:#334155;">
+                <span><span style="display:inline-block;width:12px;height:4px;background:#0f172a;vertical-align:middle;margin-right:4px;"></span>STANDARD</span>
+                <span><span style="display:inline-block;width:12px;height:4px;background:#00b2a9;vertical-align:middle;margin-right:4px;"></span>SPECIAL</span>
+                <span><span style="display:inline-block;width:12px;height:4px;background:#e63946;vertical-align:middle;margin-right:4px;"></span>GATE</span>
+            </div>
         </div>
     </div>
-    <div class="section-title" style="text-align:center; margin-top:8px; margin-bottom:4px; border-bottom:1.5px solid #0f172a; padding-bottom:2px; font-weight:700; font-size:11px;">PLANO TÉCNICO DE VERIFICACIÓN / VERIFIED TECHNICAL DRAWING</div>
-    <div id="containerCanvasCertificado" class="canvas-container" style="margin-bottom: 5px; background:#ffffff !important; display:flex !important; justify-content:center !important;"></div>
-    
-    <div class="cert-signatures-block">
-        <div>
-            <img id="certSigImgTech" alt="" style="display:none; max-height:54px; max-width:210px; margin:0 auto 4px auto; object-fit:contain;">
-            <div class="cert-sig-line">FIRMA DEL TÉCNICO AUTORIZADO<br><span style="font-size:8.5px; font-weight:400; color:#475569;">AUTHORIZED INSTALLER SIGNATURE</span></div>
-            <div id="certSigNameTech" style="margin-top:4px; font-size:10px; font-weight:700; color:#0f172a; text-transform:uppercase;"></div>
+    <div>
+        <div style="text-align:center; font-size:9.5px; color:#334155; margin-bottom:8px; line-height:1.35;">
+            Both parties confirm that the synthetic ice rink detailed above has been installed, inspected, and delivered in optimal operating condition.<br>
+            <span style="color:#64748b; font-style:italic;">Ambas partes confirman que la pista ha sido instalada, inspeccionada y entregada en óptimas condiciones de funcionamiento.</span>
         </div>
-        <div>
-            <img id="certSigImgClient" alt="" style="display:none; max-height:54px; max-width:210px; margin:0 auto 4px auto; object-fit:contain;">
-            <div class="cert-sig-line">CONFORMIDAD DEL CLIENTE<br><span style="font-size:8.5px; font-weight:400; color:#475569;">CUSTOMER ACCEPTANCE SIGNATURE</span></div>
-            <div id="certSigNameClient" style="margin-top:4px; font-size:10px; font-weight:700; color:#0f172a; text-transform:uppercase;"></div>
+        <div class="cert-signatures-block">
+            <div class="cert-sig-card">
+                <img id="certSigImgTech" alt="" style="display:none; max-height:54px; max-width:210px; margin:0 auto 4px auto; object-fit:contain;">
+                <div class="cert-sig-line">FIRMA DEL TÉCNICO AUTORIZADO<br><span style="font-size:8px; font-weight:400; color:#475569;">AUTHORIZED INSTALLER SIGNATURE</span></div>
+                <div id="certSigNameTech" style="margin-top:4px; font-size:10.5px; font-weight:700; color:#0f172a; text-transform:uppercase;"></div>
+                <div id="certSigDateTech" style="margin-top:2px; font-size:9px; font-weight:700; color:#475569; text-transform:uppercase;"></div>
+            </div>
+            <div class="cert-sig-card">
+                <img id="certSigImgClient" alt="" style="display:none; max-height:54px; max-width:210px; margin:0 auto 4px auto; object-fit:contain;">
+                <div class="cert-sig-line">CONFORMIDAD DEL CLIENTE<br><span style="font-size:8px; font-weight:400; color:#475569;">CUSTOMER ACCEPTANCE SIGNATURE</span></div>
+                <div id="certSigNameClient" style="margin-top:4px; font-size:10.5px; font-weight:700; color:#0f172a; text-transform:uppercase;"></div>
+                <div id="certSigDateClient" style="margin-top:2px; font-size:9px; font-weight:700; color:#475569; text-transform:uppercase;"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -1188,8 +1218,8 @@
 
     function dibujarCroquisRealista(canvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, isCert, largoPanel = 1.980, anchoPanel = 0.980, activeGateSide = 'bottom') {
         if (!canvas) return; const ctx = canvas.getContext('2d'); const dpr = window.devicePixelRatio || 1;
-        const logW = isCert ? 340 : 420; 
-        const logH = isCert ? 250 : 320;
+        const logW = isCert ? 460 : 420;
+        const logH = isCert ? 300 : 320;
         
         canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
         canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
@@ -1593,6 +1623,13 @@
         }
         document.getElementById('certSigNameTech').textContent = techName;
         document.getElementById('certSigNameClient').textContent = clientName;
+        const nowD = new Date();
+        const signedDate = String(nowD.getDate()).padStart(2,'0') + '/' + String(nowD.getMonth()+1).padStart(2,'0') + '/' + nowD.getFullYear();
+        const dateLbl = (isEs ? 'FECHA DE FIRMA: ' : 'DATE SIGNED: ') + signedDate;
+        const dtT = document.getElementById('certSigDateTech');
+        const dtC = document.getElementById('certSigDateClient');
+        if (dtT) dtT.textContent = dateLbl;
+        if (dtC) dtC.textContent = dateLbl;
         const imgTech = document.getElementById('certSigImgTech');
         const imgClient = document.getElementById('certSigImgClient');
         const cTech = document.getElementById('sigCanvasTech');
@@ -1633,6 +1670,9 @@
         document.getElementById('totalM2').innerText = fmtArea(m2Totales);
         
         document.getElementById('certPrintConfig').innerText = pLargo + ' X ' + pAncho;
+        const certL = Math.ceil(tLargo), certW = Math.ceil(tAncho);
+        const certDimsEl = document.getElementById('certPrintDims');
+        if (certDimsEl) certDimsEl.innerText = certL + ' × ' + certW + ' M (' + (certL * certW) + ' M²)';
         
         if (esEntradaManual && m2Totales > 0) { document.getElementById('inSkates').value = Math.ceil(m2Totales / 50) * 20; autoCalcularEstanterias(); }
         const oLargo = tLargo + 0.60; const oAncho = tAncho + 0.60;
