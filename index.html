@@ -18,6 +18,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
         :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00a878; --accent-bright: #34d399; --accent-dark: #00855e; --accent-fg: #ffffff; --accent-bg: rgba(0, 168, 120, 0.14); --bg: #05080f; --app-bg: rgba(14, 19, 29, 0.90); --card-bg: #111722; --surface: #161e2e; --surface-hover: #1c2638; --border: rgba(255, 255, 255, 0.11); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
@@ -1836,17 +1839,137 @@
         }
     }
     const PROJECTS_STORAGE_KEY = 'artysta_saved_projects_v1';
+    const TEAM_AUTH_EMAIL = 'user@unrealicerinks.com';
+    const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDqDBnQE0hNH2aCr0W0k3dOYFvXTrBkxqY",
+        authDomain: "artysta-rinks.firebaseapp.com",
+        projectId: "artysta-rinks",
+        storageBucket: "artysta-rinks.firebasestorage.app",
+        messagingSenderId: "188460065136",
+        appId: "1:188460065136:web:f13911258ed2845c05afb5"
+    };
     let activeSavedProjectId = null;
     let _isLoadingProject = false;
     let _autoSaveTimer = null;
-    function getSavedProjects() {
+    let fbAuth = null, fbDb = null, cloudSignedIn = false, cloudProjects = [], cloudUnsub = null;
+    let _lastBannerState = '';
+
+    function getLocalProjects() {
         try { return JSON.parse(localStorage.getItem(PROJECTS_STORAGE_KEY) || '[]'); } catch { return []; }
     }
+    function getSavedProjects() {
+        return cloudSignedIn ? cloudProjects : getLocalProjects();
+    }
+    function initFirebaseCloud() {
+        if (typeof firebase === 'undefined') return;
+        try {
+            if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+            fbAuth = firebase.auth();
+            fbDb = firebase.firestore();
+            try { fbDb.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch(_) {}
+            fbAuth.onAuthStateChanged((user) => {
+                if (user) {
+                    cloudSignedIn = true;
+                    updateCloudSyncUI();
+                    if (cloudUnsub) { cloudUnsub(); cloudUnsub = null; }
+                    cloudUnsub = fbDb.collection('projects').orderBy('updatedAt', 'desc').limit(150).onSnapshot((snap) => {
+                        cloudProjects = snap.docs.map(d => ({ ...d.data(), id: String(d.id) }));
+                        updateCloudSyncUI();
+                        renderSavedProjectsList();
+                    }, () => {});
+                } else {
+                    cloudSignedIn = false;
+                    if (cloudUnsub) { cloudUnsub(); cloudUnsub = null; }
+                    cloudProjects = [];
+                    updateCloudSyncUI();
+                    renderSavedProjectsList();
+                }
+            });
+        } catch(_) {}
+    }
+    function teamCloudSignIn(pwdInputId, errElId) {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const pwdEl = document.getElementById(pwdInputId);
+        const errEl = document.getElementById(errElId);
+        const pwd = pwdEl ? pwdEl.value : '';
+        if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+        if (!fbAuth) {
+            if (errEl) { errEl.textContent = isEs ? 'Firebase no está disponible (¿sin conexión?).' : 'Firebase unavailable (offline?).'; errEl.style.display = 'block'; }
+            return;
+        }
+        if (!pwd) {
+            if (errEl) { errEl.textContent = isEs ? 'Introduce la contraseña del equipo.' : 'Enter team password.'; errEl.style.display = 'block'; }
+            return;
+        }
+        fbAuth.signInWithEmailAndPassword(TEAM_AUTH_EMAIL, pwd).then(() => {
+            if (pwdEl) pwdEl.value = '';
+            if (errEl) errEl.style.display = 'none';
+        }).catch(() => {
+            if (errEl) { errEl.textContent = isEs ? 'Contraseña incorrecta o sin conexión.' : 'Incorrect password or offline.'; errEl.style.display = 'block'; }
+        });
+    }
+    function teamCloudSignOut() {
+        activeSavedProjectId = null;
+        if (fbAuth) fbAuth.signOut().catch(() => {});
+    }
+    function uploadLocalProjectsToCloud() {
+        if (!cloudSignedIn || !fbDb) return;
+        const locals = getLocalProjects();
+        if (!locals.length) return;
+        Promise.all(locals.map(p => {
+            const pid = String(p.id);
+            return fbDb.collection('projects').doc(pid).set({ ...p, id: pid, updatedAt: p.updatedAt || Date.now() }, { merge: true });
+        })).then(() => {
+            localStorage.removeItem(PROJECTS_STORAGE_KEY);
+            updateCloudSyncUI();
+            renderSavedProjectsList();
+        }).catch(() => {});
+    }
+    function updateCloudSyncUI() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const badge = document.getElementById('settingsCloudBadge');
+        const lo = document.getElementById('settingsCloudLoggedOut');
+        const li = document.getElementById('settingsCloudLoggedIn');
+        if (badge) {
+            badge.textContent = cloudSignedIn ? (isEs ? '✓ CONECTADO' : '✓ CONNECTED') : (isEs ? 'NO CONECTADO' : 'NOT CONNECTED');
+            badge.style.color = cloudSignedIn ? '#34d399' : '#94a3b8';
+        }
+        if (lo) lo.style.display = cloudSignedIn ? 'none' : 'block';
+        if (li) li.style.display = cloudSignedIn ? 'flex' : 'none';
+
+        const banner = document.getElementById('projectsCloudBanner');
+        if (!banner) return;
+        const localCnt = getLocalProjects().length;
+        const stateKey = `${cloudSignedIn}|${isEs}|${localCnt}|${cloudProjects.length}`;
+        if (stateKey === _lastBannerState) return;
+        _lastBannerState = stateKey;
+        if (cloudSignedIn) {
+            const upBtn = localCnt > 0
+                ? `<button type="button" onclick="uploadLocalProjectsToCloud()" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:7px; padding:4px 9px; font-size:10px; font-weight:700; cursor:pointer; text-transform:uppercase;">${isEs ? `SUBIR ${localCnt} LOCALES` : `UPLOAD ${localCnt} LOCAL`}</button>`
+                : '';
+            banner.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(0,168,120,0.12); border:1px solid rgba(52,211,153,0.35); border-radius:10px; padding:8px 11px;">
+                <span style="font-size:11px; font-weight:700; color:#34d399;">☁️ ${isEs ? 'NUBE DE EQUIPO ACTIVA' : 'TEAM CLOUD ACTIVE'} (${cloudProjects.length})</span>
+                ${upBtn}
+            </div>`;
+        } else {
+            banner.innerHTML = `<div style="background:#0f1623; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:9px 11px;">
+                <div style="font-size:10.5px; font-weight:700; color:#94a3b8; margin-bottom:6px;">☁️ ${isEs ? 'CONECTAR NUBE DE EQUIPO (user@unrealicerinks.com)' : 'CONNECT TEAM CLOUD (user@unrealicerinks.com)'}</div>
+                <div style="display:flex; gap:6px;">
+                    <input type="password" id="inTeamPwdModal" placeholder="${isEs ? 'Contraseña del equipo...' : 'Team password...'}" onkeydown="if(event.key==='Enter') teamCloudSignIn('inTeamPwdModal','modalCloudErr')" style="flex:1; background:#161e2e; color:#f1f5f9; border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:6px 10px; font-size:12px; text-transform:none;">
+                    <button type="button" onclick="teamCloudSignIn('inTeamPwdModal','modalCloudErr')" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:8px; padding:0 12px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'CONECTAR' : 'CONNECT'}</button>
+                </div>
+                <div id="modalCloudErr" style="color:#f87171; font-size:10.5px; margin-top:5px; display:none;"></div>
+            </div>`;
+        }
+    }
     function _collectProjectData(id, name) {
+        const rep = (document.getElementById('inComercial')?.value || document.getElementById('inInstalador')?.value || localStorage.getItem('artysta_default_sales_rep') || '').trim();
         return {
-            id,
+            id: String(id),
             name,
             savedAt: new Date().toLocaleDateString(),
+            updatedAt: Date.now(),
+            updatedBy: rep,
             pLargo: document.getElementById('panelesLargo').value,
             pAncho: document.getElementById('panelesAncho').value,
             largoPanel: document.getElementById('largoPanelMedida').value,
@@ -1882,15 +2005,22 @@
         clearTimeout(_autoSaveTimer);
         _autoSaveTimer = setTimeout(() => {
             const list = getSavedProjects();
-            const idx = list.findIndex(p => p.id === activeSavedProjectId);
+            const idx = list.findIndex(p => String(p.id) === String(activeSavedProjectId));
             if (idx === -1) return;
             const projTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0];
             const keepName = projTitle || list[idx].name;
-            list[idx] = _collectProjectData(activeSavedProjectId, keepName);
-            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
-        }, 300);
+            const updated = _collectProjectData(activeSavedProjectId, keepName);
+            if (cloudSignedIn && fbDb) {
+                fbDb.collection('projects').doc(String(activeSavedProjectId)).set(updated, { merge: true }).catch(() => {});
+            } else {
+                list[idx] = updated;
+                localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+            }
+        }, 350);
     }
     function openProjectsModal() {
+        _lastBannerState = '';
+        updateCloudSyncUI();
         renderSavedProjectsList();
         const projInput = document.getElementById('saveProjectNameInput');
         if (projInput) {
@@ -1902,18 +2032,24 @@
     function closeProjectsModal() { document.getElementById('projectsModal').style.display = 'none'; }
     function saveCurrentProject() {
         const name = (document.getElementById('saveProjectNameInput').value || '').trim() || 'Untitled Rink';
-        const list = getSavedProjects();
-        const newId = Date.now();
-        list.unshift(_collectProjectData(newId, name));
+        const newId = String(Date.now());
+        const data = _collectProjectData(newId, name);
         activeSavedProjectId = newId;
-        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        if (cloudSignedIn && fbDb) {
+            cloudProjects.unshift(data);
+            fbDb.collection('projects').doc(newId).set(data).catch(() => {});
+        } else {
+            const list = getLocalProjects();
+            list.unshift(data);
+            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        }
         renderSavedProjectsList();
     }
     function loadSavedProject(id) {
-        const item = getSavedProjects().find(p => p.id === id);
+        const item = getSavedProjects().find(p => String(p.id) === String(id));
         if (!item) return;
         _isLoadingProject = true;
-        activeSavedProjectId = id;
+        activeSavedProjectId = String(id);
         document.getElementById('panelesLargo').value = item.pLargo;
         document.getElementById('panelesAncho').value = item.pAncho;
         document.getElementById('largoPanelMedida').value = item.largoPanel;
@@ -1954,34 +2090,47 @@
         setTimeout(() => lanzarImpresionControlada(false), 120);
     }
     function deleteSavedProject(id) {
-        if (activeSavedProjectId === id) activeSavedProjectId = null;
-        const list = getSavedProjects().filter(p => p.id !== id);
-        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+        if (String(activeSavedProjectId) === String(id)) activeSavedProjectId = null;
+        if (cloudSignedIn && fbDb) {
+            cloudProjects = cloudProjects.filter(p => String(p.id) !== String(id));
+            fbDb.collection('projects').doc(String(id)).delete().catch(() => {});
+        } else {
+            const list = getLocalProjects().filter(p => String(p.id) !== String(id));
+            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+        }
         renderSavedProjectsList();
     }
     function renderSavedProjectsList() {
         const container = document.getElementById('savedProjectsList');
         if (!container) return;
+        updateCloudSyncUI();
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        const list = getSavedProjects();
+        const q = (document.getElementById('savedProjectsSearch')?.value || '').trim().toLowerCase();
+        const all = getSavedProjects();
+        const list = q ? all.filter(p => [p.name, p.cliente, p.proyecto, p.comercial, p.instalador].some(v => (v || '').toLowerCase().includes(q))) : all;
         if (!list.length) {
             container.innerHTML = '<div style="color:#94a3b8; font-size:12.5px; text-align:center; padding:18px 0;">' + (isEs ? 'Aún no hay proyectos guardados.' : 'No saved projects yet.') + '</div>';
             return;
         }
-        container.innerHTML = list.map(p => `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:#161e2e; border:1px solid rgba(255,255,255,0.11); border-radius:12px; padding:10px 12px; margin-bottom:8px;">
+        container.innerHTML = list.map(p => {
+            const pid = String(p.id).replace(/'/g, '');
+            const isActive = String(activeSavedProjectId) === pid;
+            const repTag = p.comercial ? ` • ${String(p.comercial).replace(/</g,'&lt;')}` : '';
+            return `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:#161e2e; border:1.5px solid ${isActive ? 'var(--accent)' : 'rgba(255,255,255,0.11)'}; border-radius:12px; padding:10px 12px; margin-bottom:8px;">
                 <div style="min-width:0;">
-                    <div style="font-size:13px; font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name.replace(/</g,'&lt;')}</div>
-                    <div style="font-size:11px; color:#94a3b8;">${p.pLargo}×${p.pAncho} Panels • Gate: ${(p.gateSide||'bottom').toUpperCase()} • ${p.savedAt}</div>
+                    <div style="font-size:13px; font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${String(p.name || '').replace(/</g,'&lt;')}</div>
+                    <div style="font-size:11px; color:#94a3b8;">${p.pLargo}×${p.pAncho} Panels • Gate: ${(p.gateSide||'bottom').toUpperCase()}${repTag} • ${p.savedAt}</div>
                 </div>
                 <div style="display:flex; gap:6px; flex-shrink:0;">
-                    <button type="button" onclick="loadSavedProject(${p.id})" style="background:#00a878; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'CARGAR' : 'LOAD'}</button>
-                    <button type="button" onclick="printSavedProject(${p.id})" style="background:#e63946; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'IMPRIMIR' : 'PRINT'}</button>
-                    <button type="button" onclick="deleteSavedProject(${p.id})" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:6px 9px; font-size:11px; font-weight:700; cursor:pointer;">✕</button>
+                    <button type="button" onclick="loadSavedProject('${pid}')" style="background:#00a878; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'CARGAR' : 'LOAD'}</button>
+                    <button type="button" onclick="printSavedProject('${pid}')" style="background:#e63946; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'IMPRIMIR' : 'PRINT'}</button>
+                    <button type="button" onclick="deleteSavedProject('${pid}')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:6px 9px; font-size:11px; font-weight:700; cursor:pointer;">✕</button>
                 </div>
-            </div>
-        `).join('');
+            </div>`;
+        }).join('');
     }
+    initFirebaseCloud();
     const SKATE_SIZES = ['25','26','27','28','29','25-29','30','31','32','33','34','35','30-35','36','37','38','39','40','36-40','41','42','43','44','45','46','47','DOUBLE BLADE'];
     let checklistDealType = 'RENTAL';
     let skateSizeData = {};
@@ -2228,6 +2377,9 @@
             'BACKGROUND': 'BACKGROUND', 'FONDO': 'BACKGROUND',
             'INSTALL APP': 'INSTALL APP', 'INSTALAR APP': 'INSTALL APP',
             'LEARNING MODE': 'LEARNING MODE', 'MODO APRENDIZAJE': 'LEARNING MODE',
+            '☁️ TEAM CLOUD SYNC': '☁️ TEAM CLOUD SYNC', '☁️ NUBE DE EQUIPO': '☁️ TEAM CLOUD SYNC',
+            'CONNECT': 'CONNECT', 'CONECTAR': 'CONNECT',
+            'SIGN OUT': 'SIGN OUT', 'DESCONECTAR': 'SIGN OUT',
             'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
@@ -2329,6 +2481,9 @@
             'BACKGROUND': 'FONDO', 'FONDO': 'FONDO',
             'INSTALL APP': 'INSTALAR APP', 'INSTALAR APP': 'INSTALAR APP',
             'LEARNING MODE': 'MODO APRENDIZAJE', 'MODO APRENDIZAJE': 'MODO APRENDIZAJE',
+            '☁️ TEAM CLOUD SYNC': '☁️ NUBE DE EQUIPO', '☁️ NUBE DE EQUIPO': '☁️ NUBE DE EQUIPO',
+            'CONNECT': 'CONECTAR', 'CONECTAR': 'CONECTAR',
+            'SIGN OUT': 'DESCONECTAR', 'DESCONECTAR': 'DESCONECTAR',
             'No saved projects yet.': 'Aún no hay proyectos guardados.', 'Aún no hay proyectos guardados.': 'Aún no hay proyectos guardados.'
         }
     };
@@ -2377,6 +2532,11 @@
         if (phNotas) phNotas.placeholder = isEs ? 'EJ. UBICACIÓN DE PUERTA, RESTRICCIONES DE SUELO, ETC.' : 'e.g. Gate location, floor restrictions, etc.';
         const phSave = document.getElementById('saveProjectNameInput');
         if (phSave) phSave.placeholder = isEs ? 'NOMBRE DEL PROYECTO...' : 'Project name...';
+        const phSearch = document.getElementById('savedProjectsSearch');
+        if (phSearch) phSearch.placeholder = isEs ? 'BUSCAR PROYECTO / CLIENTE / COMERCIAL...' : 'SEARCH PROJECTS / CLIENT / REP...';
+        const phTeamPwd = document.getElementById('inTeamPwdSettings');
+        if (phTeamPwd) phTeamPwd.placeholder = isEs ? 'Contraseña del equipo...' : 'Team password...';
+        if (typeof updateCloudSyncUI === 'function') updateCloudSyncUI();
 
         // Translate dynamic units in overview & materials list
         document.querySelectorAll('#columnaOverview .val, #columnaMaterialesIzquierda .val, #columnaMaterialesDerecha .val').forEach(v => {
@@ -2679,10 +2839,12 @@
             <button type="button" onclick="closeProjectsModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
         </div>
         <div class="modal-body">
-            <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <div id="projectsCloudBanner" style="margin-bottom:12px;"></div>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
                 <input type="text" id="saveProjectNameInput" placeholder="Project name..." style="flex:1; width:auto;">
-                <button type="button" onclick="saveCurrentProject()" style="background:#00a878; color:#fff; border:none; border-radius:10px; padding:0 16px; font-size:12px; font-weight:700; cursor:pointer; text-transform:uppercase;">SAVE</button>
+                <button type="button" onclick="saveCurrentProject()" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:10px; padding:0 16px; font-size:12px; font-weight:700; cursor:pointer; text-transform:uppercase;">SAVE</button>
             </div>
+            <input type="text" id="savedProjectsSearch" placeholder="SEARCH PROJECTS / CLIENT / REP..." oninput="renderSavedProjectsList()" style="width:100%; box-sizing:border-box; margin-bottom:12px; background:#0f1623; color:#f1f5f9; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:8px 12px; font-size:11.5px; font-weight:700;">
             <div id="savedProjectsList"></div>
         </div>
         <div class="modal-footer">
@@ -2900,6 +3062,24 @@
             <button type="button" onclick="closeSettingsModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
         </div>
         <div class="modal-body" style="padding:18px 20px; display:flex; flex-direction:column; gap:18px;">
+            <div id="settingsCloudBox" style="background:#0f1623; border:1.5px solid var(--border); border-radius:12px; padding:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span style="font-size:11px; font-weight:700; color:var(--accent-bright); letter-spacing:0.6px;">☁️ TEAM CLOUD SYNC</span>
+                    <span id="settingsCloudBadge" style="font-size:10px; font-weight:700; color:#94a3b8;">NOT CONNECTED</span>
+                </div>
+                <div id="settingsCloudLoggedOut">
+                    <div style="font-size:10.5px; color:#94a3b8; margin-bottom:7px;">user@unrealicerinks.com</div>
+                    <div style="display:flex; gap:8px;">
+                        <input type="password" id="inTeamPwdSettings" placeholder="Team password..." onkeydown="if(event.key==='Enter') teamCloudSignIn('inTeamPwdSettings','settingsCloudErr')" style="flex:1; background:#161e2e; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:9px; padding:8px 10px; font-size:12.5px; text-transform:none;">
+                        <button type="button" onclick="teamCloudSignIn('inTeamPwdSettings','settingsCloudErr')" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:9px; padding:0 14px; font-size:11px; font-weight:700; cursor:pointer;">CONNECT</button>
+                    </div>
+                    <div id="settingsCloudErr" style="color:#f87171; font-size:11px; margin-top:6px; display:none;"></div>
+                </div>
+                <div id="settingsCloudLoggedIn" style="display:none; justify-content:space-between; align-items:center; gap:8px;">
+                    <span style="font-size:11.5px; color:#e2e8f0; font-weight:700;">user@unrealicerinks.com</span>
+                    <button type="button" onclick="teamCloudSignOut()" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:5px 10px; font-size:10.5px; font-weight:700; cursor:pointer;">SIGN OUT</button>
+                </div>
+            </div>
             <div>
                 <label for="inDefaultSalesRep" style="display:block; font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:6px; letter-spacing:0.6px;">DEFAULT SALES REP:</label>
                 <input type="text" id="inDefaultSalesRep" placeholder="YOUR NAME" oninput="saveDefaultSalesRep(this.value)" style="width:100%; box-sizing:border-box; background:#0f1623; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:10px 12px; font-size:13px; font-weight:700;">
