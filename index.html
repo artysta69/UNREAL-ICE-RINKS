@@ -9,7 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="rinksys-icon.svg?v=68">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=68">
     <link rel="manifest" href="manifest.json?v=68">
-    <meta name="theme-color" content="#05080f">
+    <meta name="theme-color" content="#040b16">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RINKSYS">
@@ -23,13 +23,13 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
-        :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #00a878; --accent-bright: #34d399; --accent-dark: #00855e; --accent-fg: #ffffff; --accent-bg: rgba(0, 168, 120, 0.14); --bg: #05080f; --app-bg: rgba(14, 19, 29, 0.90); --card-bg: #111722; --surface: #161e2e; --surface-hover: #1c2638; --border: rgba(255, 255, 255, 0.11); }
+        :root { --primary: #f1f5f9; --secondary: #94a3b8; --accent: #0ea5e9; --accent-bright: #38bdf8; --accent-dark: #0284c7; --accent-fg: #ffffff; --accent-bg: rgba(14, 165, 233, 0.18); --bg: #040b16; --app-bg: rgba(9, 21, 38, 0.93); --card-bg: #0c1b30; --surface: #10243e; --surface-hover: #163254; --border: rgba(56, 189, 248, 0.22); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Ubuntu', sans-serif; }
-        body { background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; transition: background 0.4s ease; }
+        body { background: radial-gradient(circle at top, #0c2d54 0%, #040b16 70%); color: var(--primary); padding: 24px 16px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; transition: background 0.4s ease; }
         body[data-theme="night"] { --accent: #00a878; --accent-bright: #2dd4bf; --accent-dark: #00855e; --accent-fg: #ffffff; --accent-bg: rgba(0, 168, 120, 0.16); --app-bg: rgba(14, 19, 29, 0.92); --card-bg: #111722; --surface: #161e2e; --surface-hover: #1c2638; --border: rgba(255, 255, 255, 0.11); background: radial-gradient(circle at top, #131c2e 0%, #05080f 70%); }
         body[data-theme="daytime"] { --primary: #0f172a; --secondary: #475569; --accent: #0d9488; --accent-bright: #0f766e; --accent-dark: #115e59; --accent-fg: #ffffff; --accent-bg: rgba(13, 148, 136, 0.14); --app-bg: rgba(255, 255, 255, 0.96); --card-bg: #f8fafc; --surface: #f1f5f9; --surface-hover: #e2e8f0; --border: rgba(15, 23, 42, 0.14); background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%); }
         body[data-theme="sunlight"] { --primary: #000000; --secondary: #1e293b; --accent: #0369a1; --accent-bright: #075985; --accent-dark: #0c4a6e; --accent-fg: #ffffff; --accent-bg: rgba(3, 105, 161, 0.16); --app-bg: #ffffff; --card-bg: #ffffff; --surface: #f8fafc; --surface-hover: #e2e8f0; --border: #0f172a; background: #ffffff; }
-        body[data-theme="glacier"] { --accent: #0284c7; --accent-bright: #38bdf8; --accent-dark: #0369a1; --accent-fg: #ffffff; --accent-bg: rgba(2, 132, 199, 0.18); --app-bg: rgba(9, 21, 38, 0.93); --card-bg: #0c1b30; --surface: #10243e; --surface-hover: #163254; --border: rgba(56, 189, 248, 0.22); background: radial-gradient(circle at top, #0c2d54 0%, #040b16 70%); }
+        body[data-theme="glacier"] { --accent: #0ea5e9; --accent-bright: #38bdf8; --accent-dark: #0284c7; --accent-fg: #ffffff; --accent-bg: rgba(14, 165, 233, 0.18); --app-bg: rgba(9, 21, 38, 0.93); --card-bg: #0c1b30; --surface: #10243e; --surface-hover: #163254; --border: rgba(56, 189, 248, 0.22); background: radial-gradient(circle at top, #0c2d54 0%, #040b16 70%); }
         body[data-theme="amber"] { --accent: #d97706; --accent-bright: #fbbf24; --accent-dark: #b45309; --accent-fg: #ffffff; --accent-bg: rgba(217, 119, 6, 0.18); --app-bg: rgba(24, 20, 16, 0.94); --card-bg: #1c1712; --surface: #261f18; --surface-hover: #33291f; --border: rgba(251, 191, 36, 0.24); background: radial-gradient(circle at top, #332412 0%, #0c0a09 70%); }
         body.theme-light .app-container { box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12); }
         body.theme-light .brand-logo .artysta-letter:not(.letter-sys) { fill: #0f172a !important; animation: none !important; }
@@ -336,7 +336,7 @@
         .preset-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; width: 100%; }
         .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 10px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.18s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
         .preset-btn:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--accent-bright); transform: translateY(-1px); }
-        .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 14px rgba(0, 178, 169, 0.35); }
+        .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 14px var(--accent-bg); }
         .canvas-container { background: var(--surface) !important; width: 100% !important; min-height: 240px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 8px 8px 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.22); }
         .canvas-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; width: 100%; padding: 0 4px 8px 4px; }
         .canvas-pill-group { display: inline-flex; align-items: center; gap: 2px; background: rgba(10, 15, 25, 0.62); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 3px; backdrop-filter: blur(8px); }
@@ -365,7 +365,7 @@
         .textarea-large { min-height: 112px; }
         input[type='number'], .modal-body input[type='number'] { width: 92px; text-align: center; font-weight: 700; }
         .modal-body input[type='text'] { width: calc(100% - 106px); }
-        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 178, 169, 0.2); }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
         .card-row-dotted { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: var(--primary); text-transform: uppercase; }
         .card-row-dotted span:first-child { background: #141b28; padding-right: 6px; position: relative; z-index: 2; }
         .card-row-dotted .val { background: #141b28; padding-left: 6px; font-weight: 700; position: relative; z-index: 2; text-align: right; }
@@ -426,7 +426,7 @@
         .modal-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .modal-row label { font-weight: 600; font-size: 12.5px; color: var(--secondary); }
         .modal-dyn-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; width: 100%; }
-        .add-row-btn { background: var(--surface); border: 1.5px dashed var(--accent); color: #2dd4bf; width: 100%; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-align: center; text-transform: uppercase; margin-top: 12px; transition: all 0.18s ease; }
+        .add-row-btn { background: var(--surface); border: 1.5px dashed var(--accent); color: var(--accent-bright); width: 100%; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-align: center; text-transform: uppercase; margin-top: 12px; transition: all 0.18s ease; }
         .add-row-btn:hover { background: var(--accent-bg); }
         .btn-interfaz-rojo { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 44px !important; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 12px 34px !important; border-radius: 12px !important; font-size: 12.5px !important; font-weight: 700 !important; letter-spacing: 0.6px !important; margin: 0 !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1.2 !important; }
         .btn-interfaz-rojo:hover { background: var(--surface-hover) !important; border-color: var(--accent) !important; color: var(--accent-bright) !important; transform: translateY(-1px); }
@@ -436,7 +436,7 @@
         .custom-alert-box { background: #141b28 !important; width: 100%; max-width: 420px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 25px 60px rgba(0,0,0,0.65); padding: 24px; text-align: center; }
         .custom-alert-title { font-size: 15px; font-weight: 700; color: #e63946; margin-bottom: 12px; letter-spacing: 0.6px; text-transform: uppercase; }
         .custom-alert-text { font-size: 13.5px; font-weight: 500; color: var(--primary); line-height: 1.5; margin-bottom: 20px; }
-        .btn-custom-alert-ok { background: var(--accent) !important; color: var(--accent-fg) !important; border: none !important; padding: 11px 34px !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 700 !important; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0, 178, 169, 0.25); }
+        .btn-custom-alert-ok { background: var(--accent) !important; color: var(--accent-fg) !important; border: none !important; padding: 11px 34px !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 700 !important; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 10px var(--accent-bg); }
         .btn-custom-alert-ok:hover { background: var(--accent-dark) !important; }
         #pieFirmaGene { text-align: center !important; margin-top: 20px !important; font-size: 9px !important; color: #94a3b8 !important; font-weight: 400 !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; border-top: 1px solid var(--border) !important; padding-top: 12px !important; width: 100% !important; display: block !important; }
         #pieFirmaGene span { font-weight: 400 !important; color: #94a3b8 !important; font-size: 9px !important; }
@@ -453,7 +453,7 @@
         .chk-table th { text-align: left; padding: 6px 8px; background: #161e2e; color: #94a3b8; font-size: 10px; letter-spacing: 0.5px; border-bottom: 1px solid rgba(255,255,255,0.12); text-transform: uppercase; }
         .chk-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); color: #f1f5f9; vertical-align: middle; }
         .chk-table input[type="number"] { width: 54px; padding: 3px 4px; font-size: 11.5px; border-radius: 6px; }
-        .chk-table input[type="checkbox"] { accent-color: #00a878; width: 15px; height: 15px; cursor: pointer; }
+        .chk-table input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
         #checklistPrintView { display: none; font-family: 'Ubuntu', sans-serif; }
         .chk-print-table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
         .chk-print-table th, .chk-print-table td { border: 1px solid #0f172a; padding: 2.5px 5px; color: #000000; }
@@ -811,7 +811,7 @@
                 <div class="accordion-content" id="contentMaterialsList">
                     <div class="total-box" style="margin-top: 0;">
                         <div id="materialsEditToolbar" style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-                            <button type="button" id="btnAddMoreMaterials" onclick="toggleModal(true)" style="margin-right:auto; background:rgba(0,178,169,0.14); color:var(--accent-bright); border:1px solid rgba(0,178,169,0.45); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">ADD MORE MATERIALS</button>
+                            <button type="button" id="btnAddMoreMaterials" onclick="toggleModal(true)" style="margin-right:auto; background:var(--accent-bg); color:var(--accent-bright); border:1px solid var(--accent); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">ADD MORE MATERIALS</button>
                             <button type="button" id="btnResetMaterials" onclick="resetMaterialOverrides()" style="display:none; background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">RESET</button>
                             <button type="button" id="btnEditMaterials" onclick="toggleMaterialsEditMode()" style="background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:4px 12px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EDIT</button>
                         </div>
@@ -1294,9 +1294,9 @@
 
     function getDrawingThemeColors() {
         const cs = getComputedStyle(document.body);
-        const accent = (cs.getPropertyValue('--accent') || '#00a878').trim();
-        const bright = (cs.getPropertyValue('--accent-bright') || '#34d399').trim();
-        const dark = (cs.getPropertyValue('--accent-dark') || '#00855e').trim();
+        const accent = (cs.getPropertyValue('--accent') || '#0ea5e9').trim();
+        const bright = (cs.getPropertyValue('--accent-bright') || '#38bdf8').trim();
+        const dark = (cs.getPropertyValue('--accent-dark') || '#0284c7').trim();
         const isLight = document.body.classList.contains('theme-light');
         return {
             esp: bright || accent,
@@ -3075,7 +3075,7 @@
         if (show) applyCustomTheme();
     }
     function applyCustomTheme() {
-        const acc = document.getElementById('inCustomAccent')?.value || localStorage.getItem('artysta_custom_accent') || '#00a878';
+        const acc = document.getElementById('inCustomAccent')?.value || localStorage.getItem('artysta_custom_accent') || '#0ea5e9';
         const bg = document.getElementById('inCustomBg')?.value || localStorage.getItem('artysta_custom_bg') || '#0b1322';
         _clearCustomThemeVars();
         const [r, g, b] = _hexToRgb(acc);
@@ -3107,21 +3107,21 @@
         _markThemeButtons('themeBtnCustom');
         if (typeof calcular === 'function') calcular(false);
     }
-    function setTheme(theme) {
+    function setTheme(theme, persist = true) {
         if (theme === 'custom') return applyCustomTheme();
         const cp = document.getElementById('customThemePanel');
         if (cp) cp.style.display = 'none';
         const legacy = { ice: 'glacier', gold: 'amber' };
         const candidate = legacy[theme] || theme;
         const valid = ['night','daytime','sunlight','glacier','amber'];
-        const t = valid.includes(candidate) ? candidate : 'night';
+        const t = valid.includes(candidate) ? candidate : 'glacier';
         _clearCustomThemeVars();
         document.body.setAttribute('data-theme', t);
         document.body.classList.toggle('theme-light', t === 'daytime' || t === 'sunlight');
-        localStorage.setItem('artysta_theme', t);
+        if (persist !== false) localStorage.setItem('artysta_theme', t);
         const metaColors = { night:'#05080f', daytime:'#e2e8f0', sunlight:'#ffffff', glacier:'#040b16', amber:'#0c0a09' };
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', metaColors[t] || '#05080f');
+        if (metaTheme) metaTheme.setAttribute('content', metaColors[t] || '#040b16');
         const map = { night:'themeBtnNight', daytime:'themeBtnDaytime', sunlight:'themeBtnSunlight', glacier:'themeBtnGlacier', amber:'themeBtnAmber' };
         _markThemeButtons(map[t]);
         if (typeof calcular === 'function') calcular(false);
@@ -3162,7 +3162,7 @@
         const cb = localStorage.getItem('artysta_custom_bg');
         if (ca && document.getElementById('inCustomAccent')) document.getElementById('inCustomAccent').value = ca;
         if (cb && document.getElementById('inCustomBg')) document.getElementById('inCustomBg').value = cb;
-        setTheme(savedTheme || 'night');
+        setTheme(savedTheme || 'glacier', false);
         if (currentLang === 'es') setLanguage('es');
         syncLogoLockup();
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncLogoLockup);
@@ -3507,17 +3507,17 @@
             <div>
                 <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:8px; letter-spacing:0.6px;">COLOR THEMES</div>
                 <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
+                    <button type="button" class="theme-opt-btn" id="themeBtnGlacier" onclick="setTheme('glacier')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#071629 45%,#38bdf8 55%);"></span><span>GLACIER</span></button>
                     <button type="button" class="theme-opt-btn" id="themeBtnNight" onclick="setTheme('night')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#05080f 45%,#2dd4bf 55%);"></span><span>NIGHT</span></button>
                     <button type="button" class="theme-opt-btn" id="themeBtnDaytime" onclick="setTheme('daytime')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#f8fafc 45%,#0d9488 55%);"></span><span>DAYTIME</span></button>
                     <button type="button" class="theme-opt-btn" id="themeBtnSunlight" onclick="setTheme('sunlight')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#ffffff 45%,#0369a1 55%);"></span><span>SUNLIGHT</span></button>
-                    <button type="button" class="theme-opt-btn" id="themeBtnGlacier" onclick="setTheme('glacier')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#071629 45%,#38bdf8 55%);"></span><span>GLACIER</span></button>
                     <button type="button" class="theme-opt-btn" id="themeBtnAmber" onclick="setTheme('amber')" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:linear-gradient(135deg,#181410 45%,#f59e0b 55%);"></span><span>AMBER</span></button>
                     <button type="button" class="theme-opt-btn" id="themeBtnCustom" onclick="toggleCustomPanel()" style="background:#161e2e; border:1.5px solid rgba(255,255,255,0.12); border-radius:9px; padding:8px 8px; justify-content:center;"><span class="theme-swatch" style="background:conic-gradient(#ef4444,#f59e0b,#10b981,#3b82f6,#a855f7,#ef4444);"></span><span>CUSTOM</span></button>
                 </div>
                 <div id="customThemePanel" style="display:none; margin-top:10px; background:#0f1623; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 12px;">
                     <div style="display:flex; gap:12px; align-items:center; justify-content:space-between;">
                         <label style="display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; color:#cbd5e1; cursor:pointer; flex:1;">
-                            <input type="color" id="inCustomAccent" value="#00a878" oninput="applyCustomTheme()" style="width:36px; height:32px; border:none; background:none; cursor:pointer; padding:0;">
+                            <input type="color" id="inCustomAccent" value="#0ea5e9" oninput="applyCustomTheme()" style="width:36px; height:32px; border:none; background:none; cursor:pointer; padding:0;">
                             <span>ACCENT</span>
                         </label>
                         <label style="display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; color:#cbd5e1; cursor:pointer; flex:1;">
