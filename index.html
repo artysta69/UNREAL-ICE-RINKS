@@ -181,34 +181,36 @@
         }
         .logo-skater-svg {
             opacity: 0;
-            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75));
-            animation: skaterSvgRun 2.2s ease-out 0.15s forwards;
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+            animation: skaterSvgRun 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
         }
         @keyframes skaterSvgRun {
-            0% { transform: translate(var(--skater-start-x, 58px), 116px) scale(0.56); opacity: 0; }
-            20% { opacity: 1; }
-            55% { transform: translate(var(--skater-mid-x, 184px), 113px) scale(0.56); opacity: 1; }
-            100% { transform: translate(var(--skater-end-x, 310px), 114.8px) scale(0.56); opacity: 1; }
+            0% { transform: translate(var(--skater-start-x, 84.5px), 114.8px) scale(0.56); opacity: 0; }
+            8% { opacity: 1; }
+            100% { transform: translate(var(--skater-end-x, 301px), 114.8px) scale(0.56); opacity: 1; }
         }
         .logo-streak-bar {
             opacity: 0;
-            transform-origin: var(--streak-origin-x, 106px) 135px;
+            transform-origin: var(--streak-origin-x, 108px) 135px;
             filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
-            animation: streakSvgDraw 2.2s ease-out 0.15s forwards;
+            animation: streakSvgDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
         }
         @keyframes streakSvgDraw {
-            0%, 28% { transform: scaleX(0); opacity: 0; }
-            34% { transform: scaleX(0.05); opacity: 1; }
+            0% { transform: scaleX(0); opacity: 0; }
+            8% { opacity: 1; }
             100% { transform: scaleX(1); opacity: 1; }
         }
+        .logo-shine-glow {
+            filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.95));
+        }
         .logo-shine-bar {
-            animation: logoShineRoll 30s ease-in-out 4s infinite;
+            animation: logoShineRoll 30s ease-in-out 3.5s infinite;
         }
         @keyframes logoShineRoll {
             0% { transform: translateX(0px) skewX(-24deg); opacity: 0; }
-            0.5% { opacity: 0.95; }
-            5.3% { transform: translateX(580px) skewX(-24deg); opacity: 0.95; }
-            5.8%, 100% { transform: translateX(580px) skewX(-24deg); opacity: 0; }
+            0.5% { opacity: 1; }
+            5.5% { transform: translateX(600px) skewX(-24deg); opacity: 1; }
+            6.0%, 100% { transform: translateX(600px) skewX(-24deg); opacity: 0; }
         }
         @keyframes skaterSingleRun {
             0% { left: -14%; opacity: 0; transform: translateY(2px); }
@@ -530,9 +532,10 @@
                     </linearGradient>
                     <linearGradient id="logoShineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-                        <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.35"/>
-                        <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95"/>
-                        <stop offset="65%" stop-color="#bae6fd" stop-opacity="0.35"/>
+                        <stop offset="25%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+                        <stop offset="42%" stop-color="#ffffff" stop-opacity="1"/>
+                        <stop offset="58%" stop-color="#ffffff" stop-opacity="1"/>
+                        <stop offset="75%" stop-color="#7dd3fc" stop-opacity="0.65"/>
                         <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
                     </linearGradient>
                     <mask id="logoShineMask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="144">
@@ -548,13 +551,15 @@
                             <path d="M 192 390 L 192 322 C 192 288, 204 278, 238 278 L 266 278 C 284 328, 316 382, 360 386" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="butt" stroke-linejoin="round"/>
                         </g>
                     </g>
-                    <text id="logoWordmark" x="210" y="105" dx="3" text-anchor="middle" font-family="Montserrat, Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="37" font-weight="500" letter-spacing="6"><tspan class="artysta-letter l1" fill="#f8fafc">R</tspan><tspan class="artysta-letter l2" fill="#f8fafc">I</tspan><tspan class="artysta-letter l3" fill="#f8fafc">N</tspan><tspan class="artysta-letter l4" fill="#f8fafc">K</tspan><tspan class="artysta-letter letter-sys l5" fill="#38bdf8">S</tspan><tspan class="artysta-letter letter-sys l6" fill="#38bdf8">Y</tspan><tspan class="artysta-letter letter-sys l7" fill="#38bdf8">S</tspan></text>
-                    <text id="logoTagline" class="brand-logo-tagline" x="210" y="125" text-anchor="middle" font-family="Montserrat, Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="500" textLength="208" lengthAdjust="spacing" fill="#94a3b8">RINK SYSTEM MANAGEMENT</text>
+                    <text id="logoWordmark" x="210" y="105" text-anchor="middle" font-family="Montserrat, Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="37" font-weight="500" letter-spacing="6"><tspan class="artysta-letter l1" fill="#f8fafc">R</tspan><tspan class="artysta-letter l2" fill="#f8fafc">I</tspan><tspan class="artysta-letter l3" fill="#f8fafc">N</tspan><tspan class="artysta-letter l4" fill="#f8fafc">K</tspan><tspan class="artysta-letter letter-sys l5" fill="#38bdf8">S</tspan><tspan class="artysta-letter letter-sys l6" fill="#38bdf8">Y</tspan><tspan class="artysta-letter letter-sys l7" fill="#38bdf8" letter-spacing="0">S</tspan></text>
+                    <text id="logoTagline" class="brand-logo-tagline" x="210" y="125" text-anchor="middle" font-family="Montserrat, Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="500" textLength="198" lengthAdjust="spacing" fill="#94a3b8">RINK SYSTEM MANAGEMENT</text>
                 </g>
-                <g mask="url(#logoShineMask)" pointer-events="none">
-                    <rect class="logo-shine-bar" x="-120" y="-10" width="88" height="164" fill="url(#logoShineGrad)"/>
+                <g class="logo-shine-glow" pointer-events="none">
+                    <g mask="url(#logoShineMask)">
+                        <rect class="logo-shine-bar" x="-130" y="-10" width="116" height="164" fill="url(#logoShineGrad)"/>
+                    </g>
                 </g>
-                <rect id="logoStreakBar" class="logo-streak-bar" x="106" y="134" width="228" height="2.4" rx="1.2" fill="url(#logoStreakGrad)"/>
+                <rect id="logoStreakBar" class="logo-streak-bar" x="108" y="134" width="218" height="2.4" rx="1.2" fill="url(#logoStreakGrad)"/>
                 <g class="logo-skater-svg" aria-hidden="true">
                     <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
                     <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
@@ -3075,16 +3080,19 @@
         try {
             const b = wm.getBBox();
             if (b.width > 40) {
-                const startX = b.x - 45;
-                const endX = b.x + b.width - 4;
-                const midX = (startX + endX) / 2;
-                tag.setAttribute('x', (b.x + b.width / 2).toFixed(1));
-                tag.setAttribute('textLength', b.width.toFixed(1));
-                streak.setAttribute('x', b.x.toFixed(1));
-                streak.setAttribute('width', (b.width + 20).toFixed(1));
-                svg.style.setProperty('--streak-origin-x', b.x.toFixed(1) + 'px');
+                const inkLeft = b.x + 1.5;
+                const inkRight = b.x + b.width - 1.5;
+                const inkWidth = Math.max(40, inkRight - inkLeft);
+                const bladeOffset = 23.5;
+                const startX = inkLeft - bladeOffset;
+                const endX = inkRight - 9.3;
+                const streakWidth = (endX + bladeOffset) - inkLeft;
+                tag.setAttribute('x', ((inkLeft + inkRight) / 2).toFixed(1));
+                tag.setAttribute('textLength', inkWidth.toFixed(1));
+                streak.setAttribute('x', inkLeft.toFixed(1));
+                streak.setAttribute('width', streakWidth.toFixed(1));
+                svg.style.setProperty('--streak-origin-x', inkLeft.toFixed(1) + 'px');
                 svg.style.setProperty('--skater-start-x', startX.toFixed(1) + 'px');
-                svg.style.setProperty('--skater-mid-x', midX.toFixed(1) + 'px');
                 svg.style.setProperty('--skater-end-x', endX.toFixed(1) + 'px');
             }
         } catch (_) {}
