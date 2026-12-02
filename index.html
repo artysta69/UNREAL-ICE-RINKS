@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RINKSYS | RINK SYSTEM MANAGEMENT</title>
-    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=58">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=58">
-    <link rel="icon" type="image/svg+xml" href="rinksys-icon.svg?v=58">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=58">
-    <link rel="manifest" href="manifest.json?v=58">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=68">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=68">
+    <link rel="icon" type="image/svg+xml" href="rinksys-icon.svg?v=68">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=68">
+    <link rel="manifest" href="manifest.json?v=68">
     <meta name="theme-color" content="#05080f">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -35,9 +35,9 @@
         body.theme-light .brand-logo .artysta-letter:not(.letter-sys) { fill: #0f172a !important; animation: none !important; }
         body.theme-light .brand-logo .artysta-letter.letter-sys { fill: var(--accent) !important; animation: none !important; }
         body.theme-light .brand-logo .artysta-emblem-a path[stroke="#ffffff"] { stroke: #0f172a !important; }
-        body.theme-light .brand-logo .artysta-emblem-a path[stroke="#2dd4bf"] { stroke: var(--accent) !important; }
+        body.theme-light .brand-logo .artysta-emblem-a path[stroke="#38bdf8"] { stroke: var(--accent) !important; }
         body.theme-light .brand-logo-tagline { fill: var(--secondary) !important; }
-        body.theme-light .logo-skater path[fill="#f8fafc"], body.theme-light .logo-skater circle[fill="#f8fafc"] { fill: #0f172a !important; }
+        body.theme-light .logo-skater-svg path[fill="#f8fafc"], body.theme-light .logo-skater-svg circle[fill="#f8fafc"] { fill: #0f172a !important; }
         body.theme-light .header-weather-ticker { color: var(--primary); }
         body.theme-light input[type='text'], body.theme-light input[type='number'], body.theme-light select, body.theme-light textarea, body.theme-light .modal-body input[type='number'], body.theme-light .modal-body input[type='text'] { background: #ffffff !important; color: var(--primary) !important; border-color: var(--border) !important; }
         body.theme-light .card { background: var(--card-bg); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
@@ -80,8 +80,6 @@
         .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 210px; text-align: left; }
         .brand-container.brand-compact .brand-spacer-right { flex: 0 0 210px; }
         .brand-container.brand-compact .brand-logo { height: 58px; }
-        .brand-container.brand-compact .logo-skater { width: 22px; height: 15px; bottom: 8px; }
-        .brand-container.brand-compact .skater-underline-streak { bottom: 10px; height: 1.5px; }
         .theme-menu-wrap { position: relative; display: inline-block; }
         .theme-menu-dropdown {
             display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 9999;
@@ -130,8 +128,8 @@
             0%, 100% { color: var(--accent); text-shadow: 0 0 8px rgba(0,178,169,0.0); }
             50% { color: #00d4ca; text-shadow: 0 0 18px rgba(0,212,202,0.65), 0 0 36px rgba(0,178,169,0.3); }
         }
-        .brand-logo-wrap { position: relative; display: inline-block; line-height: 0; max-width: 100%; padding-bottom: 8px; }
-        .brand-logo { display: block; margin: 0 auto; height: 116px; width: auto; max-width: 100%; filter: drop-shadow(0 2px 10px rgba(0, 178, 169, 0.22)); transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        .brand-logo-wrap { position: relative; display: inline-block; line-height: 0; max-width: 100%; padding-bottom: 0; }
+        .brand-logo { display: block; margin: 0 auto; height: 116px; width: auto; max-width: 100%; filter: drop-shadow(0 2px 12px rgba(56, 189, 248, 0.28)); transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
         .brand-container .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
@@ -143,10 +141,10 @@
             animation: emblemASpin 2.4s linear 0.2s 1 forwards;
         }
         @keyframes emblemASpin {
-            0%, 34% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
-            48% { transform: scale(1.22) rotateY(180deg); filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.95)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.65)); }
-            62% { transform: scale(1.12) rotateY(360deg); filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.8)); }
-            74%, 100% { transform: scale(1) rotateY(360deg); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+            0%, 34% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
+            48% { transform: scale(1.22) rotateY(180deg); filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.95)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.65)); }
+            62% { transform: scale(1.12) rotateY(360deg); filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.8)); }
+            74%, 100% { transform: scale(1) rotateY(360deg); filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
         }
         .brand-container .artysta-letter {
             animation: letterFlash 2.4s ease-in-out 1 forwards;
@@ -170,48 +168,53 @@
         .artysta-letter.l7 { animation-delay: 0.56s; }
         @keyframes letterFlash {
             0%, 34% { fill: #f8fafc; filter: none; }
-            44% { fill: #a7f3d0; filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
+            44% { fill: #bae6fd; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
             58%, 100% { fill: #f8fafc; filter: none; }
         }
         .artysta-letter.letter-sys {
             animation-name: letterFlashTeal;
         }
         @keyframes letterFlashTeal {
-            0%, 34% { fill: #2dd4bf; filter: none; }
-            44% { fill: #ffffff; filter: drop-shadow(0 0 12px rgba(45, 212, 191, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
-            58%, 100% { fill: #2dd4bf; filter: none; }
+            0%, 34% { fill: #38bdf8; filter: none; }
+            44% { fill: #ffffff; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
+            58%, 100% { fill: #38bdf8; filter: none; }
         }
-        .logo-skater {
-            position: absolute;
-            bottom: 10px;
-            left: -14%;
-            width: 38px;
-            height: 26px;
+        .logo-skater-svg {
             opacity: 0;
-            pointer-events: none;
-            z-index: 5;
-            filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.7));
-            animation: skaterSingleRun 2.2s ease-out 0.15s forwards;
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75));
+            animation: skaterSvgRun 2.2s ease-out 0.15s forwards;
+        }
+        @keyframes skaterSvgRun {
+            0% { transform: translate(var(--skater-start-x, 58px), 116px) scale(0.56); opacity: 0; }
+            20% { opacity: 1; }
+            55% { transform: translate(var(--skater-mid-x, 184px), 113px) scale(0.56); opacity: 1; }
+            100% { transform: translate(var(--skater-end-x, 310px), 114.8px) scale(0.56); opacity: 1; }
+        }
+        .logo-streak-bar {
+            opacity: 0;
+            transform-origin: var(--streak-origin-x, 106px) 135px;
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+            animation: streakSvgDraw 2.2s ease-out 0.15s forwards;
+        }
+        @keyframes streakSvgDraw {
+            0%, 28% { transform: scaleX(0); opacity: 0; }
+            34% { transform: scaleX(0.05); opacity: 1; }
+            100% { transform: scaleX(1); opacity: 1; }
+        }
+        .logo-shine-bar {
+            animation: logoShineRoll 30s ease-in-out 4s infinite;
+        }
+        @keyframes logoShineRoll {
+            0% { transform: translateX(0px) skewX(-24deg); opacity: 0; }
+            0.5% { opacity: 0.95; }
+            5.3% { transform: translateX(580px) skewX(-24deg); opacity: 0.95; }
+            5.8%, 100% { transform: translateX(580px) skewX(-24deg); opacity: 0; }
         }
         @keyframes skaterSingleRun {
             0% { left: -14%; opacity: 0; transform: translateY(2px); }
             20% { opacity: 1; transform: translateY(0px); }
             55% { opacity: 1; transform: translateY(-2px); }
             100% { left: 68%; opacity: 1; transform: translateY(0px); }
-        }
-        .skater-underline-streak {
-            position: absolute;
-            bottom: 14px;
-            left: 22%;
-            height: 2px;
-            width: 0%;
-            opacity: 0;
-            border-radius: 999px;
-            background: linear-gradient(90deg, rgba(0, 168, 120, 0.2) 0%, #34d399 65%, #a7f3d0 100%);
-            box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
-            pointer-events: none;
-            z-index: 4;
-            animation: streakDrawSingle 2.2s ease-out 0.15s forwards;
         }
         @keyframes streakDrawSingle {
             0%, 34% { width: 0%; opacity: 0; }
@@ -517,28 +520,51 @@
     <div class="brand-container">
         <div class="brand-spacer-left"></div>
         <div class="brand-logo-wrap">
-            <div class="skater-underline-streak"></div>
-            <svg class="logo-skater" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
-                <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
-                <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
-                <path d="M 44 14 L 54 12 L 54 14 L 44 16 Z" fill="#f8fafc"/>
-                <path d="M 38 24 L 43 32 L 40 35 L 35 25 Z" fill="#f8fafc"/>
-                <path d="M 36 24 L 24 29 L 25 31 L 37 26 Z" fill="#f8fafc"/>
-                <path d="M 39 36 L 45 36" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M 21 31 L 27 29" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <svg class="brand-logo" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RINKSYS">
-                <g transform="translate(210, 34) scale(0.235) translate(-255, -253)">
-                    <g class="artysta-emblem-a">
-                        <path d="M 150 116 L 260 116 C 338 116, 344 242, 262 242 L 210 242 C 166 242, 154 270, 154 322 L 154 390" fill="none" stroke="#2dd4bf" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round"/>
-                        <path d="M 274 242 C 282 296, 314 344, 360 348" fill="none" stroke="#2dd4bf" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round"/>
-                        <path d="M 176 150 L 254 150 C 292 150, 294 206, 258 220" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="butt" stroke-linejoin="round"/>
-                        <path d="M 192 390 L 192 322 C 192 288, 204 278, 238 278 L 266 278 C 284 328, 316 382, 360 386" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="butt" stroke-linejoin="round"/>
+            <svg class="brand-logo" viewBox="0 0 420 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RINKSYS">
+                <defs>
+                    <linearGradient id="logoStreakGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.15"/>
+                        <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.9"/>
+                        <stop offset="84%" stop-color="#38bdf8" stop-opacity="1"/>
+                        <stop offset="100%" stop-color="#bae6fd" stop-opacity="1"/>
+                    </linearGradient>
+                    <linearGradient id="logoShineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                        <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.35"/>
+                        <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95"/>
+                        <stop offset="65%" stop-color="#bae6fd" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                    </linearGradient>
+                    <mask id="logoShineMask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="144">
+                        <use href="#rinksysLogoArtwork"/>
+                    </mask>
+                </defs>
+                <g id="rinksysLogoArtwork">
+                    <g transform="translate(210, 34) scale(0.235) translate(-255, -253)">
+                        <g class="artysta-emblem-a">
+                            <path d="M 150 116 L 260 116 C 338 116, 344 242, 262 242 L 210 242 C 166 242, 154 270, 154 322 L 154 390" fill="none" stroke="#38bdf8" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round"/>
+                            <path d="M 274 242 C 282 296, 314 344, 360 348" fill="none" stroke="#38bdf8" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round"/>
+                            <path d="M 176 150 L 254 150 C 292 150, 294 206, 258 220" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="butt" stroke-linejoin="round"/>
+                            <path d="M 192 390 L 192 322 C 192 288, 204 278, 238 278 L 266 278 C 284 328, 316 382, 360 386" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="butt" stroke-linejoin="round"/>
+                        </g>
                     </g>
+                    <text id="logoWordmark" x="210" y="105" dx="3" text-anchor="middle" font-family="Montserrat, Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="37" font-weight="500" letter-spacing="6"><tspan class="artysta-letter l1" fill="#f8fafc">R</tspan><tspan class="artysta-letter l2" fill="#f8fafc">I</tspan><tspan class="artysta-letter l3" fill="#f8fafc">N</tspan><tspan class="artysta-letter l4" fill="#f8fafc">K</tspan><tspan class="artysta-letter letter-sys l5" fill="#38bdf8">S</tspan><tspan class="artysta-letter letter-sys l6" fill="#38bdf8">Y</tspan><tspan class="artysta-letter letter-sys l7" fill="#38bdf8">S</tspan></text>
+                    <text id="logoTagline" class="brand-logo-tagline" x="210" y="125" text-anchor="middle" font-family="Montserrat, Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="500" textLength="208" lengthAdjust="spacing" fill="#94a3b8">RINK SYSTEM MANAGEMENT</text>
                 </g>
-                <text x="210" y="105" dx="3" text-anchor="middle" font-family="Montserrat, Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="37" font-weight="500" letter-spacing="6"><tspan class="artysta-letter l1" fill="#f8fafc">R</tspan><tspan class="artysta-letter l2" fill="#f8fafc">I</tspan><tspan class="artysta-letter l3" fill="#f8fafc">N</tspan><tspan class="artysta-letter l4" fill="#f8fafc">K</tspan><tspan class="artysta-letter letter-sys l5" fill="#2dd4bf">S</tspan><tspan class="artysta-letter letter-sys l6" fill="#2dd4bf">Y</tspan><tspan class="artysta-letter letter-sys l7" fill="#2dd4bf">S</tspan></text>
-                <text class="brand-logo-tagline" x="210" y="126" dx="1.6" text-anchor="middle" font-family="Montserrat, Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" letter-spacing="3.2" fill="#94a3b8">RINK SYSTEM MANAGEMENT</text>
+                <g mask="url(#logoShineMask)" pointer-events="none">
+                    <rect class="logo-shine-bar" x="-120" y="-10" width="88" height="164" fill="url(#logoShineGrad)"/>
+                </g>
+                <rect id="logoStreakBar" class="logo-streak-bar" x="106" y="134" width="228" height="2.4" rx="1.2" fill="url(#logoStreakGrad)"/>
+                <g class="logo-skater-svg" aria-hidden="true">
+                    <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
+                    <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
+                    <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
+                    <path d="M 44 14 L 54 12 L 54 14 L 44 16 Z" fill="#f8fafc"/>
+                    <path d="M 38 24 L 43 32 L 40 35 L 35 25 Z" fill="#f8fafc"/>
+                    <path d="M 36 24 L 24 29 L 25 31 L 37 26 Z" fill="#f8fafc"/>
+                    <path d="M 39 36 L 45 36" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M 21 31 L 27 29" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
             </svg>
         </div>
         <div class="header-center-badge" id="headerCenterBadge">
@@ -3040,6 +3066,29 @@
     setTimeout(() => {
         document.querySelector('.brand-container')?.classList.add('brand-compact');
     }, 2800);
+    function syncLogoLockup() {
+        const wm = document.getElementById('logoWordmark');
+        const tag = document.getElementById('logoTagline');
+        const streak = document.getElementById('logoStreakBar');
+        const svg = document.querySelector('.brand-logo');
+        if (!wm || !tag || !streak || !svg || typeof wm.getBBox !== 'function') return;
+        try {
+            const b = wm.getBBox();
+            if (b.width > 40) {
+                const startX = b.x - 45;
+                const endX = b.x + b.width - 4;
+                const midX = (startX + endX) / 2;
+                tag.setAttribute('x', (b.x + b.width / 2).toFixed(1));
+                tag.setAttribute('textLength', b.width.toFixed(1));
+                streak.setAttribute('x', b.x.toFixed(1));
+                streak.setAttribute('width', (b.width + 20).toFixed(1));
+                svg.style.setProperty('--streak-origin-x', b.x.toFixed(1) + 'px');
+                svg.style.setProperty('--skater-start-x', startX.toFixed(1) + 'px');
+                svg.style.setProperty('--skater-mid-x', midX.toFixed(1) + 'px');
+                svg.style.setProperty('--skater-end-x', endX.toFixed(1) + 'px');
+            }
+        } catch (_) {}
+    }
     window.addEventListener('DOMContentLoaded', () => {
         const savedTheme = localStorage.getItem('artysta_theme');
         const ca = localStorage.getItem('artysta_custom_accent');
@@ -3048,7 +3097,10 @@
         if (cb && document.getElementById('inCustomBg')) document.getElementById('inCustomBg').value = cb;
         setTheme(savedTheme || 'night');
         if (currentLang === 'es') setLanguage('es');
+        syncLogoLockup();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncLogoLockup);
     });
+    window.addEventListener('load', syncLogoLockup);
 
     function autoCalcularEstanterias() {
         const paresPatines = parseInt(document.getElementById('inSkates').value) || 0;
