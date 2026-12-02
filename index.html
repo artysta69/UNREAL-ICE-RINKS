@@ -309,6 +309,7 @@
         label { font-weight: 600; font-size: 12.5px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.3px; }
         input[type='text'], input[type='number'], select, textarea, .modal-body input[type='number'], .modal-body input[type='text'] { padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13.5px; color: var(--primary); background: #0c111b; font-weight: 600; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
         input[type='text'], textarea { text-transform: uppercase; }
+        textarea::placeholder, input::placeholder { color: var(--secondary); opacity: 0.72; }
         input[type='text']:not(.oNomInput), select, textarea { width: 100%; }
         textarea { resize: vertical; font-family: 'Ubuntu', sans-serif; line-height: 1.45; }
         .textarea-small { min-height: 70px; }
@@ -574,7 +575,7 @@
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
                         <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-                            <label style="font-size:12px; margin-bottom:0;">PROJECT / VENUE DETAILS:</label>
+                            <label style="font-size:12px; margin-bottom:0;">INSTALLATION SITE:</label>
                             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                                 <button type="button" id="btnGpsLocation" onclick="fillProjectGpsLocation()" style="display:inline-flex; align-items:center; gap:5px; background:var(--surface); color:var(--accent-bright); border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -586,7 +587,7 @@
                                 </button>
                             </div>
                         </div>
-                        <textarea id="inProyecto" class="textarea-medium" placeholder="Project Name&#10;Project Location&#10;Country"></textarea>
+                        <textarea id="inProyecto" class="textarea-medium" placeholder="Venue / City&#10;Site Address&#10;(Use GPS button if you are on site)"></textarea>
                     </div>
                     <div class="input-row" style="margin-bottom: 12px;">
                         <label style="font-size:12px;">DEAL TYPE:</label>
@@ -2640,7 +2641,7 @@
             'REQUIRED FOR CERTIFICATE': 'REQUIRED FOR CERTIFICATE', 'NECESARIO PARA CERTIFICACIÓN': 'REQUIRED FOR CERTIFICATE',
             '✓ READY': '✓ READY', '✓ LISTO': '✓ READY',
             'CUSTOMER DETAILS:': 'CUSTOMER DETAILS:', 'DATOS DEL CLIENTE:': 'CUSTOMER DETAILS:',
-            'PROJECT / VENUE DETAILS:': 'PROJECT / VENUE DETAILS:', 'DATOS DEL PROYECTO / RECINTO:': 'PROJECT / VENUE DETAILS:',
+            'INSTALLATION SITE:': 'INSTALLATION SITE:', 'LUGAR DE MONTAJE:': 'INSTALLATION SITE:',
             'SALES REP:': 'SALES REP:', 'COMERCIAL:': 'SALES REP:',
             'DEAL TYPE:': 'DEAL TYPE:', 'TIPO DE OPERACIÓN:': 'DEAL TYPE:',
             'INSTALLATION ENVIRONMENT:': 'INSTALLATION ENVIRONMENT:', 'ENTORNO DE INSTALACIÓN:': 'INSTALLATION ENVIRONMENT:',
@@ -2757,7 +2758,7 @@
             'REQUIRED FOR CERTIFICATE': 'NECESARIO PARA CERTIFICACIÓN', 'NECESARIO PARA CERTIFICACIÓN': 'NECESARIO PARA CERTIFICACIÓN',
             '✓ READY': '✓ LISTO', '✓ LISTO': '✓ LISTO',
             'CUSTOMER DETAILS:': 'DATOS DEL CLIENTE:', 'DATOS DEL CLIENTE:': 'DATOS DEL CLIENTE:',
-            'PROJECT / VENUE DETAILS:': 'DATOS DEL PROYECTO / RECINTO:', 'DATOS DEL PROYECTO / RECINTO:': 'DATOS DEL PROYECTO / RECINTO:',
+            'INSTALLATION SITE:': 'LUGAR DE MONTAJE:', 'LUGAR DE MONTAJE:': 'LUGAR DE MONTAJE:',
             'SALES REP:': 'COMERCIAL:', 'COMERCIAL:': 'COMERCIAL:',
             'DEAL TYPE:': 'TIPO DE OPERACIÓN:', 'TIPO DE OPERACIÓN:': 'TIPO DE OPERACIÓN:',
             'INSTALLATION ENVIRONMENT:': 'ENTORNO DE INSTALACIÓN:', 'ENTORNO DE INSTALACIÓN:': 'ENTORNO DE INSTALACIÓN:',
@@ -2910,7 +2911,7 @@
         const phCliente = document.getElementById('inCliente');
         if (phCliente) phCliente.placeholder = isEs ? 'NOMBRE\nDIRECCIÓN\nCIUDAD / PAÍS\nPERSONA DE CONTACTO\nTELÉFONO' : 'Name\nAddress\nCity / Country\nContact Person\nPhone';
         const phProy = document.getElementById('inProyecto');
-        if (phProy) phProy.placeholder = isEs ? 'NOMBRE DEL PROYECTO\nUBICACIÓN\nPAÍS' : 'Project Name\nProject Location\nCountry';
+        if (phProy) phProy.placeholder = isEs ? 'LUGAR / CIUDAD\nDIRECCIÓN DEL LUGAR\n(USAR BOTÓN GPS SI ESTÁS EN EL LUGAR)' : 'Venue / City\nSite Address\n(Use GPS button if you are on site)';
         const phNotas = document.getElementById('inNotas');
         if (phNotas) phNotas.placeholder = isEs ? 'EJ. UBICACIÓN DE PUERTA, RESTRICCIONES DE SUELO, ETC.' : 'e.g. Gate location, floor restrictions, etc.';
         const phSave = document.getElementById('saveProjectNameInput');
