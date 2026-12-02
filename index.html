@@ -37,7 +37,8 @@
         body.theme-light .brand-logo .artysta-emblem-a path[stroke="#ffffff"] { stroke: #0f172a !important; }
         body.theme-light .brand-logo .artysta-emblem-a path[stroke="#38bdf8"] { stroke: var(--accent) !important; }
         body.theme-light .brand-logo-tagline { fill: var(--secondary) !important; }
-        body.theme-light .logo-skater-svg path[fill="#f8fafc"], body.theme-light .logo-skater-svg circle[fill="#f8fafc"] { fill: #0f172a !important; }
+        body.theme-light #hockeyPlayerWrap path[fill="#f8fafc"], body.theme-light #hockeyPlayerWrap circle[fill="#f8fafc"] { fill: #0f172a !important; }
+        body.theme-light #hockeyStickArm path[stroke="#e2e8f0"] { stroke: #334155 !important; }
         body.theme-light .header-weather-ticker { color: var(--primary); }
         body.theme-light input[type='text'], body.theme-light input[type='number'], body.theme-light select, body.theme-light textarea, body.theme-light .modal-body input[type='number'], body.theme-light .modal-body input[type='text'] { background: #ffffff !important; color: var(--primary) !important; border-color: var(--border) !important; }
         body.theme-light .card { background: var(--card-bg); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
@@ -133,12 +134,12 @@
         .brand-container .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 2.4s linear 0.2s 1 forwards;
+            animation: emblemASpin 2.4s linear 0.65s 1 forwards;
         }
         .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 2.4s linear 0.2s 1 forwards;
+            animation: emblemASpin 2.4s linear 0.65s 1 forwards;
         }
         @keyframes emblemASpin {
             0%, 34% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
@@ -152,20 +153,20 @@
         .artysta-letter {
             animation: letterFlash 2.4s ease-in-out 1 forwards;
         }
-        .brand-container .artysta-letter.l1 { animation-delay: 0.20s; }
-        .brand-container .artysta-letter.l2 { animation-delay: 0.26s; }
-        .brand-container .artysta-letter.l3 { animation-delay: 0.32s; }
-        .brand-container .artysta-letter.l4 { animation-delay: 0.38s; }
-        .brand-container .artysta-letter.l5 { animation-delay: 0.44s; }
-        .brand-container .artysta-letter.l6 { animation-delay: 0.50s; }
-        .brand-container .artysta-letter.l7 { animation-delay: 0.56s; }
-        .artysta-letter.l1 { animation-delay: 0.20s; }
-        .artysta-letter.l2 { animation-delay: 0.26s; }
-        .artysta-letter.l3 { animation-delay: 0.32s; }
-        .artysta-letter.l4 { animation-delay: 0.38s; }
-        .artysta-letter.l5 { animation-delay: 0.44s; }
-        .artysta-letter.l6 { animation-delay: 0.50s; }
-        .artysta-letter.l7 { animation-delay: 0.56s; }
+        .brand-container .artysta-letter.l1 { animation-delay: 0.74s; }
+        .brand-container .artysta-letter.l2 { animation-delay: 0.80s; }
+        .brand-container .artysta-letter.l3 { animation-delay: 0.86s; }
+        .brand-container .artysta-letter.l4 { animation-delay: 0.92s; }
+        .brand-container .artysta-letter.l5 { animation-delay: 0.98s; }
+        .brand-container .artysta-letter.l6 { animation-delay: 1.04s; }
+        .brand-container .artysta-letter.l7 { animation-delay: 1.10s; }
+        .artysta-letter.l1 { animation-delay: 0.74s; }
+        .artysta-letter.l2 { animation-delay: 0.80s; }
+        .artysta-letter.l3 { animation-delay: 0.86s; }
+        .artysta-letter.l4 { animation-delay: 0.92s; }
+        .artysta-letter.l5 { animation-delay: 0.98s; }
+        .artysta-letter.l6 { animation-delay: 1.04s; }
+        .artysta-letter.l7 { animation-delay: 1.10s; }
         @keyframes letterFlash {
             0%, 34% { fill: #f8fafc; filter: none; }
             44% { fill: #bae6fd; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
@@ -179,25 +180,67 @@
             44% { fill: #ffffff; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
             58%, 100% { fill: #38bdf8; filter: none; }
         }
-        .logo-skater-svg {
+        #rinksysLogoArtwork {
             opacity: 0;
-            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
-            animation: skaterSvgRun 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+            animation: logoMaterialize 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
         }
-        @keyframes skaterSvgRun {
-            0% { transform: translate(var(--skater-start-x, 84.5px), var(--skater-y, 92.6px)) scale(0.56); opacity: 0; }
-            8% { opacity: 1; }
-            100% { transform: translate(var(--skater-end-x, 290px), var(--skater-y, 92.6px)) scale(0.56); opacity: 1; }
+        @keyframes logoMaterialize {
+            0% { opacity: 0; transform: translateY(4px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0px) scale(1); }
+        }
+        #hockeyPlayerWrap {
+            opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+            animation: hockeyPlayerLife 2.05s ease-out 0s forwards;
+        }
+        @keyframes hockeyPlayerLife {
+            0% { opacity: 0; transform: translate(var(--player-x, 66px), 69px); }
+            10% { opacity: 1; transform: translate(var(--player-x, 66px), 69px); }
+            68% { opacity: 1; transform: translate(var(--player-x, 66px), 69px); }
+            100% { opacity: 0; transform: translate(var(--player-fade-x, 58px), 69px); }
+        }
+        #hockeyStickArm {
+            transform-origin: 24px 17px;
+            animation: slapshotSwing 2.05s ease-out 0s forwards;
+        }
+        @keyframes slapshotSwing {
+            0% { transform: rotate(16deg); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+            22% { transform: rotate(68deg); animation-timing-function: cubic-bezier(0.6, 0.04, 0.92, 0.25); }
+            35% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.18, 0.85, 0.32, 1); }
+            54% { transform: rotate(-56deg); }
+            100% { transform: rotate(-42deg); }
+        }
+        #hockeyImpactBurst {
+            opacity: 0;
+            transform-origin: 0px 0px;
+            animation: impactBurstAnim 0.42s ease-out 0.70s forwards;
+        }
+        @keyframes impactBurstAnim {
+            0% { opacity: 0; transform: translate(var(--ink-left, 106px), 112.5px) scale(0.35); }
+            20% { opacity: 1; transform: translate(var(--ink-left, 106px), 112.5px) scale(1.1); }
+            100% { opacity: 0; transform: translate(var(--ink-left, 106px), 112.5px) scale(1.65); }
+        }
+        #hockeyPuck {
+            opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.95));
+            animation: puckShot 1.42s linear 0s forwards;
+        }
+        @keyframes puckShot {
+            0% { opacity: 0; transform: translate(var(--ink-left, 106px), 113.2px); }
+            8% { opacity: 1; transform: translate(var(--ink-left, 106px), 113.2px); }
+            50.5% { opacity: 1; transform: translate(var(--ink-left, 106px), 113.2px); animation-timing-function: cubic-bezier(0.14, 0.85, 0.28, 1); }
+            88% { opacity: 1; transform: translate(var(--puck-end-x, 326px), 113.2px); }
+            100% { opacity: 0; transform: translate(var(--puck-end-x, 326px), 113.2px); }
         }
         .logo-streak-bar {
             opacity: 0;
-            transform-origin: var(--streak-origin-x, 108px) var(--streak-origin-y, 113.2px);
-            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
-            animation: streakSvgDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+            transform-origin: var(--streak-origin-x, 106px) var(--streak-origin-y, 113.2px);
+            filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.9));
+            animation: streakFromPuck 0.56s cubic-bezier(0.14, 0.85, 0.28, 1) 0.72s forwards;
         }
-        @keyframes streakSvgDraw {
+        @keyframes streakFromPuck {
             0% { transform: scaleX(0); opacity: 0; }
-            8% { opacity: 1; }
+            10% { opacity: 1; }
             100% { transform: scaleX(1); opacity: 1; }
         }
         .logo-shine-glow {
@@ -559,16 +602,31 @@
                         <rect class="logo-shine-bar" x="-130" y="-10" width="116" height="168" fill="url(#logoShineGrad)"/>
                     </g>
                 </g>
-                <rect id="logoStreakBar" class="logo-streak-bar" x="108" y="112" width="218" height="2.4" rx="1.2" fill="url(#logoStreakGrad)"/>
-                <g class="logo-skater-svg" aria-hidden="true">
-                    <circle cx="44" cy="9" r="3.6" fill="#f8fafc"/>
-                    <path d="M 42 13 L 36 24 L 40 25 L 45 15 Z" fill="#f8fafc"/>
-                    <path d="M 41 15 L 30 17 L 31 19 L 42 17 Z" fill="#f8fafc"/>
-                    <path d="M 44 14 L 54 12 L 54 14 L 44 16 Z" fill="#f8fafc"/>
-                    <path d="M 38 24 L 43 32 L 40 35 L 35 25 Z" fill="#f8fafc"/>
-                    <path d="M 36 24 L 24 29 L 25 31 L 37 26 Z" fill="#f8fafc"/>
-                    <path d="M 39 36 L 45 36" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-                    <path d="M 21 31 L 27 29" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+                <rect id="logoStreakBar" class="logo-streak-bar" x="106" y="112" width="204" height="2.4" rx="1.2" fill="url(#logoStreakGrad)"/>
+                <g id="hockeyPlayerWrap" aria-hidden="true">
+                    <circle cx="23.5" cy="10" r="4.2" fill="#f8fafc"/>
+                    <path d="M 24.5 7.5 L 27.8 9.2 L 26.8 11.4 L 24 10.2 Z" fill="#38bdf8"/>
+                    <path d="M 19.5 15 L 27.5 16 L 25 27.5 L 18.5 26 Z" fill="#f8fafc"/>
+                    <path d="M 19.5 19.5 L 26.6 20.5 L 26.2 22.3 L 19.2 21.3 Z" fill="#38bdf8"/>
+                    <path d="M 19.5 26 L 13 33.5 L 10.5 41.5 L 14.2 42 L 16.2 35 L 22.2 27.5 Z" fill="#f8fafc"/>
+                    <path d="M 8.5 42.8 L 15.2 42" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M 23.5 26.5 L 27.5 34.2 L 26.5 43 L 30.2 43 L 31.2 33.5 L 26.5 26 Z" fill="#f8fafc"/>
+                    <path d="M 24.5 44.2 L 32 44.2" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"/>
+                    <g id="hockeyStickArm">
+                        <path d="M 22.5 16.8 L 28.5 22 L 26.5 23.8 L 21 19 Z" fill="#f8fafc"/>
+                        <path d="M 25.5 20.5 L 35.5 43.2" stroke="#e2e8f0" stroke-width="2.1" stroke-linecap="round"/>
+                        <path d="M 35.2 43.2 L 40.8 43.2" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+                    </g>
+                </g>
+                <g id="hockeyImpactBurst" aria-hidden="true">
+                    <circle cx="0" cy="0" r="5" fill="none" stroke="#bae6fd" stroke-width="1.6"/>
+                    <line x1="-5" y1="-5" x2="-9" y2="-9" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="2" y1="-6" x2="5" y2="-11" stroke="#bae6fd" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="6" y1="0" x2="11" y2="-2" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+                <g id="hockeyPuck" aria-hidden="true">
+                    <ellipse cx="0" cy="0" rx="5.2" ry="2.2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+                    <line x1="-2.5" y1="-0.5" x2="2.5" y2="-0.5" stroke="#bae6fd" stroke-width="0.9" stroke-linecap="round"/>
                 </g>
             </svg>
         </div>
@@ -3083,21 +3141,18 @@
                 const inkLeft = b.x + 1.5;
                 const inkRight = b.x + b.width - 1.5;
                 const inkWidth = Math.max(40, inkRight - inkLeft);
-                const bladeOffset = 23.5;
-                const startX = inkLeft - bladeOffset;
-                const endX = inkRight - 20.5;
-                const streakWidth = (endX + bladeOffset) - inkLeft;
                 tag.setAttribute('x', ((inkLeft + inkRight) / 2).toFixed(1));
                 tag.setAttribute('y', '130');
                 tag.setAttribute('textLength', inkWidth.toFixed(1));
                 streak.setAttribute('x', inkLeft.toFixed(1));
                 streak.setAttribute('y', '112');
-                streak.setAttribute('width', streakWidth.toFixed(1));
+                streak.setAttribute('width', inkWidth.toFixed(1));
+                svg.style.setProperty('--ink-left', inkLeft.toFixed(1) + 'px');
+                svg.style.setProperty('--player-x', (inkLeft - 38).toFixed(1) + 'px');
+                svg.style.setProperty('--player-fade-x', (inkLeft - 46).toFixed(1) + 'px');
+                svg.style.setProperty('--puck-end-x', (inkRight + 16).toFixed(1) + 'px');
                 svg.style.setProperty('--streak-origin-x', inkLeft.toFixed(1) + 'px');
                 svg.style.setProperty('--streak-origin-y', '113.2px');
-                svg.style.setProperty('--skater-start-x', startX.toFixed(1) + 'px');
-                svg.style.setProperty('--skater-end-x', endX.toFixed(1) + 'px');
-                svg.style.setProperty('--skater-y', '92.6px');
             }
         } catch (_) {}
     }
