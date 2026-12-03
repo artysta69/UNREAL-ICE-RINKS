@@ -709,6 +709,7 @@
         <div class="header-center-badge" id="headerCenterBadge">
             <div class="header-proj-title" id="headerProjTitle">NEW RINK PROJECT</div>
             <div class="header-proj-specs" id="headerProjSpecs">20M × 10M • 200 M² • LITE • RENTAL</div>
+            <div id="cloudSaveStatusPill" style="display:none; font-size:9.5px; font-weight:700; letter-spacing:0.6px; color:#34d399; text-transform:uppercase;"></div>
             <div class="header-weather-ticker" id="headerWeatherTicker"><span class="header-weather-track" id="headerWeatherTrack"></span></div>
         </div>
         <div class="brand-spacer-right">
@@ -2235,6 +2236,25 @@
     function getSavedProjects() {
         return cloudSignedIn ? cloudProjects : getLocalProjects();
     }
+    let _lastSaveMode = '';
+    function updateCloudSaveBadge(mode) {
+        if (mode !== undefined) _lastSaveMode = mode;
+        const el = document.getElementById('cloudSaveStatusPill');
+        if (!el) return;
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        if (!_lastSaveMode) { el.style.display = 'none'; return; }
+        el.style.display = 'block';
+        if (_lastSaveMode === 'cloud') {
+            el.style.color = '#34d399';
+            el.textContent = isEs ? '☁️ AUTO-GUARDADO EN LA NUBE' : '☁️ AUTO-SAVED TO CLOUD';
+        } else if (_lastSaveMode === 'local') {
+            el.style.color = 'var(--accent-bright)';
+            el.textContent = isEs ? '💾 GUARDADO EN LOCAL' : '💾 SAVED LOCALLY';
+        } else if (_lastSaveMode === 'saving') {
+            el.style.color = 'var(--accent-bright)';
+            el.textContent = isEs ? '☁️ GUARDANDO EN LA NUBE...' : '☁️ SAVING TO CLOUD...';
+        }
+    }
     function initFirebaseCloud() {
         if (typeof firebase === 'undefined') return;
         try {
@@ -2247,11 +2267,15 @@
                     cloudSignedIn = true;
                     updateCloudSyncUI();
                     if (cloudUnsub) { cloudUnsub(); cloudUnsub = null; }
-                    cloudUnsub = fbDb.collection('projects').orderBy('updatedAt', 'desc').limit(150).onSnapshot((snap) => {
-                        cloudProjects = snap.docs.map(d => ({ ...d.data(), id: String(d.id) }));
+                    cloudUnsub = fbDb.collection('projects').onSnapshot((snap) => {
+                        cloudProjects = snap.docs
+                            .map(d => ({ ...d.data(), id: String(d.id) }))
+                            .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
                         updateCloudSyncUI();
                         renderSavedProjectsList();
                     }, () => {});
+                    const curTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+                    if (curTitle.length >= 2) scheduleAutoSaveProject(true);
                 } else {
                     cloudSignedIn = false;
                     if (cloudUnsub) { cloudUnsub(); cloudUnsub = null; }
@@ -2311,6 +2335,13 @@
         }
         if (lo) lo.style.display = cloudSignedIn ? 'none' : 'block';
         if (li) li.style.display = cloudSignedIn ? 'flex' : 'none';
+
+        const txtAllCloud = document.getElementById('txtViewAllCloud');
+        if (txtAllCloud) {
+            txtAllCloud.textContent = cloudSignedIn
+                ? (isEs ? `VER TODOS EN LA NUBE (${cloudProjects.length})` : `VIEW ALL CLOUD PROJECTS (${cloudProjects.length})`)
+                : (isEs ? 'VER TODOS EN LA NUBE' : 'VIEW ALL CLOUD PROJECTS');
+        }
 
         const banner = document.getElementById('projectsCloudBanner');
         if (!banner) return;
@@ -2376,23 +2407,106 @@
             materialOverrides: { ...materialOverrides }
         };
     }
-    function scheduleAutoSaveProject() {
-        if (_isLoadingProject || activeSavedProjectId === null) return;
+    function scheduleAutoSaveProject(immediate = false) {
+        if (_isLoadingProject) return;
+        const projTitleCheck = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+        if (activeSavedProjectId === null && projTitleCheck.length < 2) return;
         clearTimeout(_autoSaveTimer);
+        const delay = immediate ? 50 : (activeSavedProjectId === null ? 750 : 400);
         _autoSaveTimer = setTimeout(() => {
-            const list = getSavedProjects();
-            const idx = list.findIndex(p => String(p.id) === String(activeSavedProjectId));
-            if (idx === -1) return;
-            const projTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0];
-            const keepName = projTitle || list[idx].name;
+            if (_isLoadingProject) return;
+            const projTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+            if (activeSavedProjectId === null && projTitle.length < 2) return;
+            if (activeSavedProjectId === null) activeSavedProjectId = String(Date.now());
+
+            const existingList = getSavedProjects();
+            const idx = existingList.findIndex(p => String(p.id) === String(activeSavedProjectId));
+            const existingName = idx !== -1 ? existingList[idx].name : '';
+            const keepName = projTitle || existingName || 'UNTITLED RINK';
             const updated = _collectProjectData(activeSavedProjectId, keepName);
+
             if (cloudSignedIn && fbDb) {
-                fbDb.collection('projects').doc(String(activeSavedProjectId)).set(updated, { merge: true }).catch(() => {});
+                updateCloudSaveBadge('saving');
+                const cIdx = cloudProjects.findIndex(p => String(p.id) === String(activeSavedProjectId));
+                if (cIdx !== -1) cloudProjects[cIdx] = updated;
+                else cloudProjects.unshift(updated);
+                cloudProjects.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+                fbDb.collection('projects').doc(String(activeSavedProjectId)).set(updated, { merge: true }).then(() => {
+                    updateCloudSaveBadge('cloud');
+                }).catch(() => {
+                    const locals = getLocalProjects();
+                    const lIdx = locals.findIndex(p => String(p.id) === String(activeSavedProjectId));
+                    if (lIdx !== -1) locals[lIdx] = updated;
+                    else locals.unshift(updated);
+                    localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(locals.slice(0, 50)));
+                    updateCloudSaveBadge('local');
+                });
             } else {
-                list[idx] = updated;
-                localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+                const locals = getLocalProjects();
+                const lIdx = locals.findIndex(p => String(p.id) === String(activeSavedProjectId));
+                if (lIdx !== -1) locals[lIdx] = updated;
+                else locals.unshift(updated);
+                localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(locals.slice(0, 50)));
+                updateCloudSaveBadge('local');
             }
-        }, 350);
+            if (document.getElementById('projectsModal')?.style.display === 'flex') {
+                updateCloudSyncUI();
+                renderSavedProjectsList();
+            }
+        }, delay);
+    }
+    async function viewAllCloudProjects() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const txtEl = document.getElementById('txtViewAllCloud');
+        if (!cloudSignedIn || !fbDb) {
+            const pwdInp = document.getElementById('inTeamPwdModal');
+            const errEl = document.getElementById('modalCloudErr');
+            if (errEl) {
+                errEl.textContent = isEs
+                    ? 'Conéctate arriba a la Nube de Equipo para ver todos los proyectos guardados en la nube.'
+                    : 'Connect to Team Cloud above first to view all projects saved in the cloud.';
+                errEl.style.display = 'block';
+            }
+            if (pwdInp) pwdInp.focus();
+            return;
+        }
+        if (txtEl) txtEl.textContent = isEs ? '⏳ CARGANDO NUBE...' : '⏳ LOADING CLOUD...';
+        try {
+            const snap = await fbDb.collection('projects').get();
+            cloudProjects = snap.docs
+                .map(d => ({ ...d.data(), id: String(d.id) }))
+                .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            const searchEl = document.getElementById('savedProjectsSearch');
+            if (searchEl) searchEl.value = '';
+            _lastBannerState = '';
+            updateCloudSyncUI();
+            renderSavedProjectsList();
+            if (txtEl) {
+                txtEl.textContent = isEs
+                    ? `✓ TODOS EN LA NUBE (${cloudProjects.length})`
+                    : `✓ ALL CLOUD PROJECTS (${cloudProjects.length})`;
+            }
+        } catch (_) {
+            updateCloudSyncUI();
+        }
+    }
+    function startNewBlankProject() {
+        _isLoadingProject = true;
+        activeSavedProjectId = null;
+        clearTimeout(_autoSaveTimer);
+        updateCloudSaveBadge('');
+        document.getElementById('inCliente').value = '';
+        document.getElementById('inProyecto').value = '';
+        document.getElementById('inNotas').value = '';
+        materialOverrides = {};
+        materialsEditMode = false;
+        cargarPreset(10, 10, 80);
+        actualizarMembrete();
+        requestAnimationFrame(autoResizeAllTextareas);
+        _isLoadingProject = false;
+        closeProjectsModal();
+        toggleAccordion('contentDatosProyecto', true);
     }
     function openProjectsModal() {
         _lastBannerState = '';
@@ -2408,16 +2522,25 @@
     function closeProjectsModal() { document.getElementById('projectsModal').style.display = 'none'; }
     function saveCurrentProject() {
         const name = (document.getElementById('saveProjectNameInput').value || '').trim() || 'Untitled Rink';
-        const newId = String(Date.now());
-        const data = _collectProjectData(newId, name);
-        activeSavedProjectId = newId;
+        const existingList = getSavedProjects();
+        const activeItem = activeSavedProjectId ? existingList.find(p => String(p.id) === String(activeSavedProjectId)) : null;
+        const targetId = (activeItem && activeItem.name.trim().toUpperCase() === name.trim().toUpperCase())
+            ? String(activeSavedProjectId)
+            : String(Date.now());
+        const data = _collectProjectData(targetId, name);
+        activeSavedProjectId = targetId;
         if (cloudSignedIn && fbDb) {
-            cloudProjects.unshift(data);
-            fbDb.collection('projects').doc(newId).set(data).catch(() => {});
+            const idx = cloudProjects.findIndex(p => String(p.id) === targetId);
+            if (idx !== -1) cloudProjects[idx] = data;
+            else cloudProjects.unshift(data);
+            fbDb.collection('projects').doc(targetId).set(data, { merge: true }).then(() => updateCloudSaveBadge('cloud')).catch(() => {});
         } else {
             const list = getLocalProjects();
-            list.unshift(data);
-            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+            const idx = list.findIndex(p => String(p.id) === targetId);
+            if (idx !== -1) list[idx] = data;
+            else list.unshift(data);
+            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+            updateCloudSaveBadge('local');
         }
         renderSavedProjectsList();
     }
@@ -2495,11 +2618,12 @@
             const pid = String(p.id).replace(/'/g, '');
             const isActive = String(activeSavedProjectId) === pid;
             const repTag = p.comercial ? ` • ${String(p.comercial).replace(/</g,'&lt;')}` : '';
+            const cloudBadge = cloudSignedIn ? '☁️ ' : '';
             return `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:#161e2e; border:1.5px solid ${isActive ? 'var(--accent)' : 'rgba(255,255,255,0.11)'}; border-radius:12px; padding:10px 12px; margin-bottom:8px;">
                 <div style="min-width:0;">
-                    <div style="font-size:13px; font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${String(p.name || '').replace(/</g,'&lt;')}</div>
-                    <div style="font-size:11px; color:#94a3b8;">${p.pLargo}×${p.pAncho} Panels • Gate: ${(p.gateSide||'bottom').toUpperCase()}${repTag} • ${p.savedAt}</div>
+                    <div style="font-size:13px; font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${cloudBadge}${String(p.name || '').replace(/</g,'&lt;')}</div>
+                    <div style="font-size:11px; color:#94a3b8;">${p.pLargo}×${p.pAncho} Panels • Gate: ${(p.gateSide||'bottom').toUpperCase()}${repTag} • ${p.savedAt || ''}</div>
                 </div>
                 <div style="display:flex; gap:6px; flex-shrink:0;">
                     <button type="button" onclick="loadSavedProject('${pid}')" style="background:#00a878; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'CARGAR' : 'LOAD'}</button>
@@ -2939,6 +3063,8 @@
             'CALL': 'CALL', 'LLAMAR': 'CALL',
             'PROJECTS': 'PROJECTS', 'PROYECTOS': 'PROJECTS',
             'LOAD PROJECT': 'LOAD PROJECT', 'CARGAR PROYECTO': 'LOAD PROJECT',
+            'VIEW ALL CLOUD PROJECTS': 'VIEW ALL CLOUD PROJECTS', 'VER TODOS EN LA NUBE': 'VIEW ALL CLOUD PROJECTS',
+            '+ NEW': '+ NEW', '+ NUEVO': '+ NEW',
             '1 · CLIENT & SITE': '1 · CLIENT & SITE', '1 · CLIENTE Y LUGAR': '1 · CLIENT & SITE',
             '2 · RINK LAYOUT & DRAWING': '2 · RINK LAYOUT & DRAWING', '2 · DISEÑO Y PLANO DE PISTA': '2 · RINK LAYOUT & DRAWING',
             '3 · MATERIALS & OUTPUT': '3 · MATERIALS & OUTPUT', '3 · MATERIALES Y SALIDA': '3 · MATERIALS & OUTPUT',
@@ -3069,6 +3195,8 @@
             'CALL': 'LLAMAR', 'LLAMAR': 'LLAMAR',
             'PROJECTS': 'PROYECTOS', 'PROYECTOS': 'PROYECTOS',
             'LOAD PROJECT': 'CARGAR PROYECTO', 'CARGAR PROYECTO': 'CARGAR PROYECTO',
+            'VIEW ALL CLOUD PROJECTS': 'VER TODOS EN LA NUBE', 'VER TODOS EN LA NUBE': 'VER TODOS EN LA NUBE',
+            '+ NEW': '+ NUEVO', '+ NUEVO': '+ NUEVO',
             '1 · CLIENT & SITE': '1 · CLIENTE Y LUGAR', '1 · CLIENTE Y LUGAR': '1 · CLIENTE Y LUGAR',
             '2 · RINK LAYOUT & DRAWING': '2 · DISEÑO Y PLANO DE PISTA', '2 · DISEÑO Y PLANO DE PISTA': '2 · DISEÑO Y PLANO DE PISTA',
             '3 · MATERIALS & OUTPUT': '3 · MATERIALES Y SALIDA', '3 · MATERIALES Y SALIDA': '3 · MATERIALES Y SALIDA',
@@ -3262,6 +3390,7 @@
         if (typeof actualizarMembrete === 'function') actualizarMembrete();
         if (typeof syncResponsiveAccordionHint === 'function') syncResponsiveAccordionHint();
         if (typeof renderLangFlag === 'function') renderLangFlag();
+        if (typeof updateCloudSaveBadge === 'function') updateCloudSaveBadge();
     }
     function renderLangFlag() {
         const el = document.getElementById('langFlagIcon');
@@ -3516,19 +3645,28 @@
 </div>
 
 <div id="projectsModal" class="modal-overlay">
-    <div class="modal-box">
+    <div class="modal-box" style="max-width:560px;">
         <div class="modal-header">
             <h2>SAVED PROJECTS</h2>
             <button type="button" onclick="closeProjectsModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
         </div>
         <div class="modal-body">
-            <div id="projectsCloudBanner" style="margin-bottom:12px;"></div>
+            <div id="projectsCloudBanner" style="margin-bottom:10px;"></div>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+                <button type="button" id="btnViewAllCloudProjects" class="sub-action-btn sub-action-btn-accent" onclick="viewAllCloudProjects()" style="flex:1; padding:9px 12px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                    <span id="txtViewAllCloud">VIEW ALL CLOUD PROJECTS</span>
+                </button>
+                <button type="button" id="btnNewProject" class="sub-action-btn" onclick="startNewBlankProject()" style="padding:9px 12px;">
+                    <span>+ NEW</span>
+                </button>
+            </div>
             <div style="display:flex; gap:8px; margin-bottom:10px;">
                 <input type="text" id="saveProjectNameInput" placeholder="Project name..." style="flex:1; width:auto;">
                 <button type="button" onclick="saveCurrentProject()" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:10px; padding:0 16px; font-size:12px; font-weight:700; cursor:pointer; text-transform:uppercase;">SAVE</button>
             </div>
             <input type="text" id="savedProjectsSearch" placeholder="SEARCH PROJECTS / CLIENT / REP..." oninput="renderSavedProjectsList()" style="width:100%; box-sizing:border-box; margin-bottom:12px; background:#0f1623; color:#f1f5f9; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:8px 12px; font-size:11.5px; font-weight:700;">
-            <div id="savedProjectsList"></div>
+            <div id="savedProjectsList" style="max-height:44vh; overflow-y:auto; padding-right:2px;"></div>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn-custom-alert-ok" onclick="closeProjectsModal()">CLOSE</button>
