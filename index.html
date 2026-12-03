@@ -58,6 +58,7 @@
         body.theme-light .sub-action-btn-call:hover { background: rgba(16, 185, 129, 0.24); border-color: #059669; color: #064e3b; }
         body.theme-light .status-pill { background: rgba(15, 23, 42, 0.08); color: var(--secondary); }
         body.theme-light .status-pill.ready { background: rgba(16, 185, 129, 0.18); color: #065f46; }
+        body.theme-light .lang-flag-badge { border-color: rgba(15, 23, 42, 0.25); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16); }
         body.theme-light .section-group-meta { color: var(--accent-dark); }
         body.theme-light #btnCustomSize { color: var(--accent-dark); }
         body.theme-light .trigger-acc-btn-foam { color: var(--accent-dark) !important; }
@@ -85,7 +86,10 @@
         .app-container { width: 100%; max-width: 540px; background: var(--app-bg); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid var(--border); overflow: hidden; transition: background 0.35s ease, border-color 0.35s ease; }
         .brand-container { position: relative; overflow: visible; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; transition: padding 0.75s cubic-bezier(0.22, 1, 0.36, 1), margin 0.75s ease; }
         .brand-spacer-left { flex: 1; min-width: 0; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-        .brand-spacer-right { flex: 1; min-width: 0; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: nowrap; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+        .brand-spacer-right { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 7px; flex-wrap: nowrap; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+        .lang-flag-row { display: inline-flex; align-items: center; gap: 6px; }
+        .lang-flag-badge { width: 24px; height: 16px; border-radius: 3px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.38); flex-shrink: 0; }
+        .lang-flag-badge svg { display: block; width: 100%; height: 100%; }
         .brand-container.brand-compact { padding-bottom: 10px; margin-bottom: 12px; }
         .brand-container.brand-compact .brand-spacer-left { flex: 0; }
         .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 auto; text-align: left; }
@@ -382,6 +386,8 @@
         .sub-action-btn-call:hover { background: linear-gradient(180deg, rgba(16, 185, 129, 0.5) 0%, rgba(5, 150, 105, 0.36) 100%); border-color: #6ee7b7; color: #ffffff; box-shadow: 0 5px 12px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
         .header-util-btn { border-radius: 999px; padding: 6px 10px; }
         .header-util-icon { border-radius: 999px; width: 32px; height: 32px; padding: 0; }
+        .proj-top-actions { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; width: 100%; flex-wrap: wrap; }
+        .proj-top-actions > .sub-action-btn { flex: 1 1 140px; padding: 8px 10px; }
         .canvas-container {
             background-color: var(--surface) !important;
             background-image: linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px) !important;
@@ -706,17 +712,16 @@
             <div class="header-weather-ticker" id="headerWeatherTicker"><span class="header-weather-track" id="headerWeatherTrack"></span></div>
         </div>
         <div class="brand-spacer-right">
-            <button type="button" id="btnHeaderProjects" class="sub-action-btn header-util-btn" onclick="openProjectsModal()" title="Saved Projects">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                <span>PROJECTS</span>
-            </button>
+            <div class="lang-flag-row">
+                <span id="langFlagIcon" class="lang-flag-badge" aria-hidden="true"></span>
+                <div class="lang-switch canvas-pill-group" title="Language / Idioma">
+                    <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
+                    <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
+                </div>
+            </div>
             <button type="button" id="btnSettings" class="sub-action-btn header-util-icon" onclick="openSettingsModal()" title="Settings">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </button>
-            <div class="lang-switch canvas-pill-group" title="Language / Idioma">
-                <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
-                <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
-            </div>
         </div>
     </div>
 
@@ -731,21 +736,24 @@
                     <span>PROJECT DETAILS</span>
                 </span>
                 <span class="acc-right-meta">
-                    <span class="status-pill" id="projectStatusPill">OPTIONAL</span>
                     <span class="arrow-indicator-right">▼</span>
                 </span>
             </button>
             <div class="accordion-content" id="contentDatosProyecto">
                 <div class="input-group" style="margin-bottom: 12px;">
+                    <div class="proj-top-actions">
+                        <button type="button" id="btnLoadProject" class="sub-action-btn sub-action-btn-accent" onclick="openProjectsModal()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                            <span>LOAD PROJECT</span>
+                        </button>
+                        <button type="button" id="btnImportProforma" class="sub-action-btn sub-action-btn-accent" onclick="document.getElementById('inProformaPdf').click()">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                            <span>IMPORT PROFORMA (PDF)</span>
+                        </button>
+                        <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
+                    </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
-                        <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-                            <label style="font-size:11.5px; margin-bottom:0;">CUSTOMER DETAILS:</label>
-                            <button type="button" id="btnImportProforma" class="sub-action-btn sub-action-btn-accent" onclick="document.getElementById('inProformaPdf').click()">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
-                                <span>IMPORT PROFORMA (PDF)</span>
-                            </button>
-                            <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
-                        </div>
+                        <label style="font-size:11.5px; margin-bottom:6px;">CUSTOMER DETAILS:</label>
                         <textarea id="inCliente" rows="3" class="auto-grow" placeholder="Name&#10;Address&#10;City / Country"></textarea>
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
@@ -1132,15 +1140,6 @@
         document.getElementById('lblPrintNotas').innerText = txtNotas ? '\n' + txtNotas : ' -';
         const bloquesNota = document.getElementById('bloqueNotasImpresion');
         if (txtNotas !== '') { bloquesNota.style.display = 'block'; } else { bloquesNota.style.display = 'none'; }
-        const statusPill = document.getElementById('projectStatusPill');
-        if (statusPill) {
-            const isReady = valCliente !== '' && valProyecto !== '';
-            const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-            statusPill.textContent = isReady
-                ? (isEs ? '✓ LISTO' : '✓ READY')
-                : (isEs ? 'OPCIONAL' : 'OPTIONAL');
-            statusPill.classList.toggle('ready', isReady);
-        }
         const hdrTitle = document.getElementById('headerProjTitle');
         if (hdrTitle) {
             hdrTitle.textContent = valProyecto ? valProyecto.split('\n')[0].toUpperCase() : (typeof currentLang !== 'undefined' && currentLang === 'es' ? 'NUEVO PROYECTO' : 'NEW RINK PROJECT');
@@ -2939,6 +2938,7 @@
             'NAVIGATE': 'NAVIGATE', 'NAVEGAR': 'NAVIGATE',
             'CALL': 'CALL', 'LLAMAR': 'CALL',
             'PROJECTS': 'PROJECTS', 'PROYECTOS': 'PROJECTS',
+            'LOAD PROJECT': 'LOAD PROJECT', 'CARGAR PROYECTO': 'LOAD PROJECT',
             '1 · CLIENT & SITE': '1 · CLIENT & SITE', '1 · CLIENTE Y LUGAR': '1 · CLIENT & SITE',
             '2 · RINK LAYOUT & DRAWING': '2 · RINK LAYOUT & DRAWING', '2 · DISEÑO Y PLANO DE PISTA': '2 · RINK LAYOUT & DRAWING',
             '3 · MATERIALS & OUTPUT': '3 · MATERIALS & OUTPUT', '3 · MATERIALES Y SALIDA': '3 · MATERIALS & OUTPUT',
@@ -3068,6 +3068,7 @@
             'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
             'CALL': 'LLAMAR', 'LLAMAR': 'LLAMAR',
             'PROJECTS': 'PROYECTOS', 'PROYECTOS': 'PROYECTOS',
+            'LOAD PROJECT': 'CARGAR PROYECTO', 'CARGAR PROYECTO': 'CARGAR PROYECTO',
             '1 · CLIENT & SITE': '1 · CLIENTE Y LUGAR', '1 · CLIENTE Y LUGAR': '1 · CLIENTE Y LUGAR',
             '2 · RINK LAYOUT & DRAWING': '2 · DISEÑO Y PLANO DE PISTA', '2 · DISEÑO Y PLANO DE PISTA': '2 · DISEÑO Y PLANO DE PISTA',
             '3 · MATERIALS & OUTPUT': '3 · MATERIALES Y SALIDA', '3 · MATERIALES Y SALIDA': '3 · MATERIALES Y SALIDA',
@@ -3260,6 +3261,18 @@
 
         if (typeof actualizarMembrete === 'function') actualizarMembrete();
         if (typeof syncResponsiveAccordionHint === 'function') syncResponsiveAccordionHint();
+        if (typeof renderLangFlag === 'function') renderLangFlag();
+    }
+    function renderLangFlag() {
+        const el = document.getElementById('langFlagIcon');
+        if (!el) return;
+        if (typeof currentLang !== 'undefined' && currentLang === 'es') {
+            el.innerHTML = '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/><rect x="5" y="5.5" width="3" height="5" rx="1" fill="#AA151B" opacity="0.85"/></svg>';
+            el.title = 'Español';
+        } else {
+            el.innerHTML = '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#012169"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="3.2"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.6"/><path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="5"/><path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/></svg>';
+            el.title = 'English';
+        }
     }
     function syncResponsiveAccordionHint() {
         const hint = document.getElementById('autoOpenHint');
@@ -3275,6 +3288,7 @@
         localStorage.setItem('artysta_lang', currentLang);
         document.getElementById('btnLangEN')?.classList.toggle('active', currentLang === 'en');
         document.getElementById('btnLangES')?.classList.toggle('active', currentLang === 'es');
+        renderLangFlag();
         if (typeof calcular === 'function') calcular(false);
         applyTranslations();
     }
@@ -3406,6 +3420,7 @@
         if (ca && document.getElementById('inCustomAccent')) document.getElementById('inCustomAccent').value = ca;
         if (cb && document.getElementById('inCustomBg')) document.getElementById('inCustomBg').value = cb;
         setTheme(savedTheme || 'glacier', false);
+        renderLangFlag();
         if (currentLang === 'es') setLanguage('es');
         syncLogoLockup();
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncLogoLockup);
@@ -4097,9 +4112,9 @@
                 es: ['COPIAR LISTA', 'Copia al portapapeles un resumen completo con el proyecto, medidas de pista, capacidad de patinadores, desglose de vallas y patines, listo para pegar en WhatsApp o correo electrónico.']
             },
             {
-                match: () => id === 'btnHeaderProjects' || oc.includes('openProjectsModal'),
-                en: ['SAVED PROJECTS', 'Saves your current rink configuration (including client details, panel dimensions, gate positions, and deal type) locally or in Team Cloud so you can reload or switch between client quotes anytime.'],
-                es: ['PROYECTOS GUARDADOS', 'Guarda la configuración actual de la pista (datos del cliente, medidas de paneles, posición de puertas y alquiler/venta) en tu dispositivo o en la Nube de Equipo para cargarla o cambiar entre presupuestos cuando quieras.']
+                match: () => id === 'btnLoadProject' || oc.includes('openProjectsModal'),
+                en: ['LOAD PROJECT', 'Opens Saved Projects where you can save the current rink quote or load/print any previously saved quote from your device or Team Cloud.'],
+                es: ['CARGAR PROYECTO', 'Abre Proyectos Guardados para guardar la configuración actual o cargar/imprimir cualquier proyecto guardado en tu dispositivo o en la Nube de Equipo.']
             },
             {
                 match: () => id === 'btnImportProforma',
