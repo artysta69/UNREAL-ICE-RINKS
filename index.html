@@ -56,8 +56,6 @@
         body.theme-light .sub-action-btn-accent:hover { background: var(--accent); border-color: var(--accent-dark); color: #ffffff; }
         body.theme-light .sub-action-btn-call { background: rgba(16, 185, 129, 0.14); border-color: rgba(5, 150, 105, 0.55); color: #065f46; }
         body.theme-light .sub-action-btn-call:hover { background: rgba(16, 185, 129, 0.24); border-color: #059669; color: #064e3b; }
-        body.theme-light .stat-chip { background: #ffffff; border-color: var(--border); }
-        body.theme-light .stat-chip-value { color: var(--accent-dark); }
         body.theme-light .status-pill { background: rgba(15, 23, 42, 0.08); color: var(--secondary); }
         body.theme-light .status-pill.ready { background: rgba(16, 185, 129, 0.18); color: #065f46; }
         body.theme-light .section-group-meta { color: var(--accent-dark); }
@@ -90,9 +88,9 @@
         .brand-spacer-right { flex: 1; min-width: 0; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: nowrap; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
         .brand-container.brand-compact { padding-bottom: 10px; margin-bottom: 12px; }
         .brand-container.brand-compact .brand-spacer-left { flex: 0; }
-        .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 190px; text-align: left; }
+        .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 auto; text-align: left; }
         .brand-container.brand-compact .brand-spacer-right { flex: 0 0 auto; }
-        .brand-container.brand-compact .brand-logo { height: 54px; }
+        .brand-container.brand-compact .brand-logo { height: 54px; margin: 0; }
         .theme-menu-wrap { position: relative; display: inline-block; }
         .theme-menu-dropdown {
             display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 9999;
@@ -122,7 +120,9 @@
         }
         .brand-container.brand-compact .header-center-badge { display: flex; opacity: 1; }
         @media (max-width: 720px) {
-            .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 auto; order: 1; }
+            .brand-container.brand-compact { justify-content: space-between; gap: 6px; padding-bottom: 8px; margin-bottom: 10px; }
+            .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 auto; order: 1; margin: 0; }
+            .brand-container.brand-compact .brand-logo { height: 46px; margin: 0; }
             .brand-container.brand-compact .brand-spacer-right { flex: 1; order: 2; }
             .brand-container.brand-compact .header-center-badge { order: 3; flex: 0 0 100%; margin-top: 6px; padding: 0; }
         }
@@ -146,12 +146,12 @@
         .brand-container .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 2.4s linear 0.65s 1 forwards;
+            animation: emblemASpin 2.4s linear 2.90s 1 forwards;
         }
         .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 2.4s linear 0.65s 1 forwards;
+            animation: emblemASpin 2.4s linear 2.90s 1 forwards;
         }
         @keyframes emblemASpin {
             0%, 34% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
@@ -165,20 +165,20 @@
         .artysta-letter {
             animation: letterFlash 2.4s ease-in-out 1 forwards;
         }
-        .brand-container .artysta-letter.l1 { animation-delay: 0.74s; }
-        .brand-container .artysta-letter.l2 { animation-delay: 0.80s; }
-        .brand-container .artysta-letter.l3 { animation-delay: 0.86s; }
-        .brand-container .artysta-letter.l4 { animation-delay: 0.92s; }
-        .brand-container .artysta-letter.l5 { animation-delay: 0.98s; }
-        .brand-container .artysta-letter.l6 { animation-delay: 1.04s; }
-        .brand-container .artysta-letter.l7 { animation-delay: 1.10s; }
-        .artysta-letter.l1 { animation-delay: 0.74s; }
-        .artysta-letter.l2 { animation-delay: 0.80s; }
-        .artysta-letter.l3 { animation-delay: 0.86s; }
-        .artysta-letter.l4 { animation-delay: 0.92s; }
-        .artysta-letter.l5 { animation-delay: 0.98s; }
-        .artysta-letter.l6 { animation-delay: 1.04s; }
-        .artysta-letter.l7 { animation-delay: 1.10s; }
+        .brand-container .artysta-letter.l1 { animation-delay: 3.05s; }
+        .brand-container .artysta-letter.l2 { animation-delay: 3.12s; }
+        .brand-container .artysta-letter.l3 { animation-delay: 3.19s; }
+        .brand-container .artysta-letter.l4 { animation-delay: 3.26s; }
+        .brand-container .artysta-letter.l5 { animation-delay: 3.33s; }
+        .brand-container .artysta-letter.l6 { animation-delay: 3.40s; }
+        .brand-container .artysta-letter.l7 { animation-delay: 3.47s; }
+        .artysta-letter.l1 { animation-delay: 3.05s; }
+        .artysta-letter.l2 { animation-delay: 3.12s; }
+        .artysta-letter.l3 { animation-delay: 3.19s; }
+        .artysta-letter.l4 { animation-delay: 3.26s; }
+        .artysta-letter.l5 { animation-delay: 3.33s; }
+        .artysta-letter.l6 { animation-delay: 3.40s; }
+        .artysta-letter.l7 { animation-delay: 3.47s; }
         @keyframes letterFlash {
             0%, 34% { fill: #f8fafc; filter: none; }
             44% { fill: #bae6fd; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
@@ -194,7 +194,7 @@
         }
         #rinksysLogoArtwork {
             opacity: 0;
-            animation: logoMaterialize 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+            animation: logoMaterialize 1.15s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards;
         }
         @keyframes logoMaterialize {
             0% { opacity: 0; transform: translateY(4px) scale(0.985); }
@@ -203,29 +203,29 @@
         #hockeyPlayerWrap {
             opacity: 0;
             filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
-            animation: hockeyPlayerLife 2.05s ease-out 0s forwards;
+            animation: hockeyPlayerLife 2.65s ease-out 0s forwards;
         }
         @keyframes hockeyPlayerLife {
             0% { opacity: 0; transform: translate(var(--player-x, 66px), 69px); }
             10% { opacity: 1; transform: translate(var(--player-x, 66px), 69px); }
-            68% { opacity: 1; transform: translate(var(--player-x, 66px), 69px); }
+            72% { opacity: 1; transform: translate(var(--player-x, 66px), 69px); }
             100% { opacity: 0; transform: translate(var(--player-fade-x, 58px), 69px); }
         }
         #hockeyStickArm {
             transform-origin: 24px 17px;
-            animation: slapshotSwing 2.05s ease-out 0s forwards;
+            animation: slapshotSwing 2.65s ease-out 0s forwards;
         }
         @keyframes slapshotSwing {
             0% { transform: rotate(16deg); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
-            22% { transform: rotate(68deg); animation-timing-function: cubic-bezier(0.6, 0.04, 0.92, 0.25); }
-            35% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.18, 0.85, 0.32, 1); }
-            54% { transform: rotate(-56deg); }
+            30% { transform: rotate(72deg); animation-timing-function: cubic-bezier(0.6, 0.04, 0.92, 0.25); }
+            43% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.18, 0.85, 0.32, 1); }
+            64% { transform: rotate(-56deg); }
             100% { transform: rotate(-42deg); }
         }
         #hockeyImpactBurst {
             opacity: 0;
             transform-origin: 0px 0px;
-            animation: impactBurstAnim 0.42s ease-out 0.70s forwards;
+            animation: impactBurstAnim 0.48s ease-out 1.12s forwards;
         }
         @keyframes impactBurstAnim {
             0% { opacity: 0; transform: translate(var(--ink-left, 106px), 112.5px) scale(0.35); }
@@ -235,20 +235,20 @@
         #hockeyPuck {
             opacity: 0;
             filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.95));
-            animation: puckShot 1.42s linear 0s forwards;
+            animation: puckShot 2.05s linear 0s forwards;
         }
         @keyframes puckShot {
             0% { opacity: 0; transform: translate(var(--ink-left, 106px), 113.2px); }
             8% { opacity: 1; transform: translate(var(--ink-left, 106px), 113.2px); }
-            50.5% { opacity: 1; transform: translate(var(--ink-left, 106px), 113.2px); animation-timing-function: cubic-bezier(0.14, 0.85, 0.28, 1); }
-            88% { opacity: 1; transform: translate(var(--puck-end-x, 326px), 113.2px); }
+            55.6% { opacity: 1; transform: translate(var(--ink-left, 106px), 113.2px); animation-timing-function: cubic-bezier(0.14, 0.85, 0.28, 1); }
+            90% { opacity: 1; transform: translate(var(--puck-end-x, 326px), 113.2px); }
             100% { opacity: 0; transform: translate(var(--puck-end-x, 326px), 113.2px); }
         }
         .logo-streak-bar {
             opacity: 0;
             transform-origin: var(--streak-origin-x, 106px) var(--streak-origin-y, 113.2px);
             filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.9));
-            animation: streakFromPuck 0.56s cubic-bezier(0.14, 0.85, 0.28, 1) 0.72s forwards;
+            animation: streakFromPuck 0.72s cubic-bezier(0.14, 0.85, 0.28, 1) 1.14s forwards;
         }
         @keyframes streakFromPuck {
             0% { transform: scaleX(0); opacity: 0; }
@@ -259,7 +259,7 @@
             filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.95));
         }
         .logo-shine-bar {
-            animation: logoShineRoll 30s ease-in-out 3.5s infinite;
+            animation: logoShineRoll 30s ease-in-out 5.6s infinite;
         }
         @keyframes logoShineRoll {
             0% { transform: translateX(0px) skewX(-24deg); opacity: 0; }
@@ -395,10 +395,7 @@
         .canvas-pill-btn:hover { color: var(--accent-bright); }
         .canvas-pill-btn.active { background: var(--accent); color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
         #croquisPista { max-width: 100%; height: auto !important; display: block; cursor: pointer; }
-        .canvas-stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; width: 100%; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border); }
-        .stat-chip { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px 4px; text-align: center; }
-        .stat-chip-label { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.6px; color: var(--secondary); text-transform: uppercase; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .stat-chip-value { display: block; font-size: 12px; font-weight: 700; color: var(--accent-bright); }
+        .canvas-overview-bar { display: flex; width: 100%; justify-content: space-around; align-items: center; gap: 8px; padding: 8px 6px 2px 6px; margin-top: 4px; border-top: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: 0.4px; white-space: nowrap; }
         .dims-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         .dims-cards-grid .card { margin-bottom: 0; padding: 13px 14px; }
         .kpi-strip { display: none; }
@@ -419,6 +416,8 @@
         .textarea-small { min-height: 70px; }
         .textarea-medium { min-height: 88px; }
         .textarea-large { min-height: 112px; }
+        .auto-grow { resize: none; overflow-y: hidden; line-height: 1.4; min-height: 0; }
+        .textarea-one-line { min-height: 38px; padding: 8px 11px; }
         input[type='number'], .modal-body input[type='number'] { width: 92px; text-align: center; font-weight: 700; }
         .modal-body input[type='text'] { width: calc(100% - 106px); }
         input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
@@ -446,7 +445,7 @@
         .status-pill { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #cbd5e1; letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap; }
         .status-pill.ready { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
         .accordion-content { display: block; overflow: hidden; margin-top: 4px; max-height: 0; opacity: 0; transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease; }
-        .accordion-content.is-open { max-height: 2000px; opacity: 1; }
+        .accordion-content.is-open { max-height: 3500px; opacity: 1; }
         .total-box { background: #0c111b !important; color: #ffffff !important; border-radius: 16px; padding: 18px 20px; margin-top: 8px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); display: block !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; }
         .total-box * { color: #ffffff !important; }
         .total-box .card-row { display: flex !important; justify-content: space-between !important; width: 100% !important; margin: 0 !important; padding: 4.5px 0 !important; font-size: 13px !important; align-items: center !important; line-height: 1.45 !important; height: auto !important; border-bottom: none !important; text-transform: uppercase; }
@@ -551,15 +550,16 @@
         }
 
         @media (max-width: 520px) {
-            body { padding: 12px 8px; }
-            .app-container { padding: 18px 14px; border-radius: 18px; }
+            body { padding: 6px 4px; }
+            .app-container { padding: 10px 10px 16px 10px; border-radius: 16px; }
+            .brand-container { gap: 6px; padding-top: 0; }
             .brand-main { font-size: 34px; }
             .brand-sub { font-size: 20px; }
             .preset-group { gap: 6px; }
             .preset-btn { font-size: 11px; padding: 8px 2px; }
             .dims-cards-grid { grid-template-columns: 1fr; }
             .proj-people-grid { grid-template-columns: 1fr; }
-            .canvas-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .canvas-overview-bar { font-size: 10px; gap: 4px; padding: 7px 2px 2px 2px; }
             .kpi-strip { gap: 6px; }
             .kpi-chip { padding: 8px 6px; }
             .kpi-label { font-size: 9px; }
@@ -746,7 +746,7 @@
                             </button>
                             <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
                         </div>
-                        <textarea id="inCliente" class="textarea-small" placeholder="Name&#10;Address&#10;City / Country"></textarea>
+                        <textarea id="inCliente" rows="3" class="auto-grow" placeholder="Name&#10;Address&#10;City / Country"></textarea>
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
                         <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
@@ -766,7 +766,7 @@
                                 </button>
                             </div>
                         </div>
-                        <textarea id="inProyecto" class="textarea-large" placeholder="Venue / City&#10;Site Address&#10;Contact Person&#10;Phone&#10;(Use GPS button if you are on site)"></textarea>
+                        <textarea id="inProyecto" rows="4" class="auto-grow" placeholder="Venue / City&#10;Site Address&#10;Contact Person / Telephone&#10;(Use GPS button if you are on site)"></textarea>
                     </div>
                     <div class="proj-select-grid">
                         <div>
@@ -803,7 +803,7 @@
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
                         <label for="inNotas" class="proj-field-label" style="margin-bottom: 6px;">ADDITIONAL INFORMATION:</label>
-                        <textarea id="inNotas" class="textarea-small" placeholder="e.g. Gate location, floor restrictions, etc." oninput="actualizarMembrete()"></textarea>
+                        <textarea id="inNotas" rows="1" class="auto-grow textarea-one-line" placeholder="" oninput="actualizarMembrete()"></textarea>
                     </div>
                 </div>
             </div>
@@ -857,23 +857,10 @@
                     </div>
                 </div>
                 <canvas id="croquisPista" onclick="handleCanvasGateClick(event)"></canvas>
-                <div id="canvasOverviewBar" class="canvas-stats-grid">
-                    <div class="stat-chip">
-                        <span class="stat-chip-label">PANELS:</span>
-                        <strong class="stat-chip-value" id="ovPanels">100</strong>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="stat-chip-label">BARRIERS:</span>
-                        <strong class="stat-chip-value" id="ovBarriers">30</strong>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="stat-chip-label">CAPACITY:</span>
-                        <strong class="stat-chip-value" id="ovCapacity">~48</strong>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="stat-chip-label">ICE AREA</span>
-                        <strong class="stat-chip-value" id="ovArea">200 M²</strong>
-                    </div>
+                <div id="canvasOverviewBar" class="canvas-overview-bar">
+                    <span><span style="color:var(--secondary);">PANELS:</span> <strong id="ovPanels" style="color:var(--accent-bright);">100</strong></span>
+                    <span><span style="color:var(--secondary);">BARRIERS:</span> <strong id="ovBarriers" style="color:var(--accent-bright);">30</strong></span>
+                    <span><span style="color:var(--secondary);">CAPACITY:</span> <strong id="ovCapacity" style="color:var(--accent-bright);">~48</strong></span>
                 </div>
             </div>
             <div class="kpi-strip" id="kpiStrip">
@@ -1091,12 +1078,22 @@
         let v = parseInt(input.value) || 0;
         if(v > 0 && v % 50 !== 0) { input.value = Math.round(v / 50) * 50; }
     }
+    function autoResizeTextarea(el) {
+        if (!el) return;
+        el.style.height = 'auto';
+        const minH = parseFloat(getComputedStyle(el).minHeight) || 0;
+        el.style.height = Math.max(el.scrollHeight, minH) + 'px';
+    }
+    function autoResizeAllTextareas() {
+        document.querySelectorAll('textarea.auto-grow').forEach(autoResizeTextarea);
+    }
     function toggleAccordion(idContenido, forceOpen) {
         const el = document.getElementById(idContenido);
         const btn = document.querySelector('[onclick*="toggleAccordion(\'' + idContenido + '\')"]');
         const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !el.classList.contains('is-open');
         el.classList.toggle('is-open', shouldOpen);
         if (btn) btn.classList.toggle('is-open', shouldOpen);
+        if (shouldOpen) requestAnimationFrame(autoResizeAllTextareas);
     }
     function actualizarPresetActivo(pLargo, pAncho) {
         document.querySelectorAll('.preset-btn[data-l]').forEach(btn => {
@@ -1185,7 +1182,7 @@
     setInterval(() => { if (_lastWeatherState) _renderWeatherTicker(); }, 30000);
     function scheduleWeatherUpdate(valProyecto) {
         clearTimeout(_weatherTimer);
-        const lines = (valProyecto || '').split('\n').map(s => s.trim()).filter(s => s && !/^[\+\d\s\-().]{7,}$/.test(s));
+        const lines = (valProyecto || '').split('\n').map(s => s.trim()).filter(s => s && !/(\+?\d[\d\s\-().]{6,}\d)/.test(s));
         if (!lines.length) { _lastWeatherState = null; _lastWeatherQuery = ''; _renderWeatherTicker(); return; }
         const raw = (lines.length >= 2 ? lines.slice(1) : lines).join(', ').trim();
         if (raw.length < 3 || raw === _lastWeatherQuery) return;
@@ -1269,13 +1266,17 @@
             const lon = pos.coords.longitude.toFixed(5);
             const ta = document.getElementById('inProyecto');
             const existingLines = (ta ? ta.value : '').split('\n').map(s => s.trim()).filter(Boolean);
-            const phoneIdx = existingLines.findIndex(s => /^(\+?\d[\d\s\-().]{6,}\d)$/.test(s));
+            const phoneIdx = existingLines.findIndex(s => /(\+?\d[\d\s\-().]{6,}\d)/.test(s));
             const preservedContact = [];
-            if (phoneIdx > 0 && !/^GPS:/i.test(existingLines[phoneIdx - 1])) {
-                preservedContact.push(existingLines[phoneIdx - 1]);
+            if (phoneIdx >= 0) {
+                const phoneLine = existingLines[phoneIdx];
+                const isOnlyPhone = /^(\+?\d[\d\s\-().]{6,}\d)$/.test(phoneLine);
+                if (isOnlyPhone && phoneIdx > 0 && !/^GPS:/i.test(existingLines[phoneIdx - 1])) {
+                    preservedContact.push(existingLines[phoneIdx - 1]);
+                }
+                preservedContact.push(phoneLine);
             }
-            if (phoneIdx >= 0) preservedContact.push(existingLines[phoneIdx]);
-            let venueName = existingLines[0] && existingLines[0] !== preservedContact[0] && existingLines[0] !== preservedContact[1] ? existingLines[0] : '';
+            let venueName = existingLines[0] && !preservedContact.includes(existingLines[0]) ? existingLines[0] : '';
             let locLine = `GPS: ${lat}, ${lon}`;
             let countryLine = '';
             try {
@@ -1294,7 +1295,7 @@
             } catch(_) {}
             if (!venueName) venueName = `GPS ${lat}, ${lon}`;
             const out = [venueName, locLine, countryLine, ...preservedContact].filter(Boolean).join('\n');
-            if (ta) ta.value = out;
+            if (ta) { ta.value = out; autoResizeTextarea(ta); }
             actualizarMembrete();
             if (typeof fetchWeatherForLocation === 'function') fetchWeatherForLocation(null, lat, lon, venueName);
             resetBtn();
@@ -1309,7 +1310,7 @@
     function navigateToProjectLocation() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const raw = (document.getElementById('inProyecto')?.value || '').trim();
-        const lines = raw.split('\n').map(s => s.trim()).filter(s => s && !/^(\+?\d[\d\s\-().]{6,}\d)$/.test(s));
+        const lines = raw.split('\n').map(s => s.trim()).filter(s => s && !/(\+?\d[\d\s\-().]{6,}\d)/.test(s));
         if (!lines.length) {
             mostrarAlertaPersonalizada(
                 isEs ? 'Introduce primero la ubicación del proyecto para abrir el navegador GPS.' : 'Please enter the project location first to open GPS navigation.',
@@ -1902,8 +1903,12 @@
         const instVal = (document.getElementById('inInstalador')?.value || localStorage.getItem('artysta_default_installer') || '').trim();
         const proyLines = (document.getElementById('inProyecto')?.value || '').split('\n').map(s => s.trim()).filter(Boolean);
         const cliLines = (document.getElementById('inCliente')?.value || '').split('\n').map(s => s.trim()).filter(Boolean);
-        const pIdx = proyLines.findIndex(s => /^(\+?\d[\d\s\-().]{6,}\d)$/.test(s));
-        const siteContact = pIdx > 0 ? proyLines[pIdx - 1] : '';
+        const pIdx = proyLines.findIndex(s => /(\+?\d[\d\s\-().]{6,}\d)/.test(s));
+        let siteContact = '';
+        if (pIdx >= 0) {
+            const inlineName = proyLines[pIdx].replace(/(\+?\d[\d\s\-().]{6,}\d)/, '').replace(/[\/\-|,]+$/g, '').replace(/^[\/\-|,]+/g, '').trim();
+            siteContact = inlineName || (pIdx > 0 ? proyLines[pIdx - 1] : '');
+        }
         if (inTech && !inTech.value.trim()) inTech.value = instVal;
         if (inCli && !inCli.value.trim()) inCli.value = siteContact || cliLines[3] || cliLines[0] || '';
         document.getElementById('certSignatureModal').style.display = 'flex';
@@ -2043,11 +2048,9 @@
         const ovP = document.getElementById('ovPanels');
         const ovB = document.getElementById('ovBarriers');
         const ovC = document.getElementById('ovCapacity');
-        const ovA = document.getElementById('ovArea');
         if (ovP) ovP.textContent = totalPlacasPista;
         if (ovB) ovB.textContent = granTotalVallas;
         if (ovC) ovC.textContent = '~' + skaterCapacity;
-        if (ovA) ovA.textContent = nominalArea + ' M²';
         const badgeSite = document.getElementById('badgeSiteDims');
         if (badgeSite) badgeSite.textContent = oLargo.toFixed(1) + ' × ' + oAncho.toFixed(1) + ' M';
         const badgeFoam = document.getElementById('badgeFoamRolls');
@@ -2458,6 +2461,7 @@
         if (item.unitMode) setUnitMode(item.unitMode);
         actualizarMembrete();
         calcular(false);
+        requestAnimationFrame(autoResizeAllTextareas);
         _isLoadingProject = false;
         closeProjectsModal();
     }
@@ -2727,6 +2731,7 @@
             calcular(false);
             toggleAccordion('contentDatosProyecto', true);
             toggleAccordion('contentMaterialsList', true);
+            requestAnimationFrame(autoResizeAllTextareas);
 
             const importedAcc = [];
             if (acc.skates) importedAcc.push(`${isEs ? 'Patines' : 'Skates'}: ${acc.skates}`);
@@ -3187,6 +3192,9 @@
                 el.value = up;
                 try { el.setSelectionRange(pos, pos); } catch(_) {}
             }
+            if (el.tagName === 'TEXTAREA' && el.classList.contains('auto-grow')) {
+                autoResizeTextarea(el);
+            }
         }
     }, true);
 
@@ -3217,9 +3225,9 @@
         const phCliente = document.getElementById('inCliente');
         if (phCliente) phCliente.placeholder = isEs ? 'NOMBRE\nDIRECCIÓN\nCIUDAD / PAÍS' : 'Name\nAddress\nCity / Country';
         const phProy = document.getElementById('inProyecto');
-        if (phProy) phProy.placeholder = isEs ? 'LUGAR / CIUDAD\nDIRECCIÓN DEL LUGAR\nPERSONA DE CONTACTO\nTELÉFONO\n(USAR BOTÓN GPS SI ESTÁS EN EL LUGAR)' : 'Venue / City\nSite Address\nContact Person\nPhone\n(Use GPS button if you are on site)';
+        if (phProy) phProy.placeholder = isEs ? 'LUGAR / CIUDAD\nDIRECCIÓN DEL LUGAR\nPERSONA DE CONTACTO / TELÉFONO\n(USAR BOTÓN GPS SI ESTÁS EN EL LUGAR)' : 'Venue / City\nSite Address\nContact Person / Telephone\n(Use GPS button if you are on site)';
         const phNotas = document.getElementById('inNotas');
-        if (phNotas) phNotas.placeholder = isEs ? 'EJ. UBICACIÓN DE PUERTA, RESTRICCIONES DE SUELO, ETC.' : 'e.g. Gate location, floor restrictions, etc.';
+        if (phNotas) phNotas.placeholder = '';
         const phSave = document.getElementById('saveProjectNameInput');
         if (phSave) phSave.placeholder = isEs ? 'NOMBRE DEL PROYECTO...' : 'Project name...';
         const phSearch = document.getElementById('savedProjectsSearch');
@@ -3353,9 +3361,13 @@
         _markThemeButtons(map[t]);
         if (typeof calcular === 'function') calcular(false);
     }
+    let _logoCompactViewBox = '100 -2 220 140';
     setTimeout(() => {
-        document.querySelector('.brand-container')?.classList.add('brand-compact');
-    }, 2800);
+        const bc = document.querySelector('.brand-container');
+        if (bc) bc.classList.add('brand-compact');
+        const svg = document.querySelector('.brand-logo');
+        if (svg) svg.setAttribute('viewBox', _logoCompactViewBox);
+    }, 4850);
     function syncLogoLockup() {
         const wm = document.getElementById('logoWordmark');
         const tag = document.getElementById('logoTagline');
@@ -3380,6 +3392,10 @@
                 svg.style.setProperty('--puck-end-x', (inkRight + 16).toFixed(1) + 'px');
                 svg.style.setProperty('--streak-origin-x', inkLeft.toFixed(1) + 'px');
                 svg.style.setProperty('--streak-origin-y', '113.2px');
+                _logoCompactViewBox = `${Math.max(0, inkLeft - 4).toFixed(1)} -2 ${(inkWidth + 8).toFixed(1)} 140`;
+                if (document.querySelector('.brand-container')?.classList.contains('brand-compact')) {
+                    svg.setAttribute('viewBox', _logoCompactViewBox);
+                }
             }
         } catch (_) {}
     }
@@ -3424,11 +3440,15 @@
         document.getElementById('inInstalador').addEventListener('input', actualizarMembrete);
         actualizarMembrete();
         syncResponsiveAccordionHint();
+        autoResizeAllTextareas();
         if (window.innerWidth >= 920) {
             toggleAccordion('contentMaterialsList', true);
         }
     });
-    window.addEventListener('resize', syncResponsiveAccordionHint);
+    window.addEventListener('resize', () => {
+        syncResponsiveAccordionHint();
+        autoResizeAllTextareas();
+    });
     const dObj = new Date();
     document.getElementById('lblPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
     document.getElementById('certPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
@@ -3913,7 +3933,7 @@
                 if (cfg.gt && document.getElementById('inGates')) document.getElementById('inGates').value = cfg.gt;
                 if (typeof cfg.gp === 'number') gatePos = cfg.gp;
                 if (typeof cfg.g2 === 'number') gate2Pos = cfg.g2;
-                setTimeout(() => { actualizarMembrete(); calcular(false); }, 200);
+                setTimeout(() => { actualizarMembrete(); calcular(false); autoResizeAllTextareas(); }, 200);
             } catch(_) {}
         }
     });
