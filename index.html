@@ -44,12 +44,24 @@
         body.theme-light .card { background: var(--card-bg); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
         body.theme-light .card-row-dotted span:first-child, body.theme-light .card-row-dotted .val { background: var(--card-bg); }
         body.theme-light .card-row-dotted .dotted-line-fill { border-bottom-color: rgba(15, 23, 42, 0.22); }
-        body.theme-light .canvas-container { background: #f8fafc !important; box-shadow: inset 0 0 14px rgba(15, 23, 42, 0.06); }
+        body.theme-light .canvas-container { background-color: #f8fafc !important; background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px) !important; background-size: 20px 20px !important; box-shadow: inset 0 0 14px rgba(15, 23, 42, 0.06); }
         body.theme-light .canvas-pill-group { background: rgba(226, 232, 240, 0.94); border-color: var(--border); }
         body.theme-light .canvas-pill-label, body.theme-light .canvas-pill-btn { color: var(--primary); }
         body.theme-light .canvas-pill-btn.active { color: var(--accent-fg) !important; }
         body.theme-light .accordion-btn.is-open, body.theme-light .accordion-btn-compact.is-open { color: var(--accent-dark); }
-        body.theme-light .preset-btn, body.theme-light .trigger-acc-btn, body.theme-light .btn-interfaz-rojo, body.theme-light .btn-interfaz-turquesa { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important; }
+        body.theme-light .preset-btn, body.theme-light .trigger-acc-btn, body.theme-light .btn-interfaz-rojo { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important; }
+        body.theme-light .sub-action-btn { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); border-color: var(--border); color: var(--primary); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+        body.theme-light .sub-action-btn:hover { background: #e2e8f0; border-color: var(--accent); color: var(--accent-dark); }
+        body.theme-light .sub-action-btn-accent { background: var(--accent-bg); border-color: var(--accent); color: var(--accent-dark); }
+        body.theme-light .sub-action-btn-accent:hover { background: var(--accent); border-color: var(--accent-dark); color: #ffffff; }
+        body.theme-light .sub-action-btn-call { background: rgba(16, 185, 129, 0.14); border-color: rgba(5, 150, 105, 0.55); color: #065f46; }
+        body.theme-light .sub-action-btn-call:hover { background: rgba(16, 185, 129, 0.24); border-color: #059669; color: #064e3b; }
+        body.theme-light .stat-chip { background: #ffffff; border-color: var(--border); }
+        body.theme-light .stat-chip-value { color: var(--accent-dark); }
+        body.theme-light .status-pill { background: rgba(15, 23, 42, 0.08); color: var(--secondary); }
+        body.theme-light .status-pill.ready { background: rgba(16, 185, 129, 0.18); color: #065f46; }
+        body.theme-light .section-group-meta { color: var(--accent-dark); }
+        body.theme-light #btnCustomSize { color: var(--accent-dark); }
         body.theme-light .trigger-acc-btn-foam { color: var(--accent-dark) !important; }
         body.theme-light .add-row-btn { color: var(--accent-dark); }
         body.theme-light .total-box { background: var(--card-bg) !important; color: var(--primary) !important; border-color: var(--border) !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); }
@@ -75,12 +87,12 @@
         .app-container { width: 100%; max-width: 540px; background: var(--app-bg); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.08) inset; padding: 26px; border: 1px solid var(--border); overflow: hidden; transition: background 0.35s ease, border-color 0.35s ease; }
         .brand-container { position: relative; overflow: visible; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; line-height: 1; border-bottom: 1px solid var(--border); padding-bottom: 14px; transition: padding 0.75s cubic-bezier(0.22, 1, 0.36, 1), margin 0.75s ease; }
         .brand-spacer-left { flex: 1; min-width: 0; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-        .brand-spacer-right { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+        .brand-spacer-right { flex: 1; min-width: 0; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: nowrap; transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
         .brand-container.brand-compact { padding-bottom: 10px; margin-bottom: 12px; }
         .brand-container.brand-compact .brand-spacer-left { flex: 0; }
-        .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 210px; text-align: left; }
-        .brand-container.brand-compact .brand-spacer-right { flex: 0 0 210px; }
-        .brand-container.brand-compact .brand-logo { height: 58px; }
+        .brand-container.brand-compact .brand-logo-wrap { flex: 0 0 190px; text-align: left; }
+        .brand-container.brand-compact .brand-spacer-right { flex: 0 0 auto; }
+        .brand-container.brand-compact .brand-logo { height: 54px; }
         .theme-menu-wrap { position: relative; display: inline-block; }
         .theme-menu-dropdown {
             display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 9999;
@@ -333,18 +345,62 @@
         .workspace-grid { display: block; }
         .workspace-left, .workspace-right { width: 100%; min-width: 0; }
         .section-title { font-size: 11px; font-weight: 700; letter-spacing: 1.3px; color: var(--secondary); margin: 18px 0 10px 0; text-align: center; width: 100%; display: block; text-transform: uppercase; }
-        .preset-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; width: 100%; }
-        .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 10px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.18s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+        .section-group-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 8px 0; padding: 0 4px; }
+        .section-group-header:first-child { margin-top: 0; }
+        .section-group-label { font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; color: var(--secondary); text-transform: uppercase; }
+        .section-group-meta { font-size: 10.5px; font-weight: 700; color: var(--accent-bright); text-transform: uppercase; letter-spacing: 0.4px; }
+        .preset-group { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(96px, 1.35fr); gap: 6px; margin-bottom: 10px; width: 100%; }
+        .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 8px 4px; border-radius: 10px; font-size: 11px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.16s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); white-space: nowrap; }
         .preset-btn:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--accent-bright); transform: translateY(-1px); }
-        .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 4px 14px var(--accent-bg); }
-        .canvas-container { background: var(--surface) !important; width: 100% !important; min-height: 240px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 8px 8px 8px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.22); }
-        .canvas-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; width: 100%; padding: 0 4px 8px 4px; }
+        .preset-btn.active { background: var(--accent); border-color: var(--accent-bright); color: #ffffff; box-shadow: 0 3px 12px var(--accent-bg); }
+        #btnCustomSize { color: var(--accent-bright); }
+        #btnCustomSize.is-open { background: var(--accent-bg); border-color: var(--accent); color: #ffffff; }
+        .custom-size-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .custom-size-grid input[type='number'] { width: 100% !important; text-align: center; }
+        .proj-select-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, 0.72fr) minmax(0, 1.32fr); gap: 8px; margin-bottom: 12px; width: 100%; }
+        .proj-select-grid select { width: 100%; padding: 8px 6px; font-size: 12px; }
+        .proj-people-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; width: 100%; }
+        .proj-field-label { display: block; font-size: 10.5px; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sub-action-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+            background: linear-gradient(180deg, var(--surface-hover) 0%, var(--surface) 100%);
+            border: 1.5px solid var(--border);
+            color: var(--primary);
+            border-radius: 9px; padding: 6px 10px; font-size: 10.5px; font-weight: 700;
+            letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: all 0.15s ease; line-height: 1.1; white-space: nowrap;
+        }
+        .sub-action-btn svg { color: var(--accent-bright); flex-shrink: 0; }
+        .sub-action-btn:hover { background: var(--surface-hover); border-color: var(--accent-bright); color: #ffffff; transform: translateY(-1px); box-shadow: 0 5px 12px var(--accent-bg), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+        .sub-action-btn:active { transform: translateY(1px); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+        .sub-action-btn-accent { background: linear-gradient(180deg, var(--accent-bg) 0%, rgba(0, 0, 0, 0.18) 100%); border-color: var(--accent); color: var(--primary); }
+        .sub-action-btn-accent:hover { background: var(--accent); border-color: var(--accent-bright); color: var(--accent-fg); }
+        .sub-action-btn-accent:hover svg { color: var(--accent-fg); }
+        .sub-action-btn-call { background: linear-gradient(180deg, rgba(16, 185, 129, 0.34) 0%, rgba(5, 150, 105, 0.22) 100%); border-color: rgba(52, 211, 153, 0.68); color: #d1fae5; }
+        .sub-action-btn-call svg { color: #6ee7b7; }
+        .sub-action-btn-call:hover { background: linear-gradient(180deg, rgba(16, 185, 129, 0.5) 0%, rgba(5, 150, 105, 0.36) 100%); border-color: #6ee7b7; color: #ffffff; box-shadow: 0 5px 12px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+        .header-util-btn { border-radius: 999px; padding: 6px 10px; }
+        .header-util-icon { border-radius: 999px; width: 32px; height: 32px; padding: 0; }
+        .canvas-container {
+            background-color: var(--surface) !important;
+            background-image: linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px) !important;
+            background-size: 20px 20px !important;
+            width: 100% !important; min-height: 240px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 10px 10px 10px; overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.22);
+        }
+        .canvas-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; width: 100%; padding: 0 2px 8px 2px; }
         .canvas-pill-group { display: inline-flex; align-items: center; gap: 2px; background: rgba(10, 15, 25, 0.62); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 3px; backdrop-filter: blur(8px); }
         .canvas-pill-label { font-size: 9.5px; font-weight: 700; color: #cbd5e1; padding: 0 6px; letter-spacing: 0.5px; text-transform: uppercase; }
         .canvas-pill-btn { background: transparent; border: none; color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease; text-transform: uppercase; letter-spacing: 0.4px; }
         .canvas-pill-btn:hover { color: var(--accent-bright); }
         .canvas-pill-btn.active { background: var(--accent); color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
         #croquisPista { max-width: 100%; height: auto !important; display: block; cursor: pointer; }
+        .canvas-stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; width: 100%; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border); }
+        .stat-chip { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px 4px; text-align: center; }
+        .stat-chip-label { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.6px; color: var(--secondary); text-transform: uppercase; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .stat-chip-value { display: block; font-size: 12px; font-weight: 700; color: var(--accent-bright); }
+        .dims-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .dims-cards-grid .card { margin-bottom: 0; padding: 13px 14px; }
         .kpi-strip { display: none; }
         .kpi-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; text-align: center; }
         .kpi-chip-accent { background: #f0fdfa; border-color: rgba(0, 178, 169, 0.35); }
@@ -370,8 +426,11 @@
         .card-row-dotted span:first-child { background: #141b28; padding-right: 6px; position: relative; z-index: 2; }
         .card-row-dotted .val { background: #141b28; padding-left: 6px; font-weight: 700; position: relative; z-index: 2; text-align: right; }
         .card-row-dotted .dotted-line-fill { flex-grow: 1; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18); margin-bottom: 3px; margin-left: 2px; margin-right: 2px; position: relative; z-index: 1; }
-        .accordion-btn, .accordion-btn-compact { background: var(--surface); border: 1.5px solid var(--border); color: var(--primary); font-size: 12.5px; font-weight: 700; letter-spacing: 0.6px; width: 100%; min-height: 44px; padding: 12px 34px; border-radius: 12px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin: 8px 0 4px 0; transition: all 0.18s ease; text-align: center; text-transform: uppercase; line-height: 1.2; position: relative; }
-        .accordion-btn-compact { margin: 0 0 8px 0; }
+        .accordion-btn, .accordion-btn-compact { background: var(--surface); border: 1.5px solid var(--border); color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: 0.6px; width: 100%; min-height: 44px; padding: 11px 14px; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0 4px 0; transition: all 0.18s ease; text-align: left; text-transform: uppercase; line-height: 1.2; position: relative; }
+        .accordion-btn-compact { margin: 0; }
+        .acc-left-title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+        .acc-left-title svg { color: var(--accent-bright); flex-shrink: 0; }
+        .acc-right-meta { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
         .workspace-actions-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
         .workspace-right { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
         .acc-item { width: 100%; }
@@ -381,9 +440,10 @@
         .accordion-btn:hover, .accordion-btn-compact:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--accent-bright); transform: translateY(-1px); }
         .accordion-btn:hover .arrow-indicator-right, .accordion-btn-compact:hover .arrow-indicator-right { color: var(--accent-bright); }
         .accordion-btn.is-open, .accordion-btn-compact.is-open { background: var(--accent-bg); border-color: var(--accent); color: #ffffff; }
-        .arrow-indicator-right { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--secondary); transition: transform 0.2s ease; }
-        .accordion-btn.is-open .arrow-indicator-right, .accordion-btn-compact.is-open .arrow-indicator-right { transform: translateY(-50%) rotate(180deg); color: var(--accent-bright); }
-        .status-pill { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #cbd5e1; letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap; }
+        .arrow-indicator-right { position: static; font-size: 10.5px; color: var(--secondary); transition: transform 0.2s ease; display: inline-block; }
+        .accordion-btn.is-open .arrow-indicator-right, .accordion-btn-compact.is-open .arrow-indicator-right { transform: rotate(180deg); color: var(--accent-bright); }
+        .stat-badge-pill { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-bright); border: 1px solid var(--border); letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap; }
+        .status-pill { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #cbd5e1; letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap; }
         .status-pill.ready { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
         .accordion-content { display: block; overflow: hidden; margin-top: 4px; max-height: 0; opacity: 0; transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease; }
         .accordion-content.is-open { max-height: 2000px; opacity: 1; }
@@ -411,7 +471,8 @@
         .controls-grid-2x2 .accordion-btn { margin: 0; font-size: 11px; padding: 11px 24px 11px 12px; height: 100%; width: 100%; min-width: 0; justify-content: center; text-align: center; }
         .controls-grid-2x2 #btnFoamCalculator { padding: 11px 12px; }
         .controls-grid-2x2 .accordion-content { grid-column: 1 / -1; margin-top: 0; }
-        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 44px !important; background: var(--surface) !important; border: 1.5px solid var(--border) !important; color: var(--primary) !important; padding: 12px 34px !important; border-radius: 12px !important; font-size: 12.5px !important; font-weight: 700 !important; letter-spacing: 0.6px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1.2 !important; }
+        .trigger-acc-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 44px !important; background: var(--surface) !important; border: 1.5px solid var(--border) !important; color: var(--primary) !important; padding: 11px 14px !important; border-radius: 12px !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.6px !important; cursor: pointer !important; margin: 0 !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase !important; line-height: 1.2 !important; }
+        .trigger-acc-btn.card-row-btn { justify-content: space-between !important; text-align: left !important; }
         .trigger-acc-btn.install-os-btn { padding: 11px 8px !important; font-size: 11px !important; letter-spacing: 0.4px !important; }
         .trigger-acc-btn:hover { background: var(--surface-hover) !important; border-color: var(--accent) !important; color: var(--accent-bright) !important; transform: translateY(-1px); }
         .trigger-acc-btn-foam { background: rgba(0, 178, 169, 0.14) !important; border-color: rgba(0, 178, 169, 0.45) !important; color: #2dd4bf !important; }
@@ -430,8 +491,8 @@
         .add-row-btn:hover { background: var(--accent-bg); }
         .btn-interfaz-rojo { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 44px !important; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 12px 34px !important; border-radius: 12px !important; font-size: 12.5px !important; font-weight: 700 !important; letter-spacing: 0.6px !important; margin: 0 !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1.2 !important; }
         .btn-interfaz-rojo:hover { background: var(--surface-hover) !important; border-color: var(--accent) !important; color: var(--accent-bright) !important; transform: translateY(-1px); }
-        .btn-interfaz-turquesa { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 44px !important; background: var(--surface) !important; color: var(--primary) !important; border: 1.5px solid var(--border) !important; padding: 12px 34px !important; border-radius: 12px !important; font-size: 12.5px !important; font-weight: 700 !important; letter-spacing: 0.6px !important; margin: 0 !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important; text-align: center !important; text-transform: uppercase; line-height: 1.2 !important; }
-        .btn-interfaz-turquesa:hover { background: var(--surface-hover) !important; border-color: var(--accent) !important; color: var(--accent-bright) !important; transform: translateY(-1px); }
+        .btn-interfaz-turquesa { display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; min-height: 46px !important; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%) !important; color: var(--accent-fg) !important; border: 1.5px solid var(--accent-bright) !important; padding: 12px 20px !important; border-radius: 12px !important; font-size: 12.5px !important; font-weight: 700 !important; letter-spacing: 0.7px !important; margin: 0 !important; cursor: pointer !important; transition: all 0.18s ease !important; box-shadow: 0 8px 22px var(--accent-bg) !important; text-align: center !important; text-transform: uppercase; line-height: 1.2 !important; }
+        .btn-interfaz-turquesa:hover { transform: translateY(-1px); box-shadow: 0 10px 26px var(--accent-bg) !important; filter: brightness(1.06); }
         .custom-alert-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 8, 15, 0.78); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
         .custom-alert-box { background: #141b28 !important; width: 100%; max-width: 420px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 25px 60px rgba(0,0,0,0.65); padding: 24px; text-align: center; }
         .custom-alert-title { font-size: 15px; font-weight: 700; color: #e63946; margin-bottom: 12px; letter-spacing: 0.6px; text-transform: uppercase; }
@@ -484,13 +545,21 @@
             .workspace-right .section-title:first-child { margin-top: 0; }
         }
 
+        @media (max-width: 559px) {
+            .preset-group { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            #btnCustomSize { grid-column: span 2; }
+        }
+
         @media (max-width: 520px) {
             body { padding: 12px 8px; }
             .app-container { padding: 18px 14px; border-radius: 18px; }
             .brand-main { font-size: 34px; }
             .brand-sub { font-size: 20px; }
             .preset-group { gap: 6px; }
-            .preset-btn { font-size: 12px; padding: 9px 2px; }
+            .preset-btn { font-size: 11px; padding: 8px 2px; }
+            .dims-cards-grid { grid-template-columns: 1fr; }
+            .proj-people-grid { grid-template-columns: 1fr; }
+            .canvas-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .kpi-strip { gap: 6px; }
             .kpi-chip { padding: 8px 6px; }
             .kpi-label { font-size: 9px; }
@@ -499,7 +568,7 @@
         }
 
         @media print {
-            #splashScreen, .canvas-toolbar, #learningBanner, #learningModal, .install-grid-2x2 { display: none !important; }
+            #splashScreen, .canvas-toolbar, #learningBanner, #learningModal, .install-grid-2x2, .section-group-header, .header-util-btn, .header-util-icon { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
@@ -521,7 +590,8 @@
             .workspace-grid, .workspace-left, .workspace-right { display: block !important; position: static !important; width: 100% !important; }
             .ocultar-fila-vacia-print { display: none !important; }
             .accordion-content { display: block !important; max-height: none !important; opacity: 1 !important; margin-bottom: 12px !important; }
-            .canvas-container { display: flex !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; width: 100% !important; background: transparent !important; min-height: auto !important; }
+            .canvas-container { display: flex !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; width: 100% !important; background: transparent !important; background-image: none !important; min-height: auto !important; }
+            .stat-chip { background: #ffffff !important; border-color: #cbd5e1 !important; }
             canvas { width: 100% !important; max-width: 100% !important; max-height: 410px !important; height: auto !important; border: none !important; }
             .total-box { display: block !important; background: transparent !important; color: #000000 !important; border: none !important; box-shadow: none !important; margin-top: 5px !important; padding: 0 !important; border-radius: 0 !important; }
             .materials-print-container { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 25px !important; width: 100% !important; page-break-inside: avoid !important; }
@@ -636,6 +706,13 @@
             <div class="header-weather-ticker" id="headerWeatherTicker"><span class="header-weather-track" id="headerWeatherTrack"></span></div>
         </div>
         <div class="brand-spacer-right">
+            <button type="button" id="btnHeaderProjects" class="sub-action-btn header-util-btn" onclick="openProjectsModal()" title="Saved Projects">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>PROJECTS</span>
+            </button>
+            <button type="button" id="btnSettings" class="sub-action-btn header-util-icon" onclick="openSettingsModal()" title="Settings">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
             <div class="lang-switch canvas-pill-group" title="Language / Idioma">
                 <button type="button" class="canvas-pill-btn active" id="btnLangEN" onclick="setLanguage('en')">EN</button>
                 <button type="button" class="canvas-pill-btn" id="btnLangES" onclick="setLanguage('es')">ES</button>
@@ -645,105 +722,128 @@
 
     <div class="workspace-grid">
         <div class="workspace-left">
-            <button class="accordion-btn-compact" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
-                <span>PROJECT DETAILS</span>
-                <span class="arrow-indicator-right">▼</span>
+            <div class="section-group-header">
+                <span class="section-group-label">1 · CLIENT &amp; SITE</span>
+            </div>
+            <button class="accordion-btn-compact card-row-btn" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
+                <span class="acc-left-title">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+                    <span>PROJECT DETAILS</span>
+                </span>
+                <span class="acc-right-meta">
+                    <span class="status-pill" id="projectStatusPill">OPTIONAL</span>
+                    <span class="arrow-indicator-right">▼</span>
+                </span>
             </button>
             <div class="accordion-content" id="contentDatosProyecto">
-                <div class="input-group" style="margin-bottom: 14px;">
+                <div class="input-group" style="margin-bottom: 12px;">
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
                         <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-                            <label style="font-size:12px; margin-bottom:0;">CUSTOMER DETAILS:</label>
-                            <button type="button" id="btnImportProforma" onclick="document.getElementById('inProformaPdf').click()" style="display:inline-flex; align-items:center; gap:5px; background:var(--surface); color:var(--accent-bright); border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                            <label style="font-size:11.5px; margin-bottom:0;">CUSTOMER DETAILS:</label>
+                            <button type="button" id="btnImportProforma" class="sub-action-btn sub-action-btn-accent" onclick="document.getElementById('inProformaPdf').click()">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
                                 <span>IMPORT PROFORMA (PDF)</span>
                             </button>
                             <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
                         </div>
-                        <textarea id="inCliente" class="textarea-large" placeholder="Name&#10;Address&#10;City / Country&#10;Contact Person&#10;Phone"></textarea>
+                        <textarea id="inCliente" class="textarea-small" placeholder="Name&#10;Address&#10;City / Country"></textarea>
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
                         <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-                            <label style="font-size:12px; margin-bottom:0;">INSTALLATION SITE:</label>
+                            <label style="font-size:11.5px; margin-bottom:0;">INSTALLATION SITE:</label>
                             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                                <button type="button" id="btnGpsLocation" onclick="fillProjectGpsLocation()" style="display:inline-flex; align-items:center; gap:5px; background:var(--surface); color:var(--accent-bright); border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">
+                                <button type="button" id="btnGpsLocation" class="sub-action-btn" onclick="fillProjectGpsLocation()">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                     <span>USE GPS</span>
                                 </button>
-                                <button type="button" id="btnGpsNavigate" onclick="navigateToProjectLocation()" style="display:inline-flex; align-items:center; gap:5px; background:var(--surface); color:var(--accent-bright); border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">
+                                <button type="button" id="btnGpsNavigate" class="sub-action-btn" onclick="navigateToProjectLocation()">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
                                     <span>NAVIGATE</span>
                                 </button>
+                                <button type="button" id="btnCallSiteContact" class="sub-action-btn sub-action-btn-call" onclick="callSiteContact()">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    <span>CALL</span>
+                                </button>
                             </div>
                         </div>
-                        <textarea id="inProyecto" class="textarea-medium" placeholder="Venue / City&#10;Site Address&#10;(Use GPS button if you are on site)"></textarea>
+                        <textarea id="inProyecto" class="textarea-large" placeholder="Venue / City&#10;Site Address&#10;Contact Person&#10;Phone&#10;(Use GPS button if you are on site)"></textarea>
                     </div>
-                    <div class="input-row" style="margin-bottom: 12px;">
-                        <label style="font-size:12px;">DEAL TYPE:</label>
-                        <select id="inOperacion" onchange="syncDealTypeFromProject()">
-                            <option value="RENTAL">RENTAL</option>
-                            <option value="SALE">SALE</option>
-                        </select>
+                    <div class="proj-select-grid">
+                        <div>
+                            <label for="inOperacion" class="proj-field-label">DEAL TYPE:</label>
+                            <select id="inOperacion" onchange="syncDealTypeFromProject(); actualizarMembrete();">
+                                <option value="RENTAL">RENTAL</option>
+                                <option value="SALE">SALE</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="inTipoPanel" class="proj-field-label">PANEL MODEL:</label>
+                            <select id="inTipoPanel" onchange="calcular(false); actualizarMembrete();">
+                                <option value="LITE">LITE</option>
+                                <option value="PRO">PRO</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="inEntorno" class="proj-field-label">ENVIRONMENT:</label>
+                            <select id="inEntorno" onchange="actualizarMembrete()">
+                                <option value="INDOOR">INDOOR</option>
+                                <option value="OUTDOOR">OUTDOOR</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">SALES REP:</label><input type="text" id="inComercial" oninput="actualizarMembrete()"></div>
-                    <div class="input-row" style="margin-bottom: 12px;">
-                        <label style="font-size:12px;">INSTALLATION ENVIRONMENT:</label>
-                        <select id="inEntorno" onchange="actualizarMembrete()">
-                            <option value="INDOOR">INDOOR</option>
-                            <option value="OUTDOOR">OUTDOOR</option>
-                        </select>
+                    <div class="proj-people-grid">
+                        <div>
+                            <label for="inComercial" class="proj-field-label">SALES REP:</label>
+                            <input type="text" id="inComercial" oninput="actualizarMembrete()">
+                        </div>
+                        <div>
+                            <label for="inInstalador" class="proj-field-label">TECHNICIAN:</label>
+                            <input type="text" id="inInstalador" oninput="actualizarMembrete()">
+                        </div>
                     </div>
-                    <div class="input-row" style="margin-bottom: 12px;">
-                        <label style="font-size:12px;">PANEL TYPE:</label>
-                        <select id="inTipoPanel" onchange="actualizarMembrete()">
-                            <option value="LITE">LITE</option>
-                            <option value="PRO">PRO</option>
-                        </select>
-                    </div>
-                    <div class="input-row" style="margin-bottom: 12px;"><label style="font-size:12px;">TECHNICIAN:</label><input type="text" id="inInstalador" oninput="actualizarMembrete()"></div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
-                        <label style="font-size:12px; margin-bottom: 6px;">ADDITIONAL INFORMATION:</label>
+                        <label for="inNotas" class="proj-field-label" style="margin-bottom: 6px;">ADDITIONAL INFORMATION:</label>
                         <textarea id="inNotas" class="textarea-small" placeholder="e.g. Gate location, floor restrictions, etc." oninput="actualizarMembrete()"></textarea>
                     </div>
                 </div>
             </div>
 
-            <button class="accordion-btn-compact" onclick="toggleAccordion('contentStandardRinks')">
-                <span>STANDARD RINKS</span>
-                <span class="arrow-indicator-right">▼</span>
-            </button>
-            <div class="accordion-content" id="contentStandardRinks">
-                <div class="preset-group" style="margin-bottom: 8px;">
-                    <button class="preset-btn" data-l="5" data-w="5" onclick="cargarPreset(5, 5, 20)">50 M²</button>
-                    <button class="preset-btn" data-l="7" data-w="7" onclick="cargarPreset(7, 7, 40)">98 M²</button>
-                    <button class="preset-btn" data-l="5" data-w="10" onclick="cargarPreset(5, 10, 40)">100 M²</button>
-                    <button class="preset-btn" data-l="6" data-w="10" onclick="cargarPreset(6, 10, 40)">120 M²</button>
-                    <button class="preset-btn" data-l="5" data-w="15" onclick="cargarPreset(5, 15, 60)">150 M²</button>
-                    <button class="preset-btn active" data-l="10" data-w="10" onclick="cargarPreset(10, 10, 80)">200 M²</button>
-                    <button class="preset-btn" data-l="10" data-w="15" onclick="cargarPreset(10, 15, 120)">300 M²</button>
-                    <button class="preset-btn" data-l="10" data-w="18" onclick="cargarPreset(10, 18, 140)">350 M²</button>
-                </div>
-                <div class="controls-grid-2x2" style="margin-top:0; margin-bottom:8px;">
-                    <button class="accordion-btn" onclick="toggleAccordion('contentPersonalizedSize')">
-                        <span>CUSTOM RINK SIZE</span><span class="arrow-indicator-right">▼</span>
-                    </button>
-                    <button class="accordion-btn" onclick="toggleAccordion('contentConfigPista')">
-                        <span>CUSTOM PANEL SIZE</span><span class="arrow-indicator-right">▼</span>
-                    </button>
-                </div>
-                <div class="accordion-content" id="contentPersonalizedSize">
-                    <div class="input-group" style="margin-bottom:8px;">
-                        <div class="input-row"><label style="color: var(--secondary);">PANELS LONG SIDE:</label><input type="number" id="panelesLargo" value="10" min="1" oninput="calcular(true)"></div>
-                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANELS SHORT SIDE:</label><input type="number" id="panelesAncho" value="10" min="1" oninput="calcular(true)"></div>
-                    </div>
-                </div>
-                <div class="accordion-content" id="contentConfigPista">
-                    <div class="input-group" style="margin-bottom:8px;">
-                        <div class="input-row"><label style="color: var(--secondary);">PANEL LENGTH (M):</label><input type="number" id="largoPanelMedida" value="1.980" step="0.001" autocomplete="off" oninput="calcular(true)"></div>
-                        <div class="input-row" style="margin-top:12px;"><label style="color: var(--secondary);">PANEL WIDTH (M):</label><input type="number" id="anchoPanelMedida" value="0.980" step="0.001" autocomplete="off" oninput="calcular(true)"></div>
+            <div class="section-group-header">
+                <span class="section-group-label">2 · RINK LAYOUT &amp; DRAWING</span>
+                <span class="section-group-meta" id="lblActivePresetTop">200 M² · LITE</span>
+            </div>
+            <div class="preset-group" id="presetBar">
+                <button type="button" class="preset-btn" data-l="5" data-w="5" onclick="cargarPreset(5, 5, 20)">50 M²</button>
+                <button type="button" class="preset-btn" data-l="5" data-w="10" onclick="cargarPreset(5, 10, 40)">100 M²</button>
+                <button type="button" class="preset-btn" data-l="6" data-w="10" onclick="cargarPreset(6, 10, 40)">120 M²</button>
+                <button type="button" class="preset-btn" data-l="5" data-w="15" onclick="cargarPreset(5, 15, 60)">150 M²</button>
+                <button type="button" class="preset-btn active" data-l="10" data-w="10" onclick="cargarPreset(10, 10, 80)">200 M²</button>
+                <button type="button" class="preset-btn" data-l="10" data-w="15" onclick="cargarPreset(10, 15, 120)">300 M²</button>
+                <button type="button" class="preset-btn" id="btnCustomSize" onclick="toggleAccordion('contentCustomSize')">CUSTOM ▾</button>
+            </div>
+            <div class="accordion-content" id="contentCustomSize">
+                <div class="input-group" style="margin-bottom:10px; padding:12px;">
+                    <div class="custom-size-grid">
+                        <div>
+                            <label for="panelesLargo" class="proj-field-label">PANELS LONG SIDE:</label>
+                            <input type="number" id="panelesLargo" value="10" min="1" oninput="calcular(true)">
+                        </div>
+                        <div>
+                            <label for="panelesAncho" class="proj-field-label">PANELS SHORT SIDE:</label>
+                            <input type="number" id="panelesAncho" value="10" min="1" oninput="calcular(true)">
+                        </div>
+                        <div>
+                            <label for="largoPanelMedida" class="proj-field-label">PANEL LENGTH (M):</label>
+                            <input type="number" id="largoPanelMedida" value="1.980" step="0.001" autocomplete="off" oninput="calcular(true)">
+                        </div>
+                        <div>
+                            <label for="anchoPanelMedida" class="proj-field-label">PANEL WIDTH (M):</label>
+                            <input type="number" id="anchoPanelMedida" value="0.980" step="0.001" autocomplete="off" oninput="calcular(true)">
+                        </div>
                     </div>
                 </div>
             </div>
+
             <div class="canvas-container">
                 <div class="canvas-toolbar">
                     <div class="canvas-pill-group">
@@ -751,16 +851,29 @@
                         <button type="button" class="canvas-pill-btn" id="btnView3D" onclick="setViewMode('3d')">3D</button>
                         <button type="button" class="canvas-pill-btn" id="btnRotate3D" onclick="rotate3DView()" style="display:none; margin-left:4px;">ROTATE 3D ↻</button>
                     </div>
-                    <div class="canvas-pill-group" title="Move gate clockwise around the rink perimeter">
-                        <button type="button" class="canvas-pill-btn active" id="btnMoveGate" onclick="moveGateClockwise()">MOVE GATE ↻</button>
-                        <button type="button" class="canvas-pill-btn active" id="btnMoveGate2" onclick="moveGate2Clockwise()" style="display:none; margin-left:4px;">MOVE GATE 2 ↻</button>
+                    <div style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;" title="Move gate clockwise around the rink perimeter">
+                        <button type="button" class="sub-action-btn sub-action-btn-accent" style="border-radius:999px; padding:5px 11px; font-size:10px;" id="btnMoveGate" onclick="moveGateClockwise()">MOVE GATE ↻</button>
+                        <button type="button" class="sub-action-btn sub-action-btn-accent" style="display:none; border-radius:999px; padding:5px 11px; font-size:10px;" id="btnMoveGate2" onclick="moveGate2Clockwise()">MOVE GATE 2 ↻</button>
                     </div>
                 </div>
                 <canvas id="croquisPista" onclick="handleCanvasGateClick(event)"></canvas>
-                <div id="canvasOverviewBar" style="display:flex; width:100%; justify-content:space-around; align-items:center; gap:8px; padding:8px 10px 2px 10px; margin-top:4px; border-top:1px solid var(--border); font-size:11.5px; font-weight:700; color:var(--primary); letter-spacing:0.4px; flex-wrap:wrap;">
-                    <span><span style="color:var(--secondary);">PANELS:</span> <strong id="ovPanels" style="color:var(--accent-bright);">100</strong></span>
-                    <span><span style="color:var(--secondary);">BARRIERS:</span> <strong id="ovBarriers" style="color:var(--accent-bright);">30</strong></span>
-                    <span><span style="color:var(--secondary);">CAPACITY:</span> <strong id="ovCapacity" style="color:var(--accent-bright);">~48</strong></span>
+                <div id="canvasOverviewBar" class="canvas-stats-grid">
+                    <div class="stat-chip">
+                        <span class="stat-chip-label">PANELS:</span>
+                        <strong class="stat-chip-value" id="ovPanels">100</strong>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="stat-chip-label">BARRIERS:</span>
+                        <strong class="stat-chip-value" id="ovBarriers">30</strong>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="stat-chip-label">CAPACITY:</span>
+                        <strong class="stat-chip-value" id="ovCapacity">~48</strong>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="stat-chip-label">ICE AREA</span>
+                        <strong class="stat-chip-value" id="ovArea">200 M²</strong>
+                    </div>
                 </div>
             </div>
             <div class="kpi-strip" id="kpiStrip">
@@ -779,60 +892,92 @@
             </div>
             <div class="workspace-actions-stack">
                 <div class="acc-item">
-                    <button class="accordion-btn-compact" onclick="toggleAccordion('contentMedidasObra')">
-                        <span>DIMENSIONS &amp; SITE SPACE</span>
-                        <span class="arrow-indicator-right">▼</span>
+                    <button type="button" class="accordion-btn-compact card-row-btn" onclick="toggleAccordion('contentMedidasObra')">
+                        <span class="acc-left-title">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 6H3"/><path d="M21 18H3"/><path d="M7 6v4"/><path d="M12 6v6"/><path d="M17 6v4"/></svg>
+                            <span>DIMENSIONS &amp; SITE SPACE</span>
+                        </span>
+                        <span class="acc-right-meta">
+                            <span class="stat-badge-pill" id="badgeSiteDims">20.4 × 10.4 M</span>
+                            <span class="arrow-indicator-right">▼</span>
+                        </span>
                     </button>
                     <div class="accordion-content" id="contentMedidasObra">
-                        <div class="card" style="margin-bottom: 6px; padding: 14px 18px;">
-                            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:var(--accent);">PANEL AREA</div>
-                            <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
-                            <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
-                            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
-                        </div>
-                        <div class="card" style="padding: 14px 18px;">
-                            <div class="section-title" style="margin-top:0; margin-bottom:12px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
-                            <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
-                            <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
-                            <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
+                        <div class="dims-cards-grid">
+                            <div class="card">
+                                <div class="section-title" style="margin-top:0; margin-bottom:10px; text-align:left; color:var(--accent-bright);">PANEL AREA</div>
+                                <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
+                                <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
+                                <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
+                            </div>
+                            <div class="card">
+                                <div class="section-title" style="margin-top:0; margin-bottom:10px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
+                                <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
+                                <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
+                                <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <button type="button" id="btnFoamCalculator" class="trigger-acc-btn" onclick="openFoamCalculator()">FOAM CALCULATOR</button>
+                <button type="button" id="btnFoamCalculator" class="trigger-acc-btn card-row-btn" onclick="openFoamCalculator()">
+                    <span class="acc-left-title">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+                        <span>FOAM CALCULATOR</span>
+                    </span>
+                    <span class="status-pill" id="badgeFoamRolls">4 ROLLS</span>
+                </button>
             </div>
         </div>
 
         <div class="workspace-right">
+            <div class="section-group-header">
+                <span class="section-group-label">3 · MATERIALS &amp; OUTPUT</span>
+                <span class="section-group-meta" id="autoOpenHint" style="font-size:9.5px; opacity:0.85;">OPEN BY DEFAULT ON DESKTOP</span>
+            </div>
             <div class="acc-item">
-                <button class="accordion-btn-compact" onclick="toggleAccordion('contentMaterialsList')">
-                    <span>MATERIALS LIST</span>
-                    <span class="arrow-indicator-right">▼</span>
+                <button type="button" id="btnMaterialsListAcc" class="accordion-btn-compact card-row-btn" onclick="toggleAccordion('contentMaterialsList')">
+                    <span class="acc-left-title">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        <span>MATERIALS LIST</span>
+                    </span>
+                    <span class="acc-right-meta">
+                        <span class="stat-badge-pill" id="badgeMatCount">10 ITEMS</span>
+                        <span class="arrow-indicator-right">▼</span>
+                    </span>
                 </button>
                 <div class="accordion-content" id="contentMaterialsList">
                     <div class="total-box" style="margin-top: 0;">
                         <div id="materialsEditToolbar" style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-                            <button type="button" id="btnAddMoreMaterials" onclick="toggleModal(true)" style="margin-right:auto; background:var(--accent-bg); color:var(--accent-bright); border:1px solid var(--accent); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">ADD MORE MATERIALS</button>
-                            <button type="button" id="btnResetMaterials" onclick="resetMaterialOverrides()" style="display:none; background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:4px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">RESET</button>
-                            <button type="button" id="btnEditMaterials" onclick="toggleMaterialsEditMode()" style="background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:4px 12px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EDIT</button>
+                            <button type="button" id="btnAddMoreMaterials" class="sub-action-btn sub-action-btn-accent" onclick="toggleModal(true)" style="margin-right:auto;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                <span>ADD MORE MATERIALS</span>
+                            </button>
+                            <button type="button" id="btnResetMaterials" class="sub-action-btn" onclick="resetMaterialOverrides()" style="display:none; color:#f87171; border-color:rgba(248,113,113,0.45);"><span>RESET</span></button>
+                            <button type="button" id="btnEditMaterials" class="sub-action-btn" onclick="toggleMaterialsEditMode()">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                <span id="txtEditMaterials">EDIT</span>
+                            </button>
                         </div>
                         <div class="materials-print-container">
                             <div class="materials-col" id="columnaMaterialesIzquierda"></div>
                             <div class="materials-col" id="columnaMaterialesDerecha"></div>
                         </div>
                         <div id="materialsFooterToolbar" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
-                            <button type="button" id="btnCopySummary" onclick="copySummary()" style="flex:1; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">COPY LIST</button>
-                            <button type="button" id="btnCreateChecklist" onclick="openChecklistModal()" style="flex:1; background:var(--surface-hover); color:var(--accent-bright); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; font-weight:700; letter-spacing:0.6px; cursor:pointer; text-transform:uppercase;">CREATE CHECKLIST</button>
+                            <button type="button" id="btnCopySummary" class="sub-action-btn" onclick="copySummary()" style="flex:1; padding:8px 10px;">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span id="txtCopySummary">COPY LIST</span>
+                            </button>
+                            <button type="button" id="btnCreateChecklist" class="sub-action-btn" onclick="openChecklistModal()" style="flex:1; padding:8px 10px;">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                                <span>CREATE CHECKLIST</span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="action-tools-row">
-                <button class="trigger-acc-btn" onclick="openProjectsModal()">SAVED PROJECTS</button>
-            </div>
-            <button class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">INSTALLATION CERTIFICATE</button>
-            <button type="button" id="btnSettings" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px;" onclick="openSettingsModal()">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                <span>SETTINGS</span>
+            <button type="button" id="btnCert" class="btn-interfaz-turquesa" onclick="lanzarImpresionControlada(true)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                <span>INSTALLATION CERTIFICATE</span>
             </button>
         </div>
     </div>
@@ -954,7 +1099,7 @@
         if (btn) btn.classList.toggle('is-open', shouldOpen);
     }
     function actualizarPresetActivo(pLargo, pAncho) {
-        document.querySelectorAll('.preset-btn').forEach(btn => {
+        document.querySelectorAll('.preset-btn[data-l]').forEach(btn => {
             const matches = parseInt(btn.dataset.l, 10) === pLargo && parseInt(btn.dataset.w, 10) === pAncho;
             btn.classList.toggle('active', matches);
         });
@@ -996,7 +1141,7 @@
             const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
             statusPill.textContent = isReady
                 ? (isEs ? '✓ LISTO' : '✓ READY')
-                : (isEs ? 'NECESARIO PARA CERTIFICACIÓN' : 'REQUIRED FOR CERTIFICATE');
+                : (isEs ? 'OPCIONAL' : 'OPTIONAL');
             statusPill.classList.toggle('ready', isReady);
         }
         const hdrTitle = document.getElementById('headerProjTitle');
@@ -1040,7 +1185,7 @@
     setInterval(() => { if (_lastWeatherState) _renderWeatherTicker(); }, 30000);
     function scheduleWeatherUpdate(valProyecto) {
         clearTimeout(_weatherTimer);
-        const lines = (valProyecto || '').split('\n').map(s => s.trim()).filter(Boolean);
+        const lines = (valProyecto || '').split('\n').map(s => s.trim()).filter(s => s && !/^[\+\d\s\-().]{7,}$/.test(s));
         if (!lines.length) { _lastWeatherState = null; _lastWeatherQuery = ''; _renderWeatherTicker(); return; }
         const raw = (lines.length >= 2 ? lines.slice(1) : lines).join(', ').trim();
         if (raw.length < 3 || raw === _lastWeatherQuery) return;
@@ -1124,7 +1269,13 @@
             const lon = pos.coords.longitude.toFixed(5);
             const ta = document.getElementById('inProyecto');
             const existingLines = (ta ? ta.value : '').split('\n').map(s => s.trim()).filter(Boolean);
-            let venueName = existingLines[0] || '';
+            const phoneIdx = existingLines.findIndex(s => /^(\+?\d[\d\s\-().]{6,}\d)$/.test(s));
+            const preservedContact = [];
+            if (phoneIdx > 0 && !/^GPS:/i.test(existingLines[phoneIdx - 1])) {
+                preservedContact.push(existingLines[phoneIdx - 1]);
+            }
+            if (phoneIdx >= 0) preservedContact.push(existingLines[phoneIdx]);
+            let venueName = existingLines[0] && existingLines[0] !== preservedContact[0] && existingLines[0] !== preservedContact[1] ? existingLines[0] : '';
             let locLine = `GPS: ${lat}, ${lon}`;
             let countryLine = '';
             try {
@@ -1142,7 +1293,7 @@
                 }
             } catch(_) {}
             if (!venueName) venueName = `GPS ${lat}, ${lon}`;
-            const out = [venueName, locLine, countryLine].filter(Boolean).join('\n');
+            const out = [venueName, locLine, countryLine, ...preservedContact].filter(Boolean).join('\n');
             if (ta) ta.value = out;
             actualizarMembrete();
             if (typeof fetchWeatherForLocation === 'function') fetchWeatherForLocation(null, lat, lon, venueName);
@@ -1158,7 +1309,7 @@
     function navigateToProjectLocation() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const raw = (document.getElementById('inProyecto')?.value || '').trim();
-        const lines = raw.split('\n').map(s => s.trim()).filter(Boolean);
+        const lines = raw.split('\n').map(s => s.trim()).filter(s => s && !/^(\+?\d[\d\s\-().]{6,}\d)$/.test(s));
         if (!lines.length) {
             mostrarAlertaPersonalizada(
                 isEs ? 'Introduce primero la ubicación del proyecto para abrir el navegador GPS.' : 'Please enter the project location first to open GPS navigation.',
@@ -1169,6 +1320,21 @@
         const dest = (lines.length >= 2 ? lines.slice(1).join(', ') : lines[0]).replace(/^GPS:\s*/i, '').trim();
         const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
         window.open(url, '_blank', 'noopener');
+    }
+    function callSiteContact() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const rawSite = (document.getElementById('inProyecto')?.value || '').trim();
+        const rawClient = (document.getElementById('inCliente')?.value || '').trim();
+        const match = rawSite.match(/(\+?\d[\d\s\-().]{6,}\d)/) || rawClient.match(/(\+?\d[\d\s\-().]{6,}\d)/);
+        if (!match) {
+            mostrarAlertaPersonalizada(
+                isEs ? 'Introduce primero un número de teléfono en Lugar de Montaje para poder llamar.' : 'Please enter a contact phone number in Installation Site first.',
+                isEs ? 'LLAMAR CONTACTO' : 'CALL CONTACT'
+            );
+            return;
+        }
+        const cleanTel = match[1].trim().replace(/[^\d+]/g, '');
+        window.location.href = 'tel:' + cleanTel;
     }
 </script>
 <script>
@@ -1734,9 +1900,12 @@
         const inTech = document.getElementById('inCertTechName');
         const inCli = document.getElementById('inCertClientName');
         const instVal = (document.getElementById('inInstalador')?.value || localStorage.getItem('artysta_default_installer') || '').trim();
+        const proyLines = (document.getElementById('inProyecto')?.value || '').split('\n').map(s => s.trim()).filter(Boolean);
         const cliLines = (document.getElementById('inCliente')?.value || '').split('\n').map(s => s.trim()).filter(Boolean);
+        const pIdx = proyLines.findIndex(s => /^(\+?\d[\d\s\-().]{6,}\d)$/.test(s));
+        const siteContact = pIdx > 0 ? proyLines[pIdx - 1] : '';
         if (inTech && !inTech.value.trim()) inTech.value = instVal;
-        if (inCli && !inCli.value.trim()) inCli.value = cliLines[3] || cliLines[0] || '';
+        if (inCli && !inCli.value.trim()) inCli.value = siteContact || cliLines[3] || cliLines[0] || '';
         document.getElementById('certSignatureModal').style.display = 'flex';
         _initSigPad('sigCanvasTech', 'tech');
         _initSigPad('sigCanvasClient', 'client');
@@ -1839,15 +2008,18 @@
         document.getElementById('kpiSize').innerText = fmtLen(tLargo) + ' × ' + fmtLen(tAncho);
         document.getElementById('kpiArea').innerText = fmtArea(m2Totales);
         document.getElementById('kpiSite').innerText = fmtLen(oLargo) + ' × ' + fmtLen(oAncho);
+        const nominalArea = totalPlacasPista * 2;
+        const panVal = document.getElementById('inTipoPanel')?.value || 'LITE';
+        const activeTopEl = document.getElementById('lblActivePresetTop');
+        if (activeTopEl) activeTopEl.textContent = nominalArea + ' M² · ' + panVal;
         const hdrSpecs = document.getElementById('headerProjSpecs');
         if (hdrSpecs) {
-            const rL = Math.ceil(tLargo), rW = Math.ceil(tAncho), rA = rL * rW;
-            const panVal = document.getElementById('inTipoPanel')?.value || 'LITE';
+            const nomL = pLargo * 2, nomW = pAncho * 1;
             const dealRaw = document.getElementById('inOperacion')?.value || 'RENTAL';
             const dealVal = (typeof currentLang !== 'undefined' && currentLang === 'es')
                 ? (dealRaw === 'SALE' ? 'VENTA' : 'ALQUILER')
                 : dealRaw;
-            hdrSpecs.textContent = rL + 'M × ' + rW + 'M • ' + rA + ' M² • ' + panVal + ' • ' + dealVal;
+            hdrSpecs.textContent = nomL + 'M × ' + nomW + 'M • ' + nominalArea + ' M² • ' + panVal + ' • ' + dealVal;
         }
         actualizarPresetActivo(pLargo, pAncho);
         const spaceLargoRecto = Math.max(0, tLargo - 2.00 - DILATACION); const spaceAnchoRecto = Math.max(0, tAncho - 2.00 - DILATACION);
@@ -1871,9 +2043,24 @@
         const ovP = document.getElementById('ovPanels');
         const ovB = document.getElementById('ovBarriers');
         const ovC = document.getElementById('ovCapacity');
+        const ovA = document.getElementById('ovArea');
         if (ovP) ovP.textContent = totalPlacasPista;
         if (ovB) ovB.textContent = granTotalVallas;
         if (ovC) ovC.textContent = '~' + skaterCapacity;
+        if (ovA) ovA.textContent = nominalArea + ' M²';
+        const badgeSite = document.getElementById('badgeSiteDims');
+        if (badgeSite) badgeSite.textContent = oLargo.toFixed(1) + ' × ' + oAncho.toFixed(1) + ' M';
+        const badgeFoam = document.getElementById('badgeFoamRolls');
+        if (badgeFoam) {
+            const foamLong = Math.max(tLargo, tAncho), foamShort = Math.min(tLargo, tAncho);
+            let fStrips = Math.floor(foamShort / 1.20);
+            const fFull = Math.ceil((fStrips * foamLong) / 50.0);
+            const fOpt = fStrips > 1 ? Math.ceil(((fStrips - 1) * foamLong) / 50.0) : fFull;
+            const fGap = fStrips > 1 ? (foamShort - (fStrips - 1) * 1.20) / fStrips : 99;
+            if (fStrips > 1 && fOpt < fFull && fGap <= 0.35) fStrips -= 1;
+            const fRolls = Math.max(1, Math.ceil((fStrips * foamLong) / 50.0));
+            badgeFoam.textContent = fRolls + ' ' + (isEs ? 'ROLLOS' : 'ROLLS');
+        }
 
         const pgExtra = parseInt(document.getElementById('inPegs').value) || 0;
         let totalPegsFinal = totalPegsCalculados + pgExtra;
@@ -1931,21 +2118,26 @@
             if (materialOverrides[item.key] === null) return;
             const effVal = (materialOverrides[item.key] !== undefined) ? String(materialOverrides[item.key]) : item.rawVal;
             const displayVal = (item.unit && !/[A-Za-z]/.test(effVal)) ? (effVal + ' ' + item.unit) : effVal;
+            const rowCls = (item.key === 'specL' || item.key === 'specW') ? 'card-row fila-destacada-turquesa' : 'card-row';
             if (materialsEditMode) {
                 const safeVal = effVal.replace(/"/g, '&quot;');
-                listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:5px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:76px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
+                listaCompleta.push('<div class="' + rowCls + '" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:5px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:76px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
             } else {
-                listaCompleta.push('<div class="card-row"><span>' + item.label + '</span><span class="val">' + displayVal + '</span></div>');
+                listaCompleta.push('<div class="' + rowCls + '"><span>' + item.label + '</span><span class="val">' + displayVal + '</span></div>');
             }
         });
+        const badgeMat = document.getElementById('badgeMatCount');
+        if (badgeMat) badgeMat.textContent = listaCompleta.length + ' ' + (isEs ? 'ARTÍCULOS' : 'ITEMS');
         const btnEdit = document.getElementById('btnEditMaterials');
+        const txtEdit = document.getElementById('txtEditMaterials');
         const btnReset = document.getElementById('btnResetMaterials');
-        if (btnEdit) {
-            btnEdit.textContent = materialsEditMode ? (isEs ? 'LISTO' : 'DONE') : (isEs ? 'EDITAR' : 'EDIT');
-            btnEdit.style.background = materialsEditMode ? 'var(--accent)' : 'var(--surface-hover)';
-            btnEdit.style.color = materialsEditMode ? 'var(--accent-fg)' : 'var(--accent-bright)';
+        if (txtEdit) {
+            txtEdit.textContent = materialsEditMode ? (isEs ? 'LISTO' : 'DONE') : (isEs ? 'EDITAR' : 'EDIT');
         }
-        if (btnReset) btnReset.style.display = Object.keys(materialOverrides).length > 0 ? 'inline-block' : 'none';
+        if (btnEdit) {
+            btnEdit.classList.toggle('sub-action-btn-accent', materialsEditMode);
+        }
+        if (btnReset) btnReset.style.display = Object.keys(materialOverrides).length > 0 ? 'inline-flex' : 'none';
         let htmlIzquierda = ''; let htmlDerecha = '';
         for (let i = 0; i < listaCompleta.length; i++) { if (i < 10) { htmlIzquierda += listaCompleta[i]; } else { htmlDerecha += listaCompleta[i]; } }
         document.getElementById('columnaMaterialesIzquierda').innerHTML = htmlIzquierda;
@@ -2005,10 +2197,11 @@
     }
     function copySummary() {
         const btn = document.getElementById('btnCopySummary');
+        const lbl = document.getElementById('txtCopySummary') || btn;
         const done = () => {
-            const orig = btn.textContent;
-            btn.textContent = '✓ COPIED TO CLIPBOARD';
-            setTimeout(() => { btn.textContent = orig; }, 1800);
+            const orig = lbl.textContent;
+            lbl.textContent = (typeof currentLang !== 'undefined' && currentLang === 'es') ? '✓ COPIADO' : '✓ COPIED TO CLIPBOARD';
+            setTimeout(() => { lbl.textContent = orig; }, 1800);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(lastSummaryText).then(done).catch(() => {
@@ -2739,6 +2932,18 @@
             'ADDITIONAL INFORMATION:': 'ADDITIONAL INFORMATION:', 'INFORMACIÓN ADICIONAL:': 'ADDITIONAL INFORMATION:',
             'USE GPS': 'USE GPS', 'USAR GPS': 'USE GPS',
             'NAVIGATE': 'NAVIGATE', 'NAVEGAR': 'NAVIGATE',
+            'CALL': 'CALL', 'LLAMAR': 'CALL',
+            'PROJECTS': 'PROJECTS', 'PROYECTOS': 'PROJECTS',
+            '1 · CLIENT & SITE': '1 · CLIENT & SITE', '1 · CLIENTE Y LUGAR': '1 · CLIENT & SITE',
+            '2 · RINK LAYOUT & DRAWING': '2 · RINK LAYOUT & DRAWING', '2 · DISEÑO Y PLANO DE PISTA': '2 · RINK LAYOUT & DRAWING',
+            '3 · MATERIALS & OUTPUT': '3 · MATERIALS & OUTPUT', '3 · MATERIALES Y SALIDA': '3 · MATERIALS & OUTPUT',
+            'OPTIONAL': 'OPTIONAL', 'OPCIONAL': 'OPTIONAL',
+            'PANEL MODEL:': 'PANEL MODEL:', 'MODELO PANEL:': 'PANEL MODEL:',
+            'ENVIRONMENT:': 'ENVIRONMENT:', 'UBICACIÓN:': 'ENVIRONMENT:',
+            'CUSTOM ▾': 'CUSTOM ▾', 'PERSONALIZAR ▾': 'CUSTOM ▾',
+            'ICE AREA': 'ICE AREA', 'ÁREA HIELO': 'ICE AREA',
+            'OPEN BY DEFAULT ON DESKTOP': 'OPEN BY DEFAULT ON DESKTOP', 'ABIERTA POR DEFECTO EN PC': 'OPEN BY DEFAULT ON DESKTOP',
+            'COLLAPSED ON MOBILE': 'COLLAPSED ON MOBILE', 'PLEGADA EN MÓVIL': 'COLLAPSED ON MOBILE',
             'PANELS:': 'PANELS:', 'PANELES:': 'PANELS:',
             'BARRIERS:': 'BARRIERS:', 'VALLAS:': 'BARRIERS:',
             'CAPACITY:': 'CAPACITY:', 'CAPACIDAD:': 'CAPACITY:',
@@ -2856,6 +3061,18 @@
             'ADDITIONAL INFORMATION:': 'INFORMACIÓN ADICIONAL:', 'INFORMACIÓN ADICIONAL:': 'INFORMACIÓN ADICIONAL:',
             'USE GPS': 'USAR GPS', 'USAR GPS': 'USAR GPS',
             'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
+            'CALL': 'LLAMAR', 'LLAMAR': 'LLAMAR',
+            'PROJECTS': 'PROYECTOS', 'PROYECTOS': 'PROYECTOS',
+            '1 · CLIENT & SITE': '1 · CLIENTE Y LUGAR', '1 · CLIENTE Y LUGAR': '1 · CLIENTE Y LUGAR',
+            '2 · RINK LAYOUT & DRAWING': '2 · DISEÑO Y PLANO DE PISTA', '2 · DISEÑO Y PLANO DE PISTA': '2 · DISEÑO Y PLANO DE PISTA',
+            '3 · MATERIALS & OUTPUT': '3 · MATERIALES Y SALIDA', '3 · MATERIALES Y SALIDA': '3 · MATERIALES Y SALIDA',
+            'OPTIONAL': 'OPCIONAL', 'OPCIONAL': 'OPCIONAL',
+            'PANEL MODEL:': 'MODELO PANEL:', 'MODELO PANEL:': 'MODELO PANEL:',
+            'ENVIRONMENT:': 'UBICACIÓN:', 'UBICACIÓN:': 'UBICACIÓN:',
+            'CUSTOM ▾': 'PERSONALIZAR ▾', 'PERSONALIZAR ▾': 'PERSONALIZAR ▾',
+            'ICE AREA': 'ÁREA HIELO', 'ÁREA HIELO': 'ÁREA HIELO',
+            'OPEN BY DEFAULT ON DESKTOP': 'ABIERTA POR DEFECTO EN PC', 'ABIERTA POR DEFECTO EN PC': 'ABIERTA POR DEFECTO EN PC',
+            'COLLAPSED ON MOBILE': 'PLEGADA EN MÓVIL', 'PLEGADA EN MÓVIL': 'PLEGADA EN MÓVIL',
             'PANELS:': 'PANELES:', 'PANELES:': 'PANELES:',
             'BARRIERS:': 'VALLAS:', 'VALLAS:': 'VALLAS:',
             'CAPACITY:': 'CAPACIDAD:', 'CAPACIDAD:': 'CAPACIDAD:',
@@ -2998,9 +3215,9 @@
         });
         // Translate placeholders
         const phCliente = document.getElementById('inCliente');
-        if (phCliente) phCliente.placeholder = isEs ? 'NOMBRE\nDIRECCIÓN\nCIUDAD / PAÍS\nPERSONA DE CONTACTO\nTELÉFONO' : 'Name\nAddress\nCity / Country\nContact Person\nPhone';
+        if (phCliente) phCliente.placeholder = isEs ? 'NOMBRE\nDIRECCIÓN\nCIUDAD / PAÍS' : 'Name\nAddress\nCity / Country';
         const phProy = document.getElementById('inProyecto');
-        if (phProy) phProy.placeholder = isEs ? 'LUGAR / CIUDAD\nDIRECCIÓN DEL LUGAR\n(USAR BOTÓN GPS SI ESTÁS EN EL LUGAR)' : 'Venue / City\nSite Address\n(Use GPS button if you are on site)';
+        if (phProy) phProy.placeholder = isEs ? 'LUGAR / CIUDAD\nDIRECCIÓN DEL LUGAR\nPERSONA DE CONTACTO\nTELÉFONO\n(USAR BOTÓN GPS SI ESTÁS EN EL LUGAR)' : 'Venue / City\nSite Address\nContact Person\nPhone\n(Use GPS button if you are on site)';
         const phNotas = document.getElementById('inNotas');
         if (phNotas) phNotas.placeholder = isEs ? 'EJ. UBICACIÓN DE PUERTA, RESTRICCIONES DE SUELO, ETC.' : 'e.g. Gate location, floor restrictions, etc.';
         const phSave = document.getElementById('saveProjectNameInput');
@@ -3034,6 +3251,16 @@
         if (projH2) projH2.textContent = isEs ? 'PROYECTOS GUARDADOS' : 'SAVED PROJECTS';
 
         if (typeof actualizarMembrete === 'function') actualizarMembrete();
+        if (typeof syncResponsiveAccordionHint === 'function') syncResponsiveAccordionHint();
+    }
+    function syncResponsiveAccordionHint() {
+        const hint = document.getElementById('autoOpenHint');
+        if (!hint) return;
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const isDesktop = window.innerWidth >= 920;
+        hint.textContent = isDesktop
+            ? (isEs ? 'ABIERTA POR DEFECTO EN PC' : 'OPEN BY DEFAULT ON DESKTOP')
+            : (isEs ? 'PLEGADA EN MÓVIL' : 'COLLAPSED ON MOBILE');
     }
     function setLanguage(lang) {
         currentLang = lang === 'es' ? 'es' : 'en';
@@ -3196,7 +3423,12 @@
         document.getElementById('inComercial').addEventListener('input', actualizarMembrete);
         document.getElementById('inInstalador').addEventListener('input', actualizarMembrete);
         actualizarMembrete();
+        syncResponsiveAccordionHint();
+        if (window.innerWidth >= 920) {
+            toggleAccordion('contentMaterialsList', true);
+        }
     });
+    window.addEventListener('resize', syncResponsiveAccordionHint);
     const dObj = new Date();
     document.getElementById('lblPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
     document.getElementById('certPrintFecha').innerText = String(dObj.getDate()).padStart(2,'0') + '/' + String(dObj.getMonth()+1).padStart(2,'0') + '/' + dObj.getFullYear();
@@ -3780,9 +4012,19 @@
                 es: ['DATOS DEL PROYECTO', 'Abre el formulario del cliente y recinto. Introduce los datos del cliente, nombre del proyecto, tipo de operación (Alquiler o Venta), comercial, entorno (Interior/Exterior), tipo de panel (LITE o PRO), técnico y notas adicionales. Completar Cliente y Proyecto desbloquea el Certificado de Instalación y el Checklist.']
             },
             {
-                match: () => oc.includes('contentStandardRinks') || btn.classList.contains('preset-btn'),
-                en: ['STANDARD RINKS', 'Quick-select preset buttons (50 M² up to 350 M²). Clicking any preset automatically sets the standard panel grid (1.980 m × 0.980 m), updates recommended skate pairs & shelves, and recalculates all barriers, supports, pegs, and drawings immediately.'],
-                es: ['PISTAS ESTÁNDAR', 'Botones rápidos con medidas predefinidas (de 50 M² a 350 M²). Al pulsar uno, ajusta automáticamente los paneles estándar (1.980 m × 0.980 m), calcula los pares de patines y estanterías recomendadas, y actualiza al instante vallas, soportes, tacos y planos.']
+                match: () => id === 'btnCallSiteContact',
+                en: ['CALL SITE CONTACT', 'Dials the phone number entered in the Installation Site field directly from your phone or calling app.'],
+                es: ['LLAMAR AL CONTACTO', 'Llama directamente al número de teléfono introducido en el campo Lugar de Montaje.']
+            },
+            {
+                match: () => id === 'btnCustomSize' || oc.includes('contentCustomSize'),
+                en: ['CUSTOM RINK & PANEL SIZE', 'Expands custom inputs for Panels Long Side, Panels Short Side, Panel Length (M), and Panel Width (M) so you can configure any rink geometry or cut-panel dimension.'],
+                es: ['PERSONALIZAR PISTA Y PANELES', 'Despliega los campos de Paneles Lado Largo, Lado Corto, Largo Panel (M) y Ancho Panel (M) para configurar cualquier medida personalizada.']
+            },
+            {
+                match: () => btn.classList.contains('preset-btn'),
+                en: ['STANDARD RINKS', 'Quick-select preset buttons (50 M² up to 300 M²). Clicking any preset automatically sets the standard panel grid (1.980 m × 0.980 m), updates recommended skate pairs & shelves, and recalculates all barriers, supports, pegs, and drawings immediately.'],
+                es: ['PISTAS ESTÁNDAR', 'Botones rápidos con medidas predefinidas (de 50 M² a 300 M²). Al pulsar uno, ajusta automáticamente los paneles estándar (1.980 m × 0.980 m), calcula los pares de patines y estanterías recomendadas, y actualiza al instante vallas, soportes, tacos y planos.']
             },
             {
                 match: () => id === 'btnView2D' || id === 'btnView3D',
@@ -3835,9 +4077,9 @@
                 es: ['COPIAR LISTA', 'Copia al portapapeles un resumen completo con el proyecto, medidas de pista, capacidad de patinadores, desglose de vallas y patines, listo para pegar en WhatsApp o correo electrónico.']
             },
             {
-                match: () => oc.includes('openProjectsModal'),
-                en: ['SAVED PROJECTS', 'Saves your current rink configuration (including client details, panel dimensions, gate positions, and deal type) locally on your device so you can reload or switch between client quotes anytime.'],
-                es: ['PROYECTOS GUARDADOS', 'Guarda la configuración actual de la pista (datos del cliente, medidas de paneles, posición de puertas y alquiler/venta) en tu dispositivo para poder cargarla o cambiar entre presupuestos cuando quieras.']
+                match: () => id === 'btnHeaderProjects' || oc.includes('openProjectsModal'),
+                en: ['SAVED PROJECTS', 'Saves your current rink configuration (including client details, panel dimensions, gate positions, and deal type) locally or in Team Cloud so you can reload or switch between client quotes anytime.'],
+                es: ['PROYECTOS GUARDADOS', 'Guarda la configuración actual de la pista (datos del cliente, medidas de paneles, posición de puertas y alquiler/venta) en tu dispositivo o en la Nube de Equipo para cargarla o cambiar entre presupuestos cuando quieras.']
             },
             {
                 match: () => id === 'btnImportProforma',
