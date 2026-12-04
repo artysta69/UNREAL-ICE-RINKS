@@ -1581,7 +1581,7 @@
         canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
         canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
         const padX = isCert ? 32 : 64;
-        const padTop = isCert ? 32 : 58;
+        const padTop = isCert ? 32 : 68;
         const padBot = isCert ? 32 : 44;
         const ratioPistaLargo = pLargo * largoPanel; const ratioPistaAncho = pAncho * anchoPanel;
         const scale = Math.min((logW - padX * 2) / ratioPistaLargo, (logH - padTop - padBot) / ratioPistaAncho);
@@ -1667,8 +1667,16 @@
         
         if(!isCert) {
             const pWord = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'PANELES' : 'PANELS';
-            ctx.fillStyle = themeCols.labelColor; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-            ctx.fillText(pLargo + ' X ' + pAncho + ' ' + pWord, logW / 2, Math.max(18, sY - 30));
+            const nomM2 = Math.round((pLargo * 2) * (pAncho * 1) * 100) / 100;
+            const yPanels = Math.max(38, sY - 28);
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = themeCols.isLight ? themeCols.dark : themeCols.esp;
+            ctx.font = 'bold 16px Ubuntu';
+            ctx.fillText(nomM2 + ' M²', logW / 2, yPanels - 19);
+            ctx.fillStyle = themeCols.labelColor;
+            ctx.font = 'bold 13.5px Ubuntu';
+            ctx.fillText(pLargo + ' X ' + pAncho + ' ' + pWord, logW / 2, yPanels);
         }
     }
 
@@ -1685,9 +1693,9 @@
         const rotY = (mx, my) => (mx - realW / 2) * sinR + (my - realH / 2) * cosR;
         const rawSpanX = Math.abs(realW * cosR) + Math.abs(realH * sinR);
         const rawSpanY = (Math.abs(realW * sinR) + Math.abs(realH * cosR)) * tilt;
-        const scale = Math.min((logW - 64) / Math.max(1, rawSpanX), (logH - 96) / Math.max(1, rawSpanY));
+        const scale = Math.min((logW - 64) / Math.max(1, rawSpanX), (logH - 106) / Math.max(1, rawSpanY));
         const cx = logW / 2;
-        const cy = logH / 2 + 10;
+        const cy = logH / 2 + 15;
         const iso = (mx, my, z = 0) => [
             cx + rotX(mx, my) * scale,
             cy + rotY(mx, my) * tilt * scale - z
@@ -1871,8 +1879,15 @@
         ctx.fillText(fmtLen(realH), lblW[0] + 18, lblW[1]);
 
         const isEs3D = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        ctx.fillStyle = themeCols3D.labelColor; ctx.font = 'bold 13.5px Ubuntu'; ctx.textAlign = 'center';
-        ctx.fillText(pLargo + ' X ' + pAncho + (isEs3D ? ' PANELES — VISTA 3D' : ' PANELS — 3D VIEW'), logW / 2, 22);
+        const nomM2_3D = Math.round((pLargo * 2) * (pAncho * 1) * 100) / 100;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = themeCols3D.isLight ? themeCols3D.dark : themeCols3D.esp;
+        ctx.font = 'bold 15px Ubuntu';
+        ctx.fillText(nomM2_3D + ' M²', logW / 2, 18);
+        ctx.fillStyle = themeCols3D.labelColor;
+        ctx.font = 'bold 12.5px Ubuntu';
+        ctx.fillText(pLargo + ' X ' + pAncho + (isEs3D ? ' PANELES — VISTA 3D' : ' PANELS — 3D VIEW'), logW / 2, 34);
     }
 
     function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {
