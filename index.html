@@ -353,7 +353,7 @@
         .section-group-header:first-child { margin-top: 0; }
         .section-group-label { font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; color: var(--secondary); text-transform: uppercase; }
         .section-group-meta { font-size: 10.5px; font-weight: 700; color: var(--accent-bright); text-transform: uppercase; letter-spacing: 0.4px; }
-        .preset-group { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(96px, 1.35fr); gap: 6px; margin-bottom: 10px; width: 100%; }
+        .preset-group { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(96px, 1.35fr); gap: 6px; margin: 10px 0; width: 100%; }
         .preset-btn { background: var(--surface); border: 1.5px solid var(--border); padding: 8px 4px; border-radius: 10px; font-size: 11px; font-weight: 700; color: var(--primary); cursor: pointer; transition: all 0.16s ease; text-align: center; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); white-space: nowrap; }
         .preset-btn:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--accent-bright); transform: translateY(-1px); }
         .preset-btn.active { background: var(--accent); border-color: var(--accent-bright); color: #ffffff; box-shadow: 0 3px 12px var(--accent-bg); }
@@ -388,6 +388,9 @@
         .header-util-icon { border-radius: 999px; width: 32px; height: 32px; padding: 0; }
         .proj-top-actions { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; width: 100%; flex-wrap: wrap; }
         .proj-top-actions > .sub-action-btn { flex: 1 1 140px; padding: 8px 10px; }
+        .proj-bottom-actions { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 4px; flex-wrap: wrap; }
+        .proj-bottom-actions > .sub-action-btn { flex: 1 1 120px; padding: 9px 10px; }
+        .notes-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent-bright); display: none; flex-shrink: 0; }
         .canvas-container {
             background-color: var(--surface) !important;
             background-image: linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px) !important;
@@ -728,9 +731,6 @@
 
     <div class="workspace-grid">
         <div class="workspace-left">
-            <div class="section-group-header">
-                <span class="section-group-label">1 · CLIENT &amp; SITE</span>
-            </div>
             <button class="accordion-btn-compact card-row-btn" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
                 <span class="acc-left-title">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
@@ -810,17 +810,20 @@
                             <input type="text" id="inInstalador" oninput="actualizarMembrete()">
                         </div>
                     </div>
-                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
-                        <label for="inNotas" class="proj-field-label" style="margin-bottom: 6px;">ADDITIONAL INFORMATION:</label>
-                        <textarea id="inNotas" rows="1" class="auto-grow textarea-one-line" placeholder="" oninput="actualizarMembrete()"></textarea>
+                    <div class="proj-bottom-actions">
+                        <button type="button" id="btnAdditionalInfo" class="sub-action-btn" onclick="openNotesModal()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <span>ADDITIONAL INFORMATION</span>
+                            <span id="notesHasDataDot" class="notes-dot"></span>
+                        </button>
+                        <button type="button" id="btnSaveProjectInline" class="sub-action-btn sub-action-btn-call" onclick="saveProjectFromDetails()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            <span id="txtSaveProjectInline">SAVE</span>
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <div class="section-group-header">
-                <span class="section-group-label">2 · RINK LAYOUT &amp; DRAWING</span>
-                <span class="section-group-meta" id="lblActivePresetTop">200 M² · LITE</span>
-            </div>
             <div class="preset-group" id="presetBar">
                 <button type="button" class="preset-btn" data-l="5" data-w="5" onclick="cargarPreset(5, 5, 20)">50 M²</button>
                 <button type="button" class="preset-btn" data-l="5" data-w="10" onclick="cargarPreset(5, 10, 40)">100 M²</button>
@@ -926,10 +929,6 @@
         </div>
 
         <div class="workspace-right">
-            <div class="section-group-header">
-                <span class="section-group-label">3 · MATERIALS &amp; OUTPUT</span>
-                <span class="section-group-meta" id="autoOpenHint" style="font-size:9.5px; opacity:0.85;">OPEN BY DEFAULT ON DESKTOP</span>
-            </div>
             <div class="acc-item">
                 <button type="button" id="btnMaterialsListAcc" class="accordion-btn-compact card-row-btn" onclick="toggleAccordion('contentMaterialsList')">
                     <span class="acc-left-title">
@@ -1141,12 +1140,38 @@
         document.getElementById('lblPrintNotas').innerText = txtNotas ? '\n' + txtNotas : ' -';
         const bloquesNota = document.getElementById('bloqueNotasImpresion');
         if (txtNotas !== '') { bloquesNota.style.display = 'block'; } else { bloquesNota.style.display = 'none'; }
+        const notesDot = document.getElementById('notesHasDataDot');
+        if (notesDot) notesDot.style.display = txtNotas !== '' ? 'inline-block' : 'none';
         const hdrTitle = document.getElementById('headerProjTitle');
         if (hdrTitle) {
             hdrTitle.textContent = valProyecto ? valProyecto.split('\n')[0].toUpperCase() : (typeof currentLang !== 'undefined' && currentLang === 'es' ? 'NUEVO PROYECTO' : 'NEW RINK PROJECT');
         }
         if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto);
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
+    }
+    function openNotesModal() {
+        const m = document.getElementById('notesModal');
+        const ta = document.getElementById('inNotas');
+        if (m) m.style.display = 'flex';
+        if (ta) {
+            if (typeof autoResizeTextarea === 'function') autoResizeTextarea(ta);
+            setTimeout(() => ta.focus(), 40);
+        }
+    }
+    function closeNotesModal() {
+        const m = document.getElementById('notesModal');
+        if (m) m.style.display = 'none';
+        actualizarMembrete();
+        if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject(true);
+    }
+    function clearNotesModal() {
+        const ta = document.getElementById('inNotas');
+        if (ta) {
+            ta.value = '';
+            if (typeof autoResizeTextarea === 'function') autoResizeTextarea(ta);
+        }
+        actualizarMembrete();
+        if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject(true);
     }
     let _weatherTimer = null;
     let _lastWeatherQuery = '';
@@ -2015,8 +2040,6 @@
         document.getElementById('kpiSite').innerText = fmtLen(oLargo) + ' × ' + fmtLen(oAncho);
         const nominalArea = totalPlacasPista * 2;
         const panVal = document.getElementById('inTipoPanel')?.value || 'LITE';
-        const activeTopEl = document.getElementById('lblActivePresetTop');
-        if (activeTopEl) activeTopEl.textContent = nominalArea + ' M² · ' + panVal;
         const hdrSpecs = document.getElementById('headerProjSpecs');
         if (hdrSpecs) {
             const nomL = pLargo * 2, nomW = pAncho * 1;
@@ -2275,7 +2298,7 @@
                         renderSavedProjectsList();
                     }, () => {});
                     const curTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
-                    if (curTitle.length >= 2) scheduleAutoSaveProject(true);
+                    if (activeSavedProjectId !== null || curTitle.length >= 2) scheduleAutoSaveProject(true);
                 } else {
                     cloudSignedIn = false;
                     if (cloudUnsub) { cloudUnsub(); cloudUnsub = null; }
@@ -2345,7 +2368,10 @@
 
         const banner = document.getElementById('projectsCloudBanner');
         if (!banner) return;
-        const localCnt = getLocalProjects().length;
+        const localCnt = getLocalProjects().filter(lp => {
+            const cp = cloudProjects.find(c => String(c.id) === String(lp.id));
+            return !cp || (lp.updatedAt || 0) > (cp.updatedAt || 0);
+        }).length;
         const stateKey = `${cloudSignedIn}|${isEs}|${localCnt}|${cloudProjects.length}`;
         if (stateKey === _lastBannerState) return;
         _lastBannerState = stateKey;
@@ -2407,54 +2433,101 @@
             materialOverrides: { ...materialOverrides }
         };
     }
+    let _pendingAutoSaveImmediate = false;
+    function _upsertLocalProject(data) {
+        const locals = getLocalProjects();
+        const lIdx = locals.findIndex(p => String(p.id) === String(data.id));
+        if (lIdx !== -1) locals[lIdx] = data;
+        else locals.unshift(data);
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(locals.slice(0, 50)));
+    }
+    function persistProjectData(targetId, data) {
+        _upsertLocalProject(data);
+        if (cloudSignedIn && fbDb) {
+            updateCloudSaveBadge('saving');
+            const cIdx = cloudProjects.findIndex(p => String(p.id) === String(targetId));
+            if (cIdx !== -1) cloudProjects[cIdx] = data;
+            else cloudProjects.unshift(data);
+            cloudProjects.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            fbDb.collection('projects').doc(String(targetId)).set(data, { merge: true }).then(() => {
+                updateCloudSaveBadge('cloud');
+            }).catch((err) => {
+                console.warn('Cloud save failed, kept in local storage:', err);
+                updateCloudSaveBadge('local');
+            });
+        } else {
+            updateCloudSaveBadge('local');
+        }
+    }
+    function _runAutoSaveNow() {
+        _pendingAutoSaveImmediate = false;
+        if (_isLoadingProject) return false;
+        const projTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+        if (activeSavedProjectId === null && projTitle.length < 2) return false;
+        if (activeSavedProjectId === null) activeSavedProjectId = String(Date.now());
+
+        const existingList = getSavedProjects();
+        const idx = existingList.findIndex(p => String(p.id) === String(activeSavedProjectId));
+        const existingName = idx !== -1 ? existingList[idx].name : '';
+        const keepName = projTitle || existingName || 'UNTITLED RINK';
+        const updated = _collectProjectData(activeSavedProjectId, keepName);
+        persistProjectData(activeSavedProjectId, updated);
+
+        if (document.getElementById('projectsModal')?.style.display === 'flex') {
+            updateCloudSyncUI();
+            renderSavedProjectsList();
+        }
+        return true;
+    }
     function scheduleAutoSaveProject(immediate = false) {
         if (_isLoadingProject) return;
         const projTitleCheck = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
         if (activeSavedProjectId === null && projTitleCheck.length < 2) return;
         clearTimeout(_autoSaveTimer);
-        const delay = immediate ? 50 : (activeSavedProjectId === null ? 750 : 400);
-        _autoSaveTimer = setTimeout(() => {
-            if (_isLoadingProject) return;
-            const projTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
-            if (activeSavedProjectId === null && projTitle.length < 2) return;
-            if (activeSavedProjectId === null) activeSavedProjectId = String(Date.now());
-
-            const existingList = getSavedProjects();
-            const idx = existingList.findIndex(p => String(p.id) === String(activeSavedProjectId));
-            const existingName = idx !== -1 ? existingList[idx].name : '';
-            const keepName = projTitle || existingName || 'UNTITLED RINK';
-            const updated = _collectProjectData(activeSavedProjectId, keepName);
-
-            if (cloudSignedIn && fbDb) {
-                updateCloudSaveBadge('saving');
-                const cIdx = cloudProjects.findIndex(p => String(p.id) === String(activeSavedProjectId));
-                if (cIdx !== -1) cloudProjects[cIdx] = updated;
-                else cloudProjects.unshift(updated);
-                cloudProjects.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-
-                fbDb.collection('projects').doc(String(activeSavedProjectId)).set(updated, { merge: true }).then(() => {
-                    updateCloudSaveBadge('cloud');
-                }).catch(() => {
-                    const locals = getLocalProjects();
-                    const lIdx = locals.findIndex(p => String(p.id) === String(activeSavedProjectId));
-                    if (lIdx !== -1) locals[lIdx] = updated;
-                    else locals.unshift(updated);
-                    localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(locals.slice(0, 50)));
-                    updateCloudSaveBadge('local');
-                });
-            } else {
-                const locals = getLocalProjects();
-                const lIdx = locals.findIndex(p => String(p.id) === String(activeSavedProjectId));
-                if (lIdx !== -1) locals[lIdx] = updated;
-                else locals.unshift(updated);
-                localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(locals.slice(0, 50)));
-                updateCloudSaveBadge('local');
-            }
-            if (document.getElementById('projectsModal')?.style.display === 'flex') {
-                updateCloudSyncUI();
-                renderSavedProjectsList();
-            }
-        }, delay);
+        _pendingAutoSaveImmediate = true;
+        const delay = immediate ? 50 : (activeSavedProjectId === null ? 650 : 350);
+        _autoSaveTimer = setTimeout(_runAutoSaveNow, delay);
+    }
+    function flushPendingAutoSave() {
+        if (_pendingAutoSaveImmediate) {
+            clearTimeout(_autoSaveTimer);
+            _runAutoSaveNow();
+        }
+    }
+    window.addEventListener('pagehide', flushPendingAutoSave);
+    window.addEventListener('beforeunload', flushPendingAutoSave);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushPendingAutoSave();
+    });
+    function saveProjectFromDetails() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const projTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+        const cliTitle = (document.getElementById('inCliente')?.value || '').trim().split('\n')[0].trim();
+        const keepName = projTitle || cliTitle;
+        if (!keepName) {
+            mostrarAlertaPersonalizada(
+                isEs ? 'Introduce primero un nombre de proyecto en Lugar de Montaje o Cliente para guardar.' : 'Please enter a project name in Installation Site or Customer Details first.',
+                isEs ? 'GUARDAR PROYECTO' : 'SAVE PROJECT'
+            );
+            document.getElementById('inProyecto')?.focus();
+            return;
+        }
+        clearTimeout(_autoSaveTimer);
+        _pendingAutoSaveImmediate = false;
+        if (activeSavedProjectId === null) activeSavedProjectId = String(Date.now());
+        const data = _collectProjectData(activeSavedProjectId, keepName);
+        persistProjectData(activeSavedProjectId, data);
+        if (document.getElementById('projectsModal')?.style.display === 'flex') {
+            updateCloudSyncUI();
+            renderSavedProjectsList();
+        }
+        const txtBtn = document.getElementById('txtSaveProjectInline');
+        if (txtBtn) {
+            txtBtn.textContent = isEs ? '✓ GUARDADO' : '✓ SAVED';
+            setTimeout(() => {
+                txtBtn.textContent = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'GUARDAR' : 'SAVE';
+            }, 2000);
+        }
     }
     async function viewAllCloudProjects() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
@@ -2529,19 +2602,7 @@
             : String(Date.now());
         const data = _collectProjectData(targetId, name);
         activeSavedProjectId = targetId;
-        if (cloudSignedIn && fbDb) {
-            const idx = cloudProjects.findIndex(p => String(p.id) === targetId);
-            if (idx !== -1) cloudProjects[idx] = data;
-            else cloudProjects.unshift(data);
-            fbDb.collection('projects').doc(targetId).set(data, { merge: true }).then(() => updateCloudSaveBadge('cloud')).catch(() => {});
-        } else {
-            const list = getLocalProjects();
-            const idx = list.findIndex(p => String(p.id) === targetId);
-            if (idx !== -1) list[idx] = data;
-            else list.unshift(data);
-            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
-            updateCloudSaveBadge('local');
-        }
+        persistProjectData(targetId, data);
         renderSavedProjectsList();
     }
     function loadSavedProject(id) {
@@ -2583,6 +2644,7 @@
         if (item.unitMode) setUnitMode(item.unitMode);
         actualizarMembrete();
         calcular(false);
+        updateCloudSaveBadge(cloudSignedIn ? 'cloud' : 'local');
         requestAnimationFrame(autoResizeAllTextareas);
         _isLoadingProject = false;
         closeProjectsModal();
@@ -3058,6 +3120,7 @@
             'PANEL TYPE:': 'PANEL TYPE:', 'TIPO DE PANEL:': 'PANEL TYPE:',
             'TECHNICIAN:': 'TECHNICIAN:', 'TÉCNICO:': 'TECHNICIAN:',
             'ADDITIONAL INFORMATION:': 'ADDITIONAL INFORMATION:', 'INFORMACIÓN ADICIONAL:': 'ADDITIONAL INFORMATION:',
+            'ADDITIONAL INFORMATION': 'ADDITIONAL INFORMATION', 'INFORMACIÓN ADICIONAL': 'ADDITIONAL INFORMATION',
             'USE GPS': 'USE GPS', 'USAR GPS': 'USE GPS',
             'NAVIGATE': 'NAVIGATE', 'NAVEGAR': 'NAVIGATE',
             'CALL': 'CALL', 'LLAMAR': 'CALL',
@@ -3190,6 +3253,7 @@
             'PANEL TYPE:': 'TIPO DE PANEL:', 'TIPO DE PANEL:': 'TIPO DE PANEL:',
             'TECHNICIAN:': 'TÉCNICO:', 'TÉCNICO:': 'TÉCNICO:',
             'ADDITIONAL INFORMATION:': 'INFORMACIÓN ADICIONAL:', 'INFORMACIÓN ADICIONAL:': 'INFORMACIÓN ADICIONAL:',
+            'ADDITIONAL INFORMATION': 'INFORMACIÓN ADICIONAL', 'INFORMACIÓN ADICIONAL': 'INFORMACIÓN ADICIONAL',
             'USE GPS': 'USAR GPS', 'USAR GPS': 'USAR GPS',
             'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
             'CALL': 'LLAMAR', 'LLAMAR': 'LLAMAR',
@@ -3388,7 +3452,6 @@
         if (projH2) projH2.textContent = isEs ? 'PROYECTOS GUARDADOS' : 'SAVED PROJECTS';
 
         if (typeof actualizarMembrete === 'function') actualizarMembrete();
-        if (typeof syncResponsiveAccordionHint === 'function') syncResponsiveAccordionHint();
         if (typeof renderLangFlag === 'function') renderLangFlag();
         if (typeof updateCloudSaveBadge === 'function') updateCloudSaveBadge();
     }
@@ -3402,15 +3465,6 @@
             el.innerHTML = '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#B22234"/><rect y="1.23" width="24" height="1.23" fill="#FFFFFF"/><rect y="3.69" width="24" height="1.23" fill="#FFFFFF"/><rect y="6.15" width="24" height="1.23" fill="#FFFFFF"/><rect y="8.62" width="24" height="1.23" fill="#FFFFFF"/><rect y="11.08" width="24" height="1.23" fill="#FFFFFF"/><rect y="13.54" width="24" height="1.23" fill="#FFFFFF"/><rect width="10.4" height="8.62" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="2" cy="1.8" r="0.55"/><circle cx="5.2" cy="1.8" r="0.55"/><circle cx="8.4" cy="1.8" r="0.55"/><circle cx="3.6" cy="3.1" r="0.55"/><circle cx="6.8" cy="3.1" r="0.55"/><circle cx="2" cy="4.4" r="0.55"/><circle cx="5.2" cy="4.4" r="0.55"/><circle cx="8.4" cy="4.4" r="0.55"/><circle cx="3.6" cy="5.7" r="0.55"/><circle cx="6.8" cy="5.7" r="0.55"/><circle cx="2" cy="7" r="0.55"/><circle cx="5.2" cy="7" r="0.55"/><circle cx="8.4" cy="7" r="0.55"/></g></svg>';
             el.title = 'English';
         }
-    }
-    function syncResponsiveAccordionHint() {
-        const hint = document.getElementById('autoOpenHint');
-        if (!hint) return;
-        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        const isDesktop = window.innerWidth >= 920;
-        hint.textContent = isDesktop
-            ? (isEs ? 'ABIERTA POR DEFECTO EN PC' : 'OPEN BY DEFAULT ON DESKTOP')
-            : (isEs ? 'PLEGADA EN MÓVIL' : 'COLLAPSED ON MOBILE');
     }
     function setLanguage(lang) {
         currentLang = lang === 'es' ? 'es' : 'en';
@@ -3583,14 +3637,12 @@
         document.getElementById('inComercial').addEventListener('input', actualizarMembrete);
         document.getElementById('inInstalador').addEventListener('input', actualizarMembrete);
         actualizarMembrete();
-        syncResponsiveAccordionHint();
         autoResizeAllTextareas();
         if (window.innerWidth >= 920) {
             toggleAccordion('contentMaterialsList', true);
         }
     });
     window.addEventListener('resize', () => {
-        syncResponsiveAccordionHint();
         autoResizeAllTextareas();
     });
     const dObj = new Date();
@@ -3670,6 +3722,22 @@
         </div>
         <div class="modal-footer">
             <button type="button" class="btn-custom-alert-ok" onclick="closeProjectsModal()">CLOSE</button>
+        </div>
+    </div>
+</div>
+
+<div id="notesModal" class="modal-overlay" onclick="if(event.target===this) closeNotesModal()">
+    <div class="modal-box" style="max-width:480px;">
+        <div class="modal-header">
+            <h2 style="color:var(--accent-bright);">ADDITIONAL INFORMATION</h2>
+            <button type="button" onclick="closeNotesModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body" style="padding:18px 20px;">
+            <textarea id="inNotas" rows="5" class="auto-grow" placeholder="" oninput="actualizarMembrete()" style="min-height:110px;"></textarea>
+        </div>
+        <div class="modal-footer" style="gap:8px;">
+            <button type="button" onclick="clearNotesModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:9px 14px; font-size:12px; font-weight:700; cursor:pointer;">CLEAR</button>
+            <button type="button" class="btn-custom-alert-ok" onclick="closeNotesModal()">SAVE &amp; CLOSE</button>
         </div>
     </div>
 </div>
@@ -4253,6 +4321,16 @@
                 match: () => id === 'btnLoadProject' || oc.includes('openProjectsModal'),
                 en: ['LOAD PROJECT', 'Opens Saved Projects where you can save the current rink quote or load/print any previously saved quote from your device or Team Cloud.'],
                 es: ['CARGAR PROYECTO', 'Abre Proyectos Guardados para guardar la configuración actual o cargar/imprimir cualquier proyecto guardado en tu dispositivo o en la Nube de Equipo.']
+            },
+            {
+                match: () => id === 'btnAdditionalInfo' || oc.includes('openNotesModal'),
+                en: ['ADDITIONAL INFORMATION', 'Opens a dialog box where you can enter extra installation notes (gate position, floor requirements, rental dates, etc.). Saved automatically with the project.'],
+                es: ['INFORMACIÓN ADICIONAL', 'Abre un cuadro de diálogo donde puedes escribir notas adicionales del montaje (ubicación de puerta, suelo, fechas, etc.). Se guarda automáticamente con el proyecto.']
+            },
+            {
+                match: () => id === 'btnSaveProjectInline' || oc.includes('saveProjectFromDetails'),
+                en: ['SAVE PROJECT', 'Saves the current project immediately to your device and Team Cloud, keeping it synced automatically on every subsequent edit.'],
+                es: ['GUARDAR PROYECTO', 'Guarda el proyecto actual inmediatamente en tu dispositivo y en la Nube de Equipo, manteniéndolo sincronizado automáticamente con cada cambio.']
             },
             {
                 match: () => id === 'btnImportProforma',
