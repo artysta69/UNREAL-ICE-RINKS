@@ -747,7 +747,7 @@
             <button class="accordion-btn-compact card-row-btn" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
                 <span class="acc-left-title">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
-                    <span>PROJECT DETAILS</span>
+                    <span>NEW PROJECT - PROJECTS MENU</span>
                 </span>
                 <span class="acc-right-meta">
                     <span class="arrow-indicator-right">▼</span>
@@ -755,6 +755,10 @@
             </button>
             <div class="accordion-content" id="contentDatosProyecto">
                 <div class="input-group" style="margin-bottom: 12px;">
+                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                        <label for="inProjectName" style="font-size:11.5px; margin-bottom:6px;">NEW PROJECT NAME:</label>
+                        <input type="text" id="inProjectName" placeholder="" autocomplete="off">
+                    </div>
                     <div class="proj-top-actions">
                         <button type="button" id="btnLoadProject" class="sub-action-btn sub-action-btn-accent" onclick="openProjectsModal()">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
@@ -762,13 +766,13 @@
                         </button>
                         <button type="button" id="btnImportProforma" class="sub-action-btn sub-action-btn-accent" onclick="document.getElementById('inProformaPdf').click()">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
-                            <span>IMPORT PROFORMA (PDF)</span>
+                            <span>IMPORT PROFORMA</span>
                         </button>
                         <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
                         <label style="font-size:11.5px; margin-bottom:6px;">CUSTOMER DETAILS:</label>
-                        <textarea id="inCliente" rows="3" class="auto-grow" placeholder="Name&#10;Address&#10;City / Country"></textarea>
+                        <textarea id="inCliente" rows="1" class="auto-grow textarea-one-line" placeholder="Name, Address, City / Country"></textarea>
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
                         <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
@@ -788,7 +792,7 @@
                                 </button>
                             </div>
                         </div>
-                        <textarea id="inProyecto" rows="4" class="auto-grow" placeholder="Venue / City&#10;Site Address&#10;Contact Person / Telephone&#10;(Use GPS button if you are on site)"></textarea>
+                        <textarea id="inProyecto" rows="1" class="auto-grow textarea-one-line" placeholder="Venue, Address, Contact / Phone"></textarea>
                     </div>
                     <div class="proj-select-grid">
                         <div>
@@ -1101,8 +1105,12 @@
     }
     function autoResizeTextarea(el) {
         if (!el) return;
-        el.style.height = 'auto';
         const minH = parseFloat(getComputedStyle(el).minHeight) || 0;
+        if (!el.value) {
+            el.style.height = minH ? minH + 'px' : '';
+            return;
+        }
+        el.style.height = 'auto';
         el.style.height = Math.max(el.scrollHeight, minH) + 'px';
     }
     function autoResizeAllTextareas() {
@@ -1128,24 +1136,34 @@
         document.getElementById('largoPanelMedida').value = '1.980'; document.getElementById('anchoPanelMedida').value = '0.980';
         document.getElementById('inSkates').value = patinesPreset; autoCalcularEstanterias(); calcular(false); 
     }
+    function getCurrentProjectName() {
+        const pn = (document.getElementById('inProjectName')?.value || '').trim();
+        if (pn) return pn;
+        return (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+    }
     function actualizarMembrete() {
+        const valProjectName = (document.getElementById('inProjectName')?.value || '').trim();
         const valCliente = document.getElementById('inCliente').value.trim();
         const valProyecto = document.getElementById('inProyecto').value.trim();
         const valComercial = document.getElementById('inComercial').value.trim();
         const valEntorno = document.getElementById('inEntorno').value;
         const valTipoPanel = document.getElementById('inTipoPanel').value;
         const valInstalador = document.getElementById('inInstalador').value.trim();
+        const firstSiteLine = valProyecto ? valProyecto.split('\n')[0].trim().toUpperCase() : '';
+        const printProyecto = (valProjectName && firstSiteLine !== valProjectName.toUpperCase())
+            ? [valProjectName, valProyecto].filter(Boolean).join('\n')
+            : (valProyecto || valProjectName);
         const cCliente = document.getElementById('containerPrintCliente');
         const cComercial = document.getElementById('containerPrintComercial');
         const cProyecto = document.getElementById('containerPrintProyecto');
         if(valCliente === '') { cCliente.classList.add('ocultar-fila-vacia-print'); } else { cCliente.classList.remove('ocultar-fila-vacia-print'); }
         if(valComercial === '') { cComercial.classList.add('ocultar-fila-vacia-print'); } else { cComercial.classList.remove('ocultar-fila-vacia-print'); }
-        if(valProyecto === '') { cProyecto.classList.add('ocultar-fila-vacia-print'); } else { cProyecto.classList.remove('ocultar-fila-vacia-print'); }
+        if(printProyecto === '') { cProyecto.classList.add('ocultar-fila-vacia-print'); } else { cProyecto.classList.remove('ocultar-fila-vacia-print'); }
         document.getElementById('lblPrintCliente').innerText = valCliente ? '\n' + valCliente : ' -';
-        document.getElementById('lblPrintProyecto').innerText = valProyecto ? '\n' + valProyecto : ' -';
+        document.getElementById('lblPrintProyecto').innerText = printProyecto ? '\n' + printProyecto : ' -';
         document.getElementById('lblPrintComercial').innerText = ' ' + (valComercial || '-');
         document.getElementById('certPrintCliente').innerText = valCliente ? valCliente : ' -';
-        document.getElementById('certPrintProyecto').innerText = valProyecto ? valProyecto : ' -';
+        document.getElementById('certPrintProyecto').innerText = printProyecto ? printProyecto : ' -';
         document.getElementById('certPrintEntorno').innerText = valEntorno;
         document.getElementById('certPrintTipoPanel').innerText = valTipoPanel;
         document.getElementById('certPrintInstalador').innerText = valInstalador ? valInstalador : ' -';
@@ -1157,9 +1175,10 @@
         if (notesDot) notesDot.style.display = txtNotas !== '' ? 'inline-block' : 'none';
         const hdrTitle = document.getElementById('headerProjTitle');
         if (hdrTitle) {
-            hdrTitle.textContent = valProyecto ? valProyecto.split('\n')[0].toUpperCase() : (typeof currentLang !== 'undefined' && currentLang === 'es' ? 'NUEVO PROYECTO' : 'NEW RINK PROJECT');
+            const activeProjName = getCurrentProjectName();
+            hdrTitle.textContent = activeProjName ? activeProjName.toUpperCase() : (typeof currentLang !== 'undefined' && currentLang === 'es' ? 'NUEVO PROYECTO' : 'NEW RINK PROJECT');
         }
-        if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto);
+        if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto || valProjectName);
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
     }
     function openNotesModal() {
@@ -1881,7 +1900,7 @@
         document.body.classList.remove('mode-checklist');
         if(isCertificateMode) {
             const checkCliente = document.getElementById('inCliente').value.trim();
-            const checkProyecto = document.getElementById('inProyecto').value.trim();
+            const checkProyecto = getCurrentProjectName() || document.getElementById('inProyecto').value.trim();
             if(checkCliente === '' || checkProyecto === '') {
                 showProjectAlert(currentLang === 'es'
                     ? 'POR FAVOR INGRESE LOS DATOS DEL PROYECTO Y DEL CLIENTE ANTES DE GENERAR EL CERTIFICADO.'
@@ -2183,10 +2202,10 @@
         document.getElementById('columnaMaterialesDerecha').innerHTML = htmlDerecha;
         if (typeof currentLang !== 'undefined' && currentLang === 'es') applyTranslations();
 
-        const projName = document.getElementById('inProyecto').value.trim();
+        const projName = getCurrentProjectName();
         const clientName = document.getElementById('inCliente').value.trim();
         let summaryLines = ['*RINKSYS — RINK SYSTEM MANAGEMENT*'];
-        if (projName) summaryLines.push('Project: ' + projName.split('\n')[0]);
+        if (projName) summaryLines.push('Project: ' + projName);
         if (clientName) summaryLines.push('Client: ' + clientName.split('\n')[0]);
         summaryLines.push('Panels: ' + pLargo + ' x ' + pAncho + ' (' + totalPlacasPista + ' PCS)');
         summaryLines.push('Rink Size: ' + fmtLen(tLargo) + ' × ' + fmtLen(tAncho) + ' (' + fmtArea(m2Totales) + ')');
@@ -2328,7 +2347,7 @@
                         updateCloudSyncUI();
                         renderSavedProjectsList();
                     }, () => {});
-                    const curTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+                    const curTitle = getCurrentProjectName();
                     if (activeSavedProjectId !== null || curTitle.length >= 2) scheduleAutoSaveProject(true);
                 } else {
                     cloudSignedIn = false;
@@ -2455,6 +2474,7 @@
             gates: getGatesCount(),
             gateSide,
             unitMode,
+            projectName: document.getElementById('inProjectName')?.value || name || '',
             cliente: document.getElementById('inCliente').value,
             proyecto: document.getElementById('inProyecto').value,
             comercial: document.getElementById('inComercial').value,
@@ -2506,7 +2526,7 @@
     function _runAutoSaveNow() {
         _pendingAutoSaveImmediate = false;
         if (_isLoadingProject) return false;
-        const projTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+        const projTitle = getCurrentProjectName();
         if (activeSavedProjectId === null && projTitle.length < 2) return false;
         if (activeSavedProjectId === null) activeSavedProjectId = String(Date.now());
 
@@ -2525,7 +2545,7 @@
     }
     function scheduleAutoSaveProject(immediate = false) {
         if (_isLoadingProject) return;
-        const projTitleCheck = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+        const projTitleCheck = getCurrentProjectName();
         if (activeSavedProjectId === null && projTitleCheck.length < 2) return;
         clearTimeout(_autoSaveTimer);
         _pendingAutoSaveImmediate = true;
@@ -2545,15 +2565,15 @@
     });
     function saveProjectFromDetails() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        const projTitle = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0].trim();
+        const projTitle = getCurrentProjectName();
         const cliTitle = (document.getElementById('inCliente')?.value || '').trim().split('\n')[0].trim();
         const keepName = projTitle || cliTitle;
         if (!keepName) {
             mostrarAlertaPersonalizada(
-                isEs ? 'Introduce primero un nombre de proyecto en Lugar de Montaje o Cliente para guardar.' : 'Please enter a project name in Installation Site or Customer Details first.',
+                isEs ? 'Introduce primero un nombre de proyecto en NOMBRE DEL NUEVO PROYECTO o Cliente para guardar.' : 'Please enter a project name in NEW PROJECT NAME or Customer Details first.',
                 isEs ? 'GUARDAR PROYECTO' : 'SAVE PROJECT'
             );
-            document.getElementById('inProyecto')?.focus();
+            document.getElementById('inProjectName')?.focus();
             return;
         }
         clearTimeout(_autoSaveTimer);
@@ -2614,6 +2634,8 @@
         activeSavedProjectId = null;
         clearTimeout(_autoSaveTimer);
         updateCloudSaveBadge('');
+        const pn = document.getElementById('inProjectName');
+        if (pn) pn.value = '';
         document.getElementById('inCliente').value = '';
         document.getElementById('inProyecto').value = '';
         document.getElementById('inNotas').value = '';
@@ -2625,6 +2647,7 @@
         _isLoadingProject = false;
         closeProjectsModal();
         toggleAccordion('contentDatosProyecto', true);
+        setTimeout(() => document.getElementById('inProjectName')?.focus(), 40);
     }
     function openProjectsModal() {
         _lastBannerState = '';
@@ -2632,7 +2655,7 @@
         renderSavedProjectsList();
         const projInput = document.getElementById('saveProjectNameInput');
         if (projInput) {
-            const projVal = document.getElementById('inProyecto').value.trim().split('\n')[0];
+            const projVal = getCurrentProjectName();
             projInput.value = projVal || (document.getElementById('panelesLargo').value + 'x' + document.getElementById('panelesAncho').value + ' Rink');
         }
         document.getElementById('projectsModal').style.display = 'flex';
@@ -2640,6 +2663,8 @@
     function closeProjectsModal() { document.getElementById('projectsModal').style.display = 'none'; }
     function saveCurrentProject() {
         const name = (document.getElementById('saveProjectNameInput').value || '').trim() || 'Untitled Rink';
+        const pnEl = document.getElementById('inProjectName');
+        if (pnEl && !pnEl.value.trim()) pnEl.value = name;
         const existingList = getSavedProjects();
         const activeItem = activeSavedProjectId ? existingList.find(p => String(p.id) === String(activeSavedProjectId)) : null;
         const targetId = (activeItem && activeItem.name.trim().toUpperCase() === name.trim().toUpperCase())
@@ -2648,6 +2673,7 @@
         const data = _collectProjectData(targetId, name);
         activeSavedProjectId = targetId;
         persistProjectData(targetId, data);
+        actualizarMembrete();
         renderSavedProjectsList();
     }
     function loadSavedProject(id) {
@@ -2661,6 +2687,8 @@
         document.getElementById('panelesAncho').value = item.pAncho;
         document.getElementById('largoPanelMedida').value = item.largoPanel;
         document.getElementById('anchoPanelMedida').value = item.anchoPanel;
+        const pnEl = document.getElementById('inProjectName');
+        if (pnEl) pnEl.value = item.projectName || item.name || '';
         document.getElementById('inCliente').value = item.cliente || '';
         document.getElementById('inProyecto').value = item.proyecto || '';
         document.getElementById('inComercial').value = item.comercial || '';
@@ -2917,8 +2945,10 @@
             activeSavedProjectId = null;
             materialOverrides = {};
             materialsEditMode = false;
+            const pnEl = document.getElementById('inProjectName');
+            if (pnEl) pnEl.value = (projTitle || '').toUpperCase();
             if (customerLines.length) document.getElementById('inCliente').value = customerLines.join('\n').toUpperCase();
-            document.getElementById('inProyecto').value = [projTitle, cityLine, countryLine].filter(Boolean).join('\n').toUpperCase();
+            document.getElementById('inProyecto').value = [cityLine, countryLine].filter(Boolean).join('\n').toUpperCase();
             if (document.getElementById('inOperacion')) {
                 document.getElementById('inOperacion').value = dealType;
                 syncDealTypeFromProject();
@@ -3029,16 +3059,16 @@
         }
     }
     function openChecklistModal() {
-        const projName = document.getElementById('inProyecto').value.trim();
+        const projName = getCurrentProjectName();
         if (!projName) {
             showProjectAlert(currentLang === 'es'
-                ? 'POR FAVOR INGRESE EL NOMBRE DEL PROYECTO EN DATOS DEL PROYECTO ANTES DE CREAR EL CHECKLIST.'
-                : 'PLEASE ENTER THE PROJECT NAME IN PROJECT DETAILS BEFORE CREATING THE CHECKLIST.');
+                ? 'POR FAVOR INGRESE EL NOMBRE DEL NUEVO PROYECTO EN NUEVO PROYECTO - MENÚ PROYECTOS ANTES DE CREAR EL CHECKLIST.'
+                : 'PLEASE ENTER THE PROJECT NAME IN NEW PROJECT NAME BEFORE CREATING THE CHECKLIST.');
             return;
         }
         const d = window.lastChecklistData || {};
         const clientName = document.getElementById('inCliente').value.trim().split('\n')[0];
-        document.getElementById('chkProjectHeader').textContent = projName.split('\n')[0].toUpperCase() + (clientName ? ' — ' + clientName.toUpperCase() : '');
+        document.getElementById('chkProjectHeader').textContent = projName.toUpperCase() + (clientName ? ' — ' + clientName.toUpperCase() : '');
 
         const ov = d.overrides || {};
         const isDel = k => ov[k] === null;
@@ -3100,7 +3130,7 @@
     }
     function closeChecklistModal() { document.getElementById('checklistModal').style.display = 'none'; }
     function printChecklist() {
-        const projName = document.getElementById('inProyecto').value.trim().split('\n')[0].toUpperCase();
+        const projName = getCurrentProjectName().toUpperCase();
         const clientName = document.getElementById('inCliente').value.trim().split('\n')[0].toUpperCase();
         const dStr = document.getElementById('lblPrintFecha').innerText;
         const matChecks = Array.from(document.querySelectorAll('.chk-mat-box')).map(cb => cb.checked);
@@ -3157,6 +3187,8 @@
     let currentLang = localStorage.getItem('artysta_lang') || 'en';
     const I18N_MAP = {
         en: {
+            'NEW PROJECT - PROJECTS MENU': 'NEW PROJECT - PROJECTS MENU', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'NEW PROJECT - PROJECTS MENU',
+            'NEW PROJECT NAME:': 'NEW PROJECT NAME:', 'NOMBRE DEL NUEVO PROYECTO:': 'NEW PROJECT NAME:',
             'PROJECT DETAILS': 'PROJECT DETAILS', 'DATOS DEL PROYECTO': 'PROJECT DETAILS',
             'REQUIRED FOR CERTIFICATE': 'REQUIRED FOR CERTIFICATE', 'NECESARIO PARA CERTIFICACIÓN': 'REQUIRED FOR CERTIFICATE',
             '✓ READY': '✓ READY', '✓ LISTO': '✓ READY',
@@ -3216,7 +3248,8 @@
             'GENERATE CERTIFICATE': 'GENERATE CERTIFICATE', 'GENERAR CERTIFICADO': 'GENERATE CERTIFICATE',
             'SHARE PROJECT LINK': 'SHARE PROJECT LINK', 'COMPARTIR ENLACE DEL PROYECTO': 'SHARE PROJECT LINK',
             'COPY LINK': 'COPY LINK', 'COPIAR ENLACE': 'COPY LINK',
-            'IMPORT PROFORMA (PDF)': 'IMPORT PROFORMA (PDF)', 'IMPORTAR PROFORMA (PDF)': 'IMPORT PROFORMA (PDF)',
+            'IMPORT PROFORMA': 'IMPORT PROFORMA', 'IMPORTAR PROFORMA': 'IMPORT PROFORMA',
+            'IMPORT PROFORMA (PDF)': 'IMPORT PROFORMA', 'IMPORTAR PROFORMA (PDF)': 'IMPORT PROFORMA',
             'PRINT / SAVE': 'PRINT / SAVE', 'IMPRIMIR / GUARDAR': 'PRINT / SAVE',
             'INSTALLATION CERTIFICATE': 'INSTALLATION CERTIFICATE', 'CERTIFICADO DE INSTALACIÓN': 'INSTALLATION CERTIFICATE',
             'MOVE GATE ↻': 'MOVE GATE ↻', 'MOVER PUERTA ↻': 'MOVE GATE ↻',
@@ -3290,6 +3323,8 @@
             'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
+            'NEW PROJECT - PROJECTS MENU': 'NUEVO PROYECTO - MENÚ PROYECTOS', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'NUEVO PROYECTO - MENÚ PROYECTOS',
+            'NEW PROJECT NAME:': 'NOMBRE DEL NUEVO PROYECTO:', 'NOMBRE DEL NUEVO PROYECTO:': 'NOMBRE DEL NUEVO PROYECTO:',
             'PROJECT DETAILS': 'DATOS DEL PROYECTO', 'DATOS DEL PROYECTO': 'DATOS DEL PROYECTO',
             'REQUIRED FOR CERTIFICATE': 'NECESARIO PARA CERTIFICACIÓN', 'NECESARIO PARA CERTIFICACIÓN': 'NECESARIO PARA CERTIFICACIÓN',
             '✓ READY': '✓ LISTO', '✓ LISTO': '✓ LISTO',
@@ -3349,7 +3384,8 @@
             'GENERATE CERTIFICATE': 'GENERAR CERTIFICADO', 'GENERAR CERTIFICADO': 'GENERAR CERTIFICADO',
             'SHARE PROJECT LINK': 'COMPARTIR ENLACE DEL PROYECTO', 'COMPARTIR ENLACE DEL PROYECTO': 'COMPARTIR ENLACE DEL PROYECTO',
             'COPY LINK': 'COPIAR ENLACE', 'COPIAR ENLACE': 'COPIAR ENLACE',
-            'IMPORT PROFORMA (PDF)': 'IMPORTAR PROFORMA (PDF)', 'IMPORTAR PROFORMA (PDF)': 'IMPORTAR PROFORMA (PDF)',
+            'IMPORT PROFORMA': 'IMPORTAR PROFORMA', 'IMPORTAR PROFORMA': 'IMPORTAR PROFORMA',
+            'IMPORT PROFORMA (PDF)': 'IMPORTAR PROFORMA', 'IMPORTAR PROFORMA (PDF)': 'IMPORTAR PROFORMA',
             'PRINT / SAVE': 'IMPRIMIR / GUARDAR', 'IMPRIMIR / GUARDAR': 'IMPRIMIR / GUARDAR',
             'INSTALLATION CERTIFICATE': 'CERTIFICADO DE INSTALACIÓN', 'CERTIFICADO DE INSTALACIÓN': 'CERTIFICADO DE INSTALACIÓN',
             'MOVE GATE ↻': 'MOVER PUERTA ↻', 'MOVER PUERTA ↻': 'MOVER PUERTA ↻',
@@ -3463,10 +3499,12 @@
             if (optMap[opt.value]) opt.textContent = optMap[opt.value];
         });
         // Translate placeholders
+        const phProjName = document.getElementById('inProjectName');
+        if (phProjName) phProjName.placeholder = '';
         const phCliente = document.getElementById('inCliente');
-        if (phCliente) phCliente.placeholder = isEs ? 'NOMBRE\nDIRECCIÓN\nCIUDAD / PAÍS' : 'Name\nAddress\nCity / Country';
+        if (phCliente) phCliente.placeholder = isEs ? 'NOMBRE, DIRECCIÓN, CIUDAD / PAÍS' : 'Name, Address, City / Country';
         const phProy = document.getElementById('inProyecto');
-        if (phProy) phProy.placeholder = isEs ? 'LUGAR / CIUDAD\nDIRECCIÓN DEL LUGAR\nPERSONA DE CONTACTO / TELÉFONO\n(USAR BOTÓN GPS SI ESTÁS EN EL LUGAR)' : 'Venue / City\nSite Address\nContact Person / Telephone\n(Use GPS button if you are on site)';
+        if (phProy) phProy.placeholder = isEs ? 'LUGAR, DIRECCIÓN, CONTACTO / TELÉFONO' : 'Venue, Address, Contact / Phone';
         const phNotas = document.getElementById('inNotas');
         if (phNotas) phNotas.placeholder = '';
         const phSave = document.getElementById('saveProjectNameInput');
@@ -3699,6 +3737,8 @@
         if (inDefInst && savedInst) inDefInst.value = savedInst;
         if (inCom && !inCom.value.trim() && savedRep) inCom.value = savedRep;
         if (inInst && !inInst.value.trim() && savedInst) inInst.value = savedInst;
+        const inProjNameEl = document.getElementById('inProjectName');
+        if (inProjNameEl) inProjNameEl.addEventListener('input', actualizarMembrete);
         document.getElementById('inCliente').addEventListener('input', actualizarMembrete);
         document.getElementById('inProyecto').addEventListener('input', actualizarMembrete);
         document.getElementById('inComercial').addEventListener('input', actualizarMembrete);
@@ -4154,6 +4194,7 @@
             pA: document.getElementById('panelesAncho').value,
             lP: document.getElementById('largoPanelMedida').value,
             aP: document.getElementById('anchoPanelMedida').value,
+            pn: document.getElementById('inProjectName')?.value || '',
             cl: document.getElementById('inCliente').value,
             pr: document.getElementById('inProyecto').value,
             co: document.getElementById('inComercial').value,
@@ -4208,6 +4249,7 @@
                 if (cfg.pA) document.getElementById('panelesAncho').value = cfg.pA;
                 if (cfg.lP) document.getElementById('largoPanelMedida').value = cfg.lP;
                 if (cfg.aP) document.getElementById('anchoPanelMedida').value = cfg.aP;
+                if (cfg.pn != null && document.getElementById('inProjectName')) document.getElementById('inProjectName').value = cfg.pn;
                 if (cfg.cl != null) document.getElementById('inCliente').value = cfg.cl;
                 if (cfg.pr != null) document.getElementById('inProyecto').value = cfg.pr;
                 if (cfg.co != null) document.getElementById('inComercial').value = cfg.co;
@@ -4316,8 +4358,8 @@
         const docs = [
             {
                 match: () => id === 'btnDatosProyecto' || oc.includes('contentDatosProyecto'),
-                en: ['PROJECT DETAILS', 'Opens the client and venue form. Enter Customer Details, Project/Venue Name, Deal Type (Rental or Sale), Sales Rep, Installation Environment (Indoor/Outdoor), Panel Type (LITE or PRO), Technician, and Additional Notes. Filling Customer + Project unlocks the Installation Certificate and Warehouse Checklist.'],
-                es: ['DATOS DEL PROYECTO', 'Abre el formulario del cliente y recinto. Introduce los datos del cliente, nombre del proyecto, tipo de operación (Alquiler o Venta), comercial, entorno (Interior/Exterior), tipo de panel (LITE o PRO), técnico y notas adicionales. Completar Cliente y Proyecto desbloquea el Certificado de Instalación y el Checklist.']
+                en: ['NEW PROJECT - PROJECTS MENU', 'Opens the project menu. Enter a New Project Name to start autosaving automatically, or use Load Project / Import Proforma, plus Customer Details, Installation Site, Additional Information, and Save.'],
+                es: ['NUEVO PROYECTO - MENÚ PROYECTOS', 'Abre el menú de proyectos. Introduce el Nombre del Nuevo Proyecto para empezar a autoguardar automáticamente, o usa Cargar Proyecto / Importar Proforma, además de Datos del Cliente, Lugar de Montaje, Información Adicional y Guardar.']
             },
             {
                 match: () => id === 'btnCallSiteContact',
@@ -4401,8 +4443,8 @@
             },
             {
                 match: () => id === 'btnImportProforma',
-                en: ['IMPORT PROFORMA (PDF)', 'Reads an Unreal Ice Proforma PDF directly and automatically fills Customer Details, Project Name & Location, Rental/Sale, Panel Dimensions, and included Accessories (Bumpers, Skates, Installation Kit, etc.).'],
-                es: ['IMPORTAR PROFORMA (PDF)', 'Lee directamente un PDF de Proforma de Unreal Ice y rellena automáticamente los Datos del Cliente, Nombre/Ubicación, Alquiler/Venta, Medidas de Paneles y Accesorios incluidos (Bumpers, Patines, Kit de Instalación, etc.).']
+                en: ['IMPORT PROFORMA', 'Reads an Unreal Ice Proforma PDF directly and automatically fills New Project Name, Customer Details, Installation Site, Rental/Sale, Panel Dimensions, and included Accessories (Bumpers, Skates, Installation Kit, etc.).'],
+                es: ['IMPORTAR PROFORMA', 'Lee directamente un PDF de Proforma de Unreal Ice y rellena automáticamente el Nombre del Nuevo Proyecto, Datos del Cliente, Lugar de Montaje, Alquiler/Venta, Medidas de Paneles y Accesorios incluidos (Bumpers, Patines, Kit de Instalación, etc.).']
             },
             {
                 match: () => id === 'btnSettings' || oc.includes('openSettingsModal'),
