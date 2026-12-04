@@ -145,8 +145,9 @@
             0%, 100% { color: var(--accent); text-shadow: 0 0 8px rgba(0,178,169,0.0); }
             50% { color: #00d4ca; text-shadow: 0 0 18px rgba(0,212,202,0.65), 0 0 36px rgba(0,178,169,0.3); }
         }
-        .brand-logo-wrap { position: relative; display: inline-block; line-height: 0; max-width: 100%; padding-bottom: 0; }
-        .brand-logo { display: block; margin: 0 auto; height: 116px; width: auto; max-width: 100%; filter: drop-shadow(0 2px 12px rgba(56, 189, 248, 0.28)); transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        .brand-logo-wrap { position: relative; display: inline-block; line-height: 0; max-width: 100%; padding-bottom: 0; overflow: visible; }
+        .brand-logo { display: block; margin: 0 auto; height: 116px; width: auto; max-width: 100%; overflow: visible; filter: drop-shadow(0 2px 12px rgba(56, 189, 248, 0.28)); transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        .brand-container.brand-compact .brand-logo { height: 54px; margin: 0; overflow: hidden; }
         .brand-container .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
@@ -232,9 +233,9 @@
             animation: impactBurstAnim 0.48s ease-out 1.12s forwards;
         }
         @keyframes impactBurstAnim {
-            0% { opacity: 0; transform: translate(var(--ink-left, 106px), 112.5px) scale(0.35); }
-            20% { opacity: 1; transform: translate(var(--ink-left, 106px), 112.5px) scale(1.1); }
-            100% { opacity: 0; transform: translate(var(--ink-left, 106px), 112.5px) scale(1.65); }
+            0% { opacity: 0; transform: translate(var(--puck-start-x, 42px), 112.5px) scale(0.35); }
+            20% { opacity: 1; transform: translate(var(--puck-start-x, 42px), 112.5px) scale(1.1); }
+            100% { opacity: 0; transform: translate(var(--puck-start-x, 42px), 112.5px) scale(1.65); }
         }
         #hockeyPuck {
             opacity: 0;
@@ -242,22 +243,33 @@
             animation: puckShot 2.05s linear 0s forwards;
         }
         @keyframes puckShot {
-            0% { opacity: 0; transform: translate(var(--ink-left, 106px), 113.2px); }
-            8% { opacity: 1; transform: translate(var(--ink-left, 106px), 113.2px); }
-            55.6% { opacity: 1; transform: translate(var(--ink-left, 106px), 113.2px); animation-timing-function: cubic-bezier(0.14, 0.85, 0.28, 1); }
+            0% { opacity: 0; transform: translate(var(--puck-start-x, 42px), 113.2px); }
+            8% { opacity: 1; transform: translate(var(--puck-start-x, 42px), 113.2px); }
+            55.6% { opacity: 1; transform: translate(var(--puck-start-x, 42px), 113.2px); animation-timing-function: cubic-bezier(0.14, 0.85, 0.28, 1); }
             90% { opacity: 1; transform: translate(var(--puck-end-x, 326px), 113.2px); }
             100% { opacity: 0; transform: translate(var(--puck-end-x, 326px), 113.2px); }
         }
+        .logo-shot-trail {
+            opacity: 0;
+            transform-origin: var(--puck-start-x, 42px) 113.2px;
+            filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.9));
+            animation: shotTrailLife 1.52s linear 1.14s forwards;
+        }
+        @keyframes shotTrailLife {
+            0% { transform: scaleX(0); opacity: 0; animation-timing-function: cubic-bezier(0.14, 0.85, 0.28, 1); }
+            6% { opacity: 1; }
+            47.4% { transform: scaleX(1); opacity: 1; }
+            54% { transform: scaleX(1); opacity: 1; animation-timing-function: ease-out; }
+            100% { transform: scaleX(1); opacity: 0; }
+        }
         .logo-streak-bar {
             opacity: 0;
-            transform-origin: var(--streak-origin-x, 106px) var(--streak-origin-y, 113.2px);
             filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.9));
-            animation: streakFromPuck 0.72s cubic-bezier(0.14, 0.85, 0.28, 1) 1.14s forwards;
+            animation: streakHoldIn 0.18s ease-out 1.84s forwards;
         }
-        @keyframes streakFromPuck {
-            0% { transform: scaleX(0); opacity: 0; }
-            10% { opacity: 1; }
-            100% { transform: scaleX(1); opacity: 1; }
+        @keyframes streakHoldIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
         }
         .logo-shine-glow {
             filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.95));
@@ -681,6 +693,7 @@
                         <rect class="logo-shine-bar" x="-130" y="-10" width="116" height="168" fill="url(#logoShineGrad)"/>
                     </g>
                 </g>
+                <rect id="hockeyShotTrail" class="logo-shot-trail" x="42" y="112" width="268" height="2.4" rx="1.2" fill="url(#logoStreakGrad)"/>
                 <rect id="logoStreakBar" class="logo-streak-bar" x="106" y="112" width="204" height="2.4" rx="1.2" fill="url(#logoStreakGrad)"/>
                 <g id="hockeyPlayerWrap" aria-hidden="true">
                     <circle cx="23.5" cy="10" r="4.2" fill="#f8fafc"/>
@@ -2257,7 +2270,25 @@
         try { return JSON.parse(localStorage.getItem(PROJECTS_STORAGE_KEY) || '[]'); } catch { return []; }
     }
     function getSavedProjects() {
-        return cloudSignedIn ? cloudProjects : getLocalProjects();
+        const map = new Map();
+        getLocalProjects().forEach(p => {
+            if (!p || p.id == null) return;
+            const pid = String(p.id);
+            map.set(pid, { ...p, id: pid, _inLocal: true, _inCloud: false });
+        });
+        if (cloudSignedIn) {
+            cloudProjects.forEach(cp => {
+                if (!cp || cp.id == null) return;
+                const pid = String(cp.id);
+                const prev = map.get(pid);
+                if (!prev || (cp.updatedAt || 0) >= (prev.updatedAt || 0)) {
+                    map.set(pid, { ...cp, id: pid, _inLocal: Boolean(prev), _inCloud: true });
+                } else {
+                    map.set(pid, { ...prev, _inLocal: true, _inCloud: true });
+                }
+            });
+        }
+        return Array.from(map.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     }
     let _lastSaveMode = '';
     function updateCloudSaveBadge(mode) {
@@ -2337,15 +2368,28 @@
     function uploadLocalProjectsToCloud() {
         if (!cloudSignedIn || !fbDb) return;
         const locals = getLocalProjects();
-        if (!locals.length) return;
-        Promise.all(locals.map(p => {
+        const unsynced = locals.filter(lp => {
+            const cp = cloudProjects.find(c => String(c.id) === String(lp.id));
+            return !cp || (lp.updatedAt || 0) > (cp.updatedAt || 0);
+        });
+        if (!unsynced.length) return;
+        Promise.all(unsynced.map(p => {
             const pid = String(p.id);
-            return fbDb.collection('projects').doc(pid).set({ ...p, id: pid, updatedAt: p.updatedAt || Date.now() }, { merge: true });
-        })).then(() => {
-            localStorage.removeItem(PROJECTS_STORAGE_KEY);
+            const payload = { ...p, id: pid, updatedAt: p.updatedAt || Date.now() };
+            return fbDb.collection('projects').doc(pid).set(payload, { merge: true }).then(() => payload);
+        })).then((uploaded) => {
+            uploaded.forEach(item => {
+                const idx = cloudProjects.findIndex(c => String(c.id) === String(item.id));
+                if (idx !== -1) cloudProjects[idx] = item;
+                else cloudProjects.unshift(item);
+            });
+            cloudProjects.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            _lastBannerState = '';
             updateCloudSyncUI();
             renderSavedProjectsList();
-        }).catch(() => {});
+        }).catch((err) => {
+            mostrarAlertaPersonalizada((err && err.message) ? err.message : 'Cloud upload error.', 'CLOUD');
+        });
     }
     function updateCloudSyncUI() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
@@ -2560,8 +2604,9 @@
                     ? `✓ TODOS EN LA NUBE (${cloudProjects.length})`
                     : `✓ ALL CLOUD PROJECTS (${cloudProjects.length})`;
             }
-        } catch (_) {
+        } catch (err) {
             updateCloudSyncUI();
+            mostrarAlertaPersonalizada((err && err.message) ? err.message : (isEs ? 'Error al cargar proyectos de la nube.' : 'Failed to load cloud projects.'), 'CLOUD');
         }
     }
     function startNewBlankProject() {
@@ -2644,7 +2689,7 @@
         if (item.unitMode) setUnitMode(item.unitMode);
         actualizarMembrete();
         calcular(false);
-        updateCloudSaveBadge(cloudSignedIn ? 'cloud' : 'local');
+        updateCloudSaveBadge(item._inCloud ? 'cloud' : 'local');
         requestAnimationFrame(autoResizeAllTextareas);
         _isLoadingProject = false;
         closeProjectsModal();
@@ -2655,13 +2700,13 @@
     }
     function deleteSavedProject(id) {
         if (String(activeSavedProjectId) === String(id)) activeSavedProjectId = null;
+        const localRemaining = getLocalProjects().filter(p => String(p.id) !== String(id));
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(localRemaining));
         if (cloudSignedIn && fbDb) {
             cloudProjects = cloudProjects.filter(p => String(p.id) !== String(id));
             fbDb.collection('projects').doc(String(id)).delete().catch(() => {});
-        } else {
-            const list = getLocalProjects().filter(p => String(p.id) !== String(id));
-            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
         }
+        _lastBannerState = '';
         renderSavedProjectsList();
     }
     function renderSavedProjectsList() {
@@ -2680,11 +2725,14 @@
             const pid = String(p.id).replace(/'/g, '');
             const isActive = String(activeSavedProjectId) === pid;
             const repTag = p.comercial ? ` • ${String(p.comercial).replace(/</g,'&lt;')}` : '';
-            const cloudBadge = cloudSignedIn ? '☁️ ' : '';
+            const sourceIcon = p._inCloud ? '☁️ ' : '💾 ';
+            const localPill = !p._inCloud
+                ? `<span style="margin-left:6px; font-size:9px; font-weight:700; padding:2px 6px; border-radius:999px; background:rgba(56,189,248,0.16); color:var(--accent-bright); border:1px solid rgba(56,189,248,0.3);">LOCAL</span>`
+                : '';
             return `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:#161e2e; border:1.5px solid ${isActive ? 'var(--accent)' : 'rgba(255,255,255,0.11)'}; border-radius:12px; padding:10px 12px; margin-bottom:8px;">
                 <div style="min-width:0;">
-                    <div style="font-size:13px; font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${cloudBadge}${String(p.name || '').replace(/</g,'&lt;')}</div>
+                    <div style="display:flex; align-items:center; font-size:13px; font-weight:700; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${sourceIcon}${String(p.name || '').replace(/</g,'&lt;')}${localPill}</div>
                     <div style="font-size:11px; color:#94a3b8;">${p.pLargo}×${p.pAncho} Panels • Gate: ${(p.gateSide||'bottom').toUpperCase()}${repTag} • ${p.savedAt || ''}</div>
                 </div>
                 <div style="display:flex; gap:6px; flex-shrink:0;">
@@ -3569,6 +3617,7 @@
         const wm = document.getElementById('logoWordmark');
         const tag = document.getElementById('logoTagline');
         const streak = document.getElementById('logoStreakBar');
+        const shotTrail = document.getElementById('hockeyShotTrail');
         const svg = document.querySelector('.brand-logo');
         if (!wm || !tag || !streak || !svg || typeof wm.getBBox !== 'function') return;
         try {
@@ -3583,14 +3632,32 @@
                 streak.setAttribute('x', inkLeft.toFixed(1));
                 streak.setAttribute('y', '112');
                 streak.setAttribute('width', inkWidth.toFixed(1));
+
+                const bc = document.querySelector('.brand-container');
+                const bcRect = bc ? bc.getBoundingClientRect() : null;
+                const svgRect = svg.getBoundingClientRect();
+                let leftEdgeX = 6;
+                if (bcRect && svgRect && svgRect.width > 40 && !bc.classList.contains('brand-compact')) {
+                    const unitsPerPx = 420 / svgRect.width;
+                    leftEdgeX = Math.min(inkLeft - 38, -((svgRect.left - bcRect.left) * unitsPerPx) + 6);
+                }
+                const puckStartX = leftEdgeX + 38;
+                const shotWidth = Math.max(40, inkRight - puckStartX);
+                if (shotTrail) {
+                    shotTrail.setAttribute('x', puckStartX.toFixed(1));
+                    shotTrail.setAttribute('y', '112');
+                    shotTrail.setAttribute('width', shotWidth.toFixed(1));
+                }
+
                 svg.style.setProperty('--ink-left', inkLeft.toFixed(1) + 'px');
-                svg.style.setProperty('--player-x', (inkLeft - 38).toFixed(1) + 'px');
-                svg.style.setProperty('--player-fade-x', (inkLeft - 46).toFixed(1) + 'px');
+                svg.style.setProperty('--player-x', leftEdgeX.toFixed(1) + 'px');
+                svg.style.setProperty('--player-fade-x', (leftEdgeX - 8).toFixed(1) + 'px');
+                svg.style.setProperty('--puck-start-x', puckStartX.toFixed(1) + 'px');
                 svg.style.setProperty('--puck-end-x', (inkRight + 16).toFixed(1) + 'px');
                 svg.style.setProperty('--streak-origin-x', inkLeft.toFixed(1) + 'px');
                 svg.style.setProperty('--streak-origin-y', '113.2px');
                 _logoCompactViewBox = `${Math.max(0, inkLeft - 4).toFixed(1)} -2 ${(inkWidth + 8).toFixed(1)} 140`;
-                if (document.querySelector('.brand-container')?.classList.contains('brand-compact')) {
+                if (bc?.classList.contains('brand-compact')) {
                     svg.setAttribute('viewBox', _logoCompactViewBox);
                 }
             }
