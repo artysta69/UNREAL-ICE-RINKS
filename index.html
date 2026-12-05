@@ -37,6 +37,11 @@
         body.theme-light .brand-logo .artysta-emblem-a path[stroke="#ffffff"] { stroke: #0f172a !important; }
         body.theme-light .brand-logo .artysta-emblem-a path[stroke="#38bdf8"] { stroke: var(--accent) !important; }
         body.theme-light .brand-logo-tagline { fill: var(--secondary) !important; }
+        body.theme-light #hockeyGoal .goal-frame-main { stroke: #0f172a !important; }
+        body.theme-light #hockeyGoal .goal-frame-hi { stroke: #334155 !important; }
+        body.theme-light #hockeyGoal .goal-mesh { stroke: #334155 !important; }
+        body.theme-light #hockeyGoal .goal-rear { stroke: #475569 !important; }
+        body.theme-light #hockeyGoal .goal-lamp-box { fill: #334155 !important; stroke: #0f172a !important; }
         body.theme-light .header-weather-ticker { color: var(--primary); }
         body.theme-light input[type='text'], body.theme-light input[type='number'], body.theme-light select, body.theme-light textarea, body.theme-light .modal-body input[type='number'], body.theme-light .modal-body input[type='text'] { background: #ffffff !important; color: var(--primary) !important; border-color: var(--border) !important; }
         body.theme-light .card { background: var(--card-bg); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
@@ -773,8 +778,8 @@
                 </g>
                 <rect id="logoStreakBar" class="logo-streak-bar" x="106" y="112" width="204" height="2.4" rx="1.2" fill="url(#logoStreakGrad)" opacity="0"/>
                 <g id="hockeyGoal" transform="translate(0, 0)" opacity="0" pointer-events="none" aria-hidden="true">
-                    <polygon points="315,83 346,83 356,90 358,115 322,115 315,115" fill="rgba(226, 232, 240, 0.14)"/>
-                    <g stroke="#cbd5e1" stroke-opacity="0.45" stroke-width="0.9">
+                    <polygon points="315,83 346,83 356,90 358,115 322,115 315,115" fill="rgba(248, 250, 252, 0.12)"/>
+                    <g class="goal-mesh" stroke="#f8fafc" stroke-opacity="0.42" stroke-width="0.9">
                         <line x1="322" y1="83" x2="357" y2="112"/>
                         <line x1="330" y1="83" x2="358" y2="105"/>
                         <line x1="338" y1="83" x2="357" y2="98"/>
@@ -785,10 +790,10 @@
                         <line x1="356" y1="95" x2="344" y2="115"/>
                         <line x1="336" y1="83" x2="316" y2="108"/>
                     </g>
-                    <path d="M 322 115 L 358 115 L 356 90 L 346 83" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M 315 115 L 315 83 L 346 83 L 346 115" fill="none" stroke="#ef4444" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M 315 115 L 315 83 L 346 83" fill="none" stroke="#fca5a5" stroke-width="1" stroke-linecap="round"/>
-                    <rect x="331" y="75" width="7" height="6" rx="1.5" fill="#7f1d1d" stroke="#ef4444" stroke-width="1"/>
+                    <path class="goal-rear" d="M 322 115 L 358 115 L 356 90 L 346 83" fill="none" stroke="#cbd5e1" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path class="goal-frame-main" d="M 315 115 L 315 83 L 346 83 L 346 115" fill="none" stroke="#f8fafc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="goal-frame-hi" d="M 315 115 L 315 83 L 346 83" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/>
+                    <rect class="goal-lamp-box" x="331" y="75" width="7" height="6" rx="1.5" fill="#cbd5e1" stroke="#ffffff" stroke-width="1"/>
                     <circle id="goalLightGlow" cx="334.5" cy="77" r="18" fill="url(#goalLampGrad)" opacity="0"/>
                 </g>
                 <g id="hockeyIceSpray" opacity="0" pointer-events="none" aria-hidden="true">
@@ -895,9 +900,10 @@
                         <div class="field-label-or-row">
                             <label for="inProjectName">NEW PROJECT NAME</label>
                             <span class="label-or-sep">or</span>
-                            <button type="button" id="btnLoadProject" class="sub-action-btn sub-action-btn-accent" onclick="openProjectsModal()">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                                <span>VIEW/LOAD PROJECT</span>
+                            <button type="button" id="btnLoadProject" class="sub-action-btn sub-action-btn-accent" onclick="handleTopProjectBtnClick()">
+                                <svg id="iconLoadProjectFolder" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                                <svg id="iconLoadProjectSave" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                <span id="txtLoadProjectBtn">VIEW/LOAD PROJECT</span>
                             </button>
                         </div>
                         <input type="text" id="inProjectName" placeholder="" autocomplete="off">
@@ -3086,9 +3092,12 @@
             return Promise.resolve({ ok: true, cloud: false });
         }
     }
+    let _hasUnsavedEdits = false;
     function _runAutoSaveNow() {
         _pendingAutoSaveImmediate = false;
         if (_isLoadingProject || activeSavedProjectId === null) return false;
+        _hasUnsavedEdits = false;
+        updateSavePulseState();
         const projTitle = getCurrentProjectName();
 
         const existingList = getSavedProjects();
@@ -3096,7 +3105,12 @@
         const existingName = idx !== -1 ? existingList[idx].name : '';
         const keepName = projTitle || existingName || 'UNTITLED RINK';
         const updated = _collectProjectData(activeSavedProjectId, keepName);
-        persistProjectData(activeSavedProjectId, updated);
+        persistProjectData(activeSavedProjectId, updated).then(res => {
+            if (cloudSignedIn && res && !res.cloud) {
+                _hasUnsavedEdits = true;
+                updateSavePulseState();
+            }
+        });
 
         if (document.getElementById('projectsModal')?.style.display === 'flex') {
             updateCloudSyncUI();
@@ -3104,17 +3118,53 @@
         }
         return true;
     }
-    function updateSavePulseState() {
-        const btn = document.getElementById('btnSaveProjectInline');
-        if (!btn) return;
+    function handleTopProjectBtnClick() {
         const typedName = (document.getElementById('inProjectName')?.value || '').trim();
-        const shouldPulse = (activeSavedProjectId === null) && typedName.length > 0;
-        btn.classList.toggle('save-pulse-ready', shouldPulse);
+        if (activeSavedProjectId === null && typedName.length > 0) {
+            saveProjectFromDetails();
+            return;
+        }
+        openProjectsModal();
+    }
+    function hasUnsavedProjectInfo() {
+        if (activeSavedProjectId === null) {
+            const fields = ['inProjectName', 'inCliente', 'inProyecto', 'inNotas'];
+            const hasText = fields.some(id => (document.getElementById(id)?.value || '').trim().length > 0);
+            const hasMat = typeof materialOverrides === 'object' && materialOverrides !== null && Object.keys(materialOverrides).length > 0;
+            return hasText || hasMat || _hasUnsavedEdits === true;
+        }
+        return Boolean(_pendingAutoSaveImmediate || _hasUnsavedEdits);
+    }
+    function updateSavePulseState() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const typedName = (document.getElementById('inProjectName')?.value || '').trim();
+        const topQuickSave = (activeSavedProjectId === null) && typedName.length > 0;
+
+        const topBtn = document.getElementById('btnLoadProject');
+        if (topBtn) {
+            topBtn.classList.toggle('save-pulse-ready', topQuickSave);
+            const folderIcon = document.getElementById('iconLoadProjectFolder');
+            const saveIcon = document.getElementById('iconLoadProjectSave');
+            const topTxt = document.getElementById('txtLoadProjectBtn');
+            if (folderIcon) folderIcon.style.display = topQuickSave ? 'none' : '';
+            if (saveIcon) saveIcon.style.display = topQuickSave ? '' : 'none';
+            if (topTxt) topTxt.textContent = topQuickSave ? (isEs ? 'GUARDAR' : 'SAVE') : (isEs ? 'VER / CARGAR PROYECTO' : 'VIEW/LOAD PROJECT');
+        }
+
+        const bottomBtn = document.getElementById('btnSaveProjectInline');
+        if (bottomBtn) {
+            bottomBtn.classList.toggle('save-pulse-ready', hasUnsavedProjectInfo());
+        }
     }
     function scheduleAutoSaveProject(immediate = false) {
-        if (_isLoadingProject || activeSavedProjectId === null) return;
+        if (_isLoadingProject) return;
+        if (activeSavedProjectId === null) {
+            updateSavePulseState();
+            return;
+        }
         clearTimeout(_autoSaveTimer);
         _pendingAutoSaveImmediate = true;
+        updateSavePulseState();
         const delay = immediate ? 50 : 350;
         _autoSaveTimer = setTimeout(_runAutoSaveNow, delay);
     }
@@ -3144,10 +3194,16 @@
         }
         clearTimeout(_autoSaveTimer);
         _pendingAutoSaveImmediate = false;
+        _hasUnsavedEdits = false;
         if (activeSavedProjectId === null) activeSavedProjectId = String(Date.now());
         updateSavePulseState();
         const data = _collectProjectData(activeSavedProjectId, keepName);
-        persistProjectData(activeSavedProjectId, data);
+        persistProjectData(activeSavedProjectId, data).then(res => {
+            if (cloudSignedIn && res && !res.cloud) {
+                _hasUnsavedEdits = true;
+                updateSavePulseState();
+            }
+        });
         if (document.getElementById('projectsModal')?.style.display === 'flex') {
             updateCloudSyncUI();
             renderSavedProjectsList();
@@ -3206,6 +3262,8 @@
         _isLoadingProject = true;
         activeSavedProjectId = null;
         clearTimeout(_autoSaveTimer);
+        _pendingAutoSaveImmediate = false;
+        _hasUnsavedEdits = false;
         updateCloudSaveBadge('');
         const pn = document.getElementById('inProjectName');
         if (pn) pn.value = '';
@@ -3217,6 +3275,9 @@
         cargarPreset(10, 10, 80);
         actualizarMembrete();
         requestAnimationFrame(autoResizeAllTextareas);
+        clearTimeout(_autoSaveTimer);
+        _pendingAutoSaveImmediate = false;
+        _hasUnsavedEdits = false;
         _isLoadingProject = false;
         updateSavePulseState();
         closeProjectsModal();
@@ -3248,6 +3309,8 @@
             : String(Date.now());
         const data = _collectProjectData(targetId, name);
         activeSavedProjectId = targetId;
+        _pendingAutoSaveImmediate = false;
+        _hasUnsavedEdits = false;
         updateSavePulseState();
         const btnSave = document.getElementById('btnModalSaveProject');
         if (btnSave) btnSave.textContent = '⏳...';
@@ -3308,6 +3371,9 @@
         calcular(false);
         updateCloudSaveBadge(item._inCloud ? 'cloud' : 'local');
         requestAnimationFrame(autoResizeAllTextareas);
+        clearTimeout(_autoSaveTimer);
+        _pendingAutoSaveImmediate = false;
+        _hasUnsavedEdits = false;
         _isLoadingProject = false;
         updateSavePulseState();
         closeProjectsModal();
@@ -4158,6 +4224,7 @@
         if (typeof actualizarMembrete === 'function') actualizarMembrete();
         if (typeof renderLangFlag === 'function') renderLangFlag();
         if (typeof updateCloudSaveBadge === 'function') updateCloudSaveBadge();
+        if (typeof updateSavePulseState === 'function') updateSavePulseState();
     }
     function renderLangFlag() {
         const el = document.getElementById('langFlagIcon');
@@ -4407,12 +4474,6 @@
             const g = document.createElementNS(SVG_NS, 'g');
             g.setAttribute('opacity', (opacityOverride != null ? opacityOverride : p.alpha).toFixed(3));
 
-            const poly = (pts, fill) => {
-                const el = document.createElementNS(SVG_NS, 'polygon');
-                el.setAttribute('points', pts.map(pt => pt[0].toFixed(1) + ',' + pt[1].toFixed(1)).join(' '));
-                el.setAttribute('fill', fill);
-                return el;
-            };
             const line = (x1, y1, x2, y2, stroke, sw) => {
                 const el = document.createElementNS(SVG_NS, 'line');
                 el.setAttribute('x1', x1.toFixed(1)); el.setAttribute('y1', y1.toFixed(1));
@@ -4429,137 +4490,42 @@
                 el.setAttribute('fill', fill);
                 return el;
             };
-            const taperPoly = (ax, ay, bx, by, wA, wB, fill) => {
-                const dx = bx - ax, dy = by - ay;
-                const len = Math.hypot(dx, dy) || 1;
-                const nx = -dy / len, ny = dx / len;
-                return poly([
-                    [ax + nx * wA, ay + ny * wA],
-                    [bx + nx * wB, by + ny * wB],
-                    [bx - nx * wB, by - ny * wB],
-                    [ax - nx * wA, ay - ny * wA]
-                ], fill);
-            };
-            const drawGlove = (wrist, elbow, fill, cuffFill) => {
-                const dx = wrist.x - elbow.x, dy = wrist.y - elbow.y;
-                const len = Math.hypot(dx, dy) || 1;
-                const ux = dx / len, uy = dy / len;
-                const nx = -uy, ny = ux;
-                g.appendChild(poly([
-                    [wrist.x - ux * 3.5 + nx * 3.6, wrist.y - uy * 3.5 + ny * 3.6],
-                    [wrist.x + ux * 3.8 + nx * 3.2, wrist.y + uy * 3.8 + ny * 3.2],
-                    [wrist.x + ux * 3.8 - nx * 3.2, wrist.y + uy * 3.8 - ny * 3.2],
-                    [wrist.x - ux * 3.5 - nx * 3.6, wrist.y - uy * 3.5 - ny * 3.6]
-                ], fill));
-                g.appendChild(poly([
-                    [wrist.x - ux * 4.5 + nx * 3.8, wrist.y - uy * 4.5 + ny * 3.8],
-                    [wrist.x - ux * 1.5 + nx * 3.8, wrist.y - uy * 1.5 + ny * 3.8],
-                    [wrist.x - ux * 1.5 - nx * 3.8, wrist.y - uy * 1.5 - ny * 3.8],
-                    [wrist.x - ux * 4.5 - nx * 3.8, wrist.y - uy * 4.5 - ny * 3.8]
-                ], cuffFill));
-            };
-            const drawBoot = (foot, steelCol) => {
-                const bg = document.createElementNS(SVG_NS, 'g');
-                if (foot.deg) bg.setAttribute('transform', `rotate(${foot.deg.toFixed(1)}, ${foot.x.toFixed(1)}, ${foot.y.toFixed(1)})`);
-                bg.appendChild(poly([
-                    [foot.x - 5.2, foot.y - 3.5],
-                    [foot.x + 2.8, foot.y - 2.8],
-                    [foot.x + 9.2, foot.y + 1.8],
-                    [foot.x + 8.5, foot.y + 4.0],
-                    [foot.x - 5.8, foot.y + 4.0]
-                ], pal.boot));
-                bg.appendChild(line(foot.x + 0.5, foot.y - 1.6, foot.x + 3.5, foot.y + 0.3, pal.glove, 1.1));
-                bg.appendChild(line(foot.x - 5.0, foot.y + 4.6, foot.x + 8.5, foot.y + 4.6, pal.jerseyStripe, 1.3));
-                bg.appendChild(line(foot.x - 7.0, foot.y + 5.8, foot.x + 11.2, foot.y + 5.8, steelCol, 2.1));
-                g.appendChild(bg);
-            };
 
-            g.appendChild(line(p.butt.x, p.butt.y, p.bladeHeel.x, p.bladeHeel.y, pal.stick, 3.2));
+            // 1. Hockey Stick & Curved Cyan Blade
+            g.appendChild(line(p.butt.x, p.butt.y, p.bladeHeel.x, p.bladeHeel.y, pal.stick, 2.6));
             const bladePath = document.createElementNS(SVG_NS, 'path');
             bladePath.setAttribute('d', `M ${p.bladeHeel.x.toFixed(1)} ${p.bladeHeel.y.toFixed(1)} Q ${p.bladeMid.x.toFixed(1)} ${p.bladeMid.y.toFixed(1)} ${p.bladeTip.x.toFixed(1)} ${p.bladeTip.y.toFixed(1)}`);
             bladePath.setAttribute('fill', 'none');
-            bladePath.setAttribute('stroke', pal.bladeTape);
-            bladePath.setAttribute('stroke-width', '4.3');
+            bladePath.setAttribute('stroke', pal.accent);
+            bladePath.setAttribute('stroke-width', '3.4');
             bladePath.setAttribute('stroke-linecap', 'round');
             g.appendChild(bladePath);
 
-            g.appendChild(taperPoly(p.hipX - 4, p.hipY, p.kBack.x, p.kBack.y, 6.2, 4.6, pal.pantsDark));
-            g.appendChild(taperPoly(p.kBack.x, p.kBack.y, p.fBack.x, p.fBack.y, 4.4, 3.1, pal.sockDark));
-            g.appendChild(poly([
-                [p.kBack.x - 3.6, p.kBack.y - 3.2], [p.kBack.x + 4.0, p.kBack.y - 2.6],
-                [p.kBack.x + 3.6, p.kBack.y + 3.4], [p.kBack.x - 3.8, p.kBack.y + 3.0]
-            ], pal.accent));
-            drawBoot(p.fBack, pal.bladeSteel);
+            // 2. Back Leg & Skate Blade
+            g.appendChild(line(p.hipX - 2, p.hipY, p.kBack.x, p.kBack.y, pal.bodyDim, 4.4));
+            g.appendChild(line(p.kBack.x, p.kBack.y, p.fBack.x, p.fBack.y, pal.bodyDim, 3.8));
+            g.appendChild(line(p.fBack.x - 5.5, p.fBack.y + 4.8, p.fBack.x + 9.5, p.fBack.y + 4.8, pal.accent, 2.1));
 
-            g.appendChild(taperPoly(p.shBack.x, p.shBack.y, p.eBack.x, p.eBack.y, 4.7, 3.7, pal.jerseyAlt));
-            g.appendChild(circ(p.eBack.x, p.eBack.y, 3.6, pal.jerseyAlt));
-            g.appendChild(taperPoly(p.eBack.x, p.eBack.y, p.gTop.x, p.gTop.y, 3.7, 3.1, pal.jerseyAlt));
-            drawGlove(p.gTop, p.eBack, pal.glove, pal.pants);
+            // 3. Back Arm
+            g.appendChild(line(p.shBack.x, p.shBack.y, p.eBack.x, p.eBack.y, pal.bodyDim, 3.5));
+            g.appendChild(line(p.eBack.x, p.eBack.y, p.gTop.x, p.gTop.y, pal.bodyDim, 3.5));
 
-            g.appendChild(taperPoly(p.hipX + 5, p.hipY, p.kFront.x, p.kFront.y, 6.8, 4.9, pal.pants));
-            g.appendChild(taperPoly(p.kFront.x, p.kFront.y, p.fFront.x, p.fFront.y, 4.6, 3.3, pal.sock));
-            const sMidX = (p.kFront.x + p.fFront.x) / 2, sMidY = (p.kFront.y + p.fFront.y) / 2;
-            g.appendChild(line(sMidX - 3.2, sMidY - 1, sMidX + 3.4, sMidY - 0.5, pal.accentBright, 1.9));
-            g.appendChild(line(sMidX - 3.0, sMidY + 2.2, sMidX + 3.2, sMidY + 2.7, pal.jerseyStripe, 1.5));
-            g.appendChild(poly([
-                [p.kFront.x - 4.0, p.kFront.y - 3.5], [p.kFront.x + 4.4, p.kFront.y - 2.8],
-                [p.kFront.x + 4.0, p.kFront.y + 3.6], [p.kFront.x - 4.2, p.kFront.y + 3.2]
-            ], pal.accentBright));
-            drawBoot(p.fFront, pal.bladeSteel);
+            // 4. Torso Spine & Cyan Chest Accent
+            g.appendChild(line(p.hipX, p.hipY, p.shoulderCX, p.shoulderCY, pal.body, 7.2));
+            g.appendChild(line(p.shoulderCX - 2.6, p.shoulderCY + 5.5, p.hipX + 2.8, p.hipY - 5.5, pal.accent, 2.0));
 
-            g.appendChild(taperPoly(p.neckBase.x, p.neckBase.y, p.head.x - 0.5, p.head.y + 3.5, 4.2, 3.4, pal.face));
-            g.appendChild(poly([
-                [p.hipX - 11.5, p.hipY - 3],
-                [p.hipX + 11.5, p.hipY - 2],
-                [p.hipX + 12.2, p.hipY + 6.5],
-                [p.hipX - 11.5, p.hipY + 6.5]
-            ], pal.pants));
-            g.appendChild(poly([
-                [p.shBack.x - 5.5, p.shBack.y - 4.2],
-                [p.shoulderCX, p.shoulderCY - 5.2],
-                [p.shFront.x + 5.5, p.shFront.y - 3.5],
-                [p.shFront.x + 4.5, p.shFront.y + 4.5],
-                [p.hipX + 11.2, p.hipY + 1.5],
-                [p.hipX - 11.2, p.hipY + 1.0],
-                [p.shBack.x - 4.2, p.shBack.y + 4.5]
-            ], pal.jersey));
-            g.appendChild(poly([
-                [p.shBack.x - 3.8, p.shBack.y + 5.5],
-                [p.shFront.x + 4.2, p.shFront.y + 7.5],
-                [p.hipX + 10.6, p.hipY - 3.2],
-                [p.hipX - 9.8, p.hipY - 5.0]
-            ], pal.jerseyStripe));
-            g.appendChild(poly([
-                [p.shoulderCX + 1, p.shoulderCY + 5],
-                [p.shoulderCX + 6.5, p.shoulderCY + 5.5],
-                [p.shoulderCX + 5.5, p.shoulderCY + 13],
-                [p.shoulderCX, p.shoulderCY + 12.5]
-            ], pal.pants));
-            g.appendChild(circ(p.shBack.x - 1, p.shBack.y, 4.9, pal.jerseyAlt));
-            g.appendChild(circ(p.shFront.x + 1, p.shFront.y + 1, 5.1, pal.jerseyAlt));
+            // 5. Front Leg & Skate Blade
+            g.appendChild(line(p.hipX + 2, p.hipY, p.kFront.x, p.kFront.y, pal.body, 4.8));
+            g.appendChild(line(p.kFront.x, p.kFront.y, p.fFront.x, p.fFront.y, pal.body, 4.0));
+            g.appendChild(line(p.fFront.x - 5.5, p.fFront.y + 4.8, p.fFront.x + 9.8, p.fFront.y + 4.8, pal.accent, 2.2));
 
-            g.appendChild(poly([
-                [p.head.x - 4.5, p.head.y - 4],
-                [p.head.x + 5.8, p.head.y - 3],
-                [p.head.x + 6.2, p.head.y + 3.8],
-                [p.head.x + 1.5, p.head.y + 6.2],
-                [p.head.x - 4.2, p.head.y + 4.8]
-            ], pal.face));
-            const helmet = document.createElementNS(SVG_NS, 'path');
-            helmet.setAttribute('d', `M ${(p.head.x - 7.0).toFixed(1)} ${(p.head.y + 1.2).toFixed(1)} Q ${(p.head.x - 0.5).toFixed(1)} ${(p.head.y - 10.2).toFixed(1)} ${(p.head.x + 7.2).toFixed(1)} ${(p.head.y - 1.2).toFixed(1)} L ${(p.head.x + 2.2).toFixed(1)} ${(p.head.y - 0.2).toFixed(1)} L ${(p.head.x - 1.2).toFixed(1)} ${(p.head.y + 4.8).toFixed(1)} L ${(p.head.x - 5.6).toFixed(1)} ${(p.head.y + 4.5).toFixed(1)} Z`);
-            helmet.setAttribute('fill', pal.helmet);
-            g.appendChild(helmet);
-            g.appendChild(poly([
-                [p.head.x + 0.6, p.head.y - 1.8],
-                [p.head.x + 7.2, p.head.y - 0.8],
-                [p.head.x + 6.3, p.head.y + 2.8],
-                [p.head.x + 0.4, p.head.y + 2.1]
-            ], pal.visor));
+            // 6. Head & Cyan Visor Accent
+            g.appendChild(circ(p.head.x, p.head.y, 5.6, pal.body));
+            g.appendChild(line(p.head.x + 1.5, p.head.y - 1.2, p.head.x + 6.0, p.head.y - 0.2, pal.accent, 2.4));
 
-            g.appendChild(taperPoly(p.shFront.x, p.shFront.y + 1, p.eFront.x, p.eFront.y, 4.9, 3.9, pal.jerseyAlt));
-            g.appendChild(circ(p.eFront.x, p.eFront.y, 3.8, pal.jerseyAlt));
-            g.appendChild(taperPoly(p.eFront.x, p.eFront.y, p.gBot.x, p.gBot.y, 3.9, 3.3, pal.jerseyAlt));
-            drawGlove(p.gBot, p.eFront, pal.glove, pal.pants);
+            // 7. Front Arm
+            g.appendChild(line(p.shFront.x, p.shFront.y, p.eFront.x, p.eFront.y, pal.body, 3.8));
+            g.appendChild(line(p.eFront.x, p.eFront.y, p.gBot.x, p.gBot.y, pal.body, 3.8));
 
             return g;
         }
@@ -4567,31 +4533,13 @@
         function getHeaderSkaterPalette() {
             const isLight = document.body.classList.contains('theme-light');
             if (isLight) {
-                return {
-                    jersey: '#0284c7', jerseyAlt: '#0369a1', jerseyStripe: '#38bdf8',
-                    pants: '#0f172a', pantsDark: '#1e293b', sock: '#1e293b', sockDark: '#334155',
-                    accent: '#0ea5e9', accentBright: '#38bdf8', boot: '#020617', bladeSteel: '#0284c7',
-                    helmet: '#0f172a', visor: '#38bdf8', face: '#f5d0b5',
-                    glove: '#e2e8f0', stick: '#d97706', bladeTape: '#0ea5e9'
-                };
+                return { body: '#0f172a', bodyDim: '#334155', accent: '#0284c7', stick: '#1e293b' };
             }
-            return {
-                jersey: '#0ea5e9', jerseyAlt: '#38bdf8', jerseyStripe: '#f8fafc',
-                pants: '#1e293b', pantsDark: '#0f172a', sock: '#1e293b', sockDark: '#0f172a',
-                accent: '#38bdf8', accentBright: '#7dd3fc', boot: '#020617', bladeSteel: '#7dd3fc',
-                helmet: '#0f172a', visor: '#38bdf8', face: '#fed7aa',
-                glove: '#f8fafc', stick: '#f59e0b', bladeTape: '#bae6fd'
-            };
+            return { body: '#f8fafc', bodyDim: '#cbd5e1', accent: '#38bdf8', stick: '#e2e8f0' };
         }
 
         function makeHeaderGhostPalette(tintColor) {
-            return {
-                jersey: tintColor, jerseyAlt: tintColor, jerseyStripe: tintColor,
-                pants: tintColor, pantsDark: tintColor, sock: tintColor, sockDark: tintColor,
-                accent: tintColor, accentBright: tintColor, boot: tintColor, bladeSteel: tintColor,
-                helmet: tintColor, visor: tintColor, face: tintColor,
-                glove: tintColor, stick: tintColor, bladeTape: tintColor
-            };
+            return { body: tintColor, bodyDim: tintColor, accent: tintColor, stick: tintColor };
         }
 
         function computeHeaderPuckFlames(t) {
@@ -4707,8 +4655,8 @@
                     if (!gp) return;
                     const isWindupGhost = gt < 0.23;
                     const tint = isWindupGhost
-                        ? (isLight ? '#c084fc' : '#e879f9')
-                        : (isLight ? '#38bdf8' : '#60a5fa');
+                        ? (isLight ? '#38bdf8' : '#7dd3fc')
+                        : (isLight ? '#0284c7' : '#38bdf8');
                     const op = (0.07 + idx * 0.048) * gp.alpha * (1 - seg(t, 0.43, 0.56));
                     if (op > 0.01) {
                         ghostLayer.appendChild(buildHeaderSkaterSVG(gp, makeHeaderGhostPalette(tint), op));
