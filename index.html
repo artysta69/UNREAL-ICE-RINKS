@@ -166,12 +166,12 @@
         .brand-container .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 2.4s linear 3.15s 1 forwards;
+            animation: emblemASpin 2.4s linear 2.35s 1 forwards;
         }
         .artysta-emblem-a {
             transform-box: fill-box;
             transform-origin: center;
-            animation: emblemASpin 2.4s linear 3.15s 1 forwards;
+            animation: emblemASpin 2.4s linear 2.35s 1 forwards;
         }
         @keyframes emblemASpin {
             0%, 34% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
@@ -185,20 +185,20 @@
         .artysta-letter {
             animation: letterFlash 2.4s ease-in-out 1 forwards;
         }
-        .brand-container .artysta-letter.l1 { animation-delay: 3.20s; }
-        .brand-container .artysta-letter.l2 { animation-delay: 3.26s; }
-        .brand-container .artysta-letter.l3 { animation-delay: 3.32s; }
-        .brand-container .artysta-letter.l4 { animation-delay: 3.38s; }
-        .brand-container .artysta-letter.l5 { animation-delay: 3.44s; }
-        .brand-container .artysta-letter.l6 { animation-delay: 3.50s; }
-        .brand-container .artysta-letter.l7 { animation-delay: 3.56s; }
-        .artysta-letter.l1 { animation-delay: 3.20s; }
-        .artysta-letter.l2 { animation-delay: 3.26s; }
-        .artysta-letter.l3 { animation-delay: 3.32s; }
-        .artysta-letter.l4 { animation-delay: 3.38s; }
-        .artysta-letter.l5 { animation-delay: 3.44s; }
-        .artysta-letter.l6 { animation-delay: 3.50s; }
-        .artysta-letter.l7 { animation-delay: 3.56s; }
+        .brand-container .artysta-letter.l1 { animation-delay: 2.40s; }
+        .brand-container .artysta-letter.l2 { animation-delay: 2.45s; }
+        .brand-container .artysta-letter.l3 { animation-delay: 2.50s; }
+        .brand-container .artysta-letter.l4 { animation-delay: 2.55s; }
+        .brand-container .artysta-letter.l5 { animation-delay: 2.60s; }
+        .brand-container .artysta-letter.l6 { animation-delay: 2.65s; }
+        .brand-container .artysta-letter.l7 { animation-delay: 2.70s; }
+        .artysta-letter.l1 { animation-delay: 2.40s; }
+        .artysta-letter.l2 { animation-delay: 2.45s; }
+        .artysta-letter.l3 { animation-delay: 2.50s; }
+        .artysta-letter.l4 { animation-delay: 2.55s; }
+        .artysta-letter.l5 { animation-delay: 2.60s; }
+        .artysta-letter.l6 { animation-delay: 2.65s; }
+        .artysta-letter.l7 { animation-delay: 2.70s; }
         @keyframes letterFlash {
             0%, 34% { fill: #f8fafc; filter: none; }
             44% { fill: #bae6fd; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.85)); }
@@ -219,7 +219,7 @@
             filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.95));
         }
         .logo-shine-bar {
-            animation: logoShineRoll 30s ease-in-out 6.8s infinite;
+            animation: logoShineRoll 30s ease-in-out 5.4s infinite;
         }
         @keyframes logoShineRoll {
             0% { transform: translateX(0px) skewX(-24deg); opacity: 0; }
@@ -377,10 +377,21 @@
         .proj-top-actions > .sub-action-btn { flex: 1 1 140px; padding: 8px 10px; }
         .proj-bottom-actions { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 4px; flex-wrap: wrap; }
         .proj-bottom-actions > .sub-action-btn { flex: 1 1 120px; padding: 9px 10px; }
-        .field-label-or-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: 100%; align-items: center; gap: 6px; margin-bottom: 6px; }
+        .field-label-or-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: 100%; align-items: center; gap: 6px; margin-bottom: 2px; }
         .field-label-or-row > label { justify-self: start; font-size: 11.5px; margin-bottom: 0; line-height: 1.2; min-width: 0; }
         .field-label-or-row > .label-or-sep { justify-self: center; text-align: center; font-size: 11px; font-weight: 600; color: var(--primary); text-transform: lowercase; opacity: 0.82; padding: 0 4px; white-space: nowrap; }
         .field-label-or-row > .sub-action-btn { justify-self: end; }
+        .field-top-actions-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px; flex-wrap: nowrap; }
+        .field-top-actions-row > label { font-size: 11.5px; margin-bottom: 0; line-height: 1.2; flex: 1 1 auto; min-width: 0; }
+        .field-top-btn-group { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+        .field-simple-label { display: block; font-size: 11.5px; margin-bottom: 2px; line-height: 1.2; }
+        @keyframes fieldArrowFlash {
+            0%, 100% { opacity: 0.22; transform: translateY(0px); }
+            50% { opacity: 1; transform: translateY(3px); }
+        }
+        .field-guide-arrow { display: inline-flex; align-items: center; justify-content: center; height: 14px; margin: 1px 0 4px 12px; color: var(--accent-bright); filter: drop-shadow(0 0 4px var(--accent-bg)); animation: fieldArrowFlash 1.05s ease-in-out infinite; transition: opacity 0.2s ease, height 0.2s ease, margin 0.2s ease; pointer-events: none; }
+        body.theme-light .field-guide-arrow { color: var(--accent-dark); filter: none; }
+        .field-guide-arrow.is-hidden { height: 0; margin: 0; opacity: 0; overflow: hidden; animation: none; }
         .site-action-row { display: flex; width: 100%; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: nowrap; }
         .site-action-row > .sub-action-btn { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
         @media (max-width: 520px) {
@@ -388,12 +399,19 @@
             .field-label-or-row > label { font-size: 9.5px; letter-spacing: 0.15px; white-space: normal; }
             .field-label-or-row > .label-or-sep { font-size: 10px; padding: 0 2px; }
             .field-label-or-row > .sub-action-btn { font-size: 9px; padding: 5px 7px; gap: 4px; letter-spacing: 0.1px; }
+            .field-top-actions-row > label { font-size: 9.5px; letter-spacing: 0.15px; white-space: normal; }
+            .field-top-btn-group { gap: 4px; }
+            .field-top-btn-group > .sub-action-btn { font-size: 9px; padding: 5px 7px; gap: 3px; letter-spacing: 0.1px; }
+            .field-simple-label { font-size: 9.5px; letter-spacing: 0.15px; }
             .site-action-row { gap: 5px; }
             .site-action-row > .sub-action-btn { font-size: 9.5px; padding: 6px 6px; gap: 4px; letter-spacing: 0.2px; }
         }
         @media (max-width: 400px) {
             .field-label-or-row > label { font-size: 9px; letter-spacing: 0.05px; }
             .field-label-or-row > .sub-action-btn { font-size: 8.5px; padding: 5px 6px; letter-spacing: 0.05px; }
+            .field-top-actions-row > label { font-size: 9px; letter-spacing: 0.05px; }
+            .field-top-btn-group > .sub-action-btn { font-size: 8.5px; padding: 4.5px 5.5px; letter-spacing: 0.05px; }
+            .field-simple-label { font-size: 9px; letter-spacing: 0.05px; }
         }
         .notes-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent-bright); display: none; flex-shrink: 0; }
         .canvas-container {
@@ -897,27 +915,27 @@
             <div class="accordion-content" id="contentDatosProyecto">
                 <div class="input-group" style="margin-bottom: 12px;">
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
-                        <div class="field-label-or-row">
+                        <div class="field-top-actions-row">
                             <label for="inProjectName">NEW PROJECT NAME</label>
-                            <span class="label-or-sep">or</span>
-                            <button type="button" id="btnLoadProject" class="sub-action-btn sub-action-btn-accent" onclick="handleTopProjectBtnClick()">
-                                <svg id="iconLoadProjectFolder" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                                <svg id="iconLoadProjectSave" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                                <span id="txtLoadProjectBtn">VIEW/LOAD PROJECT</span>
-                            </button>
+                            <div class="field-top-btn-group">
+                                <button type="button" id="btnImportProforma" class="sub-action-btn sub-action-btn-accent" onclick="document.getElementById('inProformaPdf').click()">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                                    <span>IMPORT PDF</span>
+                                </button>
+                                <button type="button" id="btnLoadProject" class="sub-action-btn sub-action-btn-accent" onclick="handleTopProjectBtnClick()">
+                                    <svg id="iconLoadProjectFolder" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                                    <svg id="iconLoadProjectSave" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                    <span id="txtLoadProjectBtn">LOAD PROJECT</span>
+                                </button>
+                            </div>
                         </div>
+                        <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
+                        <span id="arrowProjectName" class="field-guide-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg></span>
                         <input type="text" id="inProjectName" placeholder="" autocomplete="off">
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
-                        <div class="field-label-or-row">
-                            <label for="inCliente">CUSTOMER DETAILS</label>
-                            <span class="label-or-sep">or</span>
-                            <button type="button" id="btnImportProforma" class="sub-action-btn sub-action-btn-accent" onclick="document.getElementById('inProformaPdf').click()">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
-                                <span>IMPORT PROFORMA</span>
-                            </button>
-                        </div>
-                        <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
+                        <label for="inCliente" class="field-simple-label">CUSTOMER DETAILS</label>
+                        <span id="arrowCliente" class="field-guide-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg></span>
                         <textarea id="inCliente" rows="1" class="auto-grow textarea-one-line" placeholder="Name, Address, City / Country"></textarea>
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
@@ -929,6 +947,7 @@
                                 <span>USE GPS</span>
                             </button>
                         </div>
+                        <span id="arrowProyecto" class="field-guide-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg></span>
                         <textarea id="inProyecto" rows="1" class="auto-grow textarea-one-line" placeholder="Venue, Address, Contact / Phone"></textarea>
                         <div class="site-action-row">
                             <button type="button" id="btnGpsNavigate" class="sub-action-btn" onclick="navigateToProjectLocation()">
@@ -1332,6 +1351,20 @@
         if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto || valProjectName);
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
         if (typeof updateSavePulseState === 'function') updateSavePulseState();
+        if (typeof updateFieldGuideArrows === 'function') updateFieldGuideArrows();
+    }
+    function updateFieldGuideArrows() {
+        const pairs = [
+            ['inProjectName', 'arrowProjectName'],
+            ['inCliente', 'arrowCliente'],
+            ['inProyecto', 'arrowProyecto']
+        ];
+        pairs.forEach(([inputId, arrowId]) => {
+            const arrow = document.getElementById(arrowId);
+            if (!arrow) return;
+            const hasVal = (document.getElementById(inputId)?.value || '').trim().length > 0;
+            arrow.classList.toggle('is-hidden', hasVal);
+        });
     }
     function openNotesModal() {
         const m = document.getElementById('notesModal');
@@ -3148,7 +3181,7 @@
             const topTxt = document.getElementById('txtLoadProjectBtn');
             if (folderIcon) folderIcon.style.display = topQuickSave ? 'none' : '';
             if (saveIcon) saveIcon.style.display = topQuickSave ? '' : 'none';
-            if (topTxt) topTxt.textContent = topQuickSave ? (isEs ? 'GUARDAR' : 'SAVE') : (isEs ? 'VER / CARGAR PROYECTO' : 'VIEW/LOAD PROJECT');
+            if (topTxt) topTxt.textContent = topQuickSave ? (isEs ? 'GUARDAR' : 'SAVE') : (isEs ? 'CARGAR PROYECTO' : 'LOAD PROJECT');
         }
 
         const bottomBtn = document.getElementById('btnSaveProjectInline');
@@ -3881,8 +3914,8 @@
             'NAVIGATE': 'NAVIGATE', 'NAVEGAR': 'NAVIGATE',
             'CALL': 'CALL', 'LLAMAR': 'CALL',
             'PROJECTS': 'PROJECTS', 'PROYECTOS': 'PROJECTS',
-            'LOAD PROJECT': 'VIEW/LOAD PROJECT', 'CARGAR PROYECTO': 'VIEW/LOAD PROJECT',
-            'VIEW/LOAD PROJECT': 'VIEW/LOAD PROJECT', 'VER/CARGAR PROYECTO': 'VIEW/LOAD PROJECT', 'VER / CARGAR PROYECTO': 'VIEW/LOAD PROJECT',
+            'LOAD PROJECT': 'LOAD PROJECT', 'CARGAR PROYECTO': 'LOAD PROJECT',
+            'VIEW/LOAD PROJECT': 'LOAD PROJECT', 'VER/CARGAR PROYECTO': 'LOAD PROJECT', 'VER / CARGAR PROYECTO': 'LOAD PROJECT',
             'VIEW ALL CLOUD PROJECTS': 'VIEW ALL CLOUD PROJECTS', 'VER TODOS EN LA NUBE': 'VIEW ALL CLOUD PROJECTS',
             '+ NEW': '+ NEW', '+ NUEVO': '+ NEW',
             '1 · CLIENT & SITE': '1 · CLIENT & SITE', '1 · CLIENTE Y LUGAR': '1 · CLIENT & SITE',
@@ -3925,8 +3958,9 @@
             'GENERATE CERTIFICATE': 'GENERATE CERTIFICATE', 'GENERAR CERTIFICADO': 'GENERATE CERTIFICATE',
             'SHARE PROJECT LINK': 'SHARE PROJECT LINK', 'COMPARTIR ENLACE DEL PROYECTO': 'SHARE PROJECT LINK',
             'COPY LINK': 'COPY LINK', 'COPIAR ENLACE': 'COPY LINK',
-            'IMPORT PROFORMA': 'IMPORT PROFORMA', 'IMPORTAR PROFORMA': 'IMPORT PROFORMA',
-            'IMPORT PROFORMA (PDF)': 'IMPORT PROFORMA', 'IMPORTAR PROFORMA (PDF)': 'IMPORT PROFORMA',
+            'IMPORT PDF': 'IMPORT PDF', 'IMPORTAR PDF': 'IMPORT PDF',
+            'IMPORT PROFORMA': 'IMPORT PDF', 'IMPORTAR PROFORMA': 'IMPORT PDF',
+            'IMPORT PROFORMA (PDF)': 'IMPORT PDF', 'IMPORTAR PROFORMA (PDF)': 'IMPORT PDF',
             'PRINT / SAVE': 'PRINT / SAVE', 'IMPRIMIR / GUARDAR': 'PRINT / SAVE',
             'INSTALLATION CERTIFICATE': 'INSTALLATION CERTIFICATE', 'CERTIFICADO DE INSTALACIÓN': 'INSTALLATION CERTIFICATE',
             'MOVE GATE ↻': 'MOVE GATE ↻', 'MOVER PUERTA ↻': 'MOVE GATE ↻',
@@ -4023,8 +4057,8 @@
             'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
             'CALL': 'LLAMAR', 'LLAMAR': 'LLAMAR',
             'PROJECTS': 'PROYECTOS', 'PROYECTOS': 'PROYECTOS',
-            'LOAD PROJECT': 'VER / CARGAR PROYECTO', 'CARGAR PROYECTO': 'VER / CARGAR PROYECTO',
-            'VIEW/LOAD PROJECT': 'VER / CARGAR PROYECTO', 'VER/CARGAR PROYECTO': 'VER / CARGAR PROYECTO', 'VER / CARGAR PROYECTO': 'VER / CARGAR PROYECTO',
+            'LOAD PROJECT': 'CARGAR PROYECTO', 'CARGAR PROYECTO': 'CARGAR PROYECTO',
+            'VIEW/LOAD PROJECT': 'CARGAR PROYECTO', 'VER/CARGAR PROYECTO': 'CARGAR PROYECTO', 'VER / CARGAR PROYECTO': 'CARGAR PROYECTO',
             'VIEW ALL CLOUD PROJECTS': 'VER TODOS EN LA NUBE', 'VER TODOS EN LA NUBE': 'VER TODOS EN LA NUBE',
             '+ NEW': '+ NUEVO', '+ NUEVO': '+ NUEVO',
             '1 · CLIENT & SITE': '1 · CLIENTE Y LUGAR', '1 · CLIENTE Y LUGAR': '1 · CLIENTE Y LUGAR',
@@ -4067,8 +4101,9 @@
             'GENERATE CERTIFICATE': 'GENERAR CERTIFICADO', 'GENERAR CERTIFICADO': 'GENERAR CERTIFICADO',
             'SHARE PROJECT LINK': 'COMPARTIR ENLACE DEL PROYECTO', 'COMPARTIR ENLACE DEL PROYECTO': 'COMPARTIR ENLACE DEL PROYECTO',
             'COPY LINK': 'COPIAR ENLACE', 'COPIAR ENLACE': 'COPIAR ENLACE',
-            'IMPORT PROFORMA': 'IMPORTAR PROFORMA', 'IMPORTAR PROFORMA': 'IMPORTAR PROFORMA',
-            'IMPORT PROFORMA (PDF)': 'IMPORTAR PROFORMA', 'IMPORTAR PROFORMA (PDF)': 'IMPORTAR PROFORMA',
+            'IMPORT PDF': 'IMPORTAR PDF', 'IMPORTAR PDF': 'IMPORTAR PDF',
+            'IMPORT PROFORMA': 'IMPORTAR PDF', 'IMPORTAR PROFORMA': 'IMPORTAR PDF',
+            'IMPORT PROFORMA (PDF)': 'IMPORTAR PDF', 'IMPORTAR PROFORMA (PDF)': 'IMPORTAR PDF',
             'PRINT / SAVE': 'IMPRIMIR / GUARDAR', 'IMPRIMIR / GUARDAR': 'IMPRIMIR / GUARDAR',
             'INSTALLATION CERTIFICATE': 'CERTIFICADO DE INSTALACIÓN', 'CERTIFICADO DE INSTALACIÓN': 'CERTIFICADO DE INSTALACIÓN',
             'MOVE GATE ↻': 'MOVER PUERTA ↻', 'MOVER PUERTA ↻': 'MOVER PUERTA ↻',
@@ -4364,7 +4399,7 @@
 
     (function initHeaderHockeyIntroModule() {
         const SVG_NS = 'http://www.w3.org/2000/svg';
-        const HEADER_HOCKEY_TOTAL_MS = 4000;
+        const HEADER_HOCKEY_TOTAL_MS = 3000;
         let _rafId = null;
 
         const $id = id => document.getElementById(id);
@@ -4883,7 +4918,7 @@
                     _rafId = null;
                     window._hockeyIntroDone = true;
                     applyHeaderHockeyFrame(1);
-                    setTimeout(settleCompactHeader, 250);
+                    setTimeout(settleCompactHeader, 150);
                 }
             }
             _rafId = requestAnimationFrame(step);
