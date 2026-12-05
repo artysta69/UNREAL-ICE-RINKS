@@ -1339,7 +1339,7 @@
             const activeProjName = getCurrentProjectName();
             hdrTitle.textContent = activeProjName ? activeProjName.toUpperCase() : (typeof currentLang !== 'undefined' && currentLang === 'es' ? 'NUEVO PROYECTO' : 'NEW RINK PROJECT');
         }
-        if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto || valProjectName);
+        if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto);
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
         if (typeof updateSavePulseState === 'function') updateSavePulseState();
     }
