@@ -386,13 +386,29 @@
         .field-top-actions-row > label { font-size: 11.5px; margin-bottom: 0; line-height: 1.2; flex: 1 1 auto; min-width: 0; }
         .field-top-btn-group { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
         .field-simple-label { display: block; font-size: 11.5px; margin-bottom: 4px; line-height: 1.2; }
-        @keyframes fieldArrowFlash {
-            0%, 100% { opacity: 0.55; transform: translateY(0px) scale(0.96); filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.55)); }
-            50% { opacity: 1; transform: translateY(2.5px) scale(1.12); filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.98)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.7)); }
+        @keyframes inputWaitingGlow {
+            0%, 100% {
+                border-color: var(--border);
+                box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), inset 0 1px 3px rgba(0, 0, 0, 0.35);
+            }
+            50% {
+                border-color: var(--accent-bright);
+                box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28), 0 0 14px rgba(56, 189, 248, 0.42), inset 0 0 8px rgba(56, 189, 248, 0.12);
+            }
         }
-        .field-guide-arrow { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 5px; vertical-align: -2px; color: #7dd3fc; animation: fieldArrowFlash 1s ease-in-out infinite; transition: opacity 0.18s ease, width 0.18s ease, margin-left 0.18s ease; pointer-events: none; }
-        body.theme-light .field-guide-arrow { color: #0284c7; }
-        .field-guide-arrow.is-hidden { width: 0; margin-left: 0; opacity: 0; overflow: hidden; animation: none; }
+        @keyframes inputWaitingGlowLight {
+            0%, 100% {
+                border-color: var(--border);
+                box-shadow: 0 0 0 0 rgba(2, 132, 199, 0);
+            }
+            50% {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.24), 0 0 12px rgba(14, 165, 233, 0.35);
+            }
+        }
+        .input-waiting-pulse { animation: inputWaitingGlow 2.4s ease-in-out infinite; }
+        .input-waiting-pulse:focus { animation: none; }
+        body.theme-light .input-waiting-pulse { animation-name: inputWaitingGlowLight; }
         .site-action-row { display: flex; width: 100%; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: nowrap; }
         .site-action-row > .sub-action-btn { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
         @media (max-width: 520px) {
@@ -917,7 +933,7 @@
                 <div class="input-group" style="margin-bottom: 12px;">
                     <div class="input-row input-row-tight">
                         <div class="field-top-actions-row">
-                            <label for="inProjectName"><span>NEW PROJECT NAME</span><span id="arrowProjectName" class="field-guide-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22L3.5 12h5.2V2.5h6.6V12h5.2L12 22z"/></svg></span></label>
+                            <label for="inProjectName">NEW PROJECT NAME</label>
                             <div class="field-top-btn-group">
                                 <button type="button" id="btnImportProforma" class="sub-action-btn sub-action-btn-accent" onclick="document.getElementById('inProformaPdf').click()">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
@@ -934,12 +950,12 @@
                         <input type="text" id="inProjectName" placeholder="" autocomplete="off">
                     </div>
                     <div class="input-row input-row-tight">
-                        <label for="inCliente" class="field-simple-label"><span>CUSTOMER DETAILS</span><span id="arrowCliente" class="field-guide-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22L3.5 12h5.2V2.5h6.6V12h5.2L12 22z"/></svg></span></label>
+                        <label for="inCliente" class="field-simple-label">CUSTOMER DETAILS</label>
                         <textarea id="inCliente" rows="1" class="auto-grow textarea-one-line" placeholder="Name, Address, City / Country"></textarea>
                     </div>
                     <div class="input-row input-row-tight">
                         <div class="field-label-or-row">
-                            <label for="inProyecto"><span>INSTALLATION SITE / CONTACT</span><span id="arrowProyecto" class="field-guide-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22L3.5 12h5.2V2.5h6.6V12h5.2L12 22z"/></svg></span></label>
+                            <label for="inProyecto">INSTALLATION SITE / CONTACT</label>
                             <span class="label-or-sep">or</span>
                             <button type="button" id="btnGpsLocation" class="sub-action-btn sub-action-btn-accent" onclick="fillProjectGpsLocation()">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1232,7 +1248,7 @@
     <div class="modal-box">
         <div class="modal-header"><h2>RINK ACCESSORIES</h2></div>
         <div class="modal-body">
-            <div class="modal-row"><label>GATES:</label><input type="number" id="inGates" value="1" min="1" max="4" oninput="calcular(false)"></div>
+            <div class="modal-row"><label>GATES:</label><input type="number" id="inGates" value="1" min="1" max="4" oninput="delete materialOverrides.gates; calcular(false)"></div>
             <div class="modal-row"><label>EXTRA PEGS:</label><input type="number" id="inPegs" value="0" min="0" step="50" oninput="forzarPasoCincuenta(this)"></div>
             <div class="modal-row"><label>SKATE PAIRS:</label><input type="number" id="inSkates" value="0" min="0" oninput="autoCalcularEstanterias()"></div>
             <div class="modal-row"><label>SKATE SHELVES:</label><input type="number" id="inShelves" value="0" min="0"></div>
@@ -1349,19 +1365,14 @@
         if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto || valProjectName);
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
         if (typeof updateSavePulseState === 'function') updateSavePulseState();
-        if (typeof updateFieldGuideArrows === 'function') updateFieldGuideArrows();
+        if (typeof updateWaitingInputGlow === 'function') updateWaitingInputGlow();
     }
-    function updateFieldGuideArrows() {
-        const pairs = [
-            ['inProjectName', 'arrowProjectName'],
-            ['inCliente', 'arrowCliente'],
-            ['inProyecto', 'arrowProyecto']
-        ];
-        pairs.forEach(([inputId, arrowId]) => {
-            const arrow = document.getElementById(arrowId);
-            if (!arrow) return;
-            const hasVal = (document.getElementById(inputId)?.value || '').trim().length > 0;
-            arrow.classList.toggle('is-hidden', hasVal);
+    function updateWaitingInputGlow() {
+        ['inProjectName', 'inCliente', 'inProyecto'].forEach(inputId => {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            const isEmpty = (el.value || '').trim().length === 0;
+            el.classList.toggle('input-waiting-pulse', isEmpty);
         });
     }
     function openNotesModal() {
@@ -1918,6 +1929,10 @@
         });
     })();
     function getGatesCount() {
+        if (typeof materialOverrides === 'object' && materialOverrides && materialOverrides.gates != null) {
+            const ov = parseInt(materialOverrides.gates, 10);
+            if (Number.isFinite(ov) && ov >= 1) return ov;
+        }
         const el = document.getElementById('inGates');
         const v = el ? parseInt(el.value, 10) : 1;
         return Number.isFinite(v) && v >= 1 ? v : 1;
@@ -2548,6 +2563,11 @@
             materialOverrides[key] = null;
         } else {
             materialOverrides[key] = clean;
+            if (key === 'gates') {
+                const parsed = parseInt(clean, 10);
+                const gEl = document.getElementById('inGates');
+                if (gEl && Number.isFinite(parsed) && parsed >= 1) gEl.value = String(parsed);
+            }
         }
         calcular(false);
     }
@@ -2556,6 +2576,10 @@
         calcular(false);
     }
     function resetMaterialOverrides() {
+        if (materialOverrides.gates != null) {
+            const gEl = document.getElementById('inGates');
+            if (gEl) gEl.value = '1';
+        }
         materialOverrides = {};
         materialsEditMode = false;
         calcular(false);
