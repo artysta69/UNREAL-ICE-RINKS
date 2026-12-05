@@ -1383,11 +1383,203 @@
         box.style.display = 'block';
     }
     setInterval(() => { if (_lastWeatherState) _renderWeatherTicker(); }, 30000);
+    function normalizeGeoText(s) {
+        return String(s || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^\w\s]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+    function parseWeatherLocationQuery(query) {
+        const COUNTRY_ALIASES = {
+            'usa': 'US', 'u s a': 'US', 'us': 'US', 'united states': 'US', 'united states of america': 'US',
+            'estados unidos': 'US', 'eeuu': 'US', 'ee uu': 'US',
+            'spain': 'ES', 'espana': 'ES',
+            'switzerland': 'CH', 'suiza': 'CH', 'suisse': 'CH', 'schweiz': 'CH', 'svizzera': 'CH',
+            'france': 'FR', 'francia': 'FR',
+            'germany': 'DE', 'alemania': 'DE', 'deutschland': 'DE',
+            'italy': 'IT', 'italia': 'IT',
+            'portugal': 'PT',
+            'uk': 'GB', 'united kingdom': 'GB', 'reino unido': 'GB', 'england': 'GB', 'inglaterra': 'GB', 'great britain': 'GB', 'gran bretana': 'GB',
+            'canada': 'CA',
+            'mexico': 'MX', 'mejico': 'MX',
+            'colombia': 'CO',
+            'argentina': 'AR',
+            'chile': 'CL',
+            'brazil': 'BR', 'brasil': 'BR',
+            'netherlands': 'NL', 'holanda': 'NL', 'paises bajos': 'NL', 'holland': 'NL',
+            'belgium': 'BE', 'belgica': 'BE', 'belgie': 'BE', 'belgique': 'BE',
+            'austria': 'AT', 'osterreich': 'AT',
+            'poland': 'PL', 'polonia': 'PL', 'polska': 'PL',
+            'sweden': 'SE', 'suecia': 'SE', 'sverige': 'SE',
+            'norway': 'NO', 'noruega': 'NO', 'norge': 'NO',
+            'ireland': 'IE', 'irlanda': 'IE',
+            'uae': 'AE', 'emirates': 'AE', 'emiratos': 'AE', 'united arab emirates': 'AE', 'emiratos arabes unidos': 'AE',
+            'saudi arabia': 'SA', 'arabia saudita': 'SA',
+            'qatar': 'QA',
+            'australia': 'AU',
+            'japan': 'JP', 'japon': 'JP',
+            'peru': 'PE',
+            'uruguay': 'UY',
+            'andorra': 'AD',
+            'morocco': 'MA', 'marruecos': 'MA'
+        };
+        const US_STATE_ABBRS = {
+            'al': 'Alabama', 'ak': 'Alaska', 'az': 'Arizona', 'ar': 'Arkansas', 'ca': 'California', 'co': 'Colorado',
+            'ct': 'Connecticut', 'de': 'Delaware', 'fl': 'Florida', 'ga': 'Georgia', 'hi': 'Hawaii', 'id': 'Idaho',
+            'il': 'Illinois', 'in': 'Indiana', 'ia': 'Iowa', 'ks': 'Kansas', 'ky': 'Kentucky', 'la': 'Louisiana',
+            'me': 'Maine', 'md': 'Maryland', 'ma': 'Massachusetts', 'mi': 'Michigan', 'mn': 'Minnesota', 'ms': 'Mississippi',
+            'mo': 'Missouri', 'mt': 'Montana', 'ne': 'Nebraska', 'nv': 'Nevada', 'nh': 'New Hampshire', 'nj': 'New Jersey',
+            'nm': 'New Mexico', 'ny': 'New York', 'nc': 'North Carolina', 'nd': 'North Dakota', 'oh': 'Ohio', 'ok': 'Oklahoma',
+            'or': 'Oregon', 'pa': 'Pennsylvania', 'ri': 'Rhode Island', 'sc': 'South Carolina', 'sd': 'South Dakota',
+            'tn': 'Tennessee', 'tx': 'Texas', 'ut': 'Utah', 'vt': 'Vermont', 'va': 'Virginia', 'wa': 'Washington',
+            'wv': 'West Virginia', 'wi': 'Wisconsin', 'wy': 'Wyoming', 'dc': 'District of Columbia'
+        };
+        const US_STATE_NAMES = {};
+        Object.values(US_STATE_ABBRS).forEach(st => { US_STATE_NAMES[normalizeGeoText(st)] = st; });
+
+        const noPhone = String(query || '').replace(/(?:\+?\d[\d\s\-().]{6,}\d)/g, ' ');
+        const cleanedQuery = noPhone.replace(/\s+/g, ' ').trim();
+
+        const alphaPcMatch = noPhone.match(/\b([A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}|[A-Z]\d[A-Z]\s?\d[A-Z]\d|\d{4}\s?[A-Z]{2})\b/i);
+        const numPcMatch = noPhone.match(/\b(\d{4,6})\b/);
+        const postalCode = alphaPcMatch
+            ? alphaPcMatch[1].replace(/\s+/g, ' ').trim().toUpperCase()
+            : (numPcMatch ? numPcMatch[1] : '');
+
+        const stripPostal = s => {
+            let out = String(s || '');
+            if (postalCode) {
+                const esc = postalCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+                out = out.replace(new RegExp('\\b' + esc + '\\b', 'gi'), ' ');
+            }
+            return out.replace(/\b\d{4,6}\b/g, ' ').replace(/\s+/g, ' ').trim();
+        };
+
+        const rawSegments = noPhone.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+        let countryCode = '';
+        let stateHint = '';
+        const placeParts = [];
+
+        rawSegments.forEach(segRaw => {
+            const segNorm = normalizeGeoText(segRaw);
+            if (!segNorm) return;
+            if (COUNTRY_ALIASES[segNorm]) {
+                countryCode = COUNTRY_ALIASES[segNorm];
+                return;
+            }
+            const segClean = stripPostal(segRaw);
+            const segCleanNorm = normalizeGeoText(segClean);
+            if (!segCleanNorm) return;
+            if (COUNTRY_ALIASES[segCleanNorm]) {
+                countryCode = COUNTRY_ALIASES[segCleanNorm];
+                return;
+            }
+            if (US_STATE_ABBRS[segCleanNorm]) {
+                if (!countryCode) countryCode = 'US';
+                stateHint = US_STATE_ABBRS[segCleanNorm];
+                return;
+            }
+            // Check trailing country or US state token inside space-separated segments (e.g. "MIAMI FL" or "MADRID ESPANA")
+            const words = segClean.split(/\s+/).filter(Boolean);
+            if (words.length > 1) {
+                const lastNorm = normalizeGeoText(words[words.length - 1]);
+                const lastTwoNorm = words.length >= 2 ? normalizeGeoText(words.slice(-2).join(' ')) : '';
+                if (lastTwoNorm && COUNTRY_ALIASES[lastTwoNorm] && words.length > 2) {
+                    countryCode = COUNTRY_ALIASES[lastTwoNorm];
+                    placeParts.push(words.slice(0, -2).join(' '));
+                    return;
+                }
+                if (lastNorm !== 'us' && COUNTRY_ALIASES[lastNorm]) {
+                    countryCode = COUNTRY_ALIASES[lastNorm];
+                    placeParts.push(words.slice(0, -1).join(' '));
+                    return;
+                }
+                if (!countryCode && US_STATE_ABBRS[lastNorm]) {
+                    countryCode = 'US';
+                    stateHint = US_STATE_ABBRS[lastNorm];
+                    placeParts.push(words.slice(0, -1).join(' '));
+                    return;
+                }
+            }
+            if (US_STATE_NAMES[segCleanNorm] && !stateHint) {
+                stateHint = US_STATE_NAMES[segCleanNorm];
+            }
+            placeParts.push(segClean);
+        });
+
+        const placeCandidates = [];
+        const candSeen = new Set();
+        const addCand = val => {
+            const v = String(val || '').replace(/\s+/g, ' ').trim();
+            const k = normalizeGeoText(v);
+            if (!v || k.length < 3 || candSeen.has(k)) return;
+            candSeen.add(k);
+            placeCandidates.push(v);
+        };
+        for (let i = placeParts.length - 1; i >= 0; i--) addCand(placeParts[i]);
+        if (placeParts.length > 1) addCand(placeParts.join(', '));
+        for (let i = placeParts.length - 1; i >= 0; i--) {
+            const w = placeParts[i].split(/\s+/).filter(Boolean);
+            if (w.length > 1) addCand(w[w.length - 1]);
+        }
+        if (stateHint) addCand(stateHint);
+
+        const tokenSet = new Set();
+        placeParts.forEach(p => normalizeGeoText(p).split(/\s+/).forEach(tok => { if (tok.length >= 2) tokenSet.add(tok); }));
+        if (stateHint) tokenSet.add(normalizeGeoText(stateHint));
+
+        return {
+            cleanedQuery,
+            countryCode,
+            stateHint,
+            postalCode,
+            placeCandidates,
+            tokens: Array.from(tokenSet)
+        };
+    }
+    function scoreWeatherGeoResult(r, queryTerm, parsed) {
+        if (!r) return -999;
+        let score = 0;
+        const rName = normalizeGeoText(r.name);
+        const rAdmin1 = normalizeGeoText(r.admin1);
+        const rCountry = String(r.country_code || '').toUpperCase();
+        const qNorm = normalizeGeoText(queryTerm);
+
+        if (parsed && parsed.countryCode) {
+            score += (rCountry === parsed.countryCode) ? 120 : -80;
+        }
+        if (qNorm) {
+            if (rName === qNorm) score += 90;
+            else if (rName.startsWith(qNorm)) score += 25;
+        }
+        if (parsed && parsed.postalCode && Array.isArray(r.postcodes)) {
+            const pcNorm = normalizeGeoText(parsed.postalCode);
+            if (r.postcodes.some(pc => normalizeGeoText(pc) === pcNorm)) score += 55;
+        }
+        if (parsed && parsed.stateHint) {
+            const shNorm = normalizeGeoText(parsed.stateHint);
+            if (rAdmin1 === shNorm) score += 40;
+        }
+        if (parsed && Array.isArray(parsed.tokens)) {
+            for (const tok of parsed.tokens) {
+                if (tok === rAdmin1) { score += 40; break; }
+                if (tok === rName && tok !== qNorm) { score += 25; break; }
+            }
+        }
+        score += Math.log10(Math.max(1, Number(r.population) || 1)) * 5;
+        return score;
+    }
     function scheduleWeatherUpdate(valProyecto) {
         clearTimeout(_weatherTimer);
-        const lines = (valProyecto || '').split('\n').map(s => s.trim()).filter(s => s && !/(\+?\d[\d\s\-().]{6,}\d)/.test(s));
+        const lines = (valProyecto || '')
+            .split('\n')
+            .map(s => s.replace(/(?:\+?\d[\d\s\-().]{6,}\d)/g, ' ').replace(/\s+/g, ' ').trim())
+            .filter(Boolean);
         if (!lines.length) { _lastWeatherState = null; _lastWeatherQuery = ''; _renderWeatherTicker(); return; }
-        const raw = (lines.length >= 2 ? lines.slice(1) : lines).join(', ').trim();
+        const raw = lines.join(', ').trim();
         if (raw.length < 3 || raw === _lastWeatherQuery) return;
         _weatherTimer = setTimeout(() => fetchWeatherForLocation(raw), 800);
     }
@@ -1397,40 +1589,111 @@
             let lat = directLat, lon = directLon, label = directLabel || '';
             if (lat == null || lon == null) {
                 const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-                const cleaned = query.replace(/\b\d{4,6}\b/g, '').replace(/\s+/g, ' ').trim();
-                const parts = cleaned.split(/[\n,]+/).map(s => s.trim()).filter(s => s.length >= 2);
-                const candidates = [];
-                // Try city-first candidates (from individual segments, last words, and full string)
-                parts.forEach(p => candidates.push(p));
-                for (let i = parts.length - 1; i >= 0; i--) {
-                    const words = parts[i].split(/\s+/);
-                    if (words.length > 1) candidates.push(words[words.length - 1]);
-                }
-                if (cleaned) candidates.push(cleaned);
-                const seen = new Set();
-                for (const q of candidates) {
-                    const key = q.toLowerCase();
-                    if (!q || q.length < 3 || seen.has(key)) continue;
-                    seen.add(key);
-                    const gRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=${isEs ? 'es' : 'en'}`);
-                    if (!gRes.ok) continue;
-                    const gData = await gRes.json();
-                    if (gData.results && gData.results.length) {
-                        const r = gData.results[0];
-                        lat = r.latitude; lon = r.longitude;
-                        label = [r.name, r.country_code].filter(Boolean).join(', ');
-                        break;
+                const langParam = isEs ? 'es' : 'en';
+                const parsed = parseWeatherLocationQuery(query);
+                const formatOmLabel = r => {
+                    const rc = String(r.country_code || '').toUpperCase();
+                    const addUsState = rc === 'US' && r.admin1 && normalizeGeoText(r.admin1) !== normalizeGeoText(r.name);
+                    return [r.name, addUsState ? r.admin1 : null, rc].filter(Boolean).join(', ');
+                };
+
+                // 1) Postal / ZIP code lookup first when present
+                if (parsed.postalCode) {
+                    const pcNorm = normalizeGeoText(parsed.postalCode);
+                    const ccQuery = parsed.countryCode ? `&countryCode=${encodeURIComponent(parsed.countryCode)}` : '';
+                    const omUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(parsed.postalCode)}&count=10&language=${langParam}${ccQuery}`;
+                    const gRes = await fetch(omUrl);
+                    if (gRes.ok) {
+                        const gData = await gRes.json();
+                        const validPc = (gData.results || []).filter(r => {
+                            const hasPc = Array.isArray(r.postcodes) && r.postcodes.some(pc => normalizeGeoText(pc) === pcNorm);
+                            const ccOk = !parsed.countryCode || String(r.country_code || '').toUpperCase() === parsed.countryCode;
+                            return hasPc && ccOk;
+                        });
+                        if (validPc.length) {
+                            let best = validPc[0], bestScore = scoreWeatherGeoResult(validPc[0], parsed.placeCandidates[0] || '', parsed);
+                            for (let i = 1; i < validPc.length; i++) {
+                                const sc = scoreWeatherGeoResult(validPc[i], parsed.placeCandidates[0] || '', parsed);
+                                if (sc > bestScore) { bestScore = sc; best = validPc[i]; }
+                            }
+                            lat = best.latitude; lon = best.longitude;
+                            label = formatOmLabel(best);
+                        }
+                    }
+                    if (lat == null || lon == null) {
+                        const ccNom = parsed.countryCode ? `&countrycodes=${encodeURIComponent(parsed.countryCode.toLowerCase())}` : '';
+                        const nUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=3&postalcode=${encodeURIComponent(parsed.postalCode)}${ccNom}`;
+                        const nRes = await fetch(nUrl);
+                        if (nRes.ok) {
+                            const nData = await nRes.json();
+                            if (nData && nData.length) {
+                                let picked = nData[0];
+                                if (parsed.tokens.length && nData.length > 1) {
+                                    const matched = nData.find(item => {
+                                        const dn = normalizeGeoText(item.display_name || '');
+                                        return parsed.tokens.some(tok => dn.includes(tok));
+                                    });
+                                    if (matched) picked = matched;
+                                }
+                                lat = parseFloat(picked.lat);
+                                lon = parseFloat(picked.lon);
+                                const addr = picked.address || {};
+                                const place = addr.city || addr.town || addr.village || addr.municipality || addr.state || picked.name || parsed.postalCode;
+                                const cc = String(addr.country_code || parsed.countryCode || '').toUpperCase();
+                                label = [place, cc].filter(Boolean).join(', ');
+                            }
+                        }
                     }
                 }
-                // Fallback to OpenStreetMap Nominatim for full pasted street addresses
+
+                // 2) Scored Open-Meteo city / state search
                 if (lat == null || lon == null) {
-                    const nRes = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`);
+                    const searchOpenMeteoCandidates = async (withCountryFilter) => {
+                        let topRes = null, topScore = -999;
+                        const ccParam = (withCountryFilter && parsed.countryCode) ? `&countryCode=${encodeURIComponent(parsed.countryCode)}` : '';
+                        for (const q of parsed.placeCandidates) {
+                            const gRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=${langParam}${ccParam}`);
+                            if (!gRes.ok) continue;
+                            const gData = await gRes.json();
+                            if (!gData.results || !gData.results.length) continue;
+                            for (const r of gData.results) {
+                                const sc = scoreWeatherGeoResult(r, q, parsed);
+                                if (sc > topScore) { topScore = sc; topRes = r; }
+                            }
+                            if (topRes && (!parsed.countryCode || String(topRes.country_code || '').toUpperCase() === parsed.countryCode) && topScore >= 90) {
+                                break;
+                            }
+                        }
+                        return { topRes, topScore };
+                    };
+
+                    let { topRes, topScore } = await searchOpenMeteoCandidates(true);
+                    if ((!topRes || topScore < 60) && parsed.countryCode) {
+                        const retry = await searchOpenMeteoCandidates(false);
+                        if (retry.topRes && (!topRes || retry.topScore > topScore)) {
+                            topRes = retry.topRes; topScore = retry.topScore;
+                        }
+                    }
+                    if (topRes && (!parsed.countryCode || topScore >= 60 || String(topRes.country_code || '').toUpperCase() === parsed.countryCode)) {
+                        lat = topRes.latitude; lon = topRes.longitude;
+                        label = formatOmLabel(topRes);
+                    }
+                }
+
+                // 3) Fallback to OpenStreetMap Nominatim for full pasted street addresses
+                if (lat == null || lon == null) {
+                    const qFallback = parsed.cleanedQuery || query;
+                    const ccNom = parsed.countryCode ? `&countrycodes=${encodeURIComponent(parsed.countryCode.toLowerCase())}` : '';
+                    const nRes = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&q=${encodeURIComponent(qFallback)}${ccNom}`);
                     if (nRes.ok) {
                         const nData = await nRes.json();
                         if (nData && nData.length) {
                             lat = parseFloat(nData[0].lat);
                             lon = parseFloat(nData[0].lon);
-                            label = (nData[0].name || query.split(',')[0]).toUpperCase();
+                            const addr = nData[0].address || {};
+                            const place = addr.city || addr.town || addr.village || addr.state || nData[0].name || qFallback.split(',')[0];
+                            const cc = String(addr.country_code || parsed.countryCode || '').toUpperCase();
+                            label = [place, cc].filter(Boolean).join(', ');
                         }
                     }
                 }
