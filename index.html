@@ -1580,14 +1580,28 @@
         
         canvas.style.width = logW + 'px'; canvas.style.height = logH + 'px';
         canvas.width = logW * dpr; canvas.height = logH * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, logW, logH);
-        const padX = isCert ? 32 : 64;
-        const padTop = isCert ? 32 : 68;
-        const padBot = isCert ? 32 : 44;
         const ratioPistaLargo = pLargo * largoPanel; const ratioPistaAncho = pAncho * anchoPanel;
-        const scale = Math.min((logW - padX * 2) / ratioPistaLargo, (logH - padTop - padBot) / ratioPistaAncho);
-        const pistaW = ratioPistaLargo * scale; const pistaH = ratioPistaAncho * scale;
-        const sX = (logW - pistaW) / 2;
-        const sY = padTop + ((logH - padTop - padBot) - pistaH) / 2;
+        const isVertical = !isCert && ratioPistaAncho > ratioPistaLargo;
+        const padX = isCert ? 32 : 64;
+        const padTop = isCert ? 32 : (isVertical ? 38 : 68);
+        const padBot = isCert ? 32 : 44;
+        let scale, pistaW, pistaH, sX, sY;
+        if (isVertical) {
+            const leftReserve = 166;
+            const availW = logW - leftReserve - padX;
+            const availH = logH - padTop - padBot;
+            scale = Math.min(availW / ratioPistaLargo, availH / ratioPistaAncho);
+            pistaW = ratioPistaLargo * scale;
+            pistaH = ratioPistaAncho * scale;
+            sX = leftReserve + (availW - pistaW) / 2;
+            sY = padTop + (availH - pistaH) / 2;
+        } else {
+            scale = Math.min((logW - padX * 2) / ratioPistaLargo, (logH - padTop - padBot) / ratioPistaAncho);
+            pistaW = ratioPistaLargo * scale;
+            pistaH = ratioPistaAncho * scale;
+            sX = (logW - pistaW) / 2;
+            sY = padTop + ((logH - padTop - padBot) - pistaH) / 2;
+        }
         if (!isCert) lastCanvasBounds = { sX, sY, pistaW, pistaH, logW, logH };
 
         const themeCols = getDrawingThemeColors();
@@ -1668,15 +1682,27 @@
         if(!isCert) {
             const pWord = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'PANELES' : 'PANELS';
             const nomM2 = Math.round((pLargo * 2) * (pAncho * 1) * 100) / 100;
-            const yPanels = Math.max(38, sY - 28);
             ctx.textAlign = 'center';
             ctx.textBaseline = 'alphabetic';
-            ctx.fillStyle = themeCols.isLight ? themeCols.dark : themeCols.esp;
-            ctx.font = 'bold 16px Ubuntu';
-            ctx.fillText(nomM2 + ' M²', logW / 2, yPanels - 19);
-            ctx.fillStyle = themeCols.labelColor;
-            ctx.font = 'bold 13.5px Ubuntu';
-            ctx.fillText(pLargo + ' X ' + pAncho + ' ' + pWord, logW / 2, yPanels);
+            if (isVertical) {
+                const sideW = Math.max(84, sX - 62);
+                const xSide = 8 + sideW / 2;
+                const ySideMid = sY + pistaH * 0.42;
+                ctx.fillStyle = themeCols.isLight ? themeCols.dark : themeCols.esp;
+                ctx.font = 'bold 16px Ubuntu';
+                ctx.fillText(nomM2 + ' M²', xSide, ySideMid - 10, sideW - 4);
+                ctx.fillStyle = themeCols.labelColor;
+                ctx.font = 'bold 12.5px Ubuntu';
+                ctx.fillText(pLargo + ' X ' + pAncho + ' ' + pWord, xSide, ySideMid + 11, sideW - 4);
+            } else {
+                const yPanels = Math.max(38, sY - 28);
+                ctx.fillStyle = themeCols.isLight ? themeCols.dark : themeCols.esp;
+                ctx.font = 'bold 16px Ubuntu';
+                ctx.fillText(nomM2 + ' M²', logW / 2, yPanels - 19);
+                ctx.fillStyle = themeCols.labelColor;
+                ctx.font = 'bold 13.5px Ubuntu';
+                ctx.fillText(pLargo + ' X ' + pAncho + ' ' + pWord, logW / 2, yPanels);
+            }
         }
     }
 
@@ -1693,9 +1719,9 @@
         const rotY = (mx, my) => (mx - realW / 2) * sinR + (my - realH / 2) * cosR;
         const rawSpanX = Math.abs(realW * cosR) + Math.abs(realH * sinR);
         const rawSpanY = (Math.abs(realW * sinR) + Math.abs(realH * cosR)) * tilt;
-        const scale = Math.min((logW - 64) / Math.max(1, rawSpanX), (logH - 106) / Math.max(1, rawSpanY));
+        const scale = Math.min((logW - 64) / Math.max(1, rawSpanX), (logH - 112) / Math.max(1, rawSpanY));
         const cx = logW / 2;
-        const cy = logH / 2 + 15;
+        const cy = logH / 2 + 18;
         const iso = (mx, my, z = 0) => [
             cx + rotX(mx, my) * scale,
             cy + rotY(mx, my) * tilt * scale - z
@@ -1883,11 +1909,11 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = themeCols3D.isLight ? themeCols3D.dark : themeCols3D.esp;
-        ctx.font = 'bold 15px Ubuntu';
-        ctx.fillText(nomM2_3D + ' M²', logW / 2, 18);
+        ctx.font = 'bold 16px Ubuntu';
+        ctx.fillText(nomM2_3D + ' M²', logW / 2, 20);
         ctx.fillStyle = themeCols3D.labelColor;
-        ctx.font = 'bold 12.5px Ubuntu';
-        ctx.fillText(pLargo + ' X ' + pAncho + (isEs3D ? ' PANELES — VISTA 3D' : ' PANELS — 3D VIEW'), logW / 2, 34);
+        ctx.font = 'bold 13.5px Ubuntu';
+        ctx.fillText(pLargo + ' X ' + pAncho + (isEs3D ? ' PANELES' : ' PANELS'), logW / 2, 39);
     }
 
     function dibujarCroquisRealistaEx(canvas, pLargo, pAncho) {

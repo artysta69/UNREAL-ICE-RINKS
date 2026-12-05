@@ -1,8 +1,12 @@
-const CACHE_NAME = 'rinksys-v81';
+const CACHE_NAME = 'rinksys-v82';
 const ASSETS = ['./', './index.html', './rinksys-icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './manifest.json'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((c) =>
+      Promise.all(ASSETS.map((u) => fetch(u, { cache: 'no-cache' }).then((r) => c.put(u, r))))
+    )
+  );
   self.skipWaiting();
 });
 
@@ -16,8 +20,13 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  const isNav = e.request.mode === 'navigate' || e.request.destination === 'document';
+  const sameOrigin = e.request.url.startsWith(self.location.origin);
+  const req = (isNav && sameOrigin && e.request.method === 'GET')
+    ? new Request(e.request.url, { cache: 'no-cache' })
+    : e.request;
   e.respondWith(
-    fetch(e.request)
+    fetch(req)
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
