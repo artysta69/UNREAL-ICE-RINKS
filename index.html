@@ -768,22 +768,24 @@
             <div class="accordion-content" id="contentDatosProyecto">
                 <div class="input-group" style="margin-bottom: 12px;">
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
-                        <label for="inProjectName" style="font-size:11.5px; margin-bottom:6px;">NEW PROJECT NAME:</label>
+                        <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                            <label for="inProjectName" style="font-size:11.5px; margin-bottom:0;"><span>NEW PROJECT NAME</span> <span style="text-transform:lowercase; opacity:0.82;">or</span></label>
+                            <button type="button" id="btnLoadProject" class="sub-action-btn sub-action-btn-accent" onclick="openProjectsModal()">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                                <span>VIEW/LOAD PROJECT</span>
+                            </button>
+                        </div>
                         <input type="text" id="inProjectName" placeholder="" autocomplete="off">
                     </div>
-                    <div class="proj-top-actions">
-                        <button type="button" id="btnLoadProject" class="sub-action-btn sub-action-btn-accent" onclick="openProjectsModal()">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                            <span>LOAD PROJECT</span>
-                        </button>
-                        <button type="button" id="btnImportProforma" class="sub-action-btn sub-action-btn-accent" onclick="document.getElementById('inProformaPdf').click()">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
-                            <span>IMPORT PROFORMA</span>
-                        </button>
-                        <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
-                    </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
-                        <label style="font-size:11.5px; margin-bottom:6px;">CUSTOMER DETAILS:</label>
+                        <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                            <label for="inCliente" style="font-size:11.5px; margin-bottom:0;"><span>CUSTOMER DETAILS</span> <span style="text-transform:lowercase; opacity:0.82;">or</span></label>
+                            <button type="button" id="btnImportProforma" class="sub-action-btn sub-action-btn-accent" onclick="document.getElementById('inProformaPdf').click()">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                                <span>IMPORT PROFORMA</span>
+                            </button>
+                            <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
+                        </div>
                         <textarea id="inCliente" rows="1" class="auto-grow textarea-one-line" placeholder="Name, Address, City / Country"></textarea>
                     </div>
                     <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
@@ -3391,10 +3393,13 @@
         en: {
             'NEW PROJECT - PROJECTS MENU': 'NEW PROJECT - PROJECTS MENU', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'NEW PROJECT - PROJECTS MENU',
             'NEW PROJECT NAME:': 'NEW PROJECT NAME:', 'NOMBRE DEL NUEVO PROYECTO:': 'NEW PROJECT NAME:',
+            'NEW PROJECT NAME': 'NEW PROJECT NAME', 'NOMBRE DEL NUEVO PROYECTO': 'NEW PROJECT NAME',
             'PROJECT DETAILS': 'PROJECT DETAILS', 'DATOS DEL PROYECTO': 'PROJECT DETAILS',
             'REQUIRED FOR CERTIFICATE': 'REQUIRED FOR CERTIFICATE', 'NECESARIO PARA CERTIFICACIÓN': 'REQUIRED FOR CERTIFICATE',
             '✓ READY': '✓ READY', '✓ LISTO': '✓ READY',
             'CUSTOMER DETAILS:': 'CUSTOMER DETAILS:', 'DATOS DEL CLIENTE:': 'CUSTOMER DETAILS:',
+            'CUSTOMER DETAILS': 'CUSTOMER DETAILS', 'DATOS DEL CLIENTE': 'CUSTOMER DETAILS',
+            'or': 'or', 'o': 'or',
             'INSTALLATION SITE:': 'INSTALLATION SITE:', 'LUGAR DE MONTAJE:': 'INSTALLATION SITE:',
             'SALES REP:': 'SALES REP:', 'COMERCIAL:': 'SALES REP:',
             'DEAL TYPE:': 'DEAL TYPE:', 'TIPO DE OPERACIÓN:': 'DEAL TYPE:',
@@ -3407,7 +3412,8 @@
             'NAVIGATE': 'NAVIGATE', 'NAVEGAR': 'NAVIGATE',
             'CALL': 'CALL', 'LLAMAR': 'CALL',
             'PROJECTS': 'PROJECTS', 'PROYECTOS': 'PROJECTS',
-            'LOAD PROJECT': 'LOAD PROJECT', 'CARGAR PROYECTO': 'LOAD PROJECT',
+            'LOAD PROJECT': 'VIEW/LOAD PROJECT', 'CARGAR PROYECTO': 'VIEW/LOAD PROJECT',
+            'VIEW/LOAD PROJECT': 'VIEW/LOAD PROJECT', 'VER/CARGAR PROYECTO': 'VIEW/LOAD PROJECT',
             'VIEW ALL CLOUD PROJECTS': 'VIEW ALL CLOUD PROJECTS', 'VER TODOS EN LA NUBE': 'VIEW ALL CLOUD PROJECTS',
             '+ NEW': '+ NEW', '+ NUEVO': '+ NEW',
             '1 · CLIENT & SITE': '1 · CLIENT & SITE', '1 · CLIENTE Y LUGAR': '1 · CLIENT & SITE',
@@ -3527,10 +3533,13 @@
         es: {
             'NEW PROJECT - PROJECTS MENU': 'NUEVO PROYECTO - MENÚ PROYECTOS', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'NUEVO PROYECTO - MENÚ PROYECTOS',
             'NEW PROJECT NAME:': 'NOMBRE DEL NUEVO PROYECTO:', 'NOMBRE DEL NUEVO PROYECTO:': 'NOMBRE DEL NUEVO PROYECTO:',
+            'NEW PROJECT NAME': 'NOMBRE DEL NUEVO PROYECTO', 'NOMBRE DEL NUEVO PROYECTO': 'NOMBRE DEL NUEVO PROYECTO',
             'PROJECT DETAILS': 'DATOS DEL PROYECTO', 'DATOS DEL PROYECTO': 'DATOS DEL PROYECTO',
             'REQUIRED FOR CERTIFICATE': 'NECESARIO PARA CERTIFICACIÓN', 'NECESARIO PARA CERTIFICACIÓN': 'NECESARIO PARA CERTIFICACIÓN',
             '✓ READY': '✓ LISTO', '✓ LISTO': '✓ LISTO',
             'CUSTOMER DETAILS:': 'DATOS DEL CLIENTE:', 'DATOS DEL CLIENTE:': 'DATOS DEL CLIENTE:',
+            'CUSTOMER DETAILS': 'DATOS DEL CLIENTE', 'DATOS DEL CLIENTE': 'DATOS DEL CLIENTE',
+            'or': 'o', 'o': 'o',
             'INSTALLATION SITE:': 'LUGAR DE MONTAJE:', 'LUGAR DE MONTAJE:': 'LUGAR DE MONTAJE:',
             'SALES REP:': 'COMERCIAL:', 'COMERCIAL:': 'COMERCIAL:',
             'DEAL TYPE:': 'TIPO DE OPERACIÓN:', 'TIPO DE OPERACIÓN:': 'TIPO DE OPERACIÓN:',
@@ -3543,7 +3552,8 @@
             'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
             'CALL': 'LLAMAR', 'LLAMAR': 'LLAMAR',
             'PROJECTS': 'PROYECTOS', 'PROYECTOS': 'PROYECTOS',
-            'LOAD PROJECT': 'CARGAR PROYECTO', 'CARGAR PROYECTO': 'CARGAR PROYECTO',
+            'LOAD PROJECT': 'VER/CARGAR PROYECTO', 'CARGAR PROYECTO': 'VER/CARGAR PROYECTO',
+            'VIEW/LOAD PROJECT': 'VER/CARGAR PROYECTO', 'VER/CARGAR PROYECTO': 'VER/CARGAR PROYECTO',
             'VIEW ALL CLOUD PROJECTS': 'VER TODOS EN LA NUBE', 'VER TODOS EN LA NUBE': 'VER TODOS EN LA NUBE',
             '+ NEW': '+ NUEVO', '+ NUEVO': '+ NUEVO',
             '1 · CLIENT & SITE': '1 · CLIENTE Y LUGAR', '1 · CLIENTE Y LUGAR': '1 · CLIENTE Y LUGAR',
@@ -4561,8 +4571,8 @@
         const docs = [
             {
                 match: () => id === 'btnDatosProyecto' || oc.includes('contentDatosProyecto'),
-                en: ['NEW PROJECT - PROJECTS MENU', 'Opens the project menu. Enter a New Project Name to start autosaving automatically, or use Load Project / Import Proforma, plus Customer Details, Installation Site, Additional Information, and Save.'],
-                es: ['NUEVO PROYECTO - MENÚ PROYECTOS', 'Abre el menú de proyectos. Introduce el Nombre del Nuevo Proyecto para empezar a autoguardar automáticamente, o usa Cargar Proyecto / Importar Proforma, además de Datos del Cliente, Lugar de Montaje, Información Adicional y Guardar.']
+                en: ['NEW PROJECT - PROJECTS MENU', 'Opens the project menu. Enter a New Project Name to start autosaving automatically, or use View/Load Project / Import Proforma, plus Customer Details, Installation Site, Additional Information, and Save.'],
+                es: ['NUEVO PROYECTO - MENÚ PROYECTOS', 'Abre el menú de proyectos. Introduce el Nombre del Nuevo Proyecto para empezar a autoguardar automáticamente, o usa Ver/Cargar Proyecto / Importar Proforma, además de Datos del Cliente, Lugar de Montaje, Información Adicional y Guardar.']
             },
             {
                 match: () => id === 'btnCallSiteContact',
@@ -4636,8 +4646,8 @@
             },
             {
                 match: () => id === 'btnLoadProject' || oc.includes('openProjectsModal'),
-                en: ['LOAD PROJECT', 'Opens Saved Projects where you can save the current rink quote or load/print any previously saved quote from your device or Team Cloud.'],
-                es: ['CARGAR PROYECTO', 'Abre Proyectos Guardados para guardar la configuración actual o cargar/imprimir cualquier proyecto guardado en tu dispositivo o en la Nube de Equipo.']
+                en: ['VIEW/LOAD PROJECT', 'Opens Saved Projects where you can view cloud/local projects, save the current rink quote, or load/print any previously saved quote from your device or Team Cloud.'],
+                es: ['VER/CARGAR PROYECTO', 'Abre Proyectos Guardados para ver proyectos locales/en la nube, guardar la configuración actual o cargar/imprimir cualquier proyecto guardado.']
             },
             {
                 match: () => id === 'btnAdditionalInfo' || oc.includes('openNotesModal'),
