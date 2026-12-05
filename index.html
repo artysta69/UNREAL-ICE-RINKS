@@ -1325,6 +1325,7 @@
         }
         if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto || valProjectName);
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
+        if (typeof updateSavePulseState === 'function') updateSavePulseState();
     }
     function openNotesModal() {
         const m = document.getElementById('notesModal');
@@ -2578,8 +2579,7 @@
                         _lastBannerState = '';
                         updateCloudSyncUI();
                     });
-                    const curTitle = getCurrentProjectName();
-                    if (activeSavedProjectId !== null || curTitle.length >= 2) scheduleAutoSaveProject(true);
+                    if (activeSavedProjectId !== null) scheduleAutoSaveProject(true);
                 } else {
                     cloudSignedIn = false;
                     _projectsViewMode = 'all';
@@ -2616,6 +2616,7 @@
     }
     function teamCloudSignOut() {
         activeSavedProjectId = null;
+        if (typeof updateSavePulseState === 'function') updateSavePulseState();
         if (fbAuth) fbAuth.signOut().catch(() => {});
     }
     async function uploadLocalProjectsToCloud() {
@@ -2628,6 +2629,7 @@
             if (activeSavedProjectId === null) activeSavedProjectId = String(Date.now());
             const curData = _collectProjectData(activeSavedProjectId, curName);
             _upsertLocalProject(curData);
+            if (typeof updateSavePulseState === 'function') updateSavePulseState();
         }
         const locals = getLocalProjects();
         const unsynced = locals.filter(lp => {
@@ -2823,10 +2825,8 @@
     }
     function _runAutoSaveNow() {
         _pendingAutoSaveImmediate = false;
-        if (_isLoadingProject) return false;
+        if (_isLoadingProject || activeSavedProjectId === null) return false;
         const projTitle = getCurrentProjectName();
-        if (activeSavedProjectId === null && projTitle.length < 2) return false;
-        if (activeSavedProjectId === null) activeSavedProjectId = String(Date.now());
 
         const existingList = getSavedProjects();
         const idx = existingList.findIndex(p => String(p.id) === String(activeSavedProjectId));
@@ -2841,13 +2841,18 @@
         }
         return true;
     }
+    function updateSavePulseState() {
+        const btn = document.getElementById('btnSaveProjectInline');
+        if (!btn) return;
+        const typedName = (document.getElementById('inProjectName')?.value || '').trim();
+        const shouldPulse = (activeSavedProjectId === null) && typedName.length > 0;
+        btn.classList.toggle('save-pulse-ready', shouldPulse);
+    }
     function scheduleAutoSaveProject(immediate = false) {
-        if (_isLoadingProject) return;
-        const projTitleCheck = getCurrentProjectName();
-        if (activeSavedProjectId === null && projTitleCheck.length < 2) return;
+        if (_isLoadingProject || activeSavedProjectId === null) return;
         clearTimeout(_autoSaveTimer);
         _pendingAutoSaveImmediate = true;
-        const delay = immediate ? 50 : (activeSavedProjectId === null ? 650 : 350);
+        const delay = immediate ? 50 : 350;
         _autoSaveTimer = setTimeout(_runAutoSaveNow, delay);
     }
     function flushPendingAutoSave() {
@@ -2868,7 +2873,7 @@
         const keepName = projTitle || cliTitle;
         if (!keepName) {
             mostrarAlertaPersonalizada(
-                isEs ? 'Introduce primero un nombre de proyecto en NOMBRE DEL NUEVO PROYECTO o Cliente para guardar.' : 'Please enter a project name in NEW PROJECT NAME or Customer Details first.',
+                isEs ? 'Introduce primero un nombre de proyecto en NOMBRE NUEVO PROYECTO o Cliente para guardar.' : 'Please enter a project name in NEW PROJECT NAME or Customer Details first.',
                 isEs ? 'GUARDAR PROYECTO' : 'SAVE PROJECT'
             );
             document.getElementById('inProjectName')?.focus();
@@ -2877,6 +2882,7 @@
         clearTimeout(_autoSaveTimer);
         _pendingAutoSaveImmediate = false;
         if (activeSavedProjectId === null) activeSavedProjectId = String(Date.now());
+        updateSavePulseState();
         const data = _collectProjectData(activeSavedProjectId, keepName);
         persistProjectData(activeSavedProjectId, data);
         if (document.getElementById('projectsModal')?.style.display === 'flex') {
@@ -2949,6 +2955,7 @@
         actualizarMembrete();
         requestAnimationFrame(autoResizeAllTextareas);
         _isLoadingProject = false;
+        updateSavePulseState();
         closeProjectsModal();
         toggleAccordion('contentDatosProyecto', true);
         setTimeout(() => document.getElementById('inProjectName')?.focus(), 40);
@@ -2978,6 +2985,7 @@
             : String(Date.now());
         const data = _collectProjectData(targetId, name);
         activeSavedProjectId = targetId;
+        updateSavePulseState();
         const btnSave = document.getElementById('btnModalSaveProject');
         if (btnSave) btnSave.textContent = '⏳...';
         actualizarMembrete();
@@ -3038,6 +3046,7 @@
         updateCloudSaveBadge(item._inCloud ? 'cloud' : 'local');
         requestAnimationFrame(autoResizeAllTextareas);
         _isLoadingProject = false;
+        updateSavePulseState();
         closeProjectsModal();
     }
     function printSavedProject(id) {
@@ -3045,7 +3054,10 @@
         setTimeout(() => lanzarImpresionControlada(false), 120);
     }
     function deleteSavedProject(id) {
-        if (String(activeSavedProjectId) === String(id)) activeSavedProjectId = null;
+        if (String(activeSavedProjectId) === String(id)) {
+            activeSavedProjectId = null;
+            updateSavePulseState();
+        }
         const localRemaining = getLocalProjects().filter(p => String(p.id) !== String(id));
         localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(localRemaining));
         if (cloudSignedIn && fbDb) {
