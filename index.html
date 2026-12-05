@@ -377,21 +377,22 @@
         .proj-top-actions > .sub-action-btn { flex: 1 1 140px; padding: 8px 10px; }
         .proj-bottom-actions { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 4px; flex-wrap: wrap; }
         .proj-bottom-actions > .sub-action-btn { flex: 1 1 120px; padding: 9px 10px; }
-        .field-label-or-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: 100%; align-items: center; gap: 6px; margin-bottom: 2px; }
+        .input-row.input-row-tight { flex-direction: column; align-items: flex-start; gap: 0; margin-bottom: 11px; }
+        .field-label-or-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: 100%; align-items: center; gap: 6px; margin-bottom: 1px; }
         .field-label-or-row > label { justify-self: start; font-size: 11.5px; margin-bottom: 0; line-height: 1.2; min-width: 0; }
         .field-label-or-row > .label-or-sep { justify-self: center; text-align: center; font-size: 11px; font-weight: 600; color: var(--primary); text-transform: lowercase; opacity: 0.82; padding: 0 4px; white-space: nowrap; }
         .field-label-or-row > .sub-action-btn { justify-self: end; }
-        .field-top-actions-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px; flex-wrap: nowrap; }
+        .field-top-actions-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 1px; flex-wrap: nowrap; }
         .field-top-actions-row > label { font-size: 11.5px; margin-bottom: 0; line-height: 1.2; flex: 1 1 auto; min-width: 0; }
         .field-top-btn-group { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
-        .field-simple-label { display: block; font-size: 11.5px; margin-bottom: 2px; line-height: 1.2; }
+        .field-simple-label { display: block; font-size: 11.5px; margin-bottom: 1px; line-height: 1.2; }
         @keyframes fieldArrowFlash {
-            0%, 100% { opacity: 0.22; transform: translateY(0px); }
-            50% { opacity: 1; transform: translateY(3px); }
+            0%, 100% { opacity: 0.55; transform: translateY(0px) scale(0.96); filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.55)); }
+            50% { opacity: 1; transform: translateY(2.5px) scale(1.12); filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.98)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.7)); }
         }
-        .field-guide-arrow { display: inline-flex; align-items: center; justify-content: center; height: 14px; margin: 1px 0 4px 12px; color: var(--accent-bright); filter: drop-shadow(0 0 4px var(--accent-bg)); animation: fieldArrowFlash 1.05s ease-in-out infinite; transition: opacity 0.2s ease, height 0.2s ease, margin 0.2s ease; pointer-events: none; }
-        body.theme-light .field-guide-arrow { color: var(--accent-dark); filter: none; }
-        .field-guide-arrow.is-hidden { height: 0; margin: 0; opacity: 0; overflow: hidden; animation: none; }
+        .field-guide-arrow { display: inline-flex; align-items: center; justify-content: center; height: 15px; margin: -1px 0 2px 10px; color: #7dd3fc; animation: fieldArrowFlash 1s ease-in-out infinite; transition: opacity 0.18s ease, height 0.18s ease, margin 0.18s ease; pointer-events: none; }
+        body.theme-light .field-guide-arrow { color: #0284c7; }
+        .field-guide-arrow.is-hidden { height: 0; margin: 0 0 4px 0; opacity: 0; overflow: hidden; animation: none; }
         .site-action-row { display: flex; width: 100%; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: nowrap; }
         .site-action-row > .sub-action-btn { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
         @media (max-width: 520px) {
@@ -914,7 +915,7 @@
             </button>
             <div class="accordion-content" id="contentDatosProyecto">
                 <div class="input-group" style="margin-bottom: 12px;">
-                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                    <div class="input-row input-row-tight">
                         <div class="field-top-actions-row">
                             <label for="inProjectName">NEW PROJECT NAME</label>
                             <div class="field-top-btn-group">
@@ -930,15 +931,15 @@
                             </div>
                         </div>
                         <input type="file" id="inProformaPdf" accept=".pdf,application/pdf" style="display:none;" onchange="importProformaPdf(this)">
-                        <span id="arrowProjectName" class="field-guide-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg></span>
+                        <span id="arrowProjectName" class="field-guide-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22L3.5 12h5.2V2.5h6.6V12h5.2L12 22z"/></svg></span>
                         <input type="text" id="inProjectName" placeholder="" autocomplete="off">
                     </div>
-                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                    <div class="input-row input-row-tight">
                         <label for="inCliente" class="field-simple-label">CUSTOMER DETAILS</label>
-                        <span id="arrowCliente" class="field-guide-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg></span>
+                        <span id="arrowCliente" class="field-guide-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22L3.5 12h5.2V2.5h6.6V12h5.2L12 22z"/></svg></span>
                         <textarea id="inCliente" rows="1" class="auto-grow textarea-one-line" placeholder="Name, Address, City / Country"></textarea>
                     </div>
-                    <div class="input-row" style="flex-direction: column; align-items: flex-start; margin-bottom: 12px;">
+                    <div class="input-row input-row-tight">
                         <div class="field-label-or-row">
                             <label for="inProyecto">INSTALLATION SITE / CONTACT</label>
                             <span class="label-or-sep">or</span>
@@ -947,7 +948,7 @@
                                 <span>USE GPS</span>
                             </button>
                         </div>
-                        <span id="arrowProyecto" class="field-guide-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg></span>
+                        <span id="arrowProyecto" class="field-guide-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22L3.5 12h5.2V2.5h6.6V12h5.2L12 22z"/></svg></span>
                         <textarea id="inProyecto" rows="1" class="auto-grow textarea-one-line" placeholder="Venue, Address, Contact / Phone"></textarea>
                         <div class="site-action-row">
                             <button type="button" id="btnGpsNavigate" class="sub-action-btn" onclick="navigateToProjectLocation()">
