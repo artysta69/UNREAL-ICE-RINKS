@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rinksys-v86';
+const CACHE_NAME = 'rinksys-v87';
 const ASSETS = ['./', './index.html', './rinksys-icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './manifest.json'];
 
 self.addEventListener('install', (e) => {
