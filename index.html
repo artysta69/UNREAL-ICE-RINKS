@@ -83,6 +83,11 @@
         body.theme-light .chk-table th { background: var(--surface); color: var(--secondary); border-bottom-color: var(--border); }
         body.theme-light .chk-table td { color: var(--primary); border-bottom-color: var(--border); }
         body.theme-light #learningBanner { background: rgba(255, 255, 255, 0.97); color: var(--primary); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18); }
+        body.theme-light #tourCard { background: rgba(255, 255, 255, 0.98); color: var(--primary); box-shadow: 0 18px 46px rgba(15, 23, 42, 0.25); }
+        body.theme-light #tourDesc { color: var(--secondary); }
+        body.theme-light .tour-ctrl-btn { background: var(--surface); color: var(--primary); border-color: var(--border); }
+        body.theme-light .tour-ctrl-btn:hover { background: var(--surface-hover); color: var(--accent-dark); }
+        body.theme-light #tourSpotlight { box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.58); }
         body.theme-light #pieFirmaGene, body.theme-light #pieFirmaGene span { color: var(--secondary) !important; }
         body[data-theme="sunlight"] .app-container, body[data-theme="sunlight"] .card, body[data-theme="sunlight"] .input-group, body[data-theme="sunlight"] .canvas-container, body[data-theme="sunlight"] .total-box, body[data-theme="sunlight"] .preset-btn, body[data-theme="sunlight"] .accordion-btn, body[data-theme="sunlight"] .accordion-btn-compact, body[data-theme="sunlight"] .trigger-acc-btn, body[data-theme="sunlight"] .btn-interfaz-turquesa { border-width: 1.5px; box-shadow: none !important; }
         .preset-btn.active, .canvas-pill-btn.active, .btn-custom-alert-ok, #btnLearningMode.active, #btnLearningHeader.active { color: var(--accent-fg) !important; }
@@ -546,10 +551,10 @@
         .chk-print-table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
         .chk-print-table th, .chk-print-table td { border: 1px solid #0f172a; padding: 2.5px 5px; color: #000000; }
         .chk-print-table th { background: #e2e8f0; font-weight: 700; text-transform: uppercase; }
-        body.learning-mode-on .app-container button:not(#btnLearningMode):not(#btnLearningHeader):not(.learn-exit-btn) {
+        body.learning-mode-on .app-container button:not(#btnLearningMode):not(#btnLearningHeader):not(.learn-exit-btn):not(.tour-ctrl-btn):not(.help-choice-btn) {
             cursor: help !important;
         }
-        body.learning-mode-on .app-container button:not(#btnLearningMode):not(#btnLearningHeader):not(.learn-exit-btn):hover {
+        body.learning-mode-on .app-container button:not(#btnLearningMode):not(#btnLearningHeader):not(.learn-exit-btn):not(.tour-ctrl-btn):not(.help-choice-btn):hover {
             outline: 2px dashed var(--accent-bright) !important;
             outline-offset: 2px;
         }
@@ -563,6 +568,51 @@
         }
         body.learning-mode-on #learningBanner { display: flex; }
         #btnLearningMode.active, #btnLearningHeader.active { background: var(--accent); color: #ffffff; border-color: var(--accent-bright); box-shadow: 0 0 12px rgba(52, 211, 153, 0.45); }
+        @keyframes tourPulse {
+            0%, 100% { box-shadow: 0 0 0 9999px rgba(4, 11, 22, 0.74), 0 0 0 2px var(--accent-bright), 0 0 18px var(--accent); }
+            50% { box-shadow: 0 0 0 9999px rgba(4, 11, 22, 0.74), 0 0 0 5px var(--accent-bright), 0 0 28px var(--accent-bright); }
+        }
+        @keyframes tourBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        #tourOverlay { display: none; position: fixed; inset: 0; z-index: 99992; background: transparent; }
+        #tourSpotlight {
+            display: none; position: fixed; z-index: 99993; pointer-events: none;
+            border-radius: 12px; border: 2.5px solid var(--accent-bright);
+            box-shadow: 0 0 0 9999px rgba(4, 11, 22, 0.74), 0 0 22px var(--accent);
+            transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: tourPulse 1.8s ease-in-out infinite;
+        }
+        #tourPointer {
+            display: none; position: fixed; z-index: 99995; pointer-events: none;
+            color: var(--accent-bright); filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
+            transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: tourBounce 1s ease-in-out infinite;
+        }
+        #tourCard {
+            display: none; position: fixed; z-index: 99996;
+            width: min(370px, calc(100vw - 24px));
+            background: rgba(12, 22, 38, 0.97); color: #f1f5f9;
+            border: 1.5px solid var(--accent); border-radius: 16px;
+            padding: 14px 15px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(14px);
+            transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tour-progress-bar { width: 100%; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; margin: 8px 0 10px 0; }
+        #tourProgressFill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-bright)); border-radius: 999px; transition: width 0.28s ease; }
+        #tourTitle { font-size: 13.5px; font-weight: 700; color: var(--accent-bright); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+        #tourDesc { font-size: 12.5px; line-height: 1.48; color: #e2e8f0; margin-bottom: 12px; }
+        .tour-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+        .tour-ctrl-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+            background: #162235; color: #e2e8f0; border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 9px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+            text-transform: uppercase; transition: all 0.15s ease;
+        }
+        .tour-ctrl-btn:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+        .tour-ctrl-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent-bright); }
+        .tour-ctrl-primary:hover { filter: brightness(1.08); color: var(--accent-fg); }
 
         @media (min-width: 920px) {
             body { padding: 32px 24px; }
@@ -596,7 +646,7 @@
         }
 
         @media print {
-            #splashScreen, .canvas-toolbar, #learningBanner, #learningModal, .install-grid-2x2, .section-group-header, .header-util-btn, .header-util-icon { display: none !important; }
+            #splashScreen, .canvas-toolbar, #learningBanner, #learningModal, #helpChooserModal, #tourOverlay, #tourSpotlight, #tourPointer, #tourCard, .install-grid-2x2, .section-group-header, .header-util-btn, .header-util-icon { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
@@ -744,7 +794,7 @@
                 </div>
             </div>
             <div class="header-util-row">
-                <button type="button" id="btnLearningHeader" class="sub-action-btn header-util-icon" onclick="toggleLearningMode()" title="Learning Mode / Modo Aprendizaje" aria-label="Learning Mode">
+                <button type="button" id="btnLearningHeader" class="sub-action-btn header-util-icon" onclick="openHelpMenu()" title="Guided Tour &amp; Learning Mode / Tour y Aprendizaje" aria-label="Guided Tour &amp; Learning Mode">
                     <span style="font-size:14px; font-weight:800; line-height:1;">?</span>
                 </button>
                 <button type="button" id="btnSettings" class="sub-action-btn header-util-icon" onclick="openSettingsModal()" title="Settings">
@@ -3522,6 +3572,7 @@
             'BACKGROUND': 'BACKGROUND', 'FONDO': 'BACKGROUND',
             'INSTALL APP': 'INSTALL APP', 'INSTALAR APP': 'INSTALL APP',
             'LEARNING MODE': 'LEARNING MODE', 'MODO APRENDIZAJE': 'LEARNING MODE',
+            '▶ GUIDED TOUR': '▶ GUIDED TOUR', '▶ TOUR GUIADO': '▶ GUIDED TOUR',
             '☁️ TEAM CLOUD SYNC': '☁️ TEAM CLOUD SYNC', '☁️ NUBE DE EQUIPO': '☁️ TEAM CLOUD SYNC',
             'CONNECT': 'CONNECT', 'CONECTAR': 'CONNECT',
             'SIGN OUT': 'SIGN OUT', 'DESCONECTAR': 'SIGN OUT',
@@ -3662,6 +3713,7 @@
             'BACKGROUND': 'FONDO', 'FONDO': 'FONDO',
             'INSTALL APP': 'INSTALAR APP', 'INSTALAR APP': 'INSTALAR APP',
             'LEARNING MODE': 'MODO APRENDIZAJE', 'MODO APRENDIZAJE': 'MODO APRENDIZAJE',
+            '▶ GUIDED TOUR': '▶ TOUR GUIADO', '▶ TOUR GUIADO': '▶ TOUR GUIADO',
             '☁️ TEAM CLOUD SYNC': '☁️ NUBE DE EQUIPO', '☁️ NUBE DE EQUIPO': '☁️ NUBE DE EQUIPO',
             'CONNECT': 'CONECTAR', 'CONECTAR': 'CONECTAR',
             'SIGN OUT': 'DESCONECTAR', 'DESCONECTAR': 'DESCONECTAR',
@@ -4247,7 +4299,53 @@
 </script>
 <div id="learningBanner">
     <span id="learningBannerText">🎓 LEARNING MODE ON — CLICK ANY BUTTON TO LEARN WHAT IT DOES</span>
-    <button type="button" class="learn-exit-btn" onclick="toggleLearningMode()" style="flex-shrink:0; background:var(--accent); color:var(--accent-fg); border:none; border-radius:999px; padding:5px 11px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EXIT</button>
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+        <button type="button" class="learn-exit-btn" onclick="if(learningModeActive) toggleLearningMode(); startGuidedTour();" style="background:rgba(56,189,248,0.16); color:var(--accent-bright); border:1px solid var(--accent); border-radius:999px; padding:5px 10px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">▶ TOUR</button>
+        <button type="button" class="learn-exit-btn" onclick="toggleLearningMode()" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:999px; padding:5px 11px; font-size:10.5px; font-weight:700; cursor:pointer; text-transform:uppercase;">EXIT</button>
+    </div>
+</div>
+<div id="helpChooserModal" class="modal-overlay" style="z-index: 2100;" onclick="if(event.target===this) closeHelpChooser()">
+    <div class="modal-box" style="max-width:420px;">
+        <div class="modal-header">
+            <h2 id="helpChooserTitle" style="color:var(--accent-bright);">RINKSYS GUIDE</h2>
+            <button type="button" class="help-choice-btn" onclick="closeHelpChooser()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body" style="padding:18px 20px; display:flex; flex-direction:column; gap:10px;">
+            <div id="helpChooserSubtitle" style="font-size:12.5px; color:#94a3b8; line-height:1.4;">Choose how you want to explore RINKSYS buttons:</div>
+            <button type="button" id="btnLaunchGuidedTour" class="trigger-acc-btn help-choice-btn" onclick="closeHelpChooser(); startGuidedTour();" style="width:100%; justify-content:center; gap:8px; background:var(--accent); color:var(--accent-fg); border-color:var(--accent-bright);">
+                <span>▶ GUIDED TOUR (VOICE SLIDESHOW)</span>
+            </button>
+            <button type="button" id="btnLaunchTapLearn" class="trigger-acc-btn help-choice-btn" onclick="closeHelpChooser(); if(!learningModeActive) toggleLearningMode();" style="width:100%; justify-content:center; gap:8px;">
+                <span>👆 TAP ANY BUTTON TO LEARN</span>
+            </button>
+        </div>
+    </div>
+</div>
+<div id="tourOverlay" onclick="closeGuidedTour()"></div>
+<div id="tourSpotlight"></div>
+<div id="tourPointer" aria-hidden="true">
+    <svg id="tourPointerSvg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" stroke="#040b16" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+</div>
+<div id="tourCard" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span id="tourStepCounter" style="font-size:10.5px; font-weight:700; color:#94a3b8; letter-spacing:0.5px;">1 / 18</span>
+        <span id="tourSpeakBadge" style="font-size:10px; font-weight:700; color:var(--accent-bright);">🔊 VOICE</span>
+        <button type="button" id="btnTourClose" class="tour-ctrl-btn" onclick="closeGuidedTour()" style="padding:3px 8px;">✕</button>
+    </div>
+    <div class="tour-progress-bar"><div id="tourProgressFill"></div></div>
+    <div id="tourTitle"></div>
+    <div id="tourDesc"></div>
+    <div class="tour-controls">
+        <div style="display:flex; align-items:center; gap:5px;">
+            <button type="button" id="btnTourPrev" class="tour-ctrl-btn" onclick="prevTourStep()">◀</button>
+            <button type="button" id="btnTourPlayPause" class="tour-ctrl-btn tour-ctrl-primary" onclick="toggleTourPlayPause()">❚❚ PAUSE</button>
+            <button type="button" id="btnTourNext" class="tour-ctrl-btn" onclick="nextTourStep()">▶</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:5px;">
+            <button type="button" id="btnTourReplay" class="tour-ctrl-btn" onclick="replayTourStep()" title="Replay voice">↻</button>
+            <button type="button" id="btnTourMute" class="tour-ctrl-btn" onclick="toggleTourMute()" title="Mute / Unmute">🔊</button>
+        </div>
+    </div>
 </div>
 <div id="learningModal" class="modal-overlay" style="z-index: 2100;" onclick="if(event.target===this) closeLearningModal()">
     <div class="modal-box" style="max-width:460px;">
@@ -4340,7 +4438,10 @@
                     </button>
                 </div>
             </div>
-            <div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <button type="button" id="btnStartGuidedTourSettings" onclick="closeSettingsModal(); startGuidedTour();" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px; background:var(--accent); color:var(--accent-fg); border-color:var(--accent-bright);" title="Guided Tour / Tour Guiado">
+                    <span>▶ GUIDED TOUR</span>
+                </button>
                 <button type="button" id="btnLearningMode" onclick="toggleLearningMode(); if(learningModeActive) closeSettingsModal();" class="trigger-acc-btn" style="width:100%; justify-content:center; gap:7px;" title="Learning Mode / Modo Aprendizaje">
                     <span>LEARNING MODE</span>
                 </button>
@@ -4562,6 +4663,375 @@
     function closeLearningModal() {
         document.getElementById('learningModal').style.display = 'none';
     }
+    function openHelpMenu() {
+        if (tourActive) { closeGuidedTour(); return; }
+        if (learningModeActive) { toggleLearningMode(); return; }
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const t = document.getElementById('helpChooserTitle');
+        const sub = document.getElementById('helpChooserSubtitle');
+        const bTour = document.getElementById('btnLaunchGuidedTour');
+        const bTap = document.getElementById('btnLaunchTapLearn');
+        if (t) t.textContent = isEs ? 'GUÍA RINKSYS' : 'RINKSYS GUIDE';
+        if (sub) sub.textContent = isEs ? 'Elige cómo explorar las funciones de RINKSYS:' : 'Choose how you want to explore RINKSYS buttons:';
+        if (bTour) bTour.querySelector('span').textContent = isEs ? '▶ TOUR GUIADO (VOZ Y DIAPOSITIVAS)' : '▶ GUIDED TOUR (VOICE SLIDESHOW)';
+        if (bTap) bTap.querySelector('span').textContent = isEs ? '👆 TOCAR BOTONES PARA APRENDER' : '👆 TAP ANY BUTTON TO LEARN';
+        const m = document.getElementById('helpChooserModal');
+        if (m) m.style.display = 'flex';
+    }
+    function closeHelpChooser() {
+        const m = document.getElementById('helpChooserModal');
+        if (m) m.style.display = 'none';
+    }
+
+    const TOUR_STEPS = [
+        {
+            target: '.lang-flag-row',
+            en: ['LANGUAGE SWITCH (EN / ES)', 'Switches the entire app — menus, drawings, Foam Calculator, and Warehouse Checklist — between English and Spanish, with the country flag shown on the left.'],
+            es: ['SELECTOR DE IDIOMA (EN / ES)', 'Cambia toda la aplicación — menús, planos, Calculadora Foam y Checklist de Almacén — entre inglés y español, mostrando la bandera a la izquierda.']
+        },
+        {
+            target: '#btnSettings',
+            en: ['SETTINGS & TEAM CLOUD', 'Configure Team Cloud login, default Sales Rep and Technician names, color themes, offline app install options, or launch Learning Mode.'],
+            es: ['AJUSTES Y NUBE DE EQUIPO', 'Configura el acceso a la Nube de Equipo, Comercial y Técnico por defecto, temas de color, instalación como app o el Modo Aprendizaje.']
+        },
+        {
+            target: '#btnDatosProyecto',
+            prepare: () => toggleAccordion('contentDatosProyecto', false),
+            en: ['NEW PROJECT - PROJECTS MENU', 'Opens your project menu to name a new project, load or verify cloud projects, import a Proforma PDF, and enter customer or installation site info.'],
+            es: ['NUEVO PROYECTO - MENÚ PROYECTOS', 'Abre el menú del proyecto para ponerle nombre, cargar o verificar proyectos en la nube, importar una Proforma PDF y añadir cliente y recinto.']
+        },
+        {
+            target: '#btnLoadProject',
+            prepare: () => toggleAccordion('contentDatosProyecto', true),
+            en: ['NEW PROJECT NAME & VIEW/LOAD PROJECT', 'Type a New Project Name to start autosaving locally and to Team Cloud automatically, or tap VIEW/LOAD PROJECT to browse, upload, or verify cloud projects.'],
+            es: ['NOMBRE DEL PROYECTO Y VER/CARGAR', 'Escribe el Nombre del Nuevo Proyecto para empezar el autoguardado local y en la nube, o pulsa VER/CARGAR PROYECTO para abrir, subir o verificar proyectos.']
+        },
+        {
+            target: '#btnImportProforma',
+            prepare: () => toggleAccordion('contentDatosProyecto', true),
+            en: ['IMPORT PROFORMA PDF', 'Select an Unreal Ice Proforma PDF to auto-fill client details, venue name, panel dimensions, deal type, and accessories in one tap.'],
+            es: ['IMPORTAR PROFORMA PDF', 'Selecciona una Proforma PDF de Unreal Ice para rellenar automáticamente cliente, nombre del proyecto, medidas, operación y accesorios.']
+        },
+        {
+            target: '#btnGpsLocation',
+            prepare: () => toggleAccordion('contentDatosProyecto', true),
+            en: ['USE GPS & NAVIGATE', 'Use GPS grabs your current coordinates and street address into Installation Site, and also updates the live header weather ticker. Navigate opens Google Maps directions.'],
+            es: ['USAR GPS Y NAVEGAR', 'Usar GPS captura tu dirección exacta en el lugar de montaje y actualiza el clima en la cabecera. Navegar abre la ruta directamente en Google Maps.']
+        },
+        {
+            target: '#btnWhatsAppSiteContact',
+            prepare: () => toggleAccordion('contentDatosProyecto', true),
+            en: ['CALL & WHATSAPP CONTACT', 'Call dials the contact phone number entered in Installation Site, and WhatsApp opens a direct WhatsApp chat with that contact number.'],
+            es: ['LLAMAR Y WHATSAPP AL CONTACTO', 'Llamar marca el teléfono del lugar de montaje, y WhatsApp abre directamente un chat de WhatsApp con ese número de contacto.']
+        },
+        {
+            target: '#btnAdditionalInfo',
+            prepare: () => toggleAccordion('contentDatosProyecto', true),
+            en: ['ADDITIONAL INFORMATION', 'Opens a clean notes dialog for extra installation details like gate location, floor prep, or rental dates. Saved automatically with your project.'],
+            es: ['INFORMACIÓN ADICIONAL', 'Abre un cuadro de diálogo para añadir notas del montaje como ubicación de puerta, suelo o fechas. Se guarda automáticamente con el proyecto.']
+        },
+        {
+            target: '#btnSaveProjectInline',
+            prepare: () => toggleAccordion('contentDatosProyecto', true),
+            en: ['SAVE PROJECT', 'Saves your current quote immediately to local device storage and syncs it to Team Cloud when signed in.'],
+            es: ['GUARDAR PROYECTO', 'Guarda tu proyecto al instante en el dispositivo y lo sincroniza automáticamente con la Nube de Equipo si estás conectado.']
+        },
+        {
+            target: '.preset-group',
+            prepare: () => { toggleAccordion('contentDatosProyecto', false); if (typeof viewMode !== 'undefined' && viewMode !== '2d' && typeof setViewMode === 'function') setViewMode('2d'); },
+            en: ['STANDARD RINK PRESETS', 'Quick-select standard rink sizes from 50 to 300 square meters. Tapping a size sets standard 1.98 by 0.98 meter panels and updates skates, barriers, and blueprints instantly.'],
+            es: ['PISTAS ESTÁNDAR', 'Tamaños rápidos desde 50 hasta 300 metros cuadrados. Al elegir uno, ajusta paneles estándar de 1.98 por 0.98 metros y recalcula patines, vallas y planos al instante.']
+        },
+        {
+            target: '#btnCustomSize',
+            en: ['CUSTOM RINK & PANEL SIZE', 'Expands custom inputs for long side panels, short side panels, and custom panel cut dimensions for non-standard rink layouts.'],
+            es: ['PERSONALIZAR PISTA Y PANELES', 'Despliega campos para definir cualquier cantidad de paneles largos y cortos, o medidas especiales de corte de panel.']
+        },
+        {
+            target: '#btnView3D',
+            en: ['2D / 3D VIEW TOGGLE', 'Switches the blueprint between the flat 2D technical layout with special barrier lengths and an interactive 3D isometric rink view with Rotate 3D.'],
+            es: ['CAMBIO DE VISTA 2D / 3D', 'Alterna entre el plano técnico 2D con medidas exactas de vallas especiales y la vista isométrica 3D interactiva con rotación.']
+        },
+        {
+            target: '#btnMoveGate',
+            en: ['MOVE GATE', 'Steps the red entrance gate around the perimeter barrier slots one position at a time. You can also tap the rink perimeter directly in 2D view.'],
+            es: ['MOVER PUERTA', 'Desplaza la puerta roja por todo el perímetro de la pista posición por posición. También puedes tocar el borde directamente en vista 2D.']
+        },
+        {
+            target: '[onclick*="contentMedidasObra"]',
+            en: ['DIMENSIONS & SITE SPACE', 'Shows the exact installed panel dimensions and the minimum required site space including barrier support clearances.'],
+            es: ['MEDIDAS Y ESPACIO DE OBRA', 'Muestra las dimensiones reales de los paneles instalados y el espacio mínimo de obra necesario incluyendo soportes.']
+        },
+        {
+            target: '#btnFoamCalculator',
+            en: ['FOAM CALCULATOR', 'Calculates underlayment foam strips and 50 meter rolls along the longest rink side, showing support margins and roll-saving optimizations.'],
+            es: ['CALCULADORA DE FOAM', 'Calcula las tiras y rollos de foam de 50 metros en el lado más largo, mostrando márgenes de apoyo y optimización de rollos.']
+        },
+        {
+            target: '#btnMaterialsListAcc',
+            prepare: () => toggleAccordion('contentMaterialsList', true),
+            en: ['MATERIALS LIST', 'Expands the complete bill of materials — panels, pegs, straight barriers, curves, gates, special barriers, supports, skates, and shelves.'],
+            es: ['LISTA DE MATERIALES', 'Despliega el desglose completo de materiales: paneles, tacos, vallas estándar, curvas, puertas, vallas especiales, soportes, patines y estanterías.']
+        },
+        {
+            target: '#btnCreateChecklist',
+            prepare: () => toggleAccordion('contentMaterialsList', true),
+            en: ['ADD MATERIALS, COPY LIST & CHECKLIST', 'Add extra accessories, copy a clean WhatsApp-ready summary with Copy List, or generate a printable Warehouse Checklist with skate sizes.'],
+            es: ['AÑADIR MATERIALES, COPIAR Y CHECKLIST', 'Añade accesorios extra, copia un resumen listo para WhatsApp con Copiar Lista o genera un Checklist de Almacén con tallas de patines.']
+        },
+        {
+            target: '#btnCert',
+            en: ['PRINT & INSTALLATION CERTIFICATE', 'Print or save the layout PDF, or tap Installation Certificate to collect technician and client signatures on site.'],
+            es: ['IMPRIMIR Y CERTIFICADO DE INSTALACIÓN', 'Imprime o guarda el plano en PDF, o pulsa Certificado de Instalación para recoger en obra las firmas del técnico y del cliente.']
+        }
+    ];
+
+    let tourActive = false;
+    let tourStepIdx = 0;
+    let tourPlaying = true;
+    let tourMuted = false;
+    let _tourToken = 0;
+    let _tourTimer = null;
+
+    function _stopTourSpeech() {
+        clearTimeout(_tourTimer);
+        _tourTimer = null;
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis) {
+            try { window.speechSynthesis.cancel(); } catch(_) {}
+        }
+    }
+    function _pickTourVoice(isEs) {
+        if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis.getVoices) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const prefix = isEs ? 'es' : 'en';
+        return voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix) && v.localService)
+            || voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix))
+            || null;
+    }
+    function _speakTourText(text, token, onDone) {
+        _stopTourSpeech();
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const words = Math.max(4, String(text || '').trim().split(/\s+/).length);
+        const estMs = Math.min(11500, Math.max(3800, words * 380));
+        if (tourMuted || typeof SpeechSynthesisUtterance === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) {
+            if (tourPlaying) {
+                _tourTimer = setTimeout(() => { if (tourActive && _tourToken === token && tourPlaying) onDone(); }, tourMuted ? Math.min(6000, estMs) : estMs);
+            }
+            return;
+        }
+        try {
+            const utt = new SpeechSynthesisUtterance(text);
+            utt.lang = isEs ? 'es-ES' : 'en-US';
+            utt.rate = 1.0;
+            const voice = _pickTourVoice(isEs);
+            if (voice) utt.voice = voice;
+            let finished = false;
+            const complete = () => {
+                if (finished) return;
+                finished = true;
+                clearTimeout(_tourTimer);
+                if (tourActive && _tourToken === token && tourPlaying) {
+                    _tourTimer = setTimeout(() => { if (tourActive && _tourToken === token && tourPlaying) onDone(); }, 650);
+                }
+            };
+            utt.onend = complete;
+            utt.onerror = complete;
+            // Safety fallback in case mobile browser skips SpeechSynthesisUtterance.onend
+            _tourTimer = setTimeout(complete, estMs + 4500);
+            window.speechSynthesis.speak(utt);
+        } catch(_) {
+            if (tourPlaying) {
+                _tourTimer = setTimeout(() => { if (tourActive && _tourToken === token && tourPlaying) onDone(); }, estMs);
+            }
+        }
+    }
+    function _updateTourControlUI() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const total = TOUR_STEPS.length;
+        const cntEl = document.getElementById('tourStepCounter');
+        const fillEl = document.getElementById('tourProgressFill');
+        const playBtn = document.getElementById('btnTourPlayPause');
+        const muteBtn = document.getElementById('btnTourMute');
+        const speakBadge = document.getElementById('tourSpeakBadge');
+        const prevBtn = document.getElementById('btnTourPrev');
+        const nextBtn = document.getElementById('btnTourNext');
+        if (cntEl) cntEl.textContent = (tourStepIdx + 1) + ' / ' + total;
+        if (fillEl) fillEl.style.width = (((tourStepIdx + 1) / total) * 100).toFixed(1) + '%';
+        if (prevBtn) prevBtn.disabled = tourStepIdx === 0;
+        if (nextBtn) nextBtn.textContent = (tourStepIdx >= total - 1) ? (isEs ? 'FIN' : 'DONE') : '▶';
+        if (playBtn) {
+            if (tourPlaying) playBtn.textContent = isEs ? '❚❚ PAUSA' : '❚❚ PAUSE';
+            else playBtn.textContent = isEs ? '▶ SEGUIR' : '▶ PLAY';
+        }
+        if (muteBtn) muteBtn.textContent = tourMuted ? '🔇' : '🔊';
+        if (speakBadge) {
+            speakBadge.textContent = tourMuted
+                ? (isEs ? '🔇 SILENCIO' : '🔇 MUTED')
+                : (tourPlaying ? (isEs ? '🔊 NARRANDO' : '🔊 SPEAKING') : (isEs ? '⏸ PAUSADO' : '⏸ PAUSED'));
+        }
+    }
+    function positionTourUI() {
+        if (!tourActive) return;
+        const step = TOUR_STEPS[tourStepIdx];
+        if (!step) return;
+        const el = document.querySelector(step.target);
+        const spot = document.getElementById('tourSpotlight');
+        const ptr = document.getElementById('tourPointer');
+        const ptrSvg = document.getElementById('tourPointerSvg');
+        const card = document.getElementById('tourCard');
+        if (!el || !spot || !ptr || !card) return;
+
+        const r = el.getBoundingClientRect();
+        const pad = 6;
+        const sLeft = Math.max(4, r.left - pad);
+        const sTop = Math.max(4, r.top - pad);
+        const sWidth = Math.max(24, r.width + pad * 2);
+        const sHeight = Math.max(24, r.height + pad * 2);
+        spot.style.display = 'block';
+        spot.style.left = sLeft + 'px';
+        spot.style.top = sTop + 'px';
+        spot.style.width = sWidth + 'px';
+        spot.style.height = sHeight + 'px';
+
+        card.style.display = 'block';
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 844;
+        const cw = card.offsetWidth || Math.min(370, vw - 24);
+        const ch = card.offsetHeight || 190;
+        const spaceBelow = vh - (sTop + sHeight);
+        const spaceAbove = sTop;
+        const placeBelow = spaceBelow >= ch + 46 || spaceBelow >= spaceAbove;
+
+        const cLeft = Math.min(Math.max(12, (sLeft + sWidth / 2) - cw / 2), Math.max(12, vw - cw - 12));
+        let cTop = placeBelow ? (sTop + sHeight + 36) : (sTop - ch - 36);
+        cTop = Math.min(Math.max(12, cTop), Math.max(12, vh - ch - 12));
+        card.style.left = cLeft + 'px';
+        card.style.top = cTop + 'px';
+
+        ptr.style.display = 'block';
+        const pX = Math.min(Math.max(16, sLeft + sWidth / 2 - 16), vw - 48);
+        if (placeBelow) {
+            ptr.style.left = pX + 'px';
+            ptr.style.top = (sTop + sHeight + 4) + 'px';
+            if (ptrSvg) ptrSvg.style.transform = 'rotate(0deg)';
+        } else {
+            ptr.style.left = pX + 'px';
+            ptr.style.top = Math.max(4, sTop - 34) + 'px';
+            if (ptrSvg) ptrSvg.style.transform = 'rotate(180deg)';
+        }
+    }
+    function renderTourStep(idx, autoSpeak = true) {
+        if (!tourActive) return;
+        const total = TOUR_STEPS.length;
+        if (idx < 0) idx = 0;
+        if (idx >= total) { closeGuidedTour(); return; }
+        tourStepIdx = idx;
+        _tourToken++;
+        const token = _tourToken;
+        const step = TOUR_STEPS[idx];
+        if (typeof step.prepare === 'function') {
+            try { step.prepare(); } catch(_) {}
+        }
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const [title, desc] = isEs ? step.es : step.en;
+        const titleEl = document.getElementById('tourTitle');
+        const descEl = document.getElementById('tourDesc');
+        if (titleEl) titleEl.textContent = title;
+        if (descEl) descEl.textContent = desc;
+        _updateTourControlUI();
+
+        const targetEl = document.querySelector(step.target);
+        if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+            try { targetEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' }); } catch(_) {}
+        }
+        requestAnimationFrame(() => {
+            if (!tourActive || _tourToken !== token) return;
+            positionTourUI();
+            setTimeout(() => { if (tourActive && _tourToken === token) positionTourUI(); }, 320);
+        });
+
+        if (autoSpeak && tourPlaying) {
+            _speakTourText(title + '. ' + desc, token, () => {
+                if (tourStepIdx < TOUR_STEPS.length - 1) {
+                    renderTourStep(tourStepIdx + 1, true);
+                } else {
+                    tourPlaying = false;
+                    _updateTourControlUI();
+                }
+            });
+        } else {
+            _stopTourSpeech();
+        }
+    }
+    function _onTourKeydown(e) {
+        if (!tourActive) return;
+        if (e.key === 'Escape') closeGuidedTour();
+        else if (e.key === 'ArrowRight') nextTourStep();
+        else if (e.key === 'ArrowLeft') prevTourStep();
+    }
+    function startGuidedTour(startIdx = 0) {
+        if (learningModeActive) toggleLearningMode();
+        closeHelpChooser();
+        tourActive = true;
+        tourPlaying = true;
+        document.getElementById('btnLearningHeader')?.classList.add('active');
+        const ov = document.getElementById('tourOverlay');
+        if (ov) ov.style.display = 'block';
+        window.addEventListener('resize', positionTourUI);
+        window.addEventListener('scroll', positionTourUI, true);
+        window.addEventListener('keydown', _onTourKeydown);
+        renderTourStep(startIdx, true);
+    }
+    function closeGuidedTour() {
+        _tourToken++;
+        tourActive = false;
+        _stopTourSpeech();
+        document.getElementById('btnLearningHeader')?.classList.toggle('active', learningModeActive);
+        ['tourOverlay', 'tourSpotlight', 'tourPointer', 'tourCard'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+        window.removeEventListener('resize', positionTourUI);
+        window.removeEventListener('scroll', positionTourUI, true);
+        window.removeEventListener('keydown', _onTourKeydown);
+    }
+    function nextTourStep() {
+        if (!tourActive) return;
+        if (tourStepIdx >= TOUR_STEPS.length - 1) { closeGuidedTour(); return; }
+        renderTourStep(tourStepIdx + 1, tourPlaying);
+    }
+    function prevTourStep() {
+        if (!tourActive) return;
+        renderTourStep(Math.max(0, tourStepIdx - 1), tourPlaying);
+    }
+    function toggleTourPlayPause() {
+        if (!tourActive) return;
+        tourPlaying = !tourPlaying;
+        _updateTourControlUI();
+        if (tourPlaying) {
+            renderTourStep(tourStepIdx, true);
+        } else {
+            _tourToken++;
+            _stopTourSpeech();
+        }
+    }
+    function toggleTourMute() {
+        tourMuted = !tourMuted;
+        _updateTourControlUI();
+        if (tourMuted) {
+            _tourToken++;
+            _stopTourSpeech();
+        } else if (tourActive && tourPlaying) {
+            renderTourStep(tourStepIdx, true);
+        }
+    }
+    function replayTourStep() {
+        if (!tourActive) return;
+        tourPlaying = true;
+        renderTourStep(tourStepIdx, true);
+    }
+    window.addEventListener('pagehide', _stopTourSpeech);
+    window.addEventListener('beforeunload', _stopTourSpeech);
     function getLearningInfo(btn) {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const id = btn.id || '';
@@ -4701,7 +5171,7 @@
         if (!learningModeActive) return;
         const btn = e.target.closest('button');
         if (!btn) return;
-        if (btn.id === 'btnLearningMode' || btn.id === 'btnLearningHeader' || btn.classList.contains('learn-exit-btn')) return;
+        if (tourActive || btn.closest('#tourCard, #helpChooserModal') || btn.id === 'btnLearningMode' || btn.id === 'btnLearningHeader' || btn.classList.contains('learn-exit-btn') || btn.classList.contains('tour-ctrl-btn') || btn.classList.contains('help-choice-btn')) return;
         e.preventDefault();
         e.stopPropagation();
         const [title, desc] = getLearningInfo(btn);
