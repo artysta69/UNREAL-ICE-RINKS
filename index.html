@@ -4388,8 +4388,8 @@
             if (t >= 0.56) return null;
 
             const cx = t < 0.29
-                ? lerp(-62, 100, seg(t, 0, 0.29))
-                : lerp(100, 148, easeOut(seg(t, 0.29, 0.56)));
+                ? lerp(-35, 115.5, seg(t, 0, 0.29))
+                : lerp(115.5, 148, easeOut(seg(t, 0.29, 0.56)));
             const backFootX = -22;
             const frontFootX = 19;
             const backBootDeg = 8;
@@ -4473,6 +4473,7 @@
             const p = pose;
             const g = document.createElementNS(SVG_NS, 'g');
             g.setAttribute('opacity', (opacityOverride != null ? opacityOverride : p.alpha).toFixed(3));
+            g.setAttribute('transform', `translate(${p.cx.toFixed(1)}, 113.8) scale(0.52) translate(${(-p.cx).toFixed(1)}, -113.8)`);
 
             const line = (x1, y1, x2, y2, stroke, sw) => {
                 const el = document.createElementNS(SVG_NS, 'line');
@@ -4492,40 +4493,40 @@
             };
 
             // 1. Hockey Stick & Curved Cyan Blade
-            g.appendChild(line(p.butt.x, p.butt.y, p.bladeHeel.x, p.bladeHeel.y, pal.stick, 2.6));
+            g.appendChild(line(p.butt.x, p.butt.y, p.bladeHeel.x, p.bladeHeel.y, pal.stick, 3.4));
             const bladePath = document.createElementNS(SVG_NS, 'path');
             bladePath.setAttribute('d', `M ${p.bladeHeel.x.toFixed(1)} ${p.bladeHeel.y.toFixed(1)} Q ${p.bladeMid.x.toFixed(1)} ${p.bladeMid.y.toFixed(1)} ${p.bladeTip.x.toFixed(1)} ${p.bladeTip.y.toFixed(1)}`);
             bladePath.setAttribute('fill', 'none');
             bladePath.setAttribute('stroke', pal.accent);
-            bladePath.setAttribute('stroke-width', '3.4');
+            bladePath.setAttribute('stroke-width', '4.4');
             bladePath.setAttribute('stroke-linecap', 'round');
             g.appendChild(bladePath);
 
             // 2. Back Leg & Skate Blade
-            g.appendChild(line(p.hipX - 2, p.hipY, p.kBack.x, p.kBack.y, pal.bodyDim, 4.4));
-            g.appendChild(line(p.kBack.x, p.kBack.y, p.fBack.x, p.fBack.y, pal.bodyDim, 3.8));
-            g.appendChild(line(p.fBack.x - 5.5, p.fBack.y + 4.8, p.fBack.x + 9.5, p.fBack.y + 4.8, pal.accent, 2.1));
+            g.appendChild(line(p.hipX - 2, p.hipY, p.kBack.x, p.kBack.y, pal.bodyDim, 5.0));
+            g.appendChild(line(p.kBack.x, p.kBack.y, p.fBack.x, p.fBack.y, pal.bodyDim, 4.4));
+            g.appendChild(line(p.fBack.x - 5.5, p.fBack.y + 4.8, p.fBack.x + 9.5, p.fBack.y + 4.8, pal.accent, 2.8));
 
             // 3. Back Arm
-            g.appendChild(line(p.shBack.x, p.shBack.y, p.eBack.x, p.eBack.y, pal.bodyDim, 3.5));
-            g.appendChild(line(p.eBack.x, p.eBack.y, p.gTop.x, p.gTop.y, pal.bodyDim, 3.5));
+            g.appendChild(line(p.shBack.x, p.shBack.y, p.eBack.x, p.eBack.y, pal.bodyDim, 4.2));
+            g.appendChild(line(p.eBack.x, p.eBack.y, p.gTop.x, p.gTop.y, pal.bodyDim, 4.2));
 
             // 4. Torso Spine & Cyan Chest Accent
-            g.appendChild(line(p.hipX, p.hipY, p.shoulderCX, p.shoulderCY, pal.body, 7.2));
-            g.appendChild(line(p.shoulderCX - 2.6, p.shoulderCY + 5.5, p.hipX + 2.8, p.hipY - 5.5, pal.accent, 2.0));
+            g.appendChild(line(p.hipX, p.hipY, p.shoulderCX, p.shoulderCY, pal.body, 8.0));
+            g.appendChild(line(p.shoulderCX - 2.6, p.shoulderCY + 5.5, p.hipX + 2.8, p.hipY - 5.5, pal.accent, 2.4));
 
             // 5. Front Leg & Skate Blade
-            g.appendChild(line(p.hipX + 2, p.hipY, p.kFront.x, p.kFront.y, pal.body, 4.8));
-            g.appendChild(line(p.kFront.x, p.kFront.y, p.fFront.x, p.fFront.y, pal.body, 4.0));
-            g.appendChild(line(p.fFront.x - 5.5, p.fFront.y + 4.8, p.fFront.x + 9.8, p.fFront.y + 4.8, pal.accent, 2.2));
+            g.appendChild(line(p.hipX + 2, p.hipY, p.kFront.x, p.kFront.y, pal.body, 5.4));
+            g.appendChild(line(p.kFront.x, p.kFront.y, p.fFront.x, p.fFront.y, pal.body, 4.6));
+            g.appendChild(line(p.fFront.x - 5.5, p.fFront.y + 4.8, p.fFront.x + 9.8, p.fFront.y + 4.8, pal.accent, 3.0));
 
             // 6. Head & Cyan Visor Accent
-            g.appendChild(circ(p.head.x, p.head.y, 5.6, pal.body));
-            g.appendChild(line(p.head.x + 1.5, p.head.y - 1.2, p.head.x + 6.0, p.head.y - 0.2, pal.accent, 2.4));
+            g.appendChild(circ(p.head.x, p.head.y, 6.8, pal.body));
+            g.appendChild(line(p.head.x + 1.5, p.head.y - 1.2, p.head.x + 6.0, p.head.y - 0.2, pal.accent, 2.8));
 
             // 7. Front Arm
-            g.appendChild(line(p.shFront.x, p.shFront.y, p.eFront.x, p.eFront.y, pal.body, 3.8));
-            g.appendChild(line(p.eFront.x, p.eFront.y, p.gBot.x, p.gBot.y, pal.body, 3.8));
+            g.appendChild(line(p.shFront.x, p.shFront.y, p.eFront.x, p.eFront.y, pal.body, 4.4));
+            g.appendChild(line(p.eFront.x, p.eFront.y, p.gBot.x, p.gBot.y, pal.body, 4.4));
 
             return g;
         }
