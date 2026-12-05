@@ -3488,7 +3488,7 @@
             'CALL': 'CALL', 'LLAMAR': 'CALL',
             'PROJECTS': 'PROJECTS', 'PROYECTOS': 'PROJECTS',
             'LOAD PROJECT': 'VIEW/LOAD PROJECT', 'CARGAR PROYECTO': 'VIEW/LOAD PROJECT',
-            'VIEW/LOAD PROJECT': 'VIEW/LOAD PROJECT', 'VER/CARGAR PROYECTO': 'VIEW/LOAD PROJECT',
+            'VIEW/LOAD PROJECT': 'VIEW/LOAD PROJECT', 'VER/CARGAR PROYECTO': 'VIEW/LOAD PROJECT', 'VER / CARGAR PROYECTO': 'VIEW/LOAD PROJECT',
             'VIEW ALL CLOUD PROJECTS': 'VIEW ALL CLOUD PROJECTS', 'VER TODOS EN LA NUBE': 'VIEW ALL CLOUD PROJECTS',
             '+ NEW': '+ NEW', '+ NUEVO': '+ NEW',
             '1 · CLIENT & SITE': '1 · CLIENT & SITE', '1 · CLIENTE Y LUGAR': '1 · CLIENT & SITE',
@@ -3628,8 +3628,8 @@
             'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
             'CALL': 'LLAMAR', 'LLAMAR': 'LLAMAR',
             'PROJECTS': 'PROYECTOS', 'PROYECTOS': 'PROYECTOS',
-            'LOAD PROJECT': 'VER/CARGAR PROYECTO', 'CARGAR PROYECTO': 'VER/CARGAR PROYECTO',
-            'VIEW/LOAD PROJECT': 'VER/CARGAR PROYECTO', 'VER/CARGAR PROYECTO': 'VER/CARGAR PROYECTO',
+            'LOAD PROJECT': 'VER / CARGAR PROYECTO', 'CARGAR PROYECTO': 'VER / CARGAR PROYECTO',
+            'VIEW/LOAD PROJECT': 'VER / CARGAR PROYECTO', 'VER/CARGAR PROYECTO': 'VER / CARGAR PROYECTO', 'VER / CARGAR PROYECTO': 'VER / CARGAR PROYECTO',
             'VIEW ALL CLOUD PROJECTS': 'VER TODOS EN LA NUBE', 'VER TODOS EN LA NUBE': 'VER TODOS EN LA NUBE',
             '+ NEW': '+ NUEVO', '+ NUEVO': '+ NUEVO',
             '1 · CLIENT & SITE': '1 · CLIENTE Y LUGAR', '1 · CLIENTE Y LUGAR': '1 · CLIENTE Y LUGAR',
@@ -5352,7 +5352,7 @@
             target: '#btnLoadProject',
             prepare: () => toggleAccordion('contentDatosProyecto', true),
             en: ['NEW PROJECT NAME & VIEW/LOAD PROJECT', 'Type a New Project Name to start autosaving locally and to Team Cloud automatically, or tap VIEW/LOAD PROJECT to browse, upload, or verify cloud projects.'],
-            es: ['NOMBRE DEL PROYECTO Y VER/CARGAR', 'Escribe el Nombre del Nuevo Proyecto para empezar el autoguardado local y en la nube, o pulsa VER/CARGAR PROYECTO para abrir, subir o verificar proyectos.']
+            es: ['NOMBRE DEL PROYECTO Y VER / CARGAR', 'Escribe el Nombre del Nuevo Proyecto para empezar el autoguardado local y en la nube, o pulsa VER / CARGAR PROYECTO para abrir, subir o verificar proyectos.']
         },
         {
             target: '#btnImportProforma',
@@ -5765,7 +5765,7 @@
             {
                 match: () => id === 'btnLoadProject' || oc.includes('openProjectsModal'),
                 en: ['VIEW/LOAD PROJECT', 'Opens Saved Projects where you can view cloud/local projects, save the current rink quote, or load/print any previously saved quote from your device or Team Cloud.'],
-                es: ['VER/CARGAR PROYECTO', 'Abre Proyectos Guardados para ver proyectos locales/en la nube, guardar la configuración actual o cargar/imprimir cualquier proyecto guardado.']
+                es: ['VER / CARGAR PROYECTO', 'Abre Proyectos Guardados para ver proyectos locales/en la nube, guardar la configuración actual o cargar/imprimir cualquier proyecto guardado.']
             },
             {
                 match: () => id === 'btnAdditionalInfo' || oc.includes('openNotesModal'),
