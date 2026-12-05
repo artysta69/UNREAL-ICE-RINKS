@@ -378,43 +378,20 @@
         .proj-bottom-actions { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 4px; flex-wrap: wrap; }
         .proj-bottom-actions > .sub-action-btn { flex: 1 1 120px; padding: 9px 10px; }
         .input-row.input-row-tight { flex-direction: column; align-items: flex-start; gap: 0; margin-bottom: 9px; }
-        .field-label-or-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: 100%; align-items: center; gap: 6px; margin-bottom: 4px; }
-        .field-label-or-row > label { justify-self: start; font-size: 11.5px; margin-bottom: 0; line-height: 1.2; min-width: 0; }
-        .field-label-or-row > .label-or-sep { justify-self: center; text-align: center; font-size: 11px; font-weight: 600; color: var(--primary); text-transform: lowercase; opacity: 0.82; padding: 0 4px; white-space: nowrap; }
-        .field-label-or-row > .sub-action-btn { justify-self: end; }
+        .field-label-or-row { display: flex; width: 100%; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 4px; flex-wrap: nowrap; }
+        .field-label-or-row > label { flex: 0 1 auto; font-size: 11.5px; margin-bottom: 0; line-height: 1.2; min-width: 0; }
+        .field-label-or-row > .label-or-sep { flex: 0 0 auto; font-size: 11px; font-weight: 600; color: var(--primary); text-transform: lowercase; opacity: 0.82; padding: 0 2px; white-space: nowrap; }
+        .field-label-or-row > .sub-action-btn { flex: 0 0 auto; }
         .field-top-actions-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; flex-wrap: nowrap; }
         .field-top-actions-row > label { font-size: 11.5px; margin-bottom: 0; line-height: 1.2; flex: 1 1 auto; min-width: 0; }
         .field-top-btn-group { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
         .field-simple-label { display: block; font-size: 11.5px; margin-bottom: 4px; line-height: 1.2; }
-        @keyframes inputWaitingGlow {
-            0%, 100% {
-                border-color: var(--border);
-                box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), inset 0 1px 3px rgba(0, 0, 0, 0.35);
-            }
-            50% {
-                border-color: var(--accent-bright);
-                box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28), 0 0 14px rgba(56, 189, 248, 0.42), inset 0 0 8px rgba(56, 189, 248, 0.12);
-            }
-        }
-        @keyframes inputWaitingGlowLight {
-            0%, 100% {
-                border-color: var(--border);
-                box-shadow: 0 0 0 0 rgba(2, 132, 199, 0);
-            }
-            50% {
-                border-color: var(--accent);
-                box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.24), 0 0 12px rgba(14, 165, 233, 0.35);
-            }
-        }
-        .input-waiting-pulse { animation: inputWaitingGlow 2.4s ease-in-out infinite; }
-        .input-waiting-pulse:focus { animation: none; }
-        body.theme-light .input-waiting-pulse { animation-name: inputWaitingGlowLight; }
         .site-action-row { display: flex; width: 100%; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: nowrap; }
         .site-action-row > .sub-action-btn { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
         @media (max-width: 520px) {
-            .field-label-or-row { grid-template-columns: minmax(0, 0.94fr) auto minmax(0, 1.06fr); gap: 4px; }
+            .field-label-or-row { gap: 6px; }
             .field-label-or-row > label { font-size: 9.5px; letter-spacing: 0.15px; white-space: normal; }
-            .field-label-or-row > .label-or-sep { font-size: 10px; padding: 0 2px; }
+            .field-label-or-row > .label-or-sep { font-size: 10px; padding: 0 1px; }
             .field-label-or-row > .sub-action-btn { font-size: 9px; padding: 5px 7px; gap: 4px; letter-spacing: 0.1px; }
             .field-top-actions-row > label { font-size: 9.5px; letter-spacing: 0.15px; white-space: normal; }
             .field-top-btn-group { gap: 4px; }
@@ -1365,15 +1342,6 @@
         if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto || valProjectName);
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
         if (typeof updateSavePulseState === 'function') updateSavePulseState();
-        if (typeof updateWaitingInputGlow === 'function') updateWaitingInputGlow();
-    }
-    function updateWaitingInputGlow() {
-        ['inProjectName', 'inCliente', 'inProyecto'].forEach(inputId => {
-            const el = document.getElementById(inputId);
-            if (!el) return;
-            const isEmpty = (el.value || '').trim().length === 0;
-            el.classList.toggle('input-waiting-pulse', isEmpty);
-        });
     }
     function openNotesModal() {
         const m = document.getElementById('notesModal');
