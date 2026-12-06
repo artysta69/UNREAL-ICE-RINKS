@@ -44,6 +44,8 @@
         body.theme-light #hockeyGoal .goal-lamp-box { fill: #334155 !important; stroke: #0f172a !important; }
         body.theme-light .header-weather-ticker { color: var(--primary); }
         body.theme-light input[type='text'], body.theme-light input[type='number'], body.theme-light select, body.theme-light textarea, body.theme-light .modal-body input[type='number'], body.theme-light .modal-body input[type='text'] { background: #ffffff !important; color: var(--primary) !important; border-color: var(--border) !important; }
+        body.theme-light input[type='text'].field-empty-shine, body.theme-light textarea.field-empty-shine { border-color: var(--accent) !important; box-shadow: 0 0 8px rgba(0, 178, 169, 0.24), inset 0 0 4px rgba(0, 178, 169, 0.08); }
+        body.theme-light input[type='text'].field-has-value, body.theme-light textarea.field-has-value { background: #e8f3ff !important; border-color: rgba(15, 23, 42, 0.22) !important; box-shadow: none; }
         body.theme-light .card { background: var(--card-bg); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
         body.theme-light .card-row-dotted span:first-child, body.theme-light .card-row-dotted .val { background: var(--card-bg); }
         body.theme-light .card-row-dotted .dotted-line-fill { border-bottom-color: rgba(15, 23, 42, 0.22); }
@@ -389,6 +391,17 @@
         .field-simple-label { display: block; font-size: 11.5px; margin-bottom: 4px; line-height: 1.2; }
         .site-action-row { display: flex; width: 100%; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: nowrap; }
         .site-action-row > .sub-action-btn { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
+        .flight-trip-toggle { display: flex; gap: 6px; margin-bottom: 12px; }
+        .flight-trip-btn { flex: 1; padding: 9px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #0c111b; color: var(--secondary); font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer; transition: all 0.15s ease; }
+        .flight-trip-btn.active { background: var(--accent); border-color: var(--accent-bright); color: var(--accent-fg); box-shadow: 0 3px 10px var(--accent-bg); }
+        body.theme-light .flight-trip-btn { background: #f1f5f9; color: var(--secondary); border-color: var(--border); }
+        body.theme-light .flight-trip-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+        .flight-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+        .flight-field label { display: block; font-size: 10.5px; margin-bottom: 4px; color: var(--secondary); }
+        .flight-field input[type='date'], .flight-field input[type='number'], .flight-field input[type='text'] { width: 100% !important; padding: 9px 10px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--primary); background: #0c111b; font-weight: 700; }
+        body.theme-light .flight-field input[type='date'], body.theme-light .flight-field input[type='number'], body.theme-light .flight-field input[type='text'] { background: #ffffff !important; color: var(--primary) !important; }
+        .flight-dest-hint { font-size: 11px; color: var(--accent-bright); font-weight: 600; margin-bottom: 10px; min-height: 16px; }
+        body.theme-light .flight-dest-hint { color: var(--accent-dark); }
         @media (max-width: 520px) {
             .field-label-or-row { gap: 6px; }
             .field-label-or-row > label { font-size: 9.5px; letter-spacing: 0.15px; white-space: normal; }
@@ -398,8 +411,8 @@
             .field-top-btn-group { gap: 4px; }
             .field-top-btn-group > .sub-action-btn { font-size: 9px; padding: 5px 7px; gap: 3px; letter-spacing: 0.1px; }
             .field-simple-label { font-size: 9.5px; letter-spacing: 0.15px; }
-            .site-action-row { gap: 5px; }
-            .site-action-row > .sub-action-btn { font-size: 9.5px; padding: 6px 6px; gap: 4px; letter-spacing: 0.2px; }
+            .site-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+            .site-action-row > .sub-action-btn { font-size: 9.5px; padding: 6px 6px; gap: 4px; letter-spacing: 0.2px; width: 100%; }
         }
         @media (max-width: 400px) {
             .field-label-or-row > label { font-size: 9px; letter-spacing: 0.05px; }
@@ -435,7 +448,20 @@
         .input-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
         .input-row:last-child { margin-bottom: 0; }
         label { font-weight: 600; font-size: 12.5px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.3px; }
-        input[type='text'], input[type='number'], select, textarea, .modal-body input[type='number'], .modal-body input[type='text'] { padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13.5px; color: var(--primary); background: #0c111b; font-weight: 600; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        input[type='text'], input[type='number'], select, textarea, .modal-body input[type='number'], .modal-body input[type='text'] { padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13.5px; color: var(--primary); background: #0c111b; font-weight: 600; transition: border-color 0.18s ease, box-shadow 0.22s ease, background-color 0.2s ease; }
+        @keyframes emptyFieldEdgeShine {
+            0%, 100% { border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 0 7px rgba(56, 189, 248, 0.22), inset 0 0 4px rgba(255, 255, 255, 0.05); }
+            50% { border-color: rgba(125, 211, 252, 0.85); box-shadow: 0 0 12px rgba(56, 189, 248, 0.42), inset 0 0 6px rgba(186, 230, 253, 0.12); }
+        }
+        input[type='text'].field-empty-shine, textarea.field-empty-shine {
+            animation: emptyFieldEdgeShine 2.8s ease-in-out infinite;
+        }
+        input[type='text'].field-has-value, textarea.field-has-value {
+            background: #1b2a40 !important;
+            border-color: rgba(148, 163, 184, 0.36);
+            box-shadow: none;
+            animation: none;
+        }
         input[type='text'], textarea { text-transform: uppercase; }
         textarea::placeholder, input::placeholder { color: var(--secondary); opacity: 0.72; }
         input[type='text']:not(.oNomInput), select, textarea { width: 100%; }
@@ -447,7 +473,7 @@
         .textarea-one-line { min-height: 38px; padding: 8px 11px; }
         input[type='number'], .modal-body input[type='number'] { width: 92px; text-align: center; font-weight: 700; }
         .modal-body input[type='text'] { width: calc(100% - 106px); }
-        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-bg) !important; animation: none !important; }
         .card-row-dotted { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: var(--primary); text-transform: uppercase; }
         .card-row-dotted span:first-child { background: #141b28; padding-right: 6px; position: relative; z-index: 2; }
         .card-row-dotted .val { background: #141b28; padding-left: 6px; font-weight: 700; position: relative; z-index: 2; text-align: right; }
@@ -948,6 +974,10 @@
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
                                 <span>NAVIGATE</span>
                             </button>
+                            <button type="button" id="btnFindFlight" class="sub-action-btn sub-action-btn-accent" onclick="openFlightModal()">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                                <span>FIND FLIGHT</span>
+                            </button>
                             <button type="button" id="btnCallSiteContact" class="sub-action-btn sub-action-btn-call" onclick="callSiteContact()">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 <span>CALL</span>
@@ -1051,9 +1081,8 @@
                 </div>
                 <canvas id="croquisPista" onclick="handleCanvasGateClick(event)"></canvas>
                 <div id="canvasOverviewBar" class="canvas-overview-bar">
-                    <span><span style="color:var(--secondary);">PANELS:</span> <strong id="ovPanels" style="color:var(--accent-bright);">100</strong></span>
-                    <span><span style="color:var(--secondary);">BARRIERS:</span> <strong id="ovBarriers" style="color:var(--accent-bright);">30</strong></span>
-                    <span><span style="color:var(--secondary);">CAPACITY:</span> <strong id="ovCapacity" style="color:var(--accent-bright);">~48</strong></span>
+                    <span><span style="color:var(--secondary);">SKATER CAPACITY:</span> <strong id="ovCapacity" style="color:var(--accent-bright);">~48</strong></span>
+                    <span><span style="color:var(--secondary);">SPACE REQUIRED:</span> <strong id="ovSpaceReq" style="color:var(--accent-bright);">20.40 M × 10.40 M</strong></span>
                 </div>
             </div>
             <div class="kpi-strip" id="kpiStrip">
@@ -1071,34 +1100,6 @@
                 </div>
             </div>
             <div class="workspace-actions-stack">
-                <div class="acc-item">
-                    <button type="button" class="accordion-btn-compact card-row-btn" onclick="toggleAccordion('contentMedidasObra')">
-                        <span class="acc-left-title">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 6H3"/><path d="M21 18H3"/><path d="M7 6v4"/><path d="M12 6v6"/><path d="M17 6v4"/></svg>
-                            <span>DIMENSIONS &amp; SITE SPACE</span>
-                        </span>
-                        <span class="acc-right-meta">
-                            <span class="stat-badge-pill" id="badgeSiteDims">20.4 × 10.4 M</span>
-                            <span class="arrow-indicator-right">▼</span>
-                        </span>
-                    </button>
-                    <div class="accordion-content" id="contentMedidasObra">
-                        <div class="dims-cards-grid">
-                            <div class="card">
-                                <div class="section-title" style="margin-top:0; margin-bottom:10px; text-align:left; color:var(--accent-bright);">PANEL AREA</div>
-                                <div class="card-row-dotted"><span>INSTALLED LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="totalLargo">0.00 M</span></div>
-                                <div class="card-row-dotted"><span>INSTALLED WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="totalAncho">0.00 M</span></div>
-                                <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL AREA</span><div class="dotted-line-fill"></div><span class="val" id="totalM2">0.00 M²</span></div>
-                            </div>
-                            <div class="card">
-                                <div class="section-title" style="margin-top:0; margin-bottom:10px; text-align:left; color:#e63946;">MINIMUM REQUIRED SPACE</div>
-                                <div class="card-row-dotted"><span>TOTAL SITE LENGTH</span><div class="dotted-line-fill"></div><span class="val" id="obraLargo">0.00 M</span></div>
-                                <div class="card-row-dotted"><span>TOTAL SITE WIDTH</span><div class="dotted-line-fill"></div><span class="val" id="obraAncho">0.00 M</span></div>
-                                <div class="card-row-dotted" style="margin-bottom:0 !important;"><span>TOTAL SITE AREA</span><div class="dotted-line-fill"></div><span class="val" id="obraM2">0.00 M²</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 <button type="button" id="btnFoamCalculator" class="trigger-acc-btn card-row-btn" onclick="openFoamCalculator()">
                     <span class="acc-left-title">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
@@ -1124,10 +1125,16 @@
                 <div class="accordion-content" id="contentMaterialsList">
                     <div class="total-box" style="margin-top: 0;">
                         <div id="materialsEditToolbar" style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-                            <button type="button" id="btnAddMoreMaterials" class="sub-action-btn sub-action-btn-accent" onclick="toggleModal(true)" style="margin-right:auto;">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                                <span>ADD MORE MATERIALS</span>
-                            </button>
+                            <div style="display:inline-flex; align-items:center; gap:6px; margin-right:auto; flex-wrap:wrap;">
+                                <button type="button" id="btnAddMoreMaterials" class="sub-action-btn sub-action-btn-accent" onclick="toggleModal(true)">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                    <span>ADD MORE MATERIALS</span>
+                                </button>
+                                <button type="button" id="btnStockSheet" class="sub-action-btn sub-action-btn-accent" onclick="openCompanyStockFile()">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                                    <span>STOCK</span>
+                                </button>
+                            </div>
                             <button type="button" id="btnResetMaterials" class="sub-action-btn" onclick="resetMaterialOverrides()" style="display:none; color:#f87171; border-color:rgba(248,113,113,0.45);"><span>RESET</span></button>
                             <button type="button" id="btnEditMaterials" class="sub-action-btn" onclick="toggleMaterialsEditMode()">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -1249,6 +1256,47 @@
     </div>
 </div>
 
+<div class="modal-overlay" id="flightModal" onclick="if(event.target===this) closeFlightModal();">
+    <div class="modal-box" style="max-width:440px;">
+        <div class="modal-header"><h2>FIND FLIGHT (SKYSCANNER)</h2></div>
+        <div class="modal-body" style="padding:16px 18px;">
+            <div class="flight-trip-toggle">
+                <button type="button" id="btnFlightRoundTrip" class="flight-trip-btn active" onclick="setFlightTripType('roundtrip')">ROUND TRIP</button>
+                <button type="button" id="btnFlightOneWay" class="flight-trip-btn" onclick="setFlightTripType('oneway')">ONE WAY</button>
+            </div>
+            <div class="flight-form-grid">
+                <div class="flight-field">
+                    <label for="flightOrigin">ORIGIN AIRPORT:</label>
+                    <input type="text" id="flightOrigin" value="SVQ" maxlength="3" placeholder="SVQ" autocomplete="off">
+                </div>
+                <div class="flight-field">
+                    <label for="flightDest">DESTINATION AIRPORT:</label>
+                    <input type="text" id="flightDest" value="" maxlength="3" placeholder="IATA (e.g. VLC)" autocomplete="off">
+                </div>
+            </div>
+            <div id="flightDestHint" class="flight-dest-hint"></div>
+            <div class="flight-form-grid">
+                <div class="flight-field">
+                    <label for="flightDepDate">DEPARTURE DATE:</label>
+                    <input type="date" id="flightDepDate" onchange="syncFlightReturnMin()">
+                </div>
+                <div class="flight-field" id="flightRetField">
+                    <label for="flightRetDate">RETURN DATE:</label>
+                    <input type="date" id="flightRetDate">
+                </div>
+            </div>
+            <div class="flight-field" style="max-width:140px;">
+                <label for="flightAdults">PASSENGERS:</label>
+                <input type="number" id="flightAdults" value="1" min="1" max="9">
+            </div>
+        </div>
+        <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="sub-action-btn" style="padding:10px 16px; font-size:12px;" onclick="closeFlightModal()"><span>CANCEL</span></button>
+            <button type="button" class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:10px 20px; border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer;" onclick="launchSkyscannerSearch()">SEARCH FLIGHTS</button>
+        </div>
+    </div>
+</div>
+
 <div class="custom-alert-overlay" id="alertaProyecto">
     <div class="custom-alert-box">
         <div class="custom-alert-title" id="alertaProyectoTitle">🚨 WARNING SYSTEM</div>
@@ -1262,6 +1310,32 @@
     console.warn('© 2026 Gene Witsman – UNREAL ICE RINKS v3.0. All rights reserved. Unauthorized reproduction is prohibited.');
     let contadorLineasOtros = 0;
     function toggleModal(open) { document.getElementById('modalAccesorios').style.display = open ? 'flex' : 'none'; }
+    function openCompanyStockFile() {
+        window.open('https://onedrive.live.com/:x:/g/personal/A1903296A1CDF250/s!AlDyzaGWMpChgbZbSiK_4MFIqM0Rhw?resid=A1903296A1CDF250!23387&ithint=file%2Cxlsx&e=f0txBn&migratedtospo=true&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3gvcyFBbER5emFHV01wQ2hnYlpiU2lLXzRNRklxTTBSaHc_ZT1mMHR4Qm4', '_blank', 'noopener,noreferrer');
+    }
+    function syncSingleTextFieldState(el) {
+        if (!el || el.readOnly || el.disabled) return;
+        const hasVal = String(el.value || '').trim().length > 0;
+        el.classList.toggle('field-has-value', hasVal);
+        el.classList.toggle('field-empty-shine', !hasVal);
+    }
+    function syncTextFieldStates(root) {
+        const scope = root || document;
+        scope.querySelectorAll('input[type="text"], textarea').forEach(syncSingleTextFieldState);
+    }
+    document.addEventListener('input', (e) => {
+        const t = e.target;
+        if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type === 'text'))) {
+            syncSingleTextFieldState(t);
+        }
+    });
+    document.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type === 'text'))) {
+            syncSingleTextFieldState(t);
+        }
+    });
+    document.addEventListener('DOMContentLoaded', () => syncTextFieldStates());
     function guardarAccesorios() { toggleModal(false); calcular(false); }
     function forzarPasoCincuenta(input) {
         let v = parseInt(input.value) || 0;
@@ -1337,6 +1411,7 @@
         if (txtNotas !== '') { bloquesNota.style.display = 'block'; } else { bloquesNota.style.display = 'none'; }
         const notesDot = document.getElementById('notesHasDataDot');
         if (notesDot) notesDot.style.display = txtNotas !== '' ? 'inline-block' : 'none';
+        if (typeof syncTextFieldStates === 'function') syncTextFieldStates();
         const hdrTitle = document.getElementById('headerProjTitle');
         if (hdrTitle) {
             const activeProjName = getCurrentProjectName();
@@ -1373,11 +1448,13 @@
     let _weatherTimer = null;
     let _lastWeatherQuery = '';
     let _lastWeatherState = null;
+    let _lastWeatherCoords = null;
     let _weatherReqSeq = 0;
     function resetWeatherState() {
         clearTimeout(_weatherTimer);
         _weatherReqSeq++;
         _lastWeatherState = null;
+        _lastWeatherCoords = null;
         _lastWeatherQuery = '';
         _renderWeatherTicker();
     }
@@ -1739,6 +1816,7 @@
                 _renderWeatherTicker();
                 return;
             }
+            _lastWeatherCoords = { query: query || '', lat, lon, label };
             const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`);
             if (reqSeq !== _weatherReqSeq) return;
             if (!wRes.ok) {
@@ -1837,6 +1915,198 @@
         const dest = (lines.length >= 2 ? lines.slice(1).join(', ') : lines[0]).replace(/^GPS:\s*/i, '').trim();
         const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
         window.open(url, '_blank', 'noopener');
+    }
+    const MAJOR_AIRPORTS = [
+        // Spain & Portugal
+        ['SVQ','Sevilla',37.418,-5.893],['MAD','Madrid',40.472,-3.561],['BCN','Barcelona',41.297,2.078],
+        ['VLC','Valencia',39.489,-0.482],['AGP','Málaga',36.675,-4.499],['ALC','Alicante',38.282,-0.558],
+        ['PMI','Palma de Mallorca',39.552,2.739],['IBZ','Ibiza',38.873,1.373],['MAH','Menorca',39.863,4.219],
+        ['BIO','Bilbao',43.301,-2.911],['SDR','Santander',43.427,-3.820],['OVD','Asturias',43.564,-6.034],
+        ['SCQ','Santiago de Compostela',42.896,-8.415],['VGO','Vigo',42.232,-8.627],['LCG','A Coruña',43.302,-8.377],
+        ['ZAZ','Zaragoza',41.666,-1.042],['GRX','Granada',37.189,-3.777],['XRY','Jerez',36.745,-6.060],
+        ['LEI','Almería',36.844,-2.370],['RMU','Murcia',37.803,-1.125],['VLL','Valladolid',41.706,-4.852],
+        ['EAS','San Sebastián',43.357,-1.791],['PNA','Pamplona',42.770,-1.646],['GRO','Girona',41.901,2.761],
+        ['REU','Reus',41.147,1.167],['LPA','Gran Canaria',27.932,-15.387],['TFS','Tenerife Sur',28.044,-16.572],
+        ['TFN','Tenerife Norte',28.483,-16.342],['ACE','Lanzarote',28.945,-13.605],['FUE','Fuerteventura',28.453,-13.864],
+        ['SPC','La Palma',28.626,-17.756],['LIS','Lisboa',38.781,-9.136],['OPO','Oporto',41.248,-8.681],
+        ['FAO','Faro',37.014,-7.966],['FNC','Funchal',32.698,-16.774],['PDL','Ponta Delgada',37.741,-25.698],
+        // France, Switzerland, Benelux, UK, Ireland
+        ['CDG','Paris Charles de Gaulle',49.010,2.548],['ORY','Paris Orly',48.723,2.379],['LYS','Lyon',45.726,5.091],
+        ['MRS','Marseille',43.439,5.221],['NCE','Nice',43.658,7.216],['TLS','Toulouse',43.629,1.364],
+        ['BOD','Bordeaux',44.828,-0.716],['NTE','Nantes',47.153,-1.611],['LIL','Lille',50.562,3.089],
+        ['SXB','Strasbourg',48.538,7.628],['MPL','Montpellier',43.576,3.963],['BIQ','Biarritz',43.468,-1.523],
+        ['GVA','Geneva',46.238,6.109],['ZRH','Zurich',47.465,8.549],['BSL','Basel Mulhouse',47.590,7.529],
+        ['BRU','Brussels',50.901,4.484],['CRL','Charleroi',50.459,4.454],['AMS','Amsterdam',52.309,4.764],
+        ['EIN','Eindhoven',51.450,5.375],['LUX','Luxembourg',49.623,6.204],
+        ['LHR','London Heathrow',51.471,-0.454],['LGW','London Gatwick',51.148,-0.190],['STN','London Stansted',51.885,0.235],
+        ['MAN','Manchester',53.354,-2.275],['BHX','Birmingham',52.454,-1.748],['EDI','Edinburgh',55.950,-3.373],
+        ['GLA','Glasgow',55.872,-4.433],['BRS','Bristol',51.383,-2.719],['DUB','Dublin',53.421,-6.270],['ORK','Cork',51.841,-8.491],
+        // Italy, Germany, Austria, Nordics, Eastern & Southern Europe
+        ['FCO','Rome Fiumicino',41.800,12.239],['MXP','Milan Malpensa',45.631,8.728],['BGY','Milan Bergamo',45.674,9.704],
+        ['VCE','Venice',45.505,12.352],['BLQ','Bologna',44.535,11.289],['NAP','Naples',40.886,14.291],
+        ['FLR','Florence',43.810,11.205],['TRN','Turin',45.201,7.650],['CTA','Catania',37.467,15.066],['PMO','Palermo',38.176,13.091],
+        ['FRA','Frankfurt',50.033,8.571],['MUC','Munich',48.354,11.786],['BER','Berlin',52.367,13.503],
+        ['DUS','Düsseldorf',51.289,6.767],['HAM','Hamburg',53.630,9.988],['STR','Stuttgart',48.690,9.222],
+        ['CGN','Cologne Bonn',50.866,7.143],['VIE','Vienna',48.110,16.570],['SZG','Salzburg',47.793,13.004],
+        ['CPH','Copenhagen',55.618,12.656],['ARN','Stockholm',59.652,17.919],['OSL','Oslo',60.194,11.100],
+        ['HEL','Helsinki',60.317,24.963],['WAW','Warsaw',52.166,20.967],['KRK','Kraków',50.078,19.785],
+        ['PRG','Prague',50.101,14.260],['BUD','Budapest',47.437,19.256],['OTP','Bucharest',44.572,26.102],
+        ['SOF','Sofia',42.695,23.406],['ATH','Athens',37.936,23.944],['SKG','Thessaloniki',40.520,22.971],
+        ['ZAG','Zagreb',45.743,16.069],['SPU','Split',43.539,16.298],['MLA','Malta',35.858,14.478],
+        ['LCA','Larnaca',34.875,33.625],['IST','Istanbul',41.275,28.752],
+        // North & South America
+        ['MIA','Miami',25.793,-80.291],['FLL','Fort Lauderdale',26.073,-80.153],['MCO','Orlando',28.429,-81.309],
+        ['TPA','Tampa',27.975,-82.533],['JFK','New York JFK',40.640,-73.779],['EWR','Newark',40.692,-74.169],
+        ['BOS','Boston',42.364,-71.005],['IAD','Washington Dulles',38.944,-77.456],['ATL','Atlanta',33.637,-84.428],
+        ['ORD','Chicago O\'Hare',41.979,-87.905],['DFW','Dallas Fort Worth',32.897,-97.038],['IAH','Houston',29.984,-95.341],
+        ['DEN','Denver',39.862,-104.673],['LAS','Las Vegas',36.080,-115.152],['PHX','Phoenix',33.434,-112.012],
+        ['LAX','Los Angeles',33.943,-118.408],['SFO','San Francisco',37.619,-122.375],['SEA','Seattle',47.449,-122.309],
+        ['YYZ','Toronto',43.677,-79.631],['YUL','Montreal',45.471,-73.741],['YVR','Vancouver',49.195,-123.184],
+        ['MEX','Mexico City',19.436,-99.072],['CUN','Cancún',21.037,-86.877],['GDL','Guadalajara',20.522,-103.311],
+        ['BOG','Bogotá',4.702,-74.147],['LIM','Lima',-12.022,-77.114],['SCL','Santiago',-33.393,-70.786],
+        ['EZE','Buenos Aires',-34.822,-58.536],['GRU','São Paulo',-23.436,-46.473],['GIG','Rio de Janeiro',-22.810,-43.251],
+        ['PTY','Panama City',9.071,-79.383],['SJO','San José',9.994,-84.209],['PUJ','Punta Cana',18.567,-68.363],
+        // Middle East, Africa & Asia-Pacific
+        ['DXB','Dubai',25.253,55.364],['AUH','Abu Dhabi',24.433,54.651],['DOH','Doha',25.273,51.608],
+        ['RUH','Riyadh',24.958,46.699],['JED','Jeddah',21.680,39.157],['TLV','Tel Aviv',32.011,34.887],
+        ['CMN','Casablanca',33.367,-7.590],['RAK','Marrakech',31.607,-8.036],['TNG','Tangier',35.727,-5.917],
+        ['CAI','Cairo',30.122,31.406],['JNB','Johannesburg',-26.139,28.246],['CPT','Cape Town',-33.965,18.602],
+        ['SIN','Singapore',1.350,103.994],['HKG','Hong Kong',22.309,113.915],['NRT','Tokyo Narita',35.765,140.386],
+        ['ICN','Seoul Incheon',37.469,126.451],['BKK','Bangkok',13.681,100.747],['SYD','Sydney',-33.946,151.177],['MEL','Melbourne',-37.673,144.843]
+    ];
+    let _flightTripType = 'roundtrip';
+    function _haversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371, toRad = d => d * Math.PI / 180;
+        const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+    function findNearestAirport(lat, lon) {
+        let best = null, bestKm = Infinity;
+        for (const [code, name, aLat, aLon] of MAJOR_AIRPORTS) {
+            const km = _haversineKm(lat, lon, aLat, aLon);
+            if (km < bestKm) { bestKm = km; best = { code, name, km: Math.round(km) }; }
+        }
+        return best;
+    }
+    function setFlightTripType(type) {
+        _flightTripType = (type === 'oneway') ? 'oneway' : 'roundtrip';
+        document.getElementById('btnFlightRoundTrip')?.classList.toggle('active', _flightTripType === 'roundtrip');
+        document.getElementById('btnFlightOneWay')?.classList.toggle('active', _flightTripType === 'oneway');
+        const retField = document.getElementById('flightRetField');
+        if (retField) retField.style.display = _flightTripType === 'oneway' ? 'none' : '';
+    }
+    function syncFlightReturnMin() {
+        const dep = document.getElementById('flightDepDate');
+        const ret = document.getElementById('flightRetDate');
+        if (!dep || !ret) return;
+        if (dep.value) {
+            ret.min = dep.value;
+            if (ret.value && ret.value < dep.value) ret.value = dep.value;
+        }
+    }
+    function closeFlightModal() {
+        const m = document.getElementById('flightModal');
+        if (m) m.style.display = 'none';
+    }
+    async function openFlightModal() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const modal = document.getElementById('flightModal');
+        if (!modal) return;
+        const origEl = document.getElementById('flightOrigin');
+        const destEl = document.getElementById('flightDest');
+        const hintEl = document.getElementById('flightDestHint');
+        const depEl = document.getElementById('flightDepDate');
+        const retEl = document.getElementById('flightRetDate');
+        const todayIso = new Date().toISOString().slice(0, 10);
+        if (depEl) depEl.min = todayIso;
+        if (retEl) retEl.min = (depEl && depEl.value) ? depEl.value : todayIso;
+        if (origEl && !origEl.value.trim()) origEl.value = 'SVQ';
+        setFlightTripType(_flightTripType);
+        modal.style.display = 'flex';
+        if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
+
+        const rawSite = (document.getElementById('inProyecto')?.value || '').trim();
+        const cleanedSite = rawSite
+            .split('\n')
+            .map(s => s.replace(/(?:\+?\d[\d\s\-().]{6,}\d)/g, ' ').replace(/\s+/g, ' ').trim())
+            .filter(Boolean)
+            .join(', ')
+            .trim();
+        if (!cleanedSite || cleanedSite.length < 3) {
+            if (destEl) destEl.value = '';
+            if (hintEl) hintEl.textContent = isEs ? 'Introduce el Lugar de Montaje o escribe un código IATA (ej. VLC, MAD, CDG).' : 'Enter Installation Site or type a 3-letter IATA code (e.g. VLC, MAD, CDG).';
+            if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
+            return;
+        }
+        const applyCoords = (lat, lon) => {
+            const nearest = findNearestAirport(lat, lon);
+            if (!nearest) return;
+            if (destEl) destEl.value = nearest.code;
+            if (hintEl) {
+                hintEl.textContent = isEs
+                    ? `✈ AEROPUERTO MÁS CERCANO: ${nearest.code} — ${nearest.name.toUpperCase()} (~${nearest.km} KM)`
+                    : `✈ NEAREST AIRPORT: ${nearest.code} — ${nearest.name.toUpperCase()} (~${nearest.km} KM)`;
+            }
+            if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
+        };
+        if (_lastWeatherCoords && _lastWeatherCoords.lat != null && _lastWeatherCoords.lon != null && (!_lastWeatherCoords.query || _lastWeatherCoords.query === cleanedSite)) {
+            applyCoords(_lastWeatherCoords.lat, _lastWeatherCoords.lon);
+            return;
+        }
+        if (hintEl) hintEl.textContent = isEs ? 'Buscando aeropuerto más cercano...' : 'Finding nearest airport...';
+        try {
+            const parsed = parseWeatherLocationQuery(cleanedSite);
+            const langParam = isEs ? 'es' : 'en';
+            let lat = null, lon = null;
+            const ccParam = parsed.countryCode ? `&countryCode=${encodeURIComponent(parsed.countryCode)}` : '';
+            for (const q of parsed.placeCandidates.slice(0, 4)) {
+                const gRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=${langParam}${ccParam}`);
+                if (!gRes.ok) continue;
+                const gData = await gRes.json();
+                if (gData.results && gData.results.length) {
+                    let best = gData.results[0], bestSc = scoreWeatherGeoResult(best, q, parsed);
+                    for (let i = 1; i < gData.results.length; i++) {
+                        const sc = scoreWeatherGeoResult(gData.results[i], q, parsed);
+                        if (sc > bestSc) { bestSc = sc; best = gData.results[i]; }
+                    }
+                    lat = best.latitude; lon = best.longitude;
+                    break;
+                }
+            }
+            if (lat != null && lon != null) {
+                _lastWeatherCoords = { query: cleanedSite, lat, lon, label: cleanedSite };
+                applyCoords(lat, lon);
+            } else if (hintEl) {
+                hintEl.textContent = isEs ? 'No se pudo detectar automáticamente. Escribe el código IATA de destino.' : 'Could not auto-detect. Enter a 3-letter destination IATA code.';
+            }
+        } catch(_) {
+            if (hintEl) hintEl.textContent = isEs ? 'Sin conexión para detectar aeropuerto. Escribe el código IATA.' : 'Offline — enter destination IATA code manually.';
+        }
+    }
+    function launchSkyscannerSearch() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const orig = ((document.getElementById('flightOrigin')?.value || 'SVQ').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 3)) || 'svq';
+        const dest = (document.getElementById('flightDest')?.value || '').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 3);
+        const depRaw = (document.getElementById('flightDepDate')?.value || '').trim();
+        const retRaw = (document.getElementById('flightRetDate')?.value || '').trim();
+        const adults = Math.max(1, Math.min(9, parseInt(document.getElementById('flightAdults')?.value, 10) || 1));
+        const fmtYYMMDD = iso => iso && iso.length === 10 ? (iso.slice(2, 4) + iso.slice(5, 7) + iso.slice(8, 10)) : '';
+        const depYY = fmtYYMMDD(depRaw);
+        const retYY = fmtYYMMDD(retRaw);
+        const isRound = (_flightTripType !== 'oneway');
+        const base = isEs ? 'https://www.skyscanner.es/transporte/vuelos' : 'https://www.skyscanner.net/transport/flights';
+        let path = `${base}/${orig}/`;
+        if (dest) {
+            path += `${dest}/`;
+            if (depYY) {
+                path += `${depYY}/`;
+                if (isRound && retYY) path += `${retYY}/`;
+            }
+        }
+        const url = `${path}?adults=${adults}&rtn=${isRound ? 1 : 0}`;
+        closeFlightModal();
+        window.open(url, '_blank', 'noopener,noreferrer');
     }
     function callSiteContact() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
@@ -2591,8 +2861,9 @@
         const largoPanelVal = parseFloat(document.getElementById('largoPanelMedida').value) || 1.980; const anchoPanelVal = parseFloat(document.getElementById('anchoPanelMedida').value) || 0.980;
         const DILATACION = 0.14; const tLargo = pLargo * largoPanelVal; const tAncho = pAncho * anchoPanelVal; const m2Totales = tLargo * tAncho;
         const totalPlacasPista = pLargo * pAncho;
-        document.getElementById('totalLargo').innerText = fmtLen(tLargo); document.getElementById('totalAncho').innerText = fmtLen(tAncho);
-        document.getElementById('totalM2').innerText = fmtArea(m2Totales);
+        const elTotalLargo = document.getElementById('totalLargo'); if (elTotalLargo) elTotalLargo.innerText = fmtLen(tLargo);
+        const elTotalAncho = document.getElementById('totalAncho'); if (elTotalAncho) elTotalAncho.innerText = fmtLen(tAncho);
+        const elTotalM2 = document.getElementById('totalM2'); if (elTotalM2) elTotalM2.innerText = fmtArea(m2Totales);
         
         document.getElementById('certPrintConfig').innerText = pLargo + ' X ' + pAncho;
         const certL = Math.ceil(tLargo), certW = Math.ceil(tAncho);
@@ -2601,11 +2872,12 @@
         
         if (esEntradaManual && m2Totales > 0) { document.getElementById('inSkates').value = Math.ceil(m2Totales / 50) * 20; autoCalcularEstanterias(); }
         const oLargo = tLargo + 0.60; const oAncho = tAncho + 0.60;
-        document.getElementById('obraLargo').innerText = fmtLen(oLargo); document.getElementById('obraAncho').innerText = fmtLen(oAncho);
-        document.getElementById('obraM2').innerText = fmtArea(oLargo * oAncho);
-        document.getElementById('kpiSize').innerText = fmtLen(tLargo) + ' × ' + fmtLen(tAncho);
-        document.getElementById('kpiArea').innerText = fmtArea(m2Totales);
-        document.getElementById('kpiSite').innerText = fmtLen(oLargo) + ' × ' + fmtLen(oAncho);
+        const elObraLargo = document.getElementById('obraLargo'); if (elObraLargo) elObraLargo.innerText = fmtLen(oLargo);
+        const elObraAncho = document.getElementById('obraAncho'); if (elObraAncho) elObraAncho.innerText = fmtLen(oAncho);
+        const elObraM2 = document.getElementById('obraM2'); if (elObraM2) elObraM2.innerText = fmtArea(oLargo * oAncho);
+        const elKpiSize = document.getElementById('kpiSize'); if (elKpiSize) elKpiSize.innerText = fmtLen(tLargo) + ' × ' + fmtLen(tAncho);
+        const elKpiArea = document.getElementById('kpiArea'); if (elKpiArea) elKpiArea.innerText = fmtArea(m2Totales);
+        const elKpiSite = document.getElementById('kpiSite'); if (elKpiSite) elKpiSite.innerText = fmtLen(oLargo) + ' × ' + fmtLen(oAncho);
         const nominalArea = totalPlacasPista * 2;
         const panVal = document.getElementById('inTipoPanel')?.value || 'LITE';
         const hdrSpecs = document.getElementById('headerProjSpecs');
@@ -2639,9 +2911,11 @@
         const ovP = document.getElementById('ovPanels');
         const ovB = document.getElementById('ovBarriers');
         const ovC = document.getElementById('ovCapacity');
+        const ovSpace = document.getElementById('ovSpaceReq');
         if (ovP) ovP.textContent = totalPlacasPista;
         if (ovB) ovB.textContent = granTotalVallas;
         if (ovC) ovC.textContent = '~' + skaterCapacity;
+        if (ovSpace) ovSpace.textContent = fmtLen(oLargo) + ' × ' + fmtLen(oAncho);
         const badgeSite = document.getElementById('badgeSiteDims');
         if (badgeSite) badgeSite.textContent = oLargo.toFixed(1) + ' × ' + oAncho.toFixed(1) + ' M';
         const badgeFoam = document.getElementById('badgeFoamRolls');
@@ -3939,6 +4213,18 @@
             'ADDITIONAL INFORMATION': 'ADDITIONAL INFORMATION', 'INFORMACIÓN ADICIONAL': 'ADDITIONAL INFORMATION',
             'USE GPS': 'USE GPS', 'USAR GPS': 'USE GPS',
             'NAVIGATE': 'NAVIGATE', 'NAVEGAR': 'NAVIGATE',
+            'FIND FLIGHT': 'FIND FLIGHT', 'BUSCAR VUELO': 'FIND FLIGHT',
+            'FIND FLIGHT (SKYSCANNER)': 'FIND FLIGHT (SKYSCANNER)', 'BUSCAR VUELO (SKYSCANNER)': 'FIND FLIGHT (SKYSCANNER)',
+            'ROUND TRIP': 'ROUND TRIP', 'IDA Y VUELTA': 'ROUND TRIP',
+            'ONE WAY': 'ONE WAY', 'SOLO IDA': 'ONE WAY',
+            'ORIGIN AIRPORT:': 'ORIGIN AIRPORT:', 'AEROPUERTO ORIGEN:': 'ORIGIN AIRPORT:',
+            'DESTINATION AIRPORT:': 'DESTINATION AIRPORT:', 'AEROPUERTO DESTINO:': 'DESTINATION AIRPORT:',
+            'DEPARTURE DATE:': 'DEPARTURE DATE:', 'FECHA IDA:': 'DEPARTURE DATE:',
+            'RETURN DATE:': 'RETURN DATE:', 'FECHA VUELTA:': 'RETURN DATE:',
+            'PASSENGERS:': 'PASSENGERS:', 'PASAJEROS:': 'PASSENGERS:',
+            'SEARCH FLIGHTS': 'SEARCH FLIGHTS', 'BUSCAR VUELOS': 'SEARCH FLIGHTS',
+            'SPACE REQUIRED:': 'SPACE REQUIRED:', 'ESPACIO REQUERIDO:': 'SPACE REQUIRED:',
+            'STOCK': 'STOCK',
             'CALL': 'CALL', 'LLAMAR': 'CALL',
             'PROJECTS': 'PROJECTS', 'PROYECTOS': 'PROJECTS',
             'LOAD PROJECT': 'LOAD PROJECT', 'CARGAR PROYECTO': 'LOAD PROJECT',
@@ -4085,6 +4371,18 @@
             'ADDITIONAL INFORMATION': 'INFORMACIÓN ADICIONAL', 'INFORMACIÓN ADICIONAL': 'INFORMACIÓN ADICIONAL',
             'USE GPS': 'USAR GPS', 'USAR GPS': 'USAR GPS',
             'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
+            'FIND FLIGHT': 'BUSCAR VUELO', 'BUSCAR VUELO': 'BUSCAR VUELO',
+            'FIND FLIGHT (SKYSCANNER)': 'BUSCAR VUELO (SKYSCANNER)', 'BUSCAR VUELO (SKYSCANNER)': 'BUSCAR VUELO (SKYSCANNER)',
+            'ROUND TRIP': 'IDA Y VUELTA', 'IDA Y VUELTA': 'IDA Y VUELTA',
+            'ONE WAY': 'SOLO IDA', 'SOLO IDA': 'SOLO IDA',
+            'ORIGIN AIRPORT:': 'AEROPUERTO ORIGEN:', 'AEROPUERTO ORIGEN:': 'AEROPUERTO ORIGEN:',
+            'DESTINATION AIRPORT:': 'AEROPUERTO DESTINO:', 'AEROPUERTO DESTINO:': 'AEROPUERTO DESTINO:',
+            'DEPARTURE DATE:': 'FECHA IDA:', 'FECHA IDA:': 'FECHA IDA:',
+            'RETURN DATE:': 'FECHA VUELTA:', 'FECHA VUELTA:': 'FECHA VUELTA:',
+            'PASSENGERS:': 'PASAJEROS:', 'PASAJEROS:': 'PASAJEROS:',
+            'SEARCH FLIGHTS': 'BUSCAR VUELOS', 'BUSCAR VUELOS': 'BUSCAR VUELOS',
+            'SPACE REQUIRED:': 'ESPACIO REQUERIDO:', 'ESPACIO REQUERIDO:': 'ESPACIO REQUERIDO:',
+            'STOCK': 'STOCK',
             'CALL': 'LLAMAR', 'LLAMAR': 'LLAMAR',
             'PROJECTS': 'PROYECTOS', 'PROYECTOS': 'PROYECTOS',
             'LOAD PROJECT': 'CARGAR PROYECTO', 'CARGAR PROYECTO': 'CARGAR PROYECTO',
@@ -5745,11 +6043,6 @@
             target: '#btnMoveGate',
             en: ['MOVE GATE', 'Steps the red entrance gate around the perimeter barrier slots one position at a time. You can also tap the rink perimeter directly in 2D view.'],
             es: ['MOVER PUERTA', 'Desplaza la puerta roja por todo el perímetro de la pista posición por posición. También puedes tocar el borde directamente en vista 2D.']
-        },
-        {
-            target: '[onclick*="contentMedidasObra"]',
-            en: ['DIMENSIONS & SITE SPACE', 'Shows the exact installed panel dimensions and the minimum required site space including barrier support clearances.'],
-            es: ['MEDIDAS Y ESPACIO DE OBRA', 'Muestra las dimensiones reales de los paneles instalados y el espacio mínimo de obra necesario incluyendo soportes.']
         },
         {
             target: '#btnFoamCalculator',
