@@ -1976,17 +1976,31 @@
     function navigateToProjectLocation() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const raw = (document.getElementById('inProyecto')?.value || '').trim();
-        const lines = raw.split('\n').map(s => s.trim()).filter(s => s && !/(\+?\d[\d\s\-().]{6,}\d)/.test(s));
-        if (!lines.length) {
+        const gpsMatch = raw.match(/GPS:\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/i);
+        let dest = '';
+        if (gpsMatch) {
+            dest = `${gpsMatch[1]},${gpsMatch[2]}`;
+        } else {
+            const lines = raw
+                .split('\n')
+                .map(s => s
+                    .replace(/^GPS:\s*/i, '')
+                    .replace(/(?:\+?\d[\d\s\-().]{6,}\d)/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .replace(/^[\s\-–—,|]+|[\s\-–—,|]+$/g, '')
+                    .trim())
+                .filter(Boolean);
+            dest = lines.join(', ').trim();
+        }
+        if (!dest) {
             mostrarAlertaPersonalizada(
                 isEs ? 'Introduce primero la ubicación del proyecto para abrir el navegador GPS.' : 'Please enter the project location first to open GPS navigation.',
                 isEs ? 'NAVEGACIÓN GPS' : 'GPS NAVIGATION'
             );
             return;
         }
-        const dest = (lines.length >= 2 ? lines.slice(1).join(', ') : lines[0]).replace(/^GPS:\s*/i, '').trim();
         const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
-        window.open(url, '_blank', 'noopener');
+        window.open(url, '_blank', 'noopener,noreferrer');
     }
     const MAJOR_AIRPORTS = [
         // Spain & Portugal
