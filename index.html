@@ -400,8 +400,13 @@
         .flight-field label { display: block; font-size: 10.5px; margin-bottom: 4px; color: var(--secondary); }
         .flight-field input[type='date'], .flight-field input[type='number'], .flight-field input[type='text'] { width: 100% !important; padding: 9px 10px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--primary); background: #0c111b; font-weight: 700; }
         body.theme-light .flight-field input[type='date'], body.theme-light .flight-field input[type='number'], body.theme-light .flight-field input[type='text'] { background: #ffffff !important; color: var(--primary) !important; }
-        .flight-dest-hint { font-size: 11px; color: var(--accent-bright); font-weight: 600; margin-bottom: 10px; min-height: 16px; }
+        .flight-dest-hint { font-size: 11px; color: var(--accent-bright); font-weight: 600; margin-bottom: 6px; min-height: 16px; }
         body.theme-light .flight-dest-hint { color: var(--accent-dark); }
+        .flight-airport-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .flight-airport-chip { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: #0c111b; color: var(--secondary); font-size: 10.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+        .flight-airport-chip.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent-bright); }
+        body.theme-light .flight-airport-chip { background: #f1f5f9; color: var(--secondary); }
+        body.theme-light .flight-airport-chip.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent-dark); }
         @media (max-width: 520px) {
             .field-label-or-row { gap: 6px; }
             .field-label-or-row > label { font-size: 9.5px; letter-spacing: 0.15px; white-space: normal; }
@@ -1275,6 +1280,7 @@
                 </div>
             </div>
             <div id="flightDestHint" class="flight-dest-hint"></div>
+            <div id="flightAirportChips" class="flight-airport-chips" style="display:none;"></div>
             <div class="flight-form-grid">
                 <div class="flight-field">
                     <label for="flightDepDate">DEPARTURE DATE:</label>
@@ -1981,13 +1987,82 @@
         const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
         return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
+    let _flightReqSeq = 0;
+    function findNearestAirports(lat, lon, count = 4) {
+        return MAJOR_AIRPORTS
+            .map(([code, name, aLat, aLon]) => ({
+                code, name, lat: aLat, lon: aLon,
+                km: Math.round(_haversineKm(lat, lon, aLat, aLon)),
+                driveSec: null,
+                driveKm: null
+            }))
+            .sort((a, b) => a.km - b.km)
+            .slice(0, count);
+    }
     function findNearestAirport(lat, lon) {
-        let best = null, bestKm = Infinity;
-        for (const [code, name, aLat, aLon] of MAJOR_AIRPORTS) {
-            const km = _haversineKm(lat, lon, aLat, aLon);
-            if (km < bestKm) { bestKm = km; best = { code, name, km: Math.round(km) }; }
+        return findNearestAirports(lat, lon, 1)[0] || null;
+    }
+    function _formatDriveTime(sec) {
+        if (!Number.isFinite(sec) || sec <= 0) return '';
+        const mins = Math.round(sec / 60);
+        if (mins < 60) return `${mins} min`;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return m ? `${h}h ${m}m` : `${h}h`;
+    }
+    async function resolveNearestAirportsByCar(lat, lon, candidates) {
+        if (!candidates || !candidates.length) return [];
+        const coords = [`${lon.toFixed(5)},${lat.toFixed(5)}`]
+            .concat(candidates.map(c => `${c.lon.toFixed(5)},${c.lat.toFixed(5)}`))
+            .join(';');
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+        try {
+            const url = `https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=duration,distance`;
+            const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+            if (!res.ok) return candidates;
+            const data = await res.json();
+            const durs = data && data.durations && data.durations[0];
+            const dists = data && data.distances && data.distances[0];
+            if (!Array.isArray(durs)) return candidates;
+            const enriched = candidates.map((c, idx) => {
+                const dSec = durs[idx + 1];
+                const dM = Array.isArray(dists) ? dists[idx + 1] : null;
+                return {
+                    ...c,
+                    driveSec: (typeof dSec === 'number' && Number.isFinite(dSec) && dSec > 0) ? dSec : null,
+                    driveKm: (typeof dM === 'number' && Number.isFinite(dM) && dM > 0) ? Math.round(dM / 1000) : null
+                };
+            });
+            return enriched.sort((a, b) => {
+                if (a.driveSec != null && b.driveSec != null) return a.driveSec - b.driveSec;
+                if (a.driveSec != null) return -1;
+                if (b.driveSec != null) return 1;
+                return a.km - b.km;
+            });
+        } catch(_) {
+            return candidates;
+        } finally {
+            if (timer) clearTimeout(timer);
         }
-        return best;
+    }
+    function selectFlightAirportChip(code, name, driveSec, driveKm, airKm) {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const destEl = document.getElementById('flightDest');
+        const hintEl = document.getElementById('flightDestHint');
+        if (destEl) destEl.value = code;
+        if (hintEl) {
+            const distStr = driveSec
+                ? `${_formatDriveTime(driveSec)} · ${driveKm || airKm} KM`
+                : `~${airKm} KM`;
+            hintEl.textContent = isEs
+                ? `✈ AEROPUERTO: ${code} — ${name.toUpperCase()} (${distStr})`
+                : `✈ AIRPORT: ${code} — ${name.toUpperCase()} (${distStr})`;
+        }
+        document.querySelectorAll('#flightAirportChips .flight-airport-chip').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.code === code);
+        });
+        if (typeof syncTextFieldStates === 'function') syncTextFieldStates(document.getElementById('flightModal'));
     }
     function setFlightTripType(type) {
         _flightTripType = (type === 'oneway') ? 'oneway' : 'roundtrip';
@@ -2010,18 +2085,21 @@
         if (m) m.style.display = 'none';
     }
     async function openFlightModal() {
+        const reqSeq = ++_flightReqSeq;
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const modal = document.getElementById('flightModal');
         if (!modal) return;
         const origEl = document.getElementById('flightOrigin');
         const destEl = document.getElementById('flightDest');
         const hintEl = document.getElementById('flightDestHint');
+        const chipsEl = document.getElementById('flightAirportChips');
         const depEl = document.getElementById('flightDepDate');
         const retEl = document.getElementById('flightRetDate');
         const todayIso = new Date().toISOString().slice(0, 10);
         if (depEl) depEl.min = todayIso;
         if (retEl) retEl.min = (depEl && depEl.value) ? depEl.value : todayIso;
         if (origEl && !origEl.value.trim()) origEl.value = 'SVQ';
+        if (chipsEl) { chipsEl.innerHTML = ''; chipsEl.style.display = 'none'; }
         setFlightTripType(_flightTripType);
         modal.style.display = 'flex';
         if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
@@ -2039,19 +2117,41 @@
             if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
             return;
         }
-        const applyCoords = (lat, lon) => {
-            const nearest = findNearestAirport(lat, lon);
-            if (!nearest) return;
-            if (destEl) destEl.value = nearest.code;
+        const applyCoords = async (lat, lon) => {
+            const cands = findNearestAirports(lat, lon, 4);
+            if (!cands.length) return;
+            if (destEl) destEl.value = cands[0].code;
             if (hintEl) {
                 hintEl.textContent = isEs
-                    ? `✈ AEROPUERTO MÁS CERCANO: ${nearest.code} — ${nearest.name.toUpperCase()} (~${nearest.km} KM)`
-                    : `✈ NEAREST AIRPORT: ${nearest.code} — ${nearest.name.toUpperCase()} (~${nearest.km} KM)`;
+                    ? 'Calculando aeropuerto más cercano en coche...'
+                    : 'Calculating nearest airport by car...';
+            }
+            if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
+            const ranked = await resolveNearestAirportsByCar(lat, lon, cands);
+            if (reqSeq !== _flightReqSeq) return;
+            const best = ranked[0];
+            if (!best) return;
+            if (destEl) destEl.value = best.code;
+            if (hintEl) {
+                const distStr = best.driveSec
+                    ? `${_formatDriveTime(best.driveSec)} · ${best.driveKm || best.km} KM`
+                    : `~${best.km} KM`;
+                hintEl.textContent = isEs
+                    ? `✈ MÁS CERCANO EN COCHE: ${best.code} — ${best.name.toUpperCase()} (${distStr})`
+                    : `✈ NEAREST BY CAR: ${best.code} — ${best.name.toUpperCase()} (${distStr})`;
+            }
+            if (chipsEl && ranked.length > 1) {
+                chipsEl.innerHTML = ranked.slice(0, 3).map((a, idx) => {
+                    const tStr = a.driveSec ? _formatDriveTime(a.driveSec) : `${a.km}km`;
+                    const safeName = a.name.replace(/'/g, "\\'");
+                    return `<button type="button" class="flight-airport-chip${idx === 0 ? ' active' : ''}" data-code="${a.code}" onclick="selectFlightAirportChip('${a.code}','${safeName}',${a.driveSec || 0},${a.driveKm || 0},${a.km})">✈ ${a.code} · ${tStr}</button>`;
+                }).join('');
+                chipsEl.style.display = 'flex';
             }
             if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
         };
         if (_lastWeatherCoords && _lastWeatherCoords.lat != null && _lastWeatherCoords.lon != null && (!_lastWeatherCoords.query || _lastWeatherCoords.query === cleanedSite)) {
-            applyCoords(_lastWeatherCoords.lat, _lastWeatherCoords.lon);
+            await applyCoords(_lastWeatherCoords.lat, _lastWeatherCoords.lon);
             return;
         }
         if (hintEl) hintEl.textContent = isEs ? 'Buscando aeropuerto más cercano...' : 'Finding nearest airport...';
@@ -2074,9 +2174,10 @@
                     break;
                 }
             }
+            if (reqSeq !== _flightReqSeq) return;
             if (lat != null && lon != null) {
                 _lastWeatherCoords = { query: cleanedSite, lat, lon, label: cleanedSite };
-                applyCoords(lat, lon);
+                await applyCoords(lat, lon);
             } else if (hintEl) {
                 hintEl.textContent = isEs ? 'No se pudo detectar automáticamente. Escribe el código IATA de destino.' : 'Could not auto-detect. Enter a 3-letter destination IATA code.';
             }
@@ -2085,7 +2186,6 @@
         }
     }
     function launchSkyscannerSearch() {
-        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const orig = ((document.getElementById('flightOrigin')?.value || 'SVQ').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 3)) || 'svq';
         const dest = (document.getElementById('flightDest')?.value || '').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 3);
         const depRaw = (document.getElementById('flightDepDate')?.value || '').trim();
@@ -2095,7 +2195,7 @@
         const depYY = fmtYYMMDD(depRaw);
         const retYY = fmtYYMMDD(retRaw);
         const isRound = (_flightTripType !== 'oneway');
-        const base = isEs ? 'https://www.skyscanner.es/transporte/vuelos' : 'https://www.skyscanner.net/transport/flights';
+        const base = 'https://www.skyscanner.es/transporte/vuelos';
         let path = `${base}/${orig}/`;
         if (dest) {
             path += `${dest}/`;
@@ -2104,7 +2204,7 @@
                 if (isRound && retYY) path += `${retYY}/`;
             }
         }
-        const url = `${path}?adults=${adults}&rtn=${isRound ? 1 : 0}`;
+        const url = `${path}?adults=${adults}&rtn=${isRound ? 1 : 0}&currency=EUR&locale=es-ES&market=ES`;
         closeFlightModal();
         window.open(url, '_blank', 'noopener,noreferrer');
     }
