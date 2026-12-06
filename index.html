@@ -432,6 +432,15 @@
         .flight-cal-day.is-start, .flight-cal-day.is-end { background: var(--accent) !important; color: var(--accent-fg) !important; font-weight: 700; border-radius: 8px; box-shadow: 0 2px 8px var(--accent-bg); }
         body.theme-light .flight-cal-day.is-start, body.theme-light .flight-cal-day.is-end { color: #ffffff !important; }
         .flight-cal-footer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+        .flight-multi-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .flight-leg-card { background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+        body.theme-light .flight-leg-card { background: #f8fafc; }
+        .flight-leg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 10px; font-weight: 700; color: var(--accent-bright); letter-spacing: 0.4px; text-transform: uppercase; }
+        body.theme-light .flight-leg-head { color: var(--accent-dark); }
+        .flight-leg-grid { display: grid; grid-template-columns: 74px 74px 1fr; gap: 6px; align-items: center; }
+        .flight-leg-grid input[type='text'] { width: 100% !important; padding: 7px 6px; text-align: center; font-size: 12.5px; font-weight: 700; border-radius: 8px; }
+        .flight-leg-grid .flight-date-pill { padding: 7px 8px; font-size: 11.5px; border-radius: 8px; }
+        .flight-leg-remove { background: transparent; border: none; color: #f87171; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0 4px; }
         @media (max-width: 520px) {
             .field-label-or-row { gap: 6px; }
             .field-label-or-row > label { font-size: 9.5px; letter-spacing: 0.15px; white-space: normal; }
@@ -1293,38 +1302,48 @@
             <div class="flight-trip-toggle">
                 <button type="button" id="btnFlightRoundTrip" class="flight-trip-btn active" onclick="setFlightTripType('roundtrip')">ROUND TRIP</button>
                 <button type="button" id="btnFlightOneWay" class="flight-trip-btn" onclick="setFlightTripType('oneway')">ONE WAY</button>
+                <button type="button" id="btnFlightMulti" class="flight-trip-btn" onclick="setFlightTripType('multi')">MULTI-CITY</button>
             </div>
-            <div class="flight-form-grid">
-                <div class="flight-field">
-                    <label for="flightOrigin">ORIGIN AIRPORT:</label>
-                    <input type="text" id="flightOrigin" value="SVQ" maxlength="3" placeholder="SVQ" autocomplete="off">
+            <div id="flightSingleSection">
+                <div class="flight-form-grid">
+                    <div class="flight-field">
+                        <label for="flightOrigin">ORIGIN AIRPORT:</label>
+                        <input type="text" id="flightOrigin" value="SVQ" maxlength="3" placeholder="SVQ" autocomplete="off">
+                    </div>
+                    <div class="flight-field">
+                        <label for="flightDest">DESTINATION AIRPORT:</label>
+                        <input type="text" id="flightDest" value="" maxlength="3" placeholder="IATA (e.g. VLC)" autocomplete="off">
+                    </div>
                 </div>
-                <div class="flight-field">
-                    <label for="flightDest">DESTINATION AIRPORT:</label>
-                    <input type="text" id="flightDest" value="" maxlength="3" placeholder="IATA (e.g. VLC)" autocomplete="off">
+                <div id="flightDestHint" class="flight-dest-hint"></div>
+                <div id="flightAirportChips" class="flight-airport-chips" style="display:none;"></div>
+                <div class="flight-form-grid">
+                    <div class="flight-field">
+                        <label>DEPARTURE DATE:</label>
+                        <input type="hidden" id="flightDepDate" value="">
+                        <button type="button" id="flightDepPill" class="flight-date-pill is-empty active-pick" onclick="focusFlightDatePick('dep')">
+                            <span id="flightDepLabel">SELECT DATE</span>
+                            <span style="opacity:0.75;">📅</span>
+                        </button>
+                    </div>
+                    <div class="flight-field" id="flightRetField">
+                        <label>RETURN DATE:</label>
+                        <input type="hidden" id="flightRetDate" value="">
+                        <button type="button" id="flightRetPill" class="flight-date-pill is-empty" onclick="focusFlightDatePick('ret')">
+                            <span id="flightRetLabel">SELECT DATE</span>
+                            <span style="opacity:0.75;">📅</span>
+                        </button>
+                    </div>
                 </div>
             </div>
-            <div id="flightDestHint" class="flight-dest-hint"></div>
-            <div id="flightAirportChips" class="flight-airport-chips" style="display:none;"></div>
-            <div class="flight-form-grid">
-                <div class="flight-field">
-                    <label>DEPARTURE DATE:</label>
-                    <input type="hidden" id="flightDepDate" value="">
-                    <button type="button" id="flightDepPill" class="flight-date-pill is-empty active-pick" onclick="focusFlightDatePick('dep')">
-                        <span id="flightDepLabel">SELECT DATE</span>
-                        <span style="opacity:0.75;">📅</span>
-                    </button>
-                </div>
-                <div class="flight-field" id="flightRetField">
-                    <label>RETURN DATE:</label>
-                    <input type="hidden" id="flightRetDate" value="">
-                    <button type="button" id="flightRetPill" class="flight-date-pill is-empty" onclick="focusFlightDatePick('ret')">
-                        <span id="flightRetLabel">SELECT DATE</span>
-                        <span style="opacity:0.75;">📅</span>
-                    </button>
-                </div>
+            <div id="flightMultiSection" style="display:none;">
+                <div id="flightMultiHint" class="flight-dest-hint"></div>
+                <div id="flightMultiList" class="flight-multi-list"></div>
+                <button type="button" id="btnAddFlightLeg" class="sub-action-btn sub-action-btn-accent" style="width:100%; justify-content:center; margin-bottom:10px; padding:7px 10px;" onclick="addFlightMultiLeg()">
+                    <span>+ ADD FLIGHT</span>
+                </button>
             </div>
-            <div class="flight-cal-box" id="flightCalendarBox">
+            <div class="flight-cal-box" id="flightCalendarBox" style="display:none;">
                 <div class="flight-cal-header">
                     <button type="button" id="btnFlightCalPrev" class="flight-cal-nav" onclick="shiftFlightCalMonth(-1)" aria-label="Previous month">‹</button>
                     <span id="flightCalTitle" class="flight-cal-title"></span>
@@ -2130,6 +2149,12 @@
     let _flightCalYear = new Date().getFullYear();
     let _flightCalMonth = new Date().getMonth();
     let _flightPicking = 'dep';
+    let _flightCalOpen = false;
+    let _flightMultiLegs = [
+        { orig: 'SVQ', dest: '', date: '' },
+        { orig: '', dest: 'SVQ', date: '' }
+    ];
+    let _flightActiveMultiIdx = -1;
     function _toLocalIsoDate(y, m, d) {
         return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     }
@@ -2145,9 +2170,104 @@
         const mon = (isEs ? monthsEs : monthsEn)[m - 1] || '';
         return `${String(d).padStart(2, '0')} ${mon} ${y}`;
     }
+    function _setFlightCalVisible(show) {
+        _flightCalOpen = !!show;
+        const box = document.getElementById('flightCalendarBox');
+        if (box) box.style.display = _flightCalOpen ? 'block' : 'none';
+    }
+    function _jumpFlightCalToIso(iso) {
+        if (iso && iso.length === 10) {
+            const [y, m] = iso.split('-').map(Number);
+            _flightCalYear = y;
+            _flightCalMonth = m - 1;
+        }
+    }
     function focusFlightDatePick(which) {
-        _flightPicking = (which === 'ret' && _flightTripType !== 'oneway') ? 'ret' : 'dep';
+        const nextPick = (which === 'ret' && _flightTripType !== 'oneway') ? 'ret' : 'dep';
+        if (_flightCalOpen && _flightPicking === nextPick) {
+            _setFlightCalVisible(false);
+            renderFlightCalendar();
+            return;
+        }
+        _flightPicking = nextPick;
+        const curVal = document.getElementById(nextPick === 'ret' ? 'flightRetDate' : 'flightDepDate')?.value || '';
+        if (curVal) _jumpFlightCalToIso(curVal);
+        _setFlightCalVisible(true);
         renderFlightCalendar();
+    }
+    function updateFlightMultiLegField(idx, field, val) {
+        if (!_flightMultiLegs[idx]) return;
+        const clean = String(val || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+        const prevDest = _flightMultiLegs[idx].dest;
+        _flightMultiLegs[idx][field] = clean;
+        if (field === 'dest' && _flightMultiLegs[idx + 1] && (!_flightMultiLegs[idx + 1].orig || _flightMultiLegs[idx + 1].orig === prevDest)) {
+            _flightMultiLegs[idx + 1].orig = clean;
+            const nextOrigInput = document.getElementById(`flightMultiOrig_${idx + 1}`);
+            if (nextOrigInput) {
+                nextOrigInput.value = clean;
+                if (typeof syncSingleTextFieldState === 'function') syncSingleTextFieldState(nextOrigInput);
+            }
+        }
+    }
+    function addFlightMultiLeg() {
+        if (_flightMultiLegs.length >= 4) return;
+        const last = _flightMultiLegs[_flightMultiLegs.length - 1];
+        _flightMultiLegs.push({ orig: (last && last.dest) ? last.dest : '', dest: 'SVQ', date: '' });
+        renderFlightMultiLegs();
+    }
+    function removeFlightMultiLeg(idx) {
+        if (_flightMultiLegs.length <= 2) return;
+        _flightMultiLegs.splice(idx, 1);
+        if (_flightActiveMultiIdx === idx) {
+            _flightActiveMultiIdx = -1;
+            _setFlightCalVisible(false);
+        } else if (_flightActiveMultiIdx > idx) {
+            _flightActiveMultiIdx--;
+        }
+        renderFlightMultiLegs();
+        renderFlightCalendar();
+    }
+    function focusFlightMultiDate(idx) {
+        if (!_flightMultiLegs[idx]) return;
+        if (_flightCalOpen && _flightActiveMultiIdx === idx) {
+            _flightActiveMultiIdx = -1;
+            _setFlightCalVisible(false);
+            renderFlightMultiLegs();
+            return;
+        }
+        _flightActiveMultiIdx = idx;
+        const refDate = _flightMultiLegs[idx].date || (idx > 0 ? _flightMultiLegs[idx - 1].date : '');
+        if (refDate) _jumpFlightCalToIso(refDate);
+        _setFlightCalVisible(true);
+        renderFlightMultiLegs();
+        renderFlightCalendar();
+    }
+    function renderFlightMultiLegs() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const listEl = document.getElementById('flightMultiList');
+        const addBtn = document.getElementById('btnAddFlightLeg');
+        if (!listEl) return;
+        listEl.innerHTML = _flightMultiLegs.map((leg, idx) => {
+            const isActive = (_flightCalOpen && _flightActiveMultiIdx === idx);
+            const dateLbl = _formatFlightDateShort(leg.date, isEs);
+            const pillCls = `flight-date-pill ${leg.date ? 'is-filled' : 'is-empty'}${isActive ? ' active-pick' : ''}`;
+            const delBtn = _flightMultiLegs.length > 2
+                ? `<button type="button" class="flight-leg-remove" onclick="removeFlightMultiLeg(${idx})" title="${isEs ? 'Eliminar tramo' : 'Remove flight'}">✕</button>`
+                : '';
+            return `<div class="flight-leg-card">
+                <div class="flight-leg-head"><span>✈ ${isEs ? 'VUELO' : 'FLIGHT'} ${idx + 1}</span>${delBtn}</div>
+                <div class="flight-leg-grid">
+                    <input type="text" id="flightMultiOrig_${idx}" value="${leg.orig}" maxlength="3" placeholder="${isEs ? 'ORI' : 'FROM'}" autocomplete="off" oninput="updateFlightMultiLegField(${idx},'orig',this.value)">
+                    <input type="text" id="flightMultiDest_${idx}" value="${leg.dest}" maxlength="3" placeholder="${isEs ? 'DES' : 'TO'}" autocomplete="off" oninput="updateFlightMultiLegField(${idx},'dest',this.value)">
+                    <button type="button" class="${pillCls}" onclick="focusFlightMultiDate(${idx})">
+                        <span>${dateLbl}</span>
+                        <span style="opacity:0.75;">📅</span>
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+        if (addBtn) addBtn.style.display = _flightMultiLegs.length >= 4 ? 'none' : 'inline-flex';
+        if (typeof syncTextFieldStates === 'function') syncTextFieldStates(listEl);
     }
     function shiftFlightCalMonth(delta) {
         const now = new Date();
@@ -2164,15 +2284,39 @@
         renderFlightCalendar();
     }
     function clearFlightDates() {
-        const depEl = document.getElementById('flightDepDate');
-        const retEl = document.getElementById('flightRetDate');
-        if (depEl) depEl.value = '';
-        if (retEl) retEl.value = '';
-        _flightPicking = 'dep';
+        if (_flightTripType === 'multi') {
+            _flightMultiLegs.forEach(l => { l.date = ''; });
+            _flightActiveMultiIdx = -1;
+            _setFlightCalVisible(false);
+            renderFlightMultiLegs();
+        } else {
+            const depEl = document.getElementById('flightDepDate');
+            const retEl = document.getElementById('flightRetDate');
+            if (depEl) depEl.value = '';
+            if (retEl) retEl.value = '';
+            _flightPicking = 'dep';
+            _setFlightCalVisible(true);
+        }
         renderFlightCalendar();
     }
     function pickFlightCalDate(iso) {
         if (!iso || iso < _todayLocalIso()) return;
+        if (_flightTripType === 'multi') {
+            if (_flightActiveMultiIdx >= 0 && _flightMultiLegs[_flightActiveMultiIdx]) {
+                _flightMultiLegs[_flightActiveMultiIdx].date = iso;
+                // Keep subsequent leg dates >= this leg's date
+                for (let i = _flightActiveMultiIdx + 1; i < _flightMultiLegs.length; i++) {
+                    if (_flightMultiLegs[i].date && _flightMultiLegs[i].date < iso) {
+                        _flightMultiLegs[i].date = iso;
+                    }
+                }
+                _flightActiveMultiIdx = -1;
+                _setFlightCalVisible(false);
+                renderFlightMultiLegs();
+                renderFlightCalendar();
+            }
+            return;
+        }
         const depEl = document.getElementById('flightDepDate');
         const retEl = document.getElementById('flightRetDate');
         if (!depEl || !retEl) return;
@@ -2180,6 +2324,7 @@
             depEl.value = iso;
             retEl.value = '';
             _flightPicking = 'dep';
+            _setFlightCalVisible(false);
         } else if (_flightPicking === 'dep' || !depEl.value || (depEl.value && retEl.value)) {
             depEl.value = iso;
             retEl.value = '';
@@ -2192,6 +2337,7 @@
             } else {
                 retEl.value = iso;
                 _flightPicking = 'dep';
+                _setFlightCalVisible(false);
             }
         }
         renderFlightCalendar();
@@ -2212,14 +2358,19 @@
         if (depPill) {
             depPill.classList.toggle('is-empty', !depVal);
             depPill.classList.toggle('is-filled', !!depVal);
-            depPill.classList.toggle('active-pick', _flightPicking === 'dep' || _flightTripType === 'oneway');
+            depPill.classList.toggle('active-pick', _flightCalOpen && (_flightPicking === 'dep' || _flightTripType === 'oneway'));
         }
         if (retPill) {
             retPill.classList.toggle('is-empty', !retVal);
             retPill.classList.toggle('is-filled', !!retVal);
-            retPill.classList.toggle('active-pick', _flightTripType !== 'oneway' && _flightPicking === 'ret');
+            retPill.classList.toggle('active-pick', _flightCalOpen && _flightTripType !== 'oneway' && _flightPicking === 'ret');
         }
-        if (clearBtn) clearBtn.style.display = (depVal || retVal) ? 'inline-flex' : 'none';
+        const hasAnyDate = (_flightTripType === 'multi')
+            ? _flightMultiLegs.some(l => !!l.date)
+            : !!(depVal || retVal);
+        if (clearBtn) clearBtn.style.display = hasAnyDate ? 'inline-flex' : 'none';
+
+        if (!_flightCalOpen) return;
 
         const titleEl = document.getElementById('flightCalTitle');
         const wkEl = document.getElementById('flightCalWeekdays');
@@ -2239,17 +2390,26 @@
             prevBtn.disabled = (_flightCalYear === now.getFullYear() && _flightCalMonth <= now.getMonth());
         }
 
-        const firstDow = (new Date(_flightCalYear, _flightCalMonth, 1).getDay() + 6) % 7; // Monday = 0
+        let minAllowedIso = todayIso;
+        let selectedSingle = '';
+        if (_flightTripType === 'multi' && _flightActiveMultiIdx >= 0) {
+            selectedSingle = _flightMultiLegs[_flightActiveMultiIdx]?.date || '';
+            for (let i = _flightActiveMultiIdx - 1; i >= 0; i--) {
+                if (_flightMultiLegs[i].date) { minAllowedIso = _flightMultiLegs[i].date; break; }
+            }
+        }
+
+        const firstDow = (new Date(_flightCalYear, _flightCalMonth, 1).getDay() + 6) % 7;
         const daysInMonth = new Date(_flightCalYear, _flightCalMonth + 1, 0).getDate();
         let cells = '';
         for (let i = 0; i < firstDow; i++) cells += '<span></span>';
         for (let d = 1; d <= daysInMonth; d++) {
             const iso = _toLocalIsoDate(_flightCalYear, _flightCalMonth, d);
-            const isPast = iso < todayIso;
+            const isPast = iso < minAllowedIso;
             const isToday = iso === todayIso;
-            const isStart = depVal && iso === depVal;
-            const isEnd = retVal && iso === retVal;
-            const isInRange = depVal && retVal && iso > depVal && iso < retVal;
+            const isStart = (_flightTripType === 'multi') ? (selectedSingle && iso === selectedSingle) : (depVal && iso === depVal);
+            const isEnd = (_flightTripType !== 'multi') && (retVal && iso === retVal);
+            const isInRange = (_flightTripType !== 'multi') && (depVal && retVal && iso > depVal && iso < retVal);
             const cls = [
                 'flight-cal-day',
                 isPast ? 'is-past' : '',
@@ -2263,15 +2423,44 @@
         gridEl.innerHTML = cells;
     }
     function setFlightTripType(type) {
-        _flightTripType = (type === 'oneway') ? 'oneway' : 'roundtrip';
+        _flightTripType = (type === 'oneway' || type === 'multi') ? type : 'roundtrip';
         document.getElementById('btnFlightRoundTrip')?.classList.toggle('active', _flightTripType === 'roundtrip');
         document.getElementById('btnFlightOneWay')?.classList.toggle('active', _flightTripType === 'oneway');
+        document.getElementById('btnFlightMulti')?.classList.toggle('active', _flightTripType === 'multi');
+        const singleSec = document.getElementById('flightSingleSection');
+        const multiSec = document.getElementById('flightMultiSection');
+        if (singleSec) singleSec.style.display = _flightTripType === 'multi' ? 'none' : '';
+        if (multiSec) multiSec.style.display = _flightTripType === 'multi' ? '' : 'none';
         const retField = document.getElementById('flightRetField');
         if (retField) retField.style.display = _flightTripType === 'oneway' ? 'none' : '';
-        if (_flightTripType === 'oneway') {
-            const retEl = document.getElementById('flightRetDate');
-            if (retEl) retEl.value = '';
-            _flightPicking = 'dep';
+
+        if (_flightTripType === 'multi') {
+            const curOrig = (document.getElementById('flightOrigin')?.value || 'SVQ').trim().toUpperCase() || 'SVQ';
+            const curDest = (document.getElementById('flightDest')?.value || '').trim().toUpperCase();
+            if (!_flightMultiLegs[0].orig) _flightMultiLegs[0].orig = curOrig;
+            if (!_flightMultiLegs[0].dest && curDest) _flightMultiLegs[0].dest = curDest;
+            if (!_flightMultiLegs[1].orig && _flightMultiLegs[0].dest) _flightMultiLegs[1].orig = _flightMultiLegs[0].dest;
+            if (!_flightMultiLegs[1].dest) _flightMultiLegs[1].dest = curOrig;
+            const hintEl = document.getElementById('flightMultiHint');
+            const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+            if (hintEl) {
+                hintEl.textContent = isEs
+                    ? 'Introduce los códigos IATA (ej. GVA → MAD, MAD → SVQ) y elige cada fecha.'
+                    : 'Enter 3-letter IATA codes (e.g. GVA → MAD, MAD → SVQ) and pick each date.';
+            }
+            _flightActiveMultiIdx = -1;
+            _setFlightCalVisible(false);
+            renderFlightMultiLegs();
+        } else {
+            if (_flightTripType === 'oneway') {
+                const retEl = document.getElementById('flightRetDate');
+                if (retEl) retEl.value = '';
+                _flightPicking = 'dep';
+            }
+            const hasDep = !!(document.getElementById('flightDepDate')?.value);
+            const hasRet = !!(document.getElementById('flightRetDate')?.value);
+            const needsDate = (_flightTripType === 'oneway') ? !hasDep : !(hasDep && hasRet);
+            _setFlightCalVisible(needsDate);
         }
         renderFlightCalendar();
     }
@@ -2404,11 +2593,35 @@
         }
     }
     function launchSkyscannerSearch() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const adults = Math.max(1, Math.min(9, parseInt(document.getElementById('flightAdults')?.value, 10) || 1));
+        if (_flightTripType === 'multi') {
+            const validLegs = _flightMultiLegs.map(l => ({
+                orig: String(l.orig || '').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 3),
+                dest: String(l.dest || '').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 3),
+                date: String(l.date || '').trim()
+            }));
+            const badIdx = validLegs.findIndex(l => l.orig.length !== 3 || l.dest.length !== 3 || l.date.length !== 10);
+            if (badIdx !== -1) {
+                const hintEl = document.getElementById('flightMultiHint');
+                if (hintEl) {
+                    hintEl.textContent = isEs
+                        ? `Completa origen, destino y fecha en Vuelo ${badIdx + 1}.`
+                        : `Please complete origin, destination, and date for Flight ${badIdx + 1}.`;
+                }
+                if (validLegs[badIdx].date.length !== 10) focusFlightMultiDate(badIdx);
+                return;
+            }
+            const segs = validLegs.map(l => `${l.orig}/${l.date}/${l.dest}`).join('/');
+            const url = `https://www.skyscanner.es/transporte/d/${segs}/?adults=${adults}&currency=EUR&locale=es-ES&market=ES`;
+            closeFlightModal();
+            window.open(url, '_blank', 'noopener,noreferrer');
+            return;
+        }
         const orig = ((document.getElementById('flightOrigin')?.value || 'SVQ').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 3)) || 'svq';
         const dest = (document.getElementById('flightDest')?.value || '').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 3);
         const depRaw = (document.getElementById('flightDepDate')?.value || '').trim();
         const retRaw = (document.getElementById('flightRetDate')?.value || '').trim();
-        const adults = Math.max(1, Math.min(9, parseInt(document.getElementById('flightAdults')?.value, 10) || 1));
         const fmtYYMMDD = iso => iso && iso.length === 10 ? (iso.slice(2, 4) + iso.slice(5, 7) + iso.slice(8, 10)) : '';
         const depYY = fmtYYMMDD(depRaw);
         const retYY = fmtYYMMDD(retRaw);
@@ -4535,6 +4748,8 @@
             'FIND FLIGHT (SKYSCANNER)': 'FIND FLIGHT (SKYSCANNER)', 'BUSCAR VUELO (SKYSCANNER)': 'FIND FLIGHT (SKYSCANNER)',
             'ROUND TRIP': 'ROUND TRIP', 'IDA Y VUELTA': 'ROUND TRIP',
             'ONE WAY': 'ONE WAY', 'SOLO IDA': 'ONE WAY',
+            'MULTI-CITY': 'MULTI-CITY', 'MULTIDESTINO': 'MULTI-CITY',
+            '+ ADD FLIGHT': '+ ADD FLIGHT', '+ AÑADIR VUELO': '+ ADD FLIGHT',
             'ORIGIN AIRPORT:': 'ORIGIN AIRPORT:', 'AEROPUERTO ORIGEN:': 'ORIGIN AIRPORT:',
             'DESTINATION AIRPORT:': 'DESTINATION AIRPORT:', 'AEROPUERTO DESTINO:': 'DESTINATION AIRPORT:',
             'DEPARTURE DATE:': 'DEPARTURE DATE:', 'FECHA IDA:': 'DEPARTURE DATE:',
@@ -4695,6 +4910,8 @@
             'FIND FLIGHT (SKYSCANNER)': 'BUSCAR VUELO (SKYSCANNER)', 'BUSCAR VUELO (SKYSCANNER)': 'BUSCAR VUELO (SKYSCANNER)',
             'ROUND TRIP': 'IDA Y VUELTA', 'IDA Y VUELTA': 'IDA Y VUELTA',
             'ONE WAY': 'SOLO IDA', 'SOLO IDA': 'SOLO IDA',
+            'MULTI-CITY': 'MULTIDESTINO', 'MULTIDESTINO': 'MULTIDESTINO',
+            '+ ADD FLIGHT': '+ AÑADIR VUELO', '+ AÑADIR VUELO': '+ AÑADIR VUELO',
             'ORIGIN AIRPORT:': 'AEROPUERTO ORIGEN:', 'AEROPUERTO ORIGEN:': 'AEROPUERTO ORIGEN:',
             'DESTINATION AIRPORT:': 'AEROPUERTO DESTINO:', 'AEROPUERTO DESTINO:': 'AEROPUERTO DESTINO:',
             'DEPARTURE DATE:': 'FECHA IDA:', 'FECHA IDA:': 'FECHA IDA:',
