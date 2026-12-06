@@ -75,6 +75,7 @@
         body.theme-light .total-box { background: var(--card-bg) !important; color: var(--primary) !important; border-color: var(--border) !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); }
         body.theme-light .total-box * { color: var(--primary) !important; }
         body.theme-light .total-box .card-row.fila-destacada-turquesa *, body.theme-light .total-box .card-row.fila-destacada-turquesa .val { color: var(--accent-dark) !important; }
+        body.theme-light .total-box .spec-barrier-measure { color: var(--accent-dark) !important; }
         body.theme-light .total-box button { color: var(--accent-dark) !important; }
         body.theme-light #btnResetMaterials { background: rgba(220, 38, 38, 0.10) !important; color: #b91c1c !important; border-color: rgba(220, 38, 38, 0.4) !important; }
         body.theme-light .grand-total-middle { border-bottom-color: rgba(15, 23, 42, 0.22) !important; }
@@ -477,6 +478,7 @@
         .total-box .card-row { display: flex !important; justify-content: space-between !important; width: 100% !important; margin: 0 !important; padding: 4.5px 0 !important; font-size: 13px !important; align-items: center !important; line-height: 1.45 !important; height: auto !important; border-bottom: none !important; text-transform: uppercase; }
         .total-box .val { font-weight: 700 !important; text-align: right !important; }
         .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: var(--accent-bright) !important; font-weight: 700 !important; font-size: 13.5px !important; }
+        .total-box .spec-barrier-measure { color: var(--accent-bright) !important; font-weight: 700 !important; margin-right: 12px; }
         .grand-total-middle { border-bottom: 1px dashed rgba(255,255,255,0.2) !important; padding-top: 4px !important; padding-bottom: 6px !important; margin-bottom: 4px !important; font-weight: 700; }
         .grand-total-middle * { color: #ffffff !important; }
         .grand-total-middle .val { font-size: 14px !important; }
@@ -672,6 +674,7 @@
             .total-box .val, .total-box .card-row .val { color: #000000 !important; font-size: 11.5px !important; font-weight: 700 !important; }
             .grand-total-middle { border-bottom: none !important; padding-bottom: 2px !important; }
             .total-box .card-row.fila-destacada-turquesa *, .total-box .card-row.fila-destacada-turquesa .val { color: #000000 !important; font-weight: 700 !important; }
+            .total-box .spec-barrier-measure { color: #000000 !important; font-weight: 700 !important; }
             #canvasOverviewBar, #canvasOverviewBar * { color: #0f172a !important; border-top-color: #cbd5e1 !important; }
         }
     </style>
@@ -900,7 +903,7 @@
             <button class="accordion-btn-compact card-row-btn" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
                 <span class="acc-left-title">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
-                    <span>NEW PROJECT - PROJECTS MENU</span>
+                    <span>START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA</span>
                 </span>
                 <span class="acc-right-meta">
                     <span class="arrow-indicator-right">▼</span>
@@ -973,8 +976,8 @@
                         <div>
                             <label for="inEntorno" class="proj-field-label">ENVIRONMENT:</label>
                             <select id="inEntorno" onchange="actualizarMembrete()">
+                                <option value="OUTDOOR" selected>OUTDOOR</option>
                                 <option value="INDOOR">INDOOR</option>
-                                <option value="OUTDOOR">OUTDOOR</option>
                             </select>
                         </div>
                     </div>
@@ -2670,11 +2673,12 @@
         const bc = parseInt(document.getElementById('inBumperC').value) || 0;
 
         const matItems = [
+            { key: 'panels', label: 'PANELS:', rawVal: String(totalPlacasPista), unit: '' },
             { key: 'stdBarriers', label: 'STANDARD BARRIERS:', rawVal: String(totEst), unit: '' },
             { key: 'curves', label: 'CURVES:', rawVal: '4', unit: '' },
             { key: 'gates', label: 'GATES:', rawVal: String(gatesCount), unit: '' },
-            { key: 'specL', label: 'SPEC. BARRIERS LENGTH X2:', rawVal: resumenEspLargo, unit: '' },
-            { key: 'specW', label: 'SPEC. BARRIERS WIDTH X2:', rawVal: resumenEspAncho, unit: '' },
+            { key: 'specL', label: 'SPEC. BARRIERS LENGTH:', rawVal: resumenEspLargo, unit: '', specQty: '2' },
+            { key: 'specW', label: 'SPEC. BARRIERS WIDTH:', rawVal: resumenEspAncho, unit: '', specQty: '2' },
             { key: 'barrierSupports', label: 'BARRIER SUPPORTS:', rawVal: String(totalSoportes), unit: '' },
             { key: 'curveSupports', label: 'CURVE SUPPORTS:', rawVal: '8', unit: '' }
         ];
@@ -2709,12 +2713,14 @@
             if (materialOverrides[item.key] === null) return;
             const effVal = (materialOverrides[item.key] !== undefined) ? String(materialOverrides[item.key]) : item.rawVal;
             const displayVal = (item.unit && !/[A-Za-z]/.test(effVal)) ? (effVal + ' ' + item.unit) : effVal;
-            const rowCls = (item.key === 'specL' || item.key === 'specW') ? 'card-row fila-destacada-turquesa' : 'card-row';
+            const isSpecBarrier = (item.key === 'specL' || item.key === 'specW');
             if (materialsEditMode) {
                 const safeVal = effVal.replace(/"/g, '&quot;');
-                listaCompleta.push('<div class="' + rowCls + '" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:5px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:76px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
+                listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:5px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:76px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
+            } else if (isSpecBarrier) {
+                listaCompleta.push('<div class="card-row"><span>' + item.label + '</span><span class="val"><span class="spec-barrier-measure">' + displayVal + '</span>' + (item.specQty || '2') + '</span></div>');
             } else {
-                listaCompleta.push('<div class="' + rowCls + '"><span>' + item.label + '</span><span class="val">' + displayVal + '</span></div>');
+                listaCompleta.push('<div class="card-row"><span>' + item.label + '</span><span class="val">' + displayVal + '</span></div>');
             }
         });
         const badgeMat = document.getElementById('badgeMatCount');
@@ -3324,6 +3330,7 @@
         if (pn) pn.value = '';
         document.getElementById('inCliente').value = '';
         document.getElementById('inProyecto').value = '';
+        document.getElementById('inEntorno').value = 'OUTDOOR';
         document.getElementById('inNotas').value = '';
         materialOverrides = {};
         materialsEditMode = false;
@@ -3395,7 +3402,7 @@
         document.getElementById('inCliente').value = item.cliente || '';
         document.getElementById('inProyecto').value = item.proyecto || '';
         document.getElementById('inComercial').value = item.comercial || '';
-        document.getElementById('inEntorno').value = item.entorno || 'INDOOR';
+        document.getElementById('inEntorno').value = item.entorno || 'OUTDOOR';
         if (document.getElementById('inOperacion')) {
             document.getElementById('inOperacion').value = item.operacion || 'RENTAL';
             syncDealTypeFromProject();
@@ -3911,7 +3918,8 @@
     let currentLang = localStorage.getItem('artysta_lang') || 'en';
     const I18N_MAP = {
         en: {
-            'NEW PROJECT - PROJECTS MENU': 'NEW PROJECT - PROJECTS MENU', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'NEW PROJECT - PROJECTS MENU',
+            'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA': 'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA', 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA': 'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA',
+            'NEW PROJECT - PROJECTS MENU': 'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA',
             'NEW PROJECT NAME:': 'NEW PROJECT NAME:', 'NOMBRE DEL NUEVO PROYECTO:': 'NEW PROJECT NAME:',
             'NEW PROJECT NAME': 'NEW PROJECT NAME', 'NOMBRE DEL NUEVO PROYECTO': 'NEW PROJECT NAME', 'NOMBRE NUEVO PROYECTO': 'NEW PROJECT NAME',
             'PROJECT DETAILS': 'PROJECT DETAILS', 'DATOS DEL PROYECTO': 'PROJECT DETAILS',
@@ -3999,8 +4007,10 @@
             'STANDARD BARRIERS:': 'STANDARD BARRIERS:', 'VALLAS ESTÁNDAR:': 'STANDARD BARRIERS:',
             'CURVES:': 'CURVES:', 'CURVAS:': 'CURVES:',
             'GATES:': 'GATES:', 'PUERTAS:': 'GATES:',
-            'SPEC. BARRIERS LENGTH X2:': 'SPEC. BARRIERS LENGTH X2:', 'VALLAS ESP. LARGO X2:': 'SPEC. BARRIERS LENGTH X2:',
-            'SPEC. BARRIERS WIDTH X2:': 'SPEC. BARRIERS WIDTH X2:', 'VALLAS ESP. ANCHO X2:': 'SPEC. BARRIERS WIDTH X2:',
+            'SPEC. BARRIERS LENGTH:': 'SPEC. BARRIERS LENGTH:', 'VALLAS ESP. LARGO:': 'SPEC. BARRIERS LENGTH:',
+            'SPEC. BARRIERS WIDTH:': 'SPEC. BARRIERS WIDTH:', 'VALLAS ESP. ANCHO:': 'SPEC. BARRIERS WIDTH:',
+            'SPEC. BARRIERS LENGTH X2:': 'SPEC. BARRIERS LENGTH:', 'VALLAS ESP. LARGO X2:': 'SPEC. BARRIERS LENGTH:',
+            'SPEC. BARRIERS WIDTH X2:': 'SPEC. BARRIERS WIDTH:', 'VALLAS ESP. ANCHO X2:': 'SPEC. BARRIERS WIDTH:',
             'BARRIER SUPPORTS:': 'BARRIER SUPPORTS:', 'SOPORTES VALLAS:': 'BARRIER SUPPORTS:',
             'CURVE SUPPORTS:': 'CURVE SUPPORTS:', 'SOPORTES CURVAS:': 'CURVE SUPPORTS:',
             'PEGS (INTERNAL UNIONS):': 'PEGS (INTERNAL UNIONS):', 'TACOS (UNIONES):': 'PEGS (INTERNAL UNIONS):',
@@ -4054,7 +4064,8 @@
             'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
-            'NEW PROJECT - PROJECTS MENU': 'NUEVO PROYECTO - MENÚ PROYECTOS', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'NUEVO PROYECTO - MENÚ PROYECTOS',
+            'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA': 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA', 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA': 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA',
+            'NEW PROJECT - PROJECTS MENU': 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA',
             'NEW PROJECT NAME:': 'NOMBRE DEL NUEVO PROYECTO:', 'NOMBRE DEL NUEVO PROYECTO:': 'NOMBRE DEL NUEVO PROYECTO:',
             'NEW PROJECT NAME': 'NOMBRE NUEVO PROYECTO', 'NOMBRE DEL NUEVO PROYECTO': 'NOMBRE NUEVO PROYECTO', 'NOMBRE NUEVO PROYECTO': 'NOMBRE NUEVO PROYECTO',
             'PROJECT DETAILS': 'DATOS DEL PROYECTO', 'DATOS DEL PROYECTO': 'DATOS DEL PROYECTO',
@@ -4142,8 +4153,10 @@
             'STANDARD BARRIERS:': 'VALLAS ESTÁNDAR:', 'VALLAS ESTÁNDAR:': 'VALLAS ESTÁNDAR:',
             'CURVES:': 'CURVAS:', 'CURVAS:': 'CURVAS:',
             'GATES:': 'PUERTAS:', 'PUERTAS:': 'PUERTAS:',
-            'SPEC. BARRIERS LENGTH X2:': 'VALLAS ESP. LARGO X2:', 'VALLAS ESP. LARGO X2:': 'VALLAS ESP. LARGO X2:',
-            'SPEC. BARRIERS WIDTH X2:': 'VALLAS ESP. ANCHO X2:', 'VALLAS ESP. ANCHO X2:': 'VALLAS ESP. ANCHO X2:',
+            'SPEC. BARRIERS LENGTH:': 'VALLAS ESP. LARGO:', 'VALLAS ESP. LARGO:': 'VALLAS ESP. LARGO:',
+            'SPEC. BARRIERS WIDTH:': 'VALLAS ESP. ANCHO:', 'VALLAS ESP. ANCHO:': 'VALLAS ESP. ANCHO:',
+            'SPEC. BARRIERS LENGTH X2:': 'VALLAS ESP. LARGO:', 'VALLAS ESP. LARGO X2:': 'VALLAS ESP. LARGO:',
+            'SPEC. BARRIERS WIDTH X2:': 'VALLAS ESP. ANCHO:', 'VALLAS ESP. ANCHO X2:': 'VALLAS ESP. ANCHO:',
             'BARRIER SUPPORTS:': 'SOPORTES VALLAS:', 'SOPORTES VALLAS:': 'SOPORTES VALLAS:',
             'CURVE SUPPORTS:': 'SOPORTES CURVAS:', 'SOPORTES CURVAS:': 'SOPORTES CURVAS:',
             'PEGS (INTERNAL UNIONS):': 'TACOS (UNIONES):', 'TACOS (UNIONES):': 'TACOS (UNIONES):',
@@ -5673,8 +5686,8 @@
         {
             target: '#btnDatosProyecto',
             prepare: () => toggleAccordion('contentDatosProyecto', false),
-            en: ['NEW PROJECT - PROJECTS MENU', 'Opens your project menu to name a new project, load or verify cloud projects, import a Proforma PDF, and enter customer or installation site info.'],
-            es: ['NUEVO PROYECTO - MENÚ PROYECTOS', 'Abre el menú del proyecto para ponerle nombre, cargar o verificar proyectos en la nube, importar una Proforma PDF y añadir cliente y recinto.']
+            en: ['START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA', 'Opens your project menu to name a new project, load or verify cloud projects, import a Proforma PDF, and enter customer or installation site info.'],
+            es: ['INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA', 'Abre el menú del proyecto para ponerle nombre, cargar o verificar proyectos en la nube, importar una Proforma PDF y añadir cliente y recinto.']
         },
         {
             target: '#btnLoadProject',
@@ -6017,8 +6030,8 @@
         const docs = [
             {
                 match: () => id === 'btnDatosProyecto' || oc.includes('contentDatosProyecto'),
-                en: ['NEW PROJECT - PROJECTS MENU', 'Opens the project menu. Enter a New Project Name to start autosaving automatically, or use View/Load Project / Import Proforma, plus Customer Details, Installation Site, Additional Information, and Save.'],
-                es: ['NUEVO PROYECTO - MENÚ PROYECTOS', 'Abre el menú de proyectos. Introduce el Nombre del Nuevo Proyecto para empezar a autoguardar automáticamente, o usa Ver/Cargar Proyecto / Importar Proforma, además de Datos del Cliente, Lugar de Montaje, Información Adicional y Guardar.']
+                en: ['START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA', 'Opens the project menu. Enter a New Project Name to start autosaving automatically, or use Load Project / Import Proforma, plus Customer Details, Installation Site, Additional Information, and Save.'],
+                es: ['INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA', 'Abre el menú de proyectos. Introduce el Nombre del Nuevo Proyecto para empezar a autoguardar automáticamente, o usa Cargar Proyecto / Importar Proforma, además de Datos del Cliente, Lugar de Montaje, Información Adicional y Guardar.']
             },
             {
                 match: () => id === 'btnCallSiteContact',
