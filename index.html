@@ -474,7 +474,10 @@
         .canvas-pill-btn:hover { color: var(--accent-bright); }
         .canvas-pill-btn.active { background: var(--accent); color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
         #croquisPista { max-width: 100%; height: auto !important; display: block; cursor: pointer; }
-        .canvas-overview-bar { display: flex; width: 100%; justify-content: space-around; align-items: center; gap: 8px; padding: 8px 6px 2px 6px; margin-top: 4px; border-top: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: 0.4px; white-space: nowrap; }
+        .canvas-overview-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; align-items: start; gap: 10px; padding: 8px 6px 2px 6px; margin-top: 4px; border-top: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: 0.4px; text-align: center; }
+        .canvas-overview-item { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+        .canvas-overview-item > span { font-size: 10px; line-height: 1.25; }
+        .canvas-overview-item > strong { font-size: 12.5px; line-height: 1.25; white-space: nowrap; }
         .dims-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         .dims-cards-grid .card { margin-bottom: 0; padding: 13px 14px; }
         .kpi-strip { display: none; }
@@ -1120,8 +1123,8 @@
                 </div>
                 <canvas id="croquisPista" onclick="handleCanvasGateClick(event)"></canvas>
                 <div id="canvasOverviewBar" class="canvas-overview-bar">
-                    <span><span style="color:var(--secondary);">SKATER CAPACITY:</span> <strong id="ovCapacity" style="color:var(--accent-bright);">~48</strong></span>
-                    <span><span style="color:var(--secondary);">SPACE REQUIRED:</span> <strong id="ovSpaceReq" style="color:var(--accent-bright);">20.40 M × 10.40 M</strong></span>
+                    <div class="canvas-overview-item"><span style="color:var(--secondary);">SKATER CAPACITY:</span><strong id="ovCapacity" style="color:var(--accent-bright);">~48</strong></div>
+                    <div class="canvas-overview-item"><span style="color:var(--secondary);">SPACE REQUIRED:</span><strong id="ovSpaceReq" style="color:var(--accent-bright);">20.40 M × 10.40 M</strong></div>
                 </div>
             </div>
             <div class="kpi-strip" id="kpiStrip">
