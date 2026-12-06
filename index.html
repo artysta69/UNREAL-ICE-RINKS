@@ -1370,6 +1370,14 @@
     let _weatherTimer = null;
     let _lastWeatherQuery = '';
     let _lastWeatherState = null;
+    let _weatherReqSeq = 0;
+    function resetWeatherState() {
+        clearTimeout(_weatherTimer);
+        _weatherReqSeq++;
+        _lastWeatherState = null;
+        _lastWeatherQuery = '';
+        _renderWeatherTicker();
+    }
     function _wmoInfo(code, isEs) {
         if (code === 0) return ['☀️', isEs ? 'DESPEJADO' : 'CLEAR SKY'];
         if (code <= 3) return ['⛅', isEs ? 'PARCIALMENTE NUBLADO' : 'PARTLY CLOUDY'];
@@ -1474,7 +1482,10 @@
             return out.replace(/\b\d{4,6}\b/g, ' ').replace(/\s+/g, ' ').trim();
         };
 
-        const rawSegments = noPhone.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+        const rawSegments = noPhone
+            .split(/[\n,;|/]+|\s+[-–—]\s+/)
+            .map(s => s.replace(/^[\s\-–—]+|[\s\-–—]+$/g, '').trim())
+            .filter(Boolean);
         let countryCode = '';
         let stateHint = '';
         const placeParts = [];
@@ -1535,9 +1546,9 @@
             candSeen.add(k);
             placeCandidates.push(v);
         };
-        for (let i = placeParts.length - 1; i >= 0; i--) addCand(placeParts[i]);
+        for (let i = 0; i < placeParts.length; i++) addCand(placeParts[i]);
         if (placeParts.length > 1) addCand(placeParts.join(', '));
-        for (let i = placeParts.length - 1; i >= 0; i--) {
+        for (let i = 0; i < placeParts.length; i++) {
             const w = placeParts[i].split(/\s+/).filter(Boolean);
             if (w.length > 1) addCand(w[w.length - 1]);
         }
@@ -1561,6 +1572,7 @@
         let score = 0;
         const rName = normalizeGeoText(r.name);
         const rAdmin1 = normalizeGeoText(r.admin1);
+        const rAdmin2 = normalizeGeoText(r.admin2);
         const rCountry = String(r.country_code || '').toUpperCase();
         const qNorm = normalizeGeoText(queryTerm);
 
@@ -1581,8 +1593,10 @@
         }
         if (parsed && Array.isArray(parsed.tokens)) {
             for (const tok of parsed.tokens) {
-                if (tok === rAdmin1) { score += 40; break; }
-                if (tok === rName && tok !== qNorm) { score += 25; break; }
+                if (tok === qNorm) continue;
+                if (tok === rAdmin1 || tok === rAdmin2) { score += 40; break; }
+                if (tok.length >= 4 && ((rAdmin1 && rAdmin1.includes(tok)) || (rAdmin2 && rAdmin2.includes(tok)))) { score += 35; break; }
+                if (tok === rName) { score += 25; break; }
             }
         }
         score += Math.log10(Math.max(1, Number(r.population) || 1)) * 5;
@@ -1594,13 +1608,14 @@
             .split('\n')
             .map(s => s.replace(/(?:\+?\d[\d\s\-().]{6,}\d)/g, ' ').replace(/\s+/g, ' ').trim())
             .filter(Boolean);
-        if (!lines.length) { _lastWeatherState = null; _lastWeatherQuery = ''; _renderWeatherTicker(); return; }
+        if (!lines.length) { resetWeatherState(); return; }
         const raw = lines.join(', ').trim();
-        if (raw.length < 3) { _lastWeatherState = null; _lastWeatherQuery = ''; _renderWeatherTicker(); return; }
+        if (raw.length < 3) { resetWeatherState(); return; }
         if (raw === _lastWeatherQuery) return;
         _weatherTimer = setTimeout(() => fetchWeatherForLocation(raw), 800);
     }
     async function fetchWeatherForLocation(query, directLat, directLon, directLabel) {
+        const reqSeq = ++_weatherReqSeq;
         try {
             _lastWeatherQuery = query || `${directLat},${directLon}`;
             let lat = directLat, lon = directLon, label = directLabel || '';
@@ -1677,7 +1692,7 @@
                                 const sc = scoreWeatherGeoResult(r, q, parsed);
                                 if (sc > topScore) { topScore = sc; topRes = r; }
                             }
-                            if (topRes && (!parsed.countryCode || String(topRes.country_code || '').toUpperCase() === parsed.countryCode) && topScore >= 90) {
+                            if (topRes && (!parsed.countryCode || String(topRes.country_code || '').toUpperCase() === parsed.countryCode) && topScore >= 160) {
                                 break;
                             }
                         }
@@ -1715,11 +1730,26 @@
                     }
                 }
             }
-            if (lat == null || lon == null) return;
+            if (reqSeq !== _weatherReqSeq) return;
+            if (lat == null || lon == null) {
+                _lastWeatherState = null;
+                _renderWeatherTicker();
+                return;
+            }
             const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`);
-            if (!wRes.ok) return;
+            if (reqSeq !== _weatherReqSeq) return;
+            if (!wRes.ok) {
+                _lastWeatherState = null;
+                _renderWeatherTicker();
+                return;
+            }
             const wData = await wRes.json();
-            if (!wData.current) return;
+            if (reqSeq !== _weatherReqSeq) return;
+            if (!wData.current) {
+                _lastWeatherState = null;
+                _renderWeatherTicker();
+                return;
+            }
             _lastWeatherState = {
                 temp: wData.current.temperature_2m,
                 wind: wData.current.wind_speed_10m,
@@ -3284,6 +3314,7 @@
     }
     function startNewBlankProject() {
         _isLoadingProject = true;
+        resetWeatherState();
         activeSavedProjectId = null;
         clearTimeout(_autoSaveTimer);
         _pendingAutoSaveImmediate = false;
@@ -3351,6 +3382,7 @@
             || cloudProjects.find(p => String(p.id) === String(id));
         if (!item) return;
         _isLoadingProject = true;
+        resetWeatherState();
         activeSavedProjectId = String(id);
         materialOverrides = item.materialOverrides ? { ...item.materialOverrides } : {};
         materialsEditMode = false;
@@ -3637,6 +3669,7 @@
             materialOverrides = {};
             materialsEditMode = false;
             const pnEl = document.getElementById('inProjectName');
+            resetWeatherState();
             if (pnEl) pnEl.value = (projTitle || '').toUpperCase();
             if (customerLines.length) document.getElementById('inCliente').value = customerLines.join('\n').toUpperCase();
             document.getElementById('inProyecto').value = [cityLine, countryLine].filter(Boolean).join('\n').toUpperCase();
