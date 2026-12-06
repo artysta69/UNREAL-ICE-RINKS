@@ -1980,6 +1980,15 @@
         ['SIN','Singapore',1.350,103.994],['HKG','Hong Kong',22.309,113.915],['NRT','Tokyo Narita',35.765,140.386],
         ['ICN','Seoul Incheon',37.469,126.451],['BKK','Bangkok',13.681,100.747],['SYD','Sydney',-33.946,151.177],['MEL','Melbourne',-37.673,144.843]
     ];
+    const MAJOR_INTL_HUBS = new Set([
+        'SVQ','MAD','BCN','VLC','AGP','ALC','PMI','BIO','LPA','TFS','LIS','OPO',
+        'CDG','ORY','LYS','MRS','NCE','TLS','BOD','NTE','GVA','ZRH','BRU','AMS',
+        'LHR','LGW','STN','MAN','EDI','DUB','FCO','MXP','VCE','BLQ','NAP',
+        'FRA','MUC','BER','DUS','HAM','VIE','CPH','ARN','OSL','HEL','WAW','PRG','BUD','ATH','IST',
+        'MIA','FLL','MCO','JFK','EWR','BOS','IAD','ATL','ORD','DFW','IAH','DEN','LAS','LAX','SFO','SEA',
+        'YYZ','YUL','YVR','MEX','CUN','BOG','LIM','SCL','EZE','GRU','GIG','PTY',
+        'DXB','AUH','DOH','RUH','JED','TLV','CMN','RAK','CAI','JNB','CPT','SIN','HKG','NRT','ICN','BKK','SYD','MEL'
+    ]);
     let _flightTripType = 'roundtrip';
     function _haversineKm(lat1, lon1, lat2, lon2) {
         const R = 6371, toRad = d => d * Math.PI / 180;
@@ -1990,13 +1999,18 @@
     let _flightReqSeq = 0;
     function findNearestAirports(lat, lon, count = 4) {
         return MAJOR_AIRPORTS
-            .map(([code, name, aLat, aLon]) => ({
-                code, name, lat: aLat, lon: aLon,
-                km: Math.round(_haversineKm(lat, lon, aLat, aLon)),
-                driveSec: null,
-                driveKm: null
-            }))
-            .sort((a, b) => a.km - b.km)
+            .map(([code, name, aLat, aLon]) => {
+                const km = Math.round(_haversineKm(lat, lon, aLat, aLon));
+                const isHub = MAJOR_INTL_HUBS.has(code);
+                return {
+                    code, name, lat: aLat, lon: aLon,
+                    km,
+                    isHub,
+                    driveSec: null,
+                    driveKm: null
+                };
+            })
+            .sort((a, b) => (a.km - (a.isHub ? 30 : 0)) - (b.km - (b.isHub ? 30 : 0)))
             .slice(0, count);
     }
     function findNearestAirport(lat, lon) {
@@ -2016,7 +2030,7 @@
             .concat(candidates.map(c => `${c.lon.toFixed(5)},${c.lat.toFixed(5)}`))
             .join(';');
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 5500) : null;
         try {
             const url = `https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=duration,distance`;
             const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
@@ -2035,10 +2049,12 @@
                 };
             });
             return enriched.sort((a, b) => {
-                if (a.driveSec != null && b.driveSec != null) return a.driveSec - b.driveSec;
+                if (a.driveSec != null && b.driveSec != null) {
+                    return (a.driveSec - (a.isHub ? 600 : 0)) - (b.driveSec - (b.isHub ? 600 : 0));
+                }
                 if (a.driveSec != null) return -1;
                 if (b.driveSec != null) return 1;
-                return a.km - b.km;
+                return (a.km - (a.isHub ? 30 : 0)) - (b.km - (b.isHub ? 30 : 0));
             });
         } catch(_) {
             return candidates;
@@ -2141,7 +2157,7 @@
                     : `✈ NEAREST BY CAR: ${best.code} — ${best.name.toUpperCase()} (${distStr})`;
             }
             if (chipsEl && ranked.length > 1) {
-                chipsEl.innerHTML = ranked.slice(0, 3).map((a, idx) => {
+                chipsEl.innerHTML = ranked.slice(0, 4).map((a, idx) => {
                     const tStr = a.driveSec ? _formatDriveTime(a.driveSec) : `${a.km}km`;
                     const safeName = a.name.replace(/'/g, "\\'");
                     return `<button type="button" class="flight-airport-chip${idx === 0 ? ' active' : ''}" data-code="${a.code}" onclick="selectFlightAirportChip('${a.code}','${safeName}',${a.driveSec || 0},${a.driveKm || 0},${a.km})">✈ ${a.code} · ${tStr}</button>`;
@@ -2160,18 +2176,35 @@
             const langParam = isEs ? 'es' : 'en';
             let lat = null, lon = null;
             const ccParam = parsed.countryCode ? `&countryCode=${encodeURIComponent(parsed.countryCode)}` : '';
-            for (const q of parsed.placeCandidates.slice(0, 4)) {
-                const gRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=${langParam}${ccParam}`);
-                if (!gRes.ok) continue;
-                const gData = await gRes.json();
-                if (gData.results && gData.results.length) {
-                    let best = gData.results[0], bestSc = scoreWeatherGeoResult(best, q, parsed);
-                    for (let i = 1; i < gData.results.length; i++) {
-                        const sc = scoreWeatherGeoResult(gData.results[i], q, parsed);
-                        if (sc > bestSc) { bestSc = sc; best = gData.results[i]; }
+            if (parsed.postalCode) {
+                const pcNorm = normalizeGeoText(parsed.postalCode);
+                const pcRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(parsed.postalCode)}&count=10&language=${langParam}${ccParam}`);
+                if (pcRes.ok) {
+                    const pcData = await pcRes.json();
+                    const validPc = (pcData.results || []).filter(r => {
+                        const hasPc = Array.isArray(r.postcodes) && r.postcodes.some(pc => normalizeGeoText(pc) === pcNorm);
+                        const ccOk = !parsed.countryCode || String(r.country_code || '').toUpperCase() === parsed.countryCode;
+                        return hasPc && ccOk;
+                    });
+                    if (validPc.length) {
+                        lat = validPc[0].latitude; lon = validPc[0].longitude;
                     }
-                    lat = best.latitude; lon = best.longitude;
-                    break;
+                }
+            }
+            if (lat == null || lon == null) {
+                for (const q of parsed.placeCandidates.slice(0, 4)) {
+                    const gRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=${langParam}${ccParam}`);
+                    if (!gRes.ok) continue;
+                    const gData = await gRes.json();
+                    if (gData.results && gData.results.length) {
+                        let best = gData.results[0], bestSc = scoreWeatherGeoResult(best, q, parsed);
+                        for (let i = 1; i < gData.results.length; i++) {
+                            const sc = scoreWeatherGeoResult(gData.results[i], q, parsed);
+                            if (sc > bestSc) { bestSc = sc; best = gData.results[i]; }
+                        }
+                        lat = best.latitude; lon = best.longitude;
+                        break;
+                    }
                 }
             }
             if (reqSeq !== _flightReqSeq) return;
