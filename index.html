@@ -971,7 +971,7 @@
             <button class="accordion-btn-compact card-row-btn" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
                 <span class="acc-left-title">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
-                    <span>START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA</span>
+                    <span>START OR LOAD PROJECT</span>
                 </span>
                 <span class="acc-right-meta">
                     <span class="arrow-indicator-right">▼</span>
@@ -4740,8 +4740,9 @@
     let currentLang = localStorage.getItem('artysta_lang') || 'en';
     const I18N_MAP = {
         en: {
-            'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA': 'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA', 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA': 'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA',
-            'NEW PROJECT - PROJECTS MENU': 'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA',
+            'START OR LOAD PROJECT': 'START OR LOAD PROJECT', 'INICIAR O CARGAR PROYECTO': 'START OR LOAD PROJECT',
+            'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA': 'START OR LOAD PROJECT', 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA': 'START OR LOAD PROJECT',
+            'NEW PROJECT - PROJECTS MENU': 'START OR LOAD PROJECT', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'START OR LOAD PROJECT',
             'NEW PROJECT NAME:': 'NEW PROJECT NAME:', 'NOMBRE DEL NUEVO PROYECTO:': 'NEW PROJECT NAME:',
             'NEW PROJECT NAME': 'NEW PROJECT NAME', 'NOMBRE DEL NUEVO PROYECTO': 'NEW PROJECT NAME', 'NOMBRE NUEVO PROYECTO': 'NEW PROJECT NAME',
             'PROJECT DETAILS': 'PROJECT DETAILS', 'DATOS DEL PROYECTO': 'PROJECT DETAILS',
@@ -4902,8 +4903,9 @@
             'No saved projects yet.': 'No saved projects yet.', 'Aún no hay proyectos guardados.': 'No saved projects yet.'
         },
         es: {
-            'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA': 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA', 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA': 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA',
-            'NEW PROJECT - PROJECTS MENU': 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA',
+            'START OR LOAD PROJECT': 'INICIAR O CARGAR PROYECTO', 'INICIAR O CARGAR PROYECTO': 'INICIAR O CARGAR PROYECTO',
+            'START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA': 'INICIAR O CARGAR PROYECTO', 'INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA': 'INICIAR O CARGAR PROYECTO',
+            'NEW PROJECT - PROJECTS MENU': 'INICIAR O CARGAR PROYECTO', 'NUEVO PROYECTO - MENÚ PROYECTOS': 'INICIAR O CARGAR PROYECTO',
             'NEW PROJECT NAME:': 'NOMBRE DEL NUEVO PROYECTO:', 'NOMBRE DEL NUEVO PROYECTO:': 'NOMBRE DEL NUEVO PROYECTO:',
             'NEW PROJECT NAME': 'NOMBRE NUEVO PROYECTO', 'NOMBRE DEL NUEVO PROYECTO': 'NOMBRE NUEVO PROYECTO', 'NOMBRE NUEVO PROYECTO': 'NOMBRE NUEVO PROYECTO',
             'PROJECT DETAILS': 'DATOS DEL PROYECTO', 'DATOS DEL PROYECTO': 'DATOS DEL PROYECTO',
@@ -6540,8 +6542,8 @@
         {
             target: '#btnDatosProyecto',
             prepare: () => toggleAccordion('contentDatosProyecto', false),
-            en: ['START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA', 'Opens your project menu to name a new project, load or verify cloud projects, import a Proforma PDF, and enter customer or installation site info.'],
-            es: ['INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA', 'Abre el menú del proyecto para ponerle nombre, cargar o verificar proyectos en la nube, importar una Proforma PDF y añadir cliente y recinto.']
+            en: ['START OR LOAD PROJECT', 'Opens your project menu to name a new project, load or verify cloud projects, import a Proforma PDF, and enter customer or installation site info.'],
+            es: ['INICIAR O CARGAR PROYECTO', 'Abre el menú del proyecto para ponerle nombre, cargar o verificar proyectos en la nube, importar una Proforma PDF y añadir cliente y recinto.']
         },
         {
             target: '#btnLoadProject',
@@ -6879,8 +6881,8 @@
         const docs = [
             {
                 match: () => id === 'btnDatosProyecto' || oc.includes('contentDatosProyecto'),
-                en: ['START NEW PROJECT - LOAD PROJECT - IMPORT PROFORMA', 'Opens the project menu. Enter a New Project Name to start autosaving automatically, or use Load Project / Import Proforma, plus Customer Details, Installation Site, Additional Information, and Save.'],
-                es: ['INICIAR NUEVO PROYECTO - CARGAR PROYECTO - IMPORTAR PROFORMA', 'Abre el menú de proyectos. Introduce el Nombre del Nuevo Proyecto para empezar a autoguardar automáticamente, o usa Cargar Proyecto / Importar Proforma, además de Datos del Cliente, Lugar de Montaje, Información Adicional y Guardar.']
+                en: ['START OR LOAD PROJECT', 'Opens the project menu. Enter a New Project Name to start autosaving automatically, or use Load Project / Import Proforma, plus Customer Details, Installation Site, Additional Information, and Save.'],
+                es: ['INICIAR O CARGAR PROYECTO', 'Abre el menú de proyectos. Introduce el Nombre del Nuevo Proyecto para empezar a autoguardar automáticamente, o usa Cargar Proyecto / Importar Proforma, además de Datos del Cliente, Lugar de Montaje, Información Adicional y Guardar.']
             },
             {
                 match: () => id === 'btnCallSiteContact',
