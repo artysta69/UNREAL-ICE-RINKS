@@ -441,6 +441,9 @@
         .flight-leg-grid input[type='text'] { width: 100% !important; padding: 7px 6px; text-align: center; font-size: 12.5px; font-weight: 700; border-radius: 8px; }
         .flight-leg-grid .flight-date-pill { padding: 7px 8px; font-size: 11.5px; border-radius: 8px; }
         .flight-leg-remove { background: transparent; border: none; color: #f87171; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0 4px; }
+        .materials-edit-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: 6px; margin-bottom: 10px; width: 100%; }
+        .materials-edit-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap; }
+        .materials-edit-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
         @media (max-width: 520px) {
             .field-label-or-row { gap: 6px; }
             .field-label-or-row > label { font-size: 9.5px; letter-spacing: 0.15px; white-space: normal; }
@@ -452,6 +455,14 @@
             .field-simple-label { font-size: 9.5px; letter-spacing: 0.15px; }
             .site-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
             .site-action-row > .sub-action-btn { font-size: 9.5px; padding: 6px 6px; gap: 4px; letter-spacing: 0.2px; width: 100%; }
+            .materials-edit-toolbar { gap: 4px; }
+            .materials-edit-left, .materials-edit-right { gap: 4px; }
+            .materials-edit-toolbar .sub-action-btn { font-size: 9.2px; padding: 6px 7px; gap: 3.5px; letter-spacing: 0.15px; }
+            .materials-edit-toolbar .sub-action-btn svg { width: 11px; height: 11px; }
+            .flight-trip-toggle { gap: 4px; }
+            .flight-trip-btn { font-size: 9.5px; padding: 8px 4px; letter-spacing: 0.15px; white-space: nowrap; }
+            .flight-leg-grid { grid-template-columns: 58px 58px 1fr; gap: 5px; }
+            .flight-leg-grid .flight-date-pill { font-size: 10.5px; padding: 7px 6px; }
         }
         @media (max-width: 400px) {
             .field-label-or-row > label { font-size: 9px; letter-spacing: 0.05px; }
@@ -459,6 +470,8 @@
             .field-top-actions-row > label { font-size: 9px; letter-spacing: 0.05px; }
             .field-top-btn-group > .sub-action-btn { font-size: 8.5px; padding: 4.5px 5.5px; letter-spacing: 0.05px; }
             .field-simple-label { font-size: 9px; letter-spacing: 0.05px; }
+            .materials-edit-toolbar .sub-action-btn { font-size: 8.4px; padding: 5.5px 5.5px; gap: 3px; letter-spacing: 0.05px; }
+            .materials-edit-toolbar .sub-action-btn svg { width: 10px; height: 10px; }
         }
         .notes-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent-bright); display: none; flex-shrink: 0; }
         .canvas-container {
@@ -1166,8 +1179,8 @@
                 </button>
                 <div class="accordion-content" id="contentMaterialsList">
                     <div class="total-box" style="margin-top: 0;">
-                        <div id="materialsEditToolbar" style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-                            <div style="display:inline-flex; align-items:center; gap:6px; margin-right:auto; flex-wrap:wrap;">
+                        <div id="materialsEditToolbar" class="materials-edit-toolbar">
+                            <div class="materials-edit-left">
                                 <button type="button" id="btnAddMoreMaterials" class="sub-action-btn sub-action-btn-accent" onclick="toggleModal(true)">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                                     <span>ADD MORE MATERIALS</span>
@@ -1177,11 +1190,13 @@
                                     <span>STOCK</span>
                                 </button>
                             </div>
-                            <button type="button" id="btnResetMaterials" class="sub-action-btn" onclick="resetMaterialOverrides()" style="display:none; color:#f87171; border-color:rgba(248,113,113,0.45);"><span>RESET</span></button>
-                            <button type="button" id="btnEditMaterials" class="sub-action-btn" onclick="toggleMaterialsEditMode()">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                                <span id="txtEditMaterials">EDIT</span>
-                            </button>
+                            <div class="materials-edit-right">
+                                <button type="button" id="btnResetMaterials" class="sub-action-btn" onclick="resetMaterialOverrides()" style="display:none; color:#f87171; border-color:rgba(248,113,113,0.45);"><span>RESET</span></button>
+                                <button type="button" id="btnEditMaterials" class="sub-action-btn" onclick="toggleMaterialsEditMode()">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                    <span id="txtEditMaterials">EDIT</span>
+                                </button>
+                            </div>
                         </div>
                         <div class="materials-print-container">
                             <div class="materials-col" id="columnaMaterialesIzquierda"></div>
@@ -1299,7 +1314,7 @@
 </div>
 
 <div class="modal-overlay" id="flightModal" onclick="if(event.target===this) closeFlightModal();">
-    <div class="modal-box" style="max-width:440px;">
+    <div class="modal-box" style="max-width:440px; max-height:92vh; overflow-y:auto;">
         <div class="modal-header"><h2>FIND FLIGHT (SKYSCANNER)</h2></div>
         <div class="modal-body" style="padding:16px 18px;">
             <div class="flight-trip-toggle">
@@ -5122,8 +5137,9 @@
         if (phTeamPwd) phTeamPwd.placeholder = isEs ? 'Contraseña del equipo...' : 'Team password...';
         if (typeof updateCloudSyncUI === 'function') updateCloudSyncUI();
 
-        // Translate dynamic units in overview & materials list
+        // Translate dynamic units in overview & materials list (preserve styled child spans like .spec-barrier-measure)
         document.querySelectorAll('#columnaOverview .val, #columnaMaterialesIzquierda .val, #columnaMaterialesDerecha .val').forEach(v => {
+            if (v.children.length > 0) return;
             if (isEs) {
                 v.textContent = v.textContent.replace(/\bPCS\b/g, 'UDS').replace(/\bPAIRS\b/g, 'PARES').replace(/\bSKATERS\b/g, 'PATINADORES');
             } else {
