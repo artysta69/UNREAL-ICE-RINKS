@@ -1999,16 +1999,54 @@
         if (gpsMatch) {
             dest = `${gpsMatch[1]},${gpsMatch[2]}`;
         } else {
-            const lines = raw
-                .split('\n')
-                .map(s => s
-                    .replace(/^GPS:\s*/i, '')
-                    .replace(/(?:\+?\d[\d\s\-().]{6,}\d)/g, ' ')
-                    .replace(/\s+/g, ' ')
-                    .replace(/^[\s\-–—,|]+|[\s\-–—,|]+$/g, '')
-                    .trim())
+            const phoneRe = /(?:\+?\d[\d\s\-().]{6,}\d)/g;
+            const contactPrefixRe = /^(?:CONTACTO|CONTACT|ATTN|ATN|TEL|TELF|TFNO|M[OÓ]VIL|WHATSAPP|SR\.?|SRA\.?|D\.|D[ÑN]A\.?)\s*[:\-]?\s*/i;
+            const placeWordRe = /\b(?:CALLE|C\/|PLAZA|PZA|AV|AVDA|AVENIDA|PASEO|CARRETERA|CTRA|CAMINO|RONDA|POLIGONO|POL[IÍ]GONO|RECINTO|PARQUE|ESTACI[OÓ]N|CENTRO|HOTEL|PABELL[OÓ]N|AYUNTAMIENTO|AJUNTAMENT|MALL|STREET|ST|AVE|ROAD|RD|BLVD|DRIVE|SQUARE|PARK|ARENA|STADIUM|ESPANA|ESPA[ÑN]A|SPAIN|FRANCE|FRANCIA|SUIZA|SWITZERLAND|ITALIA|ITALY|PORTUGAL|USA|UK)\b/i;
+            const isLikelyPersonName = (seg) => {
+                const s = String(seg || '').trim();
+                if (!s || /\d/.test(s) || placeWordRe.test(s)) return false;
+                if (contactPrefixRe.test(s)) return true;
+                const words = s.split(/\s+/).filter(Boolean);
+                return words.length >= 2 && words.length <= 4 && words.every(w => /^[A-Za-zÀ-ÿ'.-]+$/.test(w));
+            };
+            const rawSegs = raw
+                .split(/[\n,;|/]+|\s+[-–—]\s+/)
+                .map(s => s.replace(/^GPS:\s*/i, '').trim())
                 .filter(Boolean);
-            dest = lines.join(', ').trim();
+            const kept = [];
+            for (let i = 0; i < rawSegs.length; i++) {
+                const seg = rawSegs[i];
+                const hasPhone = phoneRe.test(seg);
+                phoneRe.lastIndex = 0;
+                if (hasPhone) {
+                    const withoutPhone = seg
+                        .replace(phoneRe, ' ')
+                        .replace(/\s+/g, ' ')
+                        .replace(/^[\s\-–—,:|]+|[\s\-–—,:|]+$/g, '')
+                        .trim();
+                    if (!withoutPhone) {
+                        // Standalone phone segment: also drop immediately preceding person-name segment if we have location before it
+                        if (kept.length >= 2 && isLikelyPersonName(kept[kept.length - 1])) {
+                            kept.pop();
+                        }
+                    } else if (!isLikelyPersonName(withoutPhone) && !contactPrefixRe.test(withoutPhone)) {
+                        kept.push(withoutPhone);
+                    }
+                    continue;
+                }
+                if (contactPrefixRe.test(seg)) continue;
+                kept.push(seg);
+            }
+            if (kept.length) {
+                dest = kept.join(', ').trim();
+            } else {
+                dest = raw
+                    .split('\n')
+                    .map(s => s.replace(/^GPS:\s*/i, '').replace(phoneRe, ' ').replace(/\s+/g, ' ').replace(/^[\s\-–—,|]+|[\s\-–—,|]+$/g, '').trim())
+                    .filter(Boolean)
+                    .join(', ')
+                    .trim();
+            }
         }
         if (!dest) {
             mostrarAlertaPersonalizada(

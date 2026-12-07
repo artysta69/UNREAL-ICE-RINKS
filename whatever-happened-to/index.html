@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>Whatever Happened To?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-backdrop">
+    <div class="phone-shell" id="appShell">
+      <!-- Top App Bar -->
+      <header class="app-header">
+        <div class="brand-row">
+          <div class="brand-lockup">
+            <span class="brand-dot"></span>
+            <span class="brand-title">Whatever Happened To?</span>
+          </div>
+          <button class="credits-pill" id="creditsBtn" type="button" title="Search credits & Pro">
+            <span class="credits-dot" id="engineStatusDot"></span>
+            <span id="creditsLabel">3 Free</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Viewport -->
+      <main class="app-main" id="appMain">
+        <!-- TAB 1: SEARCH & DAILY FEED -->
+        <section class="tab-view active" id="tab-search">
+          <div class="hero-card">
+            <p class="hero-eyebrow">THEN VS. NOW ARCHIVE</p>
+            <h1 class="hero-heading">Look up any person, place, school, or memory.</h1>
+
+            <form class="search-form" id="searchForm">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Try 'Los Panchos' or 'Choctawhatchee High'..."
+                  autocomplete="off"
+                  required
+                />
+                <button type="button" class="clear-btn hidden" id="clearSearchBtn" aria-label="Clear">×</button>
+              </div>
+
+              <div class="filter-row">
+                <div class="mini-input-wrap">
+                  <span class="mini-icon">📍</span>
+                  <input type="text" id="cityInput" placeholder="City / State (optional)" autocomplete="off" />
+                </div>
+                <select id="decadeSelect" class="decade-select" aria-label="Decade">
+                  <option value="Any Era">Any Era</option>
+                  <option value="1950s">1950s</option>
+                  <option value="1960s">1960s</option>
+                  <option value="1970s">1970s</option>
+                  <option value="1980s">1980s</option>
+                  <option value="1990s">1990s</option>
+                  <option value="2000s">2000s</option>
+                  <option value="2010s">2010s</option>
+                </select>
+              </div>
+
+              <button type="submit" class="primary-btn" id="searchSubmitBtn">
+                <span>Investigate</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </form>
+
+            <div class="quick-chips-label">Try a live-tested example:</div>
+            <div class="quick-chips" id="quickChips">
+              <button type="button" class="chip" data-query="Los Panchos" data-city="Okaloosa Island">🌮 Los Panchos</button>
+              <button type="button" class="chip" data-query="Choctawhatchee High School" data-city="Fort Walton Beach">🎓 Choctaw High</button>
+              <button type="button" class="chip" data-query="Dain Babb" data-city="Shalimar">📰 Dain Babb</button>
+              <button type="button" class="chip" data-query="Blockbuster Video" data-city="">📼 Blockbuster</button>
+            </div>
+          </div>
+
+          <!-- Category Filter Bar -->
+          <div class="section-header-row">
+            <h2 class="section-title">Today's Time Capsule</h2>
+            <span class="section-sub">Tap to open</span>
+          </div>
+          <div class="category-pills" id="categoryPills">
+            <button class="cat-pill active" data-cat="all">All</button>
+            <button class="cat-pill" data-cat="place">Places</button>
+            <button class="cat-pill" data-cat="school">Schools</button>
+            <button class="cat-pill" data-cat="popculture">Pop Culture</button>
+            <button class="cat-pill" data-cat="person">People</button>
+          </div>
+
+          <!-- Daily Feed List -->
+          <div class="feed-list" id="dailyFeedList"></div>
+        </section>
+
+        <!-- TAB 2: LOCALS / COMMUNITY MYSTERY BOARD -->
+        <section class="tab-view" id="tab-locals">
+          <div class="tab-intro">
+            <div>
+              <h2 class="tab-heading">Ask Locals</h2>
+              <p class="tab-desc">When the internet doesn't know, people who lived there do.</p>
+            </div>
+            <button class="small-primary-btn" id="newMysteryBtn" type="button">+ Ask</button>
+          </div>
+
+          <!-- New Mystery Composer (toggleable) -->
+          <form class="composer-card hidden" id="mysteryForm">
+            <h3 class="composer-title">Post a Local Mystery</h3>
+            <textarea id="mysteryQuestion" rows="2" placeholder="e.g. Whatever happened to the old skating rink on Beal Pkwy?" required></textarea>
+            <div class="filter-row">
+              <input type="text" id="mysteryCity" class="plain-input" placeholder="City, State" required />
+              <select id="mysteryDecade" class="decade-select">
+                <option value="1970s">1970s</option>
+                <option value="1980s">1980s</option>
+                <option value="1990s" selected>1990s</option>
+                <option value="2000s">2000s</option>
+                <option value="2010s">2010s</option>
+              </select>
+            </div>
+            <div class="composer-actions">
+              <button type="button" class="ghost-btn" id="cancelMysteryBtn">Cancel</button>
+              <button type="submit" class="small-primary-btn">Post Mystery</button>
+            </div>
+          </form>
+
+          <div class="mystery-list" id="mysteryList"></div>
+        </section>
+
+        <!-- TAB 3: SAVED VAULT -->
+        <section class="tab-view" id="tab-saved">
+          <div class="tab-intro">
+            <div>
+              <h2 class="tab-heading">Saved Vault</h2>
+              <p class="tab-desc">Your bookmarked "Then vs. Now" dossiers.</p>
+            </div>
+          </div>
+          <div class="feed-list" id="savedList"></div>
+        </section>
+
+        <!-- TAB 4: SETTINGS & ENGINE -->
+        <section class="tab-view" id="tab-settings">
+          <div class="tab-intro">
+            <div>
+              <h2 class="tab-heading">Engine & Settings</h2>
+              <p class="tab-desc">Switch between Demo Mode and Live AI + Google Search.</p>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Search Engine Status</div>
+                <div class="settings-sub" id="settingsEngineStatus">Demo Mode (5 built-in dossiers)</div>
+              </div>
+              <span class="status-tag" id="settingsModeBadge">DEMO</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <label class="field-label" for="geminiKeyInput">1. Gemini API Key (Free Tier — Formats Dossiers)</label>
+            <p class="field-help">
+              From <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Stored only in your browser.
+            </p>
+            <input type="password" id="geminiKeyInput" class="plain-input full-width" placeholder="AIza..." autocomplete="off" />
+            <div class="settings-btn-row">
+              <button type="button" class="small-primary-btn" id="saveKeyBtn">Save Key</button>
+              <button type="button" class="ghost-btn" id="testKeyBtn">Test Key</button>
+              <button type="button" class="ghost-btn" id="clearKeyBtn">Demo Mode</button>
+            </div>
+            <p class="save-feedback hidden" id="keyFeedback"></p>
+
+            <div class="divider"></div>
+
+            <label class="field-label" for="serperKeyInput">2. Serper.dev Key (Real Google Search — 2,500 Free)</label>
+            <p class="field-help">
+              Recommended! Uses Google's actual search index (deep military, school &amp; local archives). Get a free key at <a href="https://serper.dev/api-key" target="_blank" rel="noopener">serper.dev</a>.
+            </p>
+            <input type="password" id="serperKeyInput" class="plain-input full-width" placeholder="Paste Serper API key..." autocomplete="off" />
+            <div class="settings-btn-row">
+              <button type="button" class="small-primary-btn" id="saveSerperBtn">Save Serper</button>
+              <button type="button" class="ghost-btn" id="testSerperBtn">Test Serper</button>
+            </div>
+            <p class="save-feedback hidden" id="serperFeedback"></p>
+
+            <div class="divider"></div>
+
+            <label class="field-label" for="tavilyKeyInput">3. Tavily API Key (Optional Backup)</label>
+            <p class="field-help">
+              Get a free key (no credit card) at <a href="https://app.tavily.com/home" target="_blank" rel="noopener">app.tavily.com</a> — powers live web research for any person, school, or business.
+            </p>
+            <input type="password" id="tavilyKeyInput" class="plain-input full-width" placeholder="tvly-..." autocomplete="off" />
+            <div class="settings-btn-row">
+              <button type="button" class="small-primary-btn" id="saveTavilyBtn">Save Tavily</button>
+              <button type="button" class="ghost-btn" id="testTavilyBtn">Test Tavily</button>
+            </div>
+            <p class="save-feedback hidden" id="tavilyFeedback"></p>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-label">Privacy & App Store Guardrails</div>
+            <p class="field-help">
+              Built into the engine prompt and UI: private home addresses &amp; phone numbers are never shown, criminal records are phrased neutrally as allegations, and viral share cards are disabled on sensitive personal dossiers.
+            </p>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-label">Prototype Controls</div>
+            <div class="settings-btn-row">
+              <button type="button" class="ghost-btn" id="resetCreditsBtn">Reset Free Credits</button>
+              <button type="button" class="ghost-btn" id="openPaywallBtn">Preview Pro Paywall</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="bottom-nav" aria-label="Main Navigation">
+        <button class="nav-item active" data-tab="search" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <span>Search</span>
+        </button>
+        <button class="nav-item" data-tab="locals" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Locals</span>
+        </button>
+        <button class="nav-item" data-tab="saved" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Saved</span>
+        </button>
+        <button class="nav-item" data-tab="settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Engine</span>
+        </button>
+      </nav>
+
+      <!-- LOADING OVERLAY -->
+      <div class="overlay hidden" id="loadingOverlay">
+        <div class="loading-sheet">
+          <div class="spinner"></div>
+          <h3 class="loading-title" id="loadingTitle">Investigating...</h3>
+          <p class="loading-step" id="loadingStep">Checking historical archives &amp; public records...</p>
+        </div>
+      </div>
+
+      <!-- DOSSIER DETAIL VIEW (SLIDE-OVER) -->
+      <div class="dossier-screen hidden" id="dossierScreen">
+        <div class="dossier-topbar">
+          <button class="icon-btn" id="closeDossierBtn" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <span class="dossier-topbar-label" id="dossierTopLabel">Dossier</span>
+          <button class="icon-btn" id="bookmarkDossierBtn" type="button" aria-label="Save">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="dossier-body" id="dossierBody"></div>
+      </div>
+
+      <!-- SHAREABLE STORY CARD MODAL -->
+      <div class="overlay hidden" id="shareModal">
+        <div class="modal-sheet">
+          <div class="modal-header">
+            <h3>Shareable Story Card</h3>
+            <button class="icon-btn" id="closeShareBtn" type="button">×</button>
+          </div>
+          <p class="modal-sub">Formatted for Instagram Stories, TikTok &amp; group chats.</p>
+          <div class="share-preview-wrap">
+            <canvas id="shareCanvas" width="720" height="1080"></canvas>
+          </div>
+          <div class="modal-actions">
+            <button class="primary-btn" id="downloadShareBtn" type="button">Download PNG Card</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEMO MISS / ASK LOCALS MODAL -->
+      <div class="overlay hidden" id="demoMissModal">
+        <div class="modal-sheet">
+          <div class="modal-header">
+            <h3>Not in Demo Cache Yet</h3>
+            <button class="icon-btn" id="closeDemoMissBtn" type="button">×</button>
+          </div>
+          <p class="modal-sub" id="demoMissText"></p>
+          <div class="modal-actions stacked">
+            <button class="primary-btn" id="goSettingsForKeyBtn" type="button">Add Gemini API Key for Live Search</button>
+            <button class="secondary-btn" id="askLocalsFromMissBtn" type="button">Post to "Ask Locals" Board</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE ERROR MODAL -->
+      <div class="overlay hidden" id="errorModal">
+        <div class="modal-sheet">
+          <div class="modal-header">
+            <h3>Search Couldn't Complete</h3>
+            <button class="icon-btn" id="closeErrorBtn" type="button">×</button>
+          </div>
+          <p class="modal-sub" id="errorModalText" style="word-break: break-word;"></p>
+          <div class="modal-actions stacked">
+            <button class="primary-btn" id="errorGoSettingsBtn" type="button">Check API Key in Engine Settings</button>
+            <button class="secondary-btn" id="errorDismissBtn" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRO PAYWALL MODAL -->
+      <div class="overlay hidden" id="paywallModal">
+        <div class="modal-sheet paywall-sheet">
+          <div class="modal-header">
+            <span class="pro-badge">PRO ARCHIVE</span>
+            <button class="icon-btn" id="closePaywallBtn" type="button">×</button>
+          </div>
+          <h3 class="paywall-title">Unlock Unlimited Time-Capsule Lookups</h3>
+          <p class="modal-sub">Search any person, school, restaurant, or hometown memory without limits.</p>
+          <ul class="paywall-perks">
+            <li>✓ Unlimited AI + Live Web Dossiers</li>
+            <li>✓ Deep Wayback Machine &amp; Archive Scans</li>
+            <li>✓ Export Watermark-Free "Then vs. Now" Cards</li>
+            <li>✓ Watchlist Alerts When Locals Answer</li>
+          </ul>
+          <div class="plan-grid">
+            <button class="plan-card selected" type="button" data-plan="yearly">
+              <span class="plan-tag">BEST VALUE</span>
+              <span class="plan-name">Yearly</span>
+              <span class="plan-price">$29.99/yr</span>
+              <span class="plan-note">$2.50 / month</span>
+            </button>
+            <button class="plan-card" type="button" data-plan="weekly">
+              <span class="plan-name">Weekly</span>
+              <span class="plan-price">$4.99/wk</span>
+              <span class="plan-note">Cancel anytime</span>
+            </button>
+          </div>
+          <button class="primary-btn" id="unlockDemoProBtn" type="button">Start 3-Day Free Trial (Demo Unlock)</button>
+          <p class="paywall-fine">Prototype preview — no real charge.</p>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast hidden" id="toast"></div>
+    </div>
+  </div>
+
+  <script src="data.js?v=14"></script>
+  <script src="engine.js?v=14"></script>
+  <script src="app.js?v=14"></script>
+</body>
+</html>
