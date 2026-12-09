@@ -2833,6 +2833,28 @@
     }
     let _rideEstSeq = 0;
     let _lastRideEstKey = '';
+    let _cachedUserGeo = null;
+    function _getUserCurrentPositionCached() {
+        return new Promise((resolve) => {
+            if (_cachedUserGeo && (Date.now() - _cachedUserGeo.ts) < 300000) {
+                resolve(_cachedUserGeo);
+                return;
+            }
+            if (!navigator.geolocation) { resolve(null); return; }
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    _cachedUserGeo = {
+                        lat: pos.coords.latitude,
+                        lon: pos.coords.longitude,
+                        ts: Date.now()
+                    };
+                    resolve(_cachedUserGeo);
+                },
+                () => resolve(null),
+                { enableHighAccuracy: false, timeout: 5000, maximumAge: 300000 }
+            );
+        });
+    }
     function resetRideFareEstimates() {
         _rideEstSeq++;
         _lastRideEstKey = '';
@@ -2849,19 +2871,16 @@
         _lastRideEstKey = key;
         const seq = ++_rideEstSeq;
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        let origLat = null, origLon = null, origLabel = '';
-        // Prefer nearest airport to site for transfer estimate (always available without GPS prompts)
-        const nearestAp = (typeof findNearestAirport === 'function') ? findNearestAirport(siteLat, siteLon) : null;
-        if (nearestAp) {
-            origLat = nearestAp.lat;
-            origLon = nearestAp.lon;
-            origLabel = nearestAp.code;
+        const userGeo = await _getUserCurrentPositionCached();
+        if (seq !== _rideEstSeq) return;
+        if (!userGeo) {
+            resetRideFareEstimates();
+            return;
         }
-        if (origLat == null || origLon == null) return;
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
         try {
-            const url = `https://router.project-osrm.org/route/v1/driving/${origLon.toFixed(5)},${origLat.toFixed(5)};${Number(siteLon).toFixed(5)},${Number(siteLat).toFixed(5)}?overview=false`;
+            const url = `https://router.project-osrm.org/route/v1/driving/${userGeo.lon.toFixed(5)},${userGeo.lat.toFixed(5)};${Number(siteLon).toFixed(5)},${Number(siteLat).toFixed(5)}?overview=false`;
             const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
             if (seq !== _rideEstSeq || !res.ok) return;
             const data = await res.json();
@@ -2869,7 +2888,6 @@
             if (!route || !Number.isFinite(route.distance) || !Number.isFinite(route.duration)) return;
             const km = route.distance / 1000;
             const mins = route.duration / 60;
-            if (km > 300) return;
             const uberEur = Math.max(6, Math.round(2.0 + km * 1.25 + mins * 0.25));
             const cabifyEur = Math.max(6, Math.round(2.2 + km * 1.35 + mins * 0.22));
             const uTxt = document.getElementById('txtSearchUber');
@@ -2877,8 +2895,8 @@
             const uBtn = document.getElementById('btnSearchUber');
             const cBtn = document.getElementById('btnSearchCabify');
             const note = isEs
-                ? `Est. desde ${origLabel} (~${Math.round(km)} km, ${Math.round(mins)} min)`
-                : `Est. from ${origLabel} (~${Math.round(km)} km, ${Math.round(mins)} min)`;
+                ? `Est. desde tu ubicación (~${Math.round(km)} km, ${Math.round(mins)} min)`
+                : `Est. from your location (~${Math.round(km)} km, ${Math.round(mins)} min)`;
             if (uTxt) uTxt.textContent = `UBER: ~${uberEur}€`;
             if (cTxt) cTxt.textContent = `CABIFY: ~${cabifyEur}€`;
             if (uBtn) uBtn.title = note;
@@ -2910,28 +2928,37 @@
     }
     function openUberRide() {
         const dest = _getCleanSiteDestination();
-        let url = 'https://m.uber.com/ul/?action=setPickup&pickup=my_location';
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        if (!isMobile && dest.lat != null && dest.lon != null) {
+            const dropObj = { addressLine1: dest.text || 'Destination', latitude: Number(dest.lat), longitude: Number(dest.lon) };
+            let url = `https://m.uber.com/go/product-selection?drop%5B0%5D=${encodeURIComponent(JSON.stringify(dropObj))}`;
+            if (_cachedUserGeo) {
+                const pickObj = { addressLine1: 'Current location', latitude: Number(_cachedUserGeo.lat), longitude: Number(_cachedUserGeo.lon) };
+                url += `&pickup=${encodeURIComponent(JSON.stringify(pickObj))}`;
+            }
+            window.open(url, '_blank', 'noopener,noreferrer');
+            return;
+        }
+        let url = 'https://m.uber.com/ul/?action=setPickup';
+        if (_cachedUserGeo) {
+            url += `&pickup[latitude]=${encodeURIComponent(_cachedUserGeo.lat)}&pickup[longitude]=${encodeURIComponent(_cachedUserGeo.lon)}`;
+        } else {
+            url += '&pickup=my_location';
+        }
         if (dest.lat != null && dest.lon != null) {
             url += `&dropoff[latitude]=${encodeURIComponent(dest.lat)}&dropoff[longitude]=${encodeURIComponent(dest.lon)}`;
         }
         if (dest.text) {
-            url += `&dropoff[formatted_address]=${encodeURIComponent(dest.text)}`;
+            url += `&dropoff[nickname]=${encodeURIComponent(dest.text.split(',')[0])}&dropoff[formatted_address]=${encodeURIComponent(dest.text)}`;
         }
         window.open(url, '_blank', 'noopener,noreferrer');
     }
     function openCabifyRide() {
         const dest = _getCleanSiteDestination();
-        let url = 'https://cabify.com/ride';
-        const params = [];
-        if (dest.lat != null && dest.lon != null) {
-            params.push(`dropoff[latitude]=${encodeURIComponent(dest.lat)}`);
-            params.push(`dropoff[longitude]=${encodeURIComponent(dest.lon)}`);
+        if (dest.text && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(dest.text).catch(() => {});
         }
-        if (dest.text) {
-            params.push(`dropoff[name]=${encodeURIComponent(dest.text)}`);
-        }
-        if (params.length) url += '?' + params.join('&');
-        window.open(url, '_blank', 'noopener,noreferrer');
+        window.open('https://cabify.com/es/ride', '_blank', 'noopener,noreferrer');
     }
     function updateSiteActionButtons() {
         const hasAddr = hasSiteAddress();
