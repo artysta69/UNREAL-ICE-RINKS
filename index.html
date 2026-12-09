@@ -1089,10 +1089,6 @@
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
                                 <span id="txtSearchUber">SEARCH UBER</span>
                             </button>
-                            <button type="button" id="btnSearchCabify" class="sub-action-btn" onclick="openCabifyRide()" style="display:none;">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-                                <span id="txtSearchCabify">SEARCH CABIFY</span>
-                            </button>
                             <button type="button" id="btnCallSiteContact" class="sub-action-btn sub-action-btn-call" onclick="callSiteContact()" style="display:none;">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 <span>CALL</span>
@@ -2860,9 +2856,7 @@
         _lastRideEstKey = '';
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const uTxt = document.getElementById('txtSearchUber');
-        const cTxt = document.getElementById('txtSearchCabify');
         if (uTxt) uTxt.textContent = isEs ? 'BUSCAR UBER' : 'SEARCH UBER';
-        if (cTxt) cTxt.textContent = isEs ? 'BUSCAR CABIFY' : 'SEARCH CABIFY';
     }
     async function updateRideFareEstimates(siteLat, siteLon, keyLabel) {
         if (siteLat == null || siteLon == null) return;
@@ -2889,18 +2883,13 @@
             const km = route.distance / 1000;
             const mins = route.duration / 60;
             const uberEur = Math.max(6, Math.round(2.0 + km * 1.25 + mins * 0.25));
-            const cabifyEur = Math.max(6, Math.round(2.2 + km * 1.35 + mins * 0.22));
             const uTxt = document.getElementById('txtSearchUber');
-            const cTxt = document.getElementById('txtSearchCabify');
             const uBtn = document.getElementById('btnSearchUber');
-            const cBtn = document.getElementById('btnSearchCabify');
             const note = isEs
                 ? `Est. desde tu ubicación (~${Math.round(km)} km, ${Math.round(mins)} min)`
                 : `Est. from your location (~${Math.round(km)} km, ${Math.round(mins)} min)`;
             if (uTxt) uTxt.textContent = `UBER: ~${uberEur}€`;
-            if (cTxt) cTxt.textContent = `CABIFY: ~${cabifyEur}€`;
             if (uBtn) uBtn.title = note;
-            if (cBtn) cBtn.title = note;
         } catch(_) {
             // Keep default label if offline
         } finally {
@@ -2924,7 +2913,20 @@
         };
     }
     function openRenfeTrainSearch() {
-        window.open('https://www.renfe.com/es/es', '_blank', 'noopener,noreferrer');
+        const dest = _getCleanSiteDestination();
+        const rawCity = (_lastWeatherCoords && _lastWeatherCoords.label)
+            ? String(_lastWeatherCoords.label).split(',')[0].trim()
+            : (dest.text ? dest.text.split(/[,|\-\n]+/)[0].trim() : '');
+        const slug = rawCity
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+        const url = slug
+            ? `https://www.thetrainline.com/es/horarios-trenes/sevilla-a-${encodeURIComponent(slug)}`
+            : 'https://www.thetrainline.com/es';
+        window.open(url, '_blank', 'noopener,noreferrer');
     }
     function openUberRide() {
         const dest = _getCleanSiteDestination();
@@ -2953,13 +2955,6 @@
         }
         window.open(url, '_blank', 'noopener,noreferrer');
     }
-    function openCabifyRide() {
-        const dest = _getCleanSiteDestination();
-        if (dest.text && navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(dest.text).catch(() => {});
-        }
-        window.open('https://cabify.com/es/ride', '_blank', 'noopener,noreferrer');
-    }
     function updateSiteActionButtons() {
         const hasAddr = hasSiteAddress();
         const phone = extractSitePhone();
@@ -2968,7 +2963,6 @@
         const btnFlight = document.getElementById('btnFindFlight');
         const btnTrain = document.getElementById('btnSearchTrain');
         const btnUber = document.getElementById('btnSearchUber');
-        const btnCabify = document.getElementById('btnSearchCabify');
         const btnCall = document.getElementById('btnCallSiteContact');
         const btnWa = document.getElementById('btnWhatsAppSiteContact');
         const btnEmail = document.getElementById('btnEmailSiteContact');
@@ -2977,7 +2971,6 @@
         if (btnFlight) btnFlight.style.display = hasAddr ? 'inline-flex' : 'none';
         if (btnTrain) btnTrain.style.display = hasAddr ? 'inline-flex' : 'none';
         if (btnUber) btnUber.style.display = hasAddr ? 'inline-flex' : 'none';
-        if (btnCabify) btnCabify.style.display = hasAddr ? 'inline-flex' : 'none';
         if (btnCall) { btnCall.style.display = phone ? 'inline-flex' : 'none'; if (phone) btnCall.title = phone; }
         if (btnWa) { btnWa.style.display = phone ? 'inline-flex' : 'none'; if (phone) btnWa.title = phone; }
         if (btnEmail) { btnEmail.style.display = email ? 'inline-flex' : 'none'; if (email) btnEmail.title = email; }
