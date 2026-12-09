@@ -389,8 +389,8 @@
         .field-top-actions-row > label { font-size: 11.5px; margin-bottom: 0; line-height: 1.2; flex: 1 1 auto; min-width: 0; }
         .field-top-btn-group { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
         .field-simple-label { display: block; font-size: 11.5px; margin-bottom: 4px; line-height: 1.2; }
-        .site-action-row { display: flex; width: 100%; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: nowrap; }
-        .site-action-row > .sub-action-btn { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
+        .site-action-row { display: flex; width: 100%; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+        .site-action-row > .sub-action-btn { flex: 1 1 112px; min-width: 0; padding: 6px 8px; }
         .flight-trip-toggle { display: flex; gap: 6px; margin-bottom: 12px; }
         .flight-trip-btn { flex: 1; padding: 9px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #0c111b; color: var(--secondary); font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer; transition: all 0.15s ease; }
         .flight-trip-btn.active { background: var(--accent); border-color: var(--accent-bright); color: var(--accent-fg); box-shadow: 0 3px 10px var(--accent-bg); }
@@ -1081,6 +1081,18 @@
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
                                 <span>FIND FLIGHT</span>
                             </button>
+                            <button type="button" id="btnSearchTrain" class="sub-action-btn sub-action-btn-accent" onclick="openRenfeTrainSearch()" style="display:none;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 17-2 4"/><path d="m16 17 2 4"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
+                                <span>SEARCH TRAIN</span>
+                            </button>
+                            <button type="button" id="btnSearchUber" class="sub-action-btn" onclick="openUberRide()" style="display:none;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                                <span id="txtSearchUber">SEARCH UBER</span>
+                            </button>
+                            <button type="button" id="btnSearchCabify" class="sub-action-btn" onclick="openCabifyRide()" style="display:none;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                                <span id="txtSearchCabify">SEARCH CABIFY</span>
+                            </button>
                             <button type="button" id="btnCallSiteContact" class="sub-action-btn sub-action-btn-call" onclick="callSiteContact()" style="display:none;">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 <span>CALL</span>
@@ -1607,6 +1619,7 @@
         _lastWeatherState = null;
         _lastWeatherCoords = null;
         _lastWeatherQuery = '';
+        if (typeof resetRideFareEstimates === 'function') resetRideFareEstimates();
         _renderWeatherTicker();
     }
     function _wmoInfo(code, isEs) {
@@ -1968,6 +1981,7 @@
                 return;
             }
             _lastWeatherCoords = { query: query || '', lat, lon, label };
+            if (typeof updateRideFareEstimates === 'function') updateRideFareEstimates(lat, lon, query || label);
             const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`);
             if (reqSeq !== _weatherReqSeq) return;
             if (!wRes.ok) {
@@ -2774,27 +2788,29 @@
     }
     function callSiteContact() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        const rawSite = (document.getElementById('inProyecto')?.value || '').trim();
-        const rawClient = (document.getElementById('inCliente')?.value || '').trim();
-        const match = rawSite.match(/(\+?\d[\d\s\-().]{6,}\d)/) || rawClient.match(/(\+?\d[\d\s\-().]{6,}\d)/);
-        if (!match) {
+        const phone = extractSitePhone();
+        if (!phone) {
             mostrarAlertaPersonalizada(
                 isEs ? 'Introduce primero un número de teléfono en Lugar de Montaje para poder llamar.' : 'Please enter a contact phone number in Installation Site first.',
                 isEs ? 'LLAMAR CONTACTO' : 'CALL CONTACT'
             );
             return;
         }
-        const cleanTel = match[1].trim().replace(/[^\d+]/g, '');
+        const cleanTel = phone.replace(/[^\d+]/g, '');
         window.location.href = 'tel:' + cleanTel;
     }
     function extractSitePhone() {
-        const phoneRe = /(\+?\d[\d\s\-().]{6,}\d)/;
+        const findValidPhone = (txt) => {
+            const matches = String(txt || '').match(/(?:^|[^A-Za-z0-9])(\+?\d[\d\s\-().]{7,}\d)(?=$|[^A-Za-z0-9])/g) || [];
+            for (const rawM of matches) {
+                const candidate = rawM.replace(/^[^+\d]+/, '').trim();
+                const digits = candidate.replace(/\D/g, '');
+                if (digits.length >= 9 && digits.length <= 15) return candidate;
+            }
+            return '';
+        };
         const rawSite = (document.getElementById('inProyecto')?.value || '').trim();
-        const rawClient = (document.getElementById('inCliente')?.value || '').trim();
-        const m = rawSite.match(phoneRe) || rawClient.match(phoneRe);
-        if (!m) return '';
-        const digits = m[1].replace(/\D/g, '');
-        return digits.length >= 7 ? m[1].trim() : '';
+        return findValidPhone(rawSite);
     }
     function hasSiteAddress() {
         const raw = (document.getElementById('inProyecto')?.value || '').trim();
@@ -2815,22 +2831,131 @@
         const m = rawSite.match(emailRe) || rawClient.match(emailRe);
         return m ? m[0].trim().toLowerCase() : '';
     }
+    let _rideEstSeq = 0;
+    let _lastRideEstKey = '';
+    function resetRideFareEstimates() {
+        _rideEstSeq++;
+        _lastRideEstKey = '';
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const uTxt = document.getElementById('txtSearchUber');
+        const cTxt = document.getElementById('txtSearchCabify');
+        if (uTxt) uTxt.textContent = isEs ? 'BUSCAR UBER' : 'SEARCH UBER';
+        if (cTxt) cTxt.textContent = isEs ? 'BUSCAR CABIFY' : 'SEARCH CABIFY';
+    }
+    async function updateRideFareEstimates(siteLat, siteLon, keyLabel) {
+        if (siteLat == null || siteLon == null) return;
+        const key = `${Number(siteLat).toFixed(3)},${Number(siteLon).toFixed(3)}`;
+        if (key === _lastRideEstKey) return;
+        _lastRideEstKey = key;
+        const seq = ++_rideEstSeq;
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        let origLat = null, origLon = null, origLabel = '';
+        // Prefer nearest airport to site for transfer estimate (always available without GPS prompts)
+        const nearestAp = (typeof findNearestAirport === 'function') ? findNearestAirport(siteLat, siteLon) : null;
+        if (nearestAp) {
+            origLat = nearestAp.lat;
+            origLon = nearestAp.lon;
+            origLabel = nearestAp.code;
+        }
+        if (origLat == null || origLon == null) return;
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+        try {
+            const url = `https://router.project-osrm.org/route/v1/driving/${origLon.toFixed(5)},${origLat.toFixed(5)};${Number(siteLon).toFixed(5)},${Number(siteLat).toFixed(5)}?overview=false`;
+            const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+            if (seq !== _rideEstSeq || !res.ok) return;
+            const data = await res.json();
+            const route = data && data.routes && data.routes[0];
+            if (!route || !Number.isFinite(route.distance) || !Number.isFinite(route.duration)) return;
+            const km = route.distance / 1000;
+            const mins = route.duration / 60;
+            if (km > 300) return;
+            const uberEur = Math.max(6, Math.round(2.0 + km * 1.25 + mins * 0.25));
+            const cabifyEur = Math.max(6, Math.round(2.2 + km * 1.35 + mins * 0.22));
+            const uTxt = document.getElementById('txtSearchUber');
+            const cTxt = document.getElementById('txtSearchCabify');
+            const uBtn = document.getElementById('btnSearchUber');
+            const cBtn = document.getElementById('btnSearchCabify');
+            const note = isEs
+                ? `Est. desde ${origLabel} (~${Math.round(km)} km, ${Math.round(mins)} min)`
+                : `Est. from ${origLabel} (~${Math.round(km)} km, ${Math.round(mins)} min)`;
+            if (uTxt) uTxt.textContent = `UBER: ~${uberEur}€`;
+            if (cTxt) cTxt.textContent = `CABIFY: ~${cabifyEur}€`;
+            if (uBtn) uBtn.title = note;
+            if (cBtn) cBtn.title = note;
+        } catch(_) {
+            // Keep default label if offline
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+    }
+    function _getCleanSiteDestination() {
+        const raw = (document.getElementById('inProyecto')?.value || '').trim();
+        const gpsMatch = raw.match(/GPS:\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/i);
+        if (gpsMatch) return { text: `${gpsMatch[1]},${gpsMatch[2]}`, lat: parseFloat(gpsMatch[1]), lon: parseFloat(gpsMatch[2]) };
+        const clean = raw
+            .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, ' ')
+            .replace(/(?:\+?\d[\d\s\-().]{6,}\d)/g, ' ')
+            .replace(/\s+/g, ' ')
+            .replace(/^[\s\-–—,|]+|[\s\-–—,|]+$/g, '')
+            .trim();
+        return {
+            text: clean,
+            lat: (_lastWeatherCoords && _lastWeatherCoords.lat != null) ? _lastWeatherCoords.lat : null,
+            lon: (_lastWeatherCoords && _lastWeatherCoords.lon != null) ? _lastWeatherCoords.lon : null
+        };
+    }
+    function openRenfeTrainSearch() {
+        window.open('https://www.renfe.com/es/es', '_blank', 'noopener,noreferrer');
+    }
+    function openUberRide() {
+        const dest = _getCleanSiteDestination();
+        let url = 'https://m.uber.com/ul/?action=setPickup&pickup=my_location';
+        if (dest.lat != null && dest.lon != null) {
+            url += `&dropoff[latitude]=${encodeURIComponent(dest.lat)}&dropoff[longitude]=${encodeURIComponent(dest.lon)}`;
+        }
+        if (dest.text) {
+            url += `&dropoff[formatted_address]=${encodeURIComponent(dest.text)}`;
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    function openCabifyRide() {
+        const dest = _getCleanSiteDestination();
+        let url = 'https://cabify.com/ride';
+        const params = [];
+        if (dest.lat != null && dest.lon != null) {
+            params.push(`dropoff[latitude]=${encodeURIComponent(dest.lat)}`);
+            params.push(`dropoff[longitude]=${encodeURIComponent(dest.lon)}`);
+        }
+        if (dest.text) {
+            params.push(`dropoff[name]=${encodeURIComponent(dest.text)}`);
+        }
+        if (params.length) url += '?' + params.join('&');
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
     function updateSiteActionButtons() {
         const hasAddr = hasSiteAddress();
         const phone = extractSitePhone();
         const email = extractSiteEmail();
         const btnNav = document.getElementById('btnGpsNavigate');
         const btnFlight = document.getElementById('btnFindFlight');
+        const btnTrain = document.getElementById('btnSearchTrain');
+        const btnUber = document.getElementById('btnSearchUber');
+        const btnCabify = document.getElementById('btnSearchCabify');
         const btnCall = document.getElementById('btnCallSiteContact');
         const btnWa = document.getElementById('btnWhatsAppSiteContact');
         const btnEmail = document.getElementById('btnEmailSiteContact');
         const row = document.getElementById('siteActionRow');
         if (btnNav) btnNav.style.display = hasAddr ? 'inline-flex' : 'none';
         if (btnFlight) btnFlight.style.display = hasAddr ? 'inline-flex' : 'none';
+        if (btnTrain) btnTrain.style.display = hasAddr ? 'inline-flex' : 'none';
+        if (btnUber) btnUber.style.display = hasAddr ? 'inline-flex' : 'none';
+        if (btnCabify) btnCabify.style.display = hasAddr ? 'inline-flex' : 'none';
         if (btnCall) { btnCall.style.display = phone ? 'inline-flex' : 'none'; if (phone) btnCall.title = phone; }
         if (btnWa) { btnWa.style.display = phone ? 'inline-flex' : 'none'; if (phone) btnWa.title = phone; }
         if (btnEmail) { btnEmail.style.display = email ? 'inline-flex' : 'none'; if (email) btnEmail.title = email; }
         if (row) row.style.display = (hasAddr || phone || email) ? '' : 'none';
+        if (!hasAddr) resetRideFareEstimates();
     }
     function updateSiteEmailBtn() { updateSiteActionButtons(); }
     function emailSiteContact() {
@@ -2849,10 +2974,8 @@
     }
     function whatsappSiteContact() {
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        const rawSite = (document.getElementById('inProyecto')?.value || '').trim();
-        const rawClient = (document.getElementById('inCliente')?.value || '').trim();
-        const match = rawSite.match(/(\+?\d[\d\s\-().]{6,}\d)/) || rawClient.match(/(\+?\d[\d\s\-().]{6,}\d)/);
-        if (!match) {
+        const phone = extractSitePhone();
+        if (!phone) {
             mostrarAlertaPersonalizada(
                 isEs ? 'Introduce primero un número de teléfono en Lugar de Montaje para abrir WhatsApp.' : 'Please enter a contact phone number in Installation Site first.',
                 'WHATSAPP'
@@ -2860,7 +2983,7 @@
             document.getElementById('inProyecto')?.focus();
             return;
         }
-        const rawPhone = match[1].trim();
+        const rawPhone = phone;
         const hasPlus = rawPhone.startsWith('+');
         let waDigits = rawPhone.replace(/\D/g, '');
         if (!hasPlus && waDigits.startsWith('00')) {
@@ -5840,6 +5963,9 @@
             'USE GPS': 'USE GPS', 'USAR GPS': 'USE GPS',
             'NAVIGATE': 'NAVIGATE', 'NAVEGAR': 'NAVIGATE',
             'FIND FLIGHT': 'FIND FLIGHT', 'BUSCAR VUELO': 'FIND FLIGHT',
+            'SEARCH TRAIN': 'SEARCH TRAIN', 'BUSCAR TREN': 'SEARCH TRAIN',
+            'SEARCH UBER': 'SEARCH UBER', 'BUSCAR UBER': 'SEARCH UBER',
+            'SEARCH CABIFY': 'SEARCH CABIFY', 'BUSCAR CABIFY': 'SEARCH CABIFY',
             'FIND FLIGHT (SKYSCANNER)': 'FIND FLIGHT (SKYSCANNER)', 'BUSCAR VUELO (SKYSCANNER)': 'FIND FLIGHT (SKYSCANNER)',
             'ROUND TRIP': 'ROUND TRIP', 'IDA Y VUELTA': 'ROUND TRIP',
             'ONE WAY': 'ONE WAY', 'SOLO IDA': 'ONE WAY',
@@ -6016,6 +6142,9 @@
             'USE GPS': 'USAR GPS', 'USAR GPS': 'USAR GPS',
             'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
             'FIND FLIGHT': 'BUSCAR VUELO', 'BUSCAR VUELO': 'BUSCAR VUELO',
+            'SEARCH TRAIN': 'BUSCAR TREN', 'BUSCAR TREN': 'BUSCAR TREN',
+            'SEARCH UBER': 'BUSCAR UBER', 'BUSCAR UBER': 'BUSCAR UBER',
+            'SEARCH CABIFY': 'BUSCAR CABIFY', 'BUSCAR CABIFY': 'BUSCAR CABIFY',
             'FIND FLIGHT (SKYSCANNER)': 'BUSCAR VUELO (SKYSCANNER)', 'BUSCAR VUELO (SKYSCANNER)': 'BUSCAR VUELO (SKYSCANNER)',
             'ROUND TRIP': 'IDA Y VUELTA', 'IDA Y VUELTA': 'IDA Y VUELTA',
             'ONE WAY': 'SOLO IDA', 'SOLO IDA': 'SOLO IDA',
