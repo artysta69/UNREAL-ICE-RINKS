@@ -5353,6 +5353,45 @@
     }
 
     let _proformaLines = [];
+    let _proformaPricingMode = 'itemized'; // 'itemized' | 'package'
+    const PF_UNIT_PRICES_2026 = {
+        sale: {
+            panelLite: 375,
+            panelPro: 550,
+            pegBag: 150,
+            barrierPerMeter: 270,
+            shelves: 595,
+            skates: 70,
+            sharpener: 3250,
+            rubber: 495,
+            kit: 55,
+            aids: 330,
+            snow: 5999,
+            glide: 120,
+            bumperC: 2495,
+            bumperA: 2995,
+            shipping: 1500,
+            supervision: 1995
+        },
+        rental: {
+            panelLite: 110,
+            panelPro: 140,
+            pegBag: 50,
+            barrierPerMeter: 60,
+            shelves: 150,
+            skates: 20,
+            sharpener: 450,
+            rubber: 150,
+            kit: 55,
+            aids: 150,
+            snow: 5999,
+            glide: 120,
+            bumperC: 1295,
+            bumperA: 1495,
+            shipping: 1500,
+            supervision: 1500
+        }
+    };
     const PF_STRINGS = {
         es: {
             docTitle: 'Nº Factura Proforma', dateLbl: 'Fecha', custHdr: 'Datos del cliente',
@@ -5450,14 +5489,72 @@
         const pLargo = parseInt(document.getElementById('panelesLargo')?.value, 10) || 10;
         const pAncho = parseInt(document.getElementById('panelesAncho')?.value, 10) || 10;
         const nomL = pLargo * 2, nomW = pAncho * 1;
+        const areaM2 = nomL * nomW;
+        const perimM = 2 * (nomL + nomW);
         const deal = (document.getElementById('inOperacion')?.value || 'RENTAL').toUpperCase();
         const panType = (document.getElementById('inTipoPanel')?.value || 'LITE').toUpperCase();
         const isSale = (deal === 'SALE');
-        const lines = [{ desc: t.rinkLabel(isSale, nomL, nomW, panType), qty: 1, price: 0 }];
+        const isPro = (panType === 'PRO');
+        const pr = isSale ? PF_UNIT_PRICES_2026.sale : PF_UNIT_PRICES_2026.rental;
         const d = window.lastChecklistData || {};
-        if (d.bumperChild > 0) lines.push({ desc: t.bumperC, qty: d.bumperChild, price: 0 });
-        if (d.bumperAdult > 0) lines.push({ desc: t.bumperA, qty: d.bumperAdult, price: 0 });
+        const incShipping = !!document.getElementById('pfIncShipping')?.checked;
+        const incSupervision = !!document.getElementById('pfIncSupervision')?.checked;
+
+        if (_proformaPricingMode === 'package') {
+            let pkgEst = 0;
+            if (isSale) {
+                pkgEst = Math.round(((d.totalPanels || (pLargo * pAncho)) * (isPro ? pr.panelPro : pr.panelLite) + perimM * pr.barrierPerMeter) / 50) * 50;
+            } else {
+                // 2026 rental benchmark (~100€/m² for ~150m² = 14,995€, scaling smoothly)
+                pkgEst = Math.max(4995, Math.round((areaM2 * (isPro ? 115 : 95) + 750) / 500) * 500 - 5);
+            }
+            const lines = [{ hs: '3901.20.10.00', desc: t.rinkLabel(isSale, nomL, nomW, panType), qty: 1, price: pkgEst }];
+            if (d.bumperChild > 0) lines.push({ hs: '9504.30.90.00', desc: t.bumperC, qty: d.bumperChild, price: pr.bumperC });
+            if (d.bumperAdult > 0) lines.push({ hs: '9504.30.90.00', desc: t.bumperA, qty: d.bumperAdult, price: pr.bumperA });
+            return lines;
+        }
+
+        // Itemized mode: every material gets its own editable unit price
+        const lines = [];
+        const totalPanels = d.totalPanels || (pLargo * pAncho);
+        if (totalPanels > 0) {
+            const pUnit = isPro ? pr.panelPro : (isSale && totalPanels >= 100 ? 350 : pr.panelLite);
+            lines.push({ hs: '3901.20.10.00', desc: `${t.panels} (${panType})`, qty: totalPanels, price: pUnit });
+        }
+        if (d.pegs > 0) {
+            const bags = Math.max(1, Math.ceil(d.pegs / 500));
+            lines.push({ hs: '3923.50.90', desc: t.pegs, qty: bags, price: pr.pegBag });
+        }
+        const barrierSysPrice = Math.round((perimM * pr.barrierPerMeter) / 10) * 10;
+        lines.push({ hs: '3925.20.00', desc: t.barriersFull, qty: 1, price: barrierSysPrice });
+        if (d.shelves > 0) lines.push({ hs: '7308.90.98.00', desc: t.shelves, qty: d.shelves, price: pr.shelves });
+        if (d.skates > 0) lines.push({ hs: '9506.70', desc: t.skates, qty: d.skates, price: pr.skates });
+        if (d.sharpener > 0) lines.push({ hs: '8460.31', desc: t.sharpener, qty: d.sharpener, price: pr.sharpener });
+        if (d.rubber > 0) lines.push({ hs: '4016.91', desc: t.rubber, qty: d.rubber, price: pr.rubber });
+        if (d.kit > 0) lines.push({ hs: '4002.12.01', desc: t.kit, qty: d.kit, price: pr.kit });
+        if (d.aids > 0) lines.push({ hs: '9503.00.49.90', desc: t.aids, qty: d.aids, price: pr.aids });
+        if (d.snow > 0) lines.push({ hs: '9506.99.00.00', desc: t.snow, qty: d.snow, price: pr.snow });
+        if (d.glide > 0) lines.push({ hs: '2710.19.99', desc: t.glide, qty: d.glide, price: pr.glide });
+        if (d.bumperChild > 0) lines.push({ hs: '9504.30.90.00', desc: t.bumperC, qty: d.bumperChild, price: pr.bumperC });
+        if (d.bumperAdult > 0) lines.push({ hs: '9504.30.90.00', desc: t.bumperA, qty: d.bumperAdult, price: pr.bumperA });
+        if (Array.isArray(d.extras) && d.extras.length) {
+            d.extras.forEach(ex => lines.push({ hs: '', desc: ex.name, qty: ex.qty, price: 0 }));
+        }
+        if (incShipping) lines.push({ hs: '', desc: t.shipping, qty: 1, price: pr.shipping });
+        if (incSupervision) lines.push({ hs: '', desc: t.supervision, qty: 1, price: pr.supervision });
         return lines;
+    }
+    function setProformaPricingMode(mode) {
+        _proformaPricingMode = (mode === 'package') ? 'package' : 'itemized';
+        document.getElementById('btnPfModeItemized')?.classList.toggle('active', _proformaPricingMode === 'itemized');
+        document.getElementById('btnPfModePackage')?.classList.toggle('active', _proformaPricingMode === 'package');
+        rebuildProformaLinesFromMode();
+    }
+    function rebuildProformaLinesFromMode() {
+        const lang = document.getElementById('pfLang')?.value || 'es';
+        _proformaLines = _buildDefaultProformaLines(lang);
+        renderProformaLines();
+        renderProformaTotals();
     }
     function onProformaLangChange() {
         const lang = document.getElementById('pfLang')?.value || 'es';
@@ -5466,15 +5563,10 @@
         if (taxEl) taxEl.value = (lang === 'es') ? 21 : 0;
         const payEl = document.getElementById('pfPaymentTerms');
         if (payEl) payEl.value = t.defaultTerms;
-        if (_proformaLines.length) {
-            const fresh = _buildDefaultProformaLines(lang);
-            _proformaLines[0].desc = fresh[0].desc;
-        }
-        renderProformaLines();
-        renderProformaTotals();
+        rebuildProformaLinesFromMode();
     }
     function addProformaLine() {
-        _proformaLines.push({ desc: '', qty: 1, price: 0 });
+        _proformaLines.push({ hs: '', desc: '', qty: 1, price: 0 });
         renderProformaLines();
     }
     function removeProformaLine(idx) {
@@ -5506,11 +5598,15 @@
         const specialVal = parseFloat(document.getElementById('pfSpecialPrice')?.value);
         const hasSpecial = Number.isFinite(specialVal) && specialVal > 0;
         let subtotal = 0;
-        _proformaLines.forEach((ln, idx) => {
-            const qty = Math.max(0, Number(ln.qty) || 0);
-            const unitP = (idx === 0 && hasSpecial) ? specialVal : (Number(ln.price) || 0);
-            subtotal += qty * unitP;
-        });
+        if (_proformaPricingMode === 'itemized' && hasSpecial) {
+            subtotal = specialVal;
+        } else {
+            _proformaLines.forEach((ln, idx) => {
+                const qty = Math.max(0, Number(ln.qty) || 0);
+                const unitP = (idx === 0 && hasSpecial) ? specialVal : (Number(ln.price) || 0);
+                subtotal += qty * unitP;
+            });
+        }
         const taxRate = Math.max(0, parseFloat(document.getElementById('pfTaxRate')?.value) || 0);
         const taxAmt = Math.round(subtotal * (taxRate / 100) * 100) / 100;
         const total = Math.round((subtotal + taxAmt) * 100) / 100;
@@ -5543,9 +5639,7 @@
         if (taxEl) taxEl.value = (defaultLang === 'es') ? 21 : 0;
         const payEl = document.getElementById('pfPaymentTerms');
         if (payEl) payEl.value = (PF_STRINGS[defaultLang] || PF_STRINGS.es).defaultTerms;
-        _proformaLines = _buildDefaultProformaLines(defaultLang);
-        renderProformaLines();
-        renderProformaTotals();
+        setProformaPricingMode('itemized');
         modal.style.display = 'flex';
         if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
     }
@@ -5601,17 +5695,20 @@
         if (incSupervision) includedRows.push(['', t.supervision, 1]);
 
         let pricedHtml = '';
+        const isItemized = (_proformaPricingMode === 'itemized');
         _proformaLines.forEach((ln, idx) => {
             const qty = Math.max(0, Number(ln.qty) || 0);
             const p = Number(ln.price) || 0;
+            const isFree = (p === 0 && isItemized);
+            const freeLbl = (lang === 'es' || lang === 'it') ? 'GRATIS' : (lang === 'fr' ? 'GRATUIT' : 'FREE');
             pricedHtml += `<tr>
-                ${showHs ? '<td style="padding:5px 6px;"></td>' : ''}
-                <td style="padding:5px 6px; font-weight:700;">${ln.desc || ''}</td>
-                <td style="padding:5px 6px; text-align:right; font-weight:700;">${qty}</td>
-                <td style="padding:5px 6px; text-align:right; font-weight:700;">${_fmtEuro(p)}</td>
-                <td style="padding:5px 6px; text-align:right; font-weight:700;">${_fmtEuro(qty * p)}</td>
+                ${showHs ? `<td style="padding:4px 6px; font-size:10px; color:#334155;">${ln.hs || ''}</td>` : ''}
+                <td style="padding:4px 6px; font-weight:${isItemized ? '500' : '700'};">${ln.desc || ''}</td>
+                <td style="padding:4px 6px; text-align:right; font-weight:${isItemized ? '500' : '700'};">${qty}</td>
+                <td style="padding:4px 6px; text-align:right; font-weight:${isItemized ? '500' : '700'};${isFree ? ' color:#dc2626;' : ''}">${isFree ? freeLbl : _fmtEuro(p)}</td>
+                <td style="padding:4px 6px; text-align:right; font-weight:${isItemized ? '500' : '700'};${isFree ? ' color:#dc2626;' : ''}">${isFree ? freeLbl : _fmtEuro(qty * p)}</td>
             </tr>`;
-            if (idx === 0 && tot.hasSpecial) {
+            if (!isItemized && idx === 0 && tot.hasSpecial) {
                 pricedHtml += `<tr style="color:#dc2626;">
                     ${showHs ? '<td style="padding:3px 6px;"></td>' : ''}
                     <td style="padding:3px 6px; font-weight:700;">${t.specialPrice}</td>
@@ -5621,16 +5718,29 @@
                 </tr>`;
             }
         });
+        if (isItemized && tot.hasSpecial) {
+            pricedHtml += `<tr style="color:#dc2626;">
+                ${showHs ? '<td style="padding:5px 6px;"></td>' : ''}
+                <td style="padding:5px 6px; font-weight:700;">${t.specialPrice}</td>
+                <td style="padding:5px 6px; text-align:right; font-weight:700;">1</td>
+                <td style="padding:5px 6px; text-align:right; font-weight:700;">${_fmtEuro(tot.specialVal)}</td>
+                <td style="padding:5px 6px; text-align:right; font-weight:700;">${_fmtEuro(tot.specialVal)}</td>
+            </tr>`;
+        }
         if (subtitle) {
             pricedHtml += `<tr>${showHs ? '<td></td>' : ''}<td colspan="4" style="padding:3px 6px 10px 6px; color:#1e293b;">${subtitle}</td></tr>`;
         }
 
-        const incHtml = includedRows.map(([hs, desc, q]) => `<tr>
-            ${showHs ? `<td style="padding:2.5px 6px; font-size:10px; color:#334155;">${hs}</td>` : ''}
-            <td style="padding:2.5px 6px;">${desc}</td>
-            <td style="padding:2.5px 6px; text-align:right;">${q}</td>
-            <td colspan="2"></td>
-        </tr>`).join('');
+        const incSectionHtml = isItemized ? '' : `
+            <tr><td colspan="${showHs ? 5 : 4}" style="height:16px;"></td></tr>
+            <tr>${showHs ? '<td></td>' : ''}<td colspan="4" style="padding:4px 6px 8px 6px; font-weight:600;">${t.includesHdr}</td></tr>
+            ${includedRows.map(([hs, desc, q]) => `<tr>
+                ${showHs ? `<td style="padding:2.5px 6px; font-size:10px; color:#334155;">${hs}</td>` : ''}
+                <td style="padding:2.5px 6px;">${desc}</td>
+                <td style="padding:2.5px 6px; text-align:right;">${q}</td>
+                <td colspan="2"></td>
+            </tr>`).join('')}
+        `;
 
         const printView = document.getElementById('proformaPrintView');
         if (!printView) return;
@@ -5664,9 +5774,7 @@
                         <tbody>
                             <tr><td colspan="${showHs ? 5 : 4}" style="height:10px;"></td></tr>
                             ${pricedHtml}
-                            <tr><td colspan="${showHs ? 5 : 4}" style="height:16px;"></td></tr>
-                            <tr>${showHs ? '<td></td>' : ''}<td colspan="4" style="padding:4px 6px 8px 6px; font-weight:600;">${t.includesHdr}</td></tr>
-                            ${incHtml}
+                            ${incSectionHtml}
                         </tbody>
                     </table>
                 </div>
@@ -5780,6 +5888,8 @@
             'CREATE CHECKLIST': 'CREATE CHECKLIST', 'CREAR CHECKLIST': 'CREATE CHECKLIST',
             'PACKING LIST': 'PACKING LIST', 'LISTA DE EMPAQUE': 'PACKING LIST',
             'CREATE PROFORMA': 'CREATE PROFORMA', 'CREAR PROFORMA': 'CREATE PROFORMA',
+            'ITEMIZED PRICES': 'ITEMIZED PRICES', 'PRECIOS POR ARTÍCULO': 'ITEMIZED PRICES',
+            'PACKAGE PRICE': 'PACKAGE PRICE', 'PRECIO PAQUETE': 'PACKAGE PRICE',
             'PRINT / SAVE PROFORMA': 'PRINT / SAVE PROFORMA', 'IMPRIMIR / GUARDAR PROFORMA': 'PRINT / SAVE PROFORMA',
             '+ ADD LINE': '+ ADD LINE', '+ AÑADIR LÍNEA': '+ ADD LINE',
             'INCLUDE SHIPPING': 'INCLUDE SHIPPING', 'INCLUIR TRANSPORTE': 'INCLUDE SHIPPING',
@@ -5954,6 +6064,8 @@
             'CREATE CHECKLIST': 'CREAR CHECKLIST', 'CREAR CHECKLIST': 'CREAR CHECKLIST',
             'PACKING LIST': 'PACKING LIST', 'LISTA DE EMPAQUE': 'PACKING LIST',
             'CREATE PROFORMA': 'CREAR PROFORMA', 'CREAR PROFORMA': 'CREAR PROFORMA',
+            'ITEMIZED PRICES': 'PRECIOS POR ARTÍCULO', 'PRECIOS POR ARTÍCULO': 'PRECIOS POR ARTÍCULO',
+            'PACKAGE PRICE': 'PRECIO PAQUETE', 'PRECIO PAQUETE': 'PRECIO PAQUETE',
             'PRINT / SAVE PROFORMA': 'IMPRIMIR / GUARDAR PROFORMA', 'IMPRIMIR / GUARDAR PROFORMA': 'IMPRIMIR / GUARDAR PROFORMA',
             '+ ADD LINE': '+ AÑADIR LÍNEA', '+ AÑADIR LÍNEA': '+ AÑADIR LÍNEA',
             'INCLUDE SHIPPING': 'INCLUIR TRANSPORTE', 'INCLUIR TRANSPORTE': 'INCLUIR TRANSPORTE',
@@ -6874,6 +6986,10 @@
             <button type="button" onclick="closeProformaModal()" style="background:transparent; border:1px solid var(--border); color:var(--primary); width:30px; height:30px; border-radius:8px; font-size:15px; cursor:pointer;">✕</button>
         </div>
         <div class="modal-body" style="padding:14px 16px; overflow-y:auto; flex:1;">
+            <div class="flight-trip-toggle" style="margin-bottom:10px;">
+                <button type="button" id="btnPfModeItemized" class="flight-trip-btn active" onclick="setProformaPricingMode('itemized')">ITEMIZED PRICES</button>
+                <button type="button" id="btnPfModePackage" class="flight-trip-btn" onclick="setProformaPricingMode('package')">PACKAGE PRICE</button>
+            </div>
             <div class="pf-grid-4">
                 <div class="pf-field">
                     <label for="pfNumber">PROFORMA #:</label>
@@ -6915,14 +7031,20 @@
             </div>
             <div style="margin-bottom:10px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                    <label style="font-size:10.5px; color:var(--accent-bright);">LINE ITEMS (PRICED)</label>
+                    <label style="font-size:10.5px; color:var(--accent-bright);">MATERIALS &amp; PRICES (€)</label>
                     <button type="button" class="sub-action-btn sub-action-btn-accent" style="padding:4px 9px; font-size:10px;" onclick="addProformaLine()"><span>+ ADD LINE</span></button>
+                </div>
+                <div class="pf-line-row" style="font-size:9.5px; color:var(--secondary); font-weight:700; margin-bottom:3px;">
+                    <span>ITEM / DESCRIPTION</span>
+                    <span style="text-align:center;">QTY</span>
+                    <span style="text-align:right;">PRICE (€)</span>
+                    <span></span>
                 </div>
                 <div id="pfLinesContainer"></div>
             </div>
             <div class="pf-toggles-row">
-                <label><input type="checkbox" id="pfIncShipping" checked> <span>INCLUDE SHIPPING</span></label>
-                <label><input type="checkbox" id="pfIncSupervision" checked> <span>INCLUDE SUPERVISION</span></label>
+                <label><input type="checkbox" id="pfIncShipping" checked onchange="rebuildProformaLinesFromMode()"> <span>INCLUDE SHIPPING</span></label>
+                <label><input type="checkbox" id="pfIncSupervision" checked onchange="rebuildProformaLinesFromMode()"> <span>INCLUDE SUPERVISION</span></label>
                 <label><input type="checkbox" id="pfShowHs"> <span>SHOW HS CODES (EXPORT)</span></label>
                 <label><input type="checkbox" id="pfTempExport"> <span>TEMPORARY EXPORT</span></label>
             </div>
