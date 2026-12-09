@@ -1083,7 +1083,7 @@
                             </button>
                             <button type="button" id="btnSearchTrain" class="sub-action-btn sub-action-btn-accent" onclick="openRenfeTrainSearch()" style="display:none;">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 17-2 4"/><path d="m16 17 2 4"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
-                                <span>SEARCH TRAIN</span>
+                                <span id="txtSearchTrain">SEARCH TRAIN</span>
                             </button>
                             <button type="button" id="btnSearchUber" class="sub-action-btn" onclick="openUberRide()" style="display:none;">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
@@ -2851,24 +2851,93 @@
             );
         });
     }
+    const SPANISH_TRAIN_HUBS = [
+        ['madrid','Madrid',40.406,-3.690,19],
+        ['valencia','Valencia',39.460,-0.382,39],
+        ['barcelona','Barcelona',41.379,2.140,35],
+        ['cordoba','Córdoba',37.889,-4.789,9],
+        ['malaga','Málaga',36.712,-4.432,18],
+        ['granada','Granada',37.184,-3.609,22],
+        ['cadiz','Cádiz',36.529,-6.289,12],
+        ['jerez-de-la-frontera','Jerez',36.680,-6.126,10],
+        ['huelva','Huelva',37.256,-6.949,11],
+        ['almeria','Almería',36.834,-2.456,28],
+        ['alicante','Alicante',38.344,-0.495,35],
+        ['murcia','Murcia',37.975,-1.130,36],
+        ['castellon','Castellón',39.988,-0.052,42],
+        ['tarragona','Tarragona',41.112,1.253,36],
+        ['girona','Girona',41.979,2.817,44],
+        ['lleida','Lleida',41.621,0.632,35],
+        ['zaragoza','Zaragoza',41.659,-0.912,35],
+        ['ciudad-real','Ciudad Real',38.983,-3.914,18],
+        ['toledo','Toledo',39.862,-4.011,24],
+        ['albacete','Albacete',39.000,-1.849,32],
+        ['cuenca','Cuenca',40.032,-2.138,32],
+        ['valladolid','Valladolid',41.642,-4.728,32],
+        ['palencia','Palencia',42.015,-4.535,36],
+        ['burgos','Burgos',42.369,-3.666,38],
+        ['leon','León',42.596,-5.581,39],
+        ['salamanca','Salamanca',40.975,-5.650,34],
+        ['segovia','Segovia',40.911,-4.094,28],
+        ['bilbao','Bilbao',43.260,-2.927,45],
+        ['san-sebastian','San Sebastián',43.318,-1.977,48],
+        ['pamplona','Pamplona',42.825,-1.662,42],
+        ['santander','Santander',43.458,-3.810,44],
+        ['oviedo','Oviedo',43.366,-5.855,44],
+        ['vigo','Vigo',42.235,-8.711,48],
+        ['santiago-de-compostela','Santiago',42.870,-8.545,48],
+        ['a-coruna','A Coruña',43.353,-8.410,49],
+        ['badajoz','Badajoz',38.891,-6.982,19],
+        ['caceres','Cáceres',39.461,-6.386,22],
+        ['merida','Mérida',38.921,-6.342,16],
+        ['jaen','Jaén',37.779,-3.790,18]
+    ];
+    function findNearestSpanishTrainHub(lat, lon) {
+        if (lat == null || lon == null) return null;
+        // Must be inside mainland Spain bounding box and at least 25 km from Sevilla Santa Justa
+        if (lat < 35.9 || lat > 43.9 || lon < -9.5 || lon > 3.5) return null;
+        const distFromSevilla = _haversineKm(lat, lon, 37.392, -5.975);
+        if (distFromSevilla < 25) return null;
+        let best = null, bestKm = Infinity;
+        for (const [slug, name, hLat, hLon, estEur] of SPANISH_TRAIN_HUBS) {
+            const km = _haversineKm(lat, lon, hLat, hLon);
+            if (km < bestKm) { bestKm = km; best = { slug, name, km: Math.round(km), estEur }; }
+        }
+        return (best && best.km <= 180) ? best : null;
+    }
     function resetRideFareEstimates() {
         _rideEstSeq++;
         _lastRideEstKey = '';
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const uTxt = document.getElementById('txtSearchUber');
+        const tTxt = document.getElementById('txtSearchTrain');
         if (uTxt) uTxt.textContent = isEs ? 'BUSCAR UBER' : 'SEARCH UBER';
+        if (tTxt) tTxt.textContent = isEs ? 'BUSCAR TREN' : 'SEARCH TRAIN';
     }
     async function updateRideFareEstimates(siteLat, siteLon, keyLabel) {
         if (siteLat == null || siteLon == null) return;
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const trainBtn = document.getElementById('btnSearchTrain');
+        const trainTxt = document.getElementById('txtSearchTrain');
+        const trainHub = findNearestSpanishTrainHub(Number(siteLat), Number(siteLon));
+        if (trainBtn) {
+            if (trainHub) {
+                trainBtn.style.display = 'inline-flex';
+                if (trainTxt) trainTxt.textContent = `${isEs ? 'TREN' : 'TRAIN'}: ~${trainHub.estEur}€`;
+                trainBtn.title = `Trainline: Sevilla → ${trainHub.name} (~${trainHub.estEur}€+)`;
+            } else {
+                trainBtn.style.display = 'none';
+            }
+        }
         const key = `${Number(siteLat).toFixed(3)},${Number(siteLon).toFixed(3)}`;
         if (key === _lastRideEstKey) return;
         _lastRideEstKey = key;
         const seq = ++_rideEstSeq;
-        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
         const userGeo = await _getUserCurrentPositionCached();
         if (seq !== _rideEstSeq) return;
         if (!userGeo) {
-            resetRideFareEstimates();
+            const uTxt = document.getElementById('txtSearchUber');
+            if (uTxt) uTxt.textContent = isEs ? 'BUSCAR UBER' : 'SEARCH UBER';
             return;
         }
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -2914,17 +2983,11 @@
     }
     function openRenfeTrainSearch() {
         const dest = _getCleanSiteDestination();
-        const rawCity = (_lastWeatherCoords && _lastWeatherCoords.label)
-            ? String(_lastWeatherCoords.label).split(',')[0].trim()
-            : (dest.text ? dest.text.split(/[,|\-\n]+/)[0].trim() : '');
-        const slug = rawCity
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/^-|-$/g, '');
-        const url = slug
-            ? `https://www.thetrainline.com/es/horarios-trenes/sevilla-a-${encodeURIComponent(slug)}`
+        const hub = (dest.lat != null && dest.lon != null)
+            ? findNearestSpanishTrainHub(Number(dest.lat), Number(dest.lon))
+            : null;
+        const url = hub
+            ? `https://www.thetrainline.com/es/horarios-trenes/sevilla-a-${hub.slug}`
             : 'https://www.thetrainline.com/es';
         window.open(url, '_blank', 'noopener,noreferrer');
     }
