@@ -459,6 +459,8 @@
             .materials-edit-left, .materials-edit-right { gap: 4px; }
             .materials-edit-toolbar .sub-action-btn { font-size: 9.2px; padding: 6px 7px; gap: 3.5px; letter-spacing: 0.15px; }
             .materials-edit-toolbar .sub-action-btn svg { width: 11px; height: 11px; }
+            .materials-footer-toolbar { flex-wrap: wrap !important; gap: 6px !important; }
+            .materials-footer-toolbar > .sub-action-btn { flex: 1 1 calc(50% - 4px) !important; min-width: 120px; font-size: 9.5px; padding: 8px 6px !important; }
             .flight-trip-toggle { gap: 4px; }
             .flight-trip-btn { font-size: 9.5px; padding: 8px 4px; letter-spacing: 0.15px; white-space: nowrap; }
             .flight-leg-grid { grid-template-columns: 58px 58px 1fr; gap: 5px; }
@@ -624,6 +626,32 @@
         .chk-table input[type="number"] { width: 54px; padding: 3px 4px; font-size: 11.5px; border-radius: 6px; }
         .chk-table input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
         #checklistPrintView { display: none; font-family: 'Ubuntu', sans-serif; }
+        #packingListPrintView { display: none; font-family: 'Ubuntu', sans-serif; }
+        .pl-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+        .pl-kpi-card { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; text-align: center; }
+        body.theme-light .pl-kpi-card { background: #f8fafc; }
+        .pl-kpi-lbl { display: block; font-size: 9px; font-weight: 700; color: var(--secondary); letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 2px; }
+        .pl-kpi-val { display: block; font-size: 13px; font-weight: 700; color: var(--accent-bright); }
+        body.theme-light .pl-kpi-val { color: var(--accent-dark); }
+        .pl-meta-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-bottom: 12px; }
+        .pl-meta-row label { display: block; font-size: 10px; color: var(--secondary); margin-bottom: 3px; }
+        .pl-meta-row input[type='text'] { width: 100% !important; padding: 7px 9px; font-size: 12px; border-radius: 8px; }
+        .pl-pallet-card { background: rgba(12, 17, 27, 0.72); border: 1px solid var(--border); border-radius: 11px; padding: 10px 11px; margin-bottom: 9px; }
+        body.theme-light .pl-pallet-card { background: #f8fafc; }
+        .pl-pallet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid var(--border); }
+        .pl-pallet-badge { font-size: 11px; font-weight: 700; color: var(--accent-bright); letter-spacing: 0.4px; }
+        body.theme-light .pl-pallet-badge { color: var(--accent-dark); }
+        .pl-pallet-dims-inp { width: 138px !important; padding: 4px 7px !important; font-size: 11px !important; text-align: center; border-radius: 7px !important; }
+        .pl-pallet-weights { font-size: 11px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+        .pl-item-row { display: grid; grid-template-columns: 1fr 54px 62px 92px; gap: 6px; align-items: center; padding: 3.5px 0; font-size: 11.5px; }
+        .pl-item-row input[type='number'] { width: 100% !important; padding: 3px 4px !important; font-size: 11px !important; text-align: center; border-radius: 6px !important; }
+        .pl-item-taric { font-size: 10px; color: var(--secondary); text-align: right; font-family: monospace; }
+        @media (max-width: 520px) {
+            .pl-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .pl-meta-row { grid-template-columns: 1fr 1fr; }
+            .pl-item-row { grid-template-columns: 1fr 48px 54px; }
+            .pl-item-taric { display: none; }
+        }
         .chk-print-table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
         .chk-print-table th, .chk-print-table td { border: 1px solid #0f172a; padding: 2.5px 5px; color: #000000; }
         .chk-print-table th { background: #e2e8f0; font-weight: 700; text-transform: uppercase; }
@@ -725,8 +753,10 @@
             #splashScreen, .canvas-toolbar, #learningBanner, #learningModal, #helpChooserModal, #tourOverlay, #tourSpotlight, #tourPointer, #tourCard, .install-grid-2x2, .section-group-header, .header-util-btn, .header-util-icon { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
-            body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
+            body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #packingListModal, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
             body.mode-checklist #checklistPrintView { display: block !important; background: #ffffff !important; color: #000000 !important; padding: 4px !important; }
+            body.mode-packinglist .app-container, body.mode-packinglist .print-certificate-view, body.mode-packinglist #checklistModal, body.mode-packinglist #packingListModal, body.mode-packinglist #checklistPrintView, body.mode-packinglist #foamModal, body.mode-packinglist .modal-overlay, body.mode-packinglist .custom-alert-overlay { display: none !important; }
+            body.mode-packinglist #packingListPrintView { display: block !important; background: #ffffff !important; color: #000000 !important; padding: 4px !important; }
             body:not(.mode-certificate) .print-certificate-view { display: none !important; }
             body:not(.mode-certificate) .print-header-block { display: block !important; }
             body:not(.mode-certificate) .materials-print-container { display: grid !important; }
@@ -1206,7 +1236,7 @@
                             <div class="materials-col" id="columnaMaterialesIzquierda"></div>
                             <div class="materials-col" id="columnaMaterialesDerecha"></div>
                         </div>
-                        <div id="materialsFooterToolbar" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+                        <div id="materialsFooterToolbar" class="materials-footer-toolbar" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
                             <button type="button" id="btnCopySummary" class="sub-action-btn" onclick="copySummary()" style="flex:1; padding:8px 10px;">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                                 <span id="txtCopySummary">COPY LIST</span>
@@ -1214,6 +1244,10 @@
                             <button type="button" id="btnCreateChecklist" class="sub-action-btn" onclick="openChecklistModal()" style="flex:1; padding:8px 10px;">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                                 <span>CREATE CHECKLIST</span>
+                            </button>
+                            <button type="button" id="btnPackingList" class="sub-action-btn sub-action-btn-accent" onclick="openPackingListModal()" style="flex:1; padding:8px 10px;">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                                <span>PACKING LIST</span>
                             </button>
                         </div>
                     </div>
@@ -3363,6 +3397,7 @@
     function lanzarImpresionControlada(isCertificateMode) {
         if (materialsEditMode) { materialsEditMode = false; calcular(false); }
         document.body.classList.remove('mode-checklist');
+        document.body.classList.remove('mode-packinglist');
         if(isCertificateMode) {
             const checkCliente = document.getElementById('inCliente').value.trim();
             const checkProyecto = getCurrentProjectName() || document.getElementById('inProyecto').value.trim();
@@ -4850,10 +4885,443 @@
             </table>
         `;
         document.body.classList.remove('mode-certificate');
+        document.body.classList.remove('mode-packinglist');
         document.body.classList.add('mode-checklist');
         setTimeout(() => {
             window.print();
             setTimeout(() => document.body.classList.remove('mode-checklist'), 500);
+        }, 80);
+    }
+
+    let _packingListPallets = [];
+    function _calcFoamRollsForPacking() {
+        const badge = document.getElementById('badgeFoamRolls');
+        if (badge) {
+            const m = String(badge.textContent || '').match(/(\d+)/);
+            if (m) return parseInt(m[1], 10) || 0;
+        }
+        return 0;
+    }
+    function _parseDimsCbm(dimsStr) {
+        const m = String(dimsStr || '').toUpperCase().replace(/\s+/g, '').match(/(\d+(?:\.\d+)?)X(\d+(?:\.\d+)?)X(\d+(?:\.\d+)?)/);
+        if (!m) return 0;
+        return (parseFloat(m[1]) / 1000) * (parseFloat(m[2]) / 1000) * (parseFloat(m[3]) / 1000);
+    }
+    function _calcPalletTotals(pallet) {
+        let nw = 0;
+        (pallet.items || []).forEach(it => {
+            nw += (Number(it.qty) || 0) * (Number(it.unitWeight) || 0);
+        });
+        const gwt = nw + (Number(pallet.tare) || 0);
+        const cbmPerPkg = _parseDimsCbm(pallet.dims);
+        const pkgQty = Math.max(1, parseInt(pallet.palletQty, 10) || 1);
+        return {
+            nw: Math.round(nw * 10) / 10,
+            gwt: Math.round(gwt * 10) / 10,
+            totalNw: Math.round(nw * pkgQty * 10) / 10,
+            totalGwt: Math.round(gwt * pkgQty * 10) / 10,
+            totalCbm: Math.round(cbmPerPkg * pkgQty * 100) / 100
+        };
+    }
+    function buildAutoPackingList(includeFoam) {
+        const d = window.lastChecklistData || {};
+        const ov = d.overrides || {};
+        const getNum = (key, fallback) => {
+            if (ov[key] === null) return 0;
+            if (ov[key] !== undefined) {
+                const n = parseFloat(String(ov[key]).replace(/[^\d.]/g, ''));
+                return Number.isFinite(n) ? n : fallback;
+            }
+            return fallback;
+        };
+        const panelType = String(d.panelType || document.getElementById('inTipoPanel')?.value || 'LITE').toUpperCase();
+        const isPro = (panelType === 'PRO');
+        const totalPanels = Math.max(0, Math.round(getNum('panels', d.totalPanels || 0)));
+        const stdBarriers = Math.max(0, Math.round(getNum('stdBarriers', d.straightBarriers || 0)));
+        const gates = Math.max(0, Math.round(getNum('gates', d.gates || 0)));
+        const curves = Math.max(0, Math.round(getNum('curves', d.curves || 0)));
+        const specBarriers = (ov.specL === null ? 0 : 2) + (ov.specW === null ? 0 : 2);
+        const barrierSupports = Math.max(0, Math.round(getNum('barrierSupports', d.barrierSupports || 0)));
+        const curveSupports = Math.max(0, Math.round(getNum('curveSupports', d.curveSupports || 0)));
+        const pegs = Math.max(0, Math.round(getNum('pegs', d.pegs || 0)));
+        const skates = Math.max(0, Math.round(getNum('skates', d.skates || 0)));
+        const shelves = Math.max(0, Math.round(getNum('shelves', d.shelves || (skates > 0 ? Math.ceil(skates / 40) : 0))));
+        const sharpener = Math.max(0, Math.round(getNum('sharpener', d.sharpener || 0)));
+        const rubber = Math.max(0, Math.round(getNum('rubber', d.rubber || 0)));
+        const kit = Math.max(0, Math.round(getNum('kit', d.kit || 0)));
+        const aids = Math.max(0, Math.round(getNum('aids', d.aids || 0)));
+        const snow = Math.max(0, Math.round(getNum('snow', d.snow || 0)));
+        const glide = Math.max(0, Math.round(getNum('glide', d.glide || 0)));
+        const bumperAdult = Math.max(0, Math.round(getNum('bumperA', d.bumperAdult || 0)));
+        const bumperChild = Math.max(0, Math.round(getNum('bumperC', d.bumperChild || 0)));
+        const foamRolls = includeFoam ? _calcFoamRollsForPacking() : 0;
+
+        const panelSpec = isPro
+            ? { desc: 'PRO PANELS', unitWeight: 38.1, maxPerPallet: 25, thickMm: 20, baseMm: 160, taric: '3901.20.10.00' }
+            : { desc: 'PANELS LITE', unitWeight: 24.0, maxPerPallet: 30, thickMm: 12, baseMm: 150, taric: '3901.20.10.00' };
+
+        const pallets = [];
+
+        // 1) Create evenly balanced Panel Pallets (LITE <= 30/pallet, PRO <= 25/pallet)
+        const panelPallets = [];
+        if (totalPanels > 0) {
+            const numPP = Math.max(1, Math.ceil(totalPanels / panelSpec.maxPerPallet));
+            const baseCount = Math.floor(totalPanels / numPP);
+            const rem = totalPanels % numPP;
+            for (let i = 0; i < numPP; i++) {
+                const qty = baseCount + (i < rem ? 1 : 0);
+                const hMm = Math.round((panelSpec.baseMm + qty * panelSpec.thickMm) / 10) * 10;
+                const p = {
+                    palletQty: 1,
+                    tare: 15,
+                    baseH: hMm,
+                    extraH: 0,
+                    dims: `2000X1000X${hMm}`,
+                    items: [{ desc: panelSpec.desc, qty, unitWeight: panelSpec.unitWeight, taric: panelSpec.taric }]
+                };
+                panelPallets.push(p);
+                pallets.push(p);
+            }
+        }
+
+        // Helper to place a top-load group on an available panel pallet (or a new accessory pallet if no panels)
+        let nextTopIdx = 0;
+        const assignTopLoad = (groupItems, addHeightMm) => {
+            if (!groupItems.length) return;
+            if (panelPallets.length > 0) {
+                const target = panelPallets[nextTopIdx % panelPallets.length];
+                nextTopIdx++;
+                target.items.push(...groupItems);
+                target.extraH = Math.min(1050, target.extraH + addHeightMm);
+                const totalH = Math.round((target.baseH + target.extraH) / 10) * 10;
+                target.dims = `2000X1000X${totalH}`;
+            } else {
+                const totalH = Math.max(600, Math.round((160 + addHeightMm) / 10) * 10);
+                pallets.push({
+                    palletQty: 1,
+                    tare: 15,
+                    dims: `2000X1000X${totalH}`,
+                    items: groupItems
+                });
+            }
+        };
+
+        // Top-load Group 1: Barrier Supports + Curve Supports
+        const supportsGroup = [];
+        if (barrierSupports > 0) supportsGroup.push({ desc: 'BARRIER BASE W/SUPPORT', qty: barrierSupports, unitWeight: 8.0, taric: '7306.69.70.30' });
+        if (curveSupports > 0) supportsGroup.push({ desc: 'CURVE BASE', qty: curveSupports, unitWeight: 3.6, taric: '7306.69.70.30' });
+        assignTopLoad(supportsGroup, 380);
+
+        // Top-load Group 2: Shelves, Rubber Floor, Sharpener, Install Kit, Pegs, Glide Booster
+        const hardwareGroup = [];
+        if (shelves > 0) hardwareGroup.push({ desc: 'SKATE SHELVES', qty: shelves, unitWeight: 45.0, taric: '7306.90.50.00' });
+        if (rubber > 0) hardwareGroup.push({ desc: 'RUBBER FLOORS', qty: rubber, unitWeight: 81.0, taric: '4016.91.00.00' });
+        if (sharpener > 0) hardwareGroup.push({ desc: 'SHARPENER', qty: sharpener, unitWeight: 17.0, taric: '8406.31.00.40' });
+        if (kit > 0) hardwareGroup.push({ desc: 'INSTALLATION KIT', qty: kit, unitWeight: 5.0, taric: '8207.30.30.20' });
+        if (pegs > 0) {
+            const pegBags = Math.max(1, Math.ceil(pegs / 500));
+            hardwareGroup.push({ desc: `500 PEGS BAG (${pegs} PCS)`, qty: pegBags, unitWeight: 2.0, taric: '3923.50.90' });
+        }
+        if (glide > 0) hardwareGroup.push({ desc: 'GLIDE BOOSTER (5L)', qty: glide, unitWeight: 5.0, taric: '2710.19.99' });
+        assignTopLoad(hardwareGroup, 480);
+
+        // Top-load Group 3+: Skates (up to 80 pairs per pallet top) + Aids + Snow + Custom Extras
+        if (skates > 0) {
+            let remSkates = skates;
+            while (remSkates > 0) {
+                const chunk = Math.min(80, remSkates);
+                remSkates -= chunk;
+                const grp = [{ desc: 'SKATES (PAIRS)', qty: chunk, unitWeight: 2.0, taric: '9506.70.40.00' }];
+                if (remSkates === 0) {
+                    if (aids > 0) grp.push({ desc: 'SKATING AIDS', qty: aids, unitWeight: 15.0, taric: '9503.00.49.90' });
+                    if (snow > 0) grp.push({ desc: 'UNREAL SNOW (20KG)', qty: snow, unitWeight: 20.0, taric: '9506.99.00.00' });
+                }
+                assignTopLoad(grp, chunk >= 60 ? 580 : 420);
+            }
+        } else if (aids > 0 || snow > 0) {
+            const miscGrp = [];
+            if (aids > 0) miscGrp.push({ desc: 'SKATING AIDS', qty: aids, unitWeight: 15.0, taric: '9503.00.49.90' });
+            if (snow > 0) miscGrp.push({ desc: 'UNREAL SNOW (20KG)', qty: snow, unitWeight: 20.0, taric: '9506.99.00.00' });
+            assignTopLoad(miscGrp, 420);
+        }
+
+        if (Array.isArray(d.extras) && d.extras.length) {
+            const extraGrp = d.extras.map(ex => ({ desc: ex.name, qty: ex.qty, unitWeight: 5.0, taric: '' }));
+            assignTopLoad(extraGrp, 250);
+        }
+
+        // 2) Dedicated Barriers Pallet(s) (2000 x 1200 mm)
+        const totalBarrierCount = stdBarriers + gates + specBarriers + curves;
+        if (totalBarrierCount > 0) {
+            if (totalBarrierCount <= 42) {
+                const bH = totalBarrierCount <= 22 ? 1250 : (totalBarrierCount <= 30 ? 1550 : 2050);
+                const bItems = [];
+                if (stdBarriers > 0) bItems.push({ desc: 'STRAIGHT BARRIERS', qty: stdBarriers, unitWeight: 20.0, taric: '3925.20.00.00' });
+                if (gates > 0) bItems.push({ desc: 'GATE BARRIERS', qty: gates, unitWeight: 25.0, taric: '3925.20.00.00' });
+                if (specBarriers > 0) bItems.push({ desc: 'SPECIAL BARRIERS', qty: specBarriers, unitWeight: 15.0, taric: '3925.20.00.00' });
+                if (curves > 0) bItems.push({ desc: 'CURVED BARRIERS', qty: curves, unitWeight: 20.0, taric: '3925.20.00.00' });
+                pallets.push({ palletQty: 1, tare: 15, dims: `2000X1200X${bH}`, items: bItems });
+            } else {
+                const halfStd = Math.ceil(stdBarriers / 2);
+                const remStd = stdBarriers - halfStd;
+                const p1Items = [{ desc: 'STRAIGHT BARRIERS', qty: halfStd, unitWeight: 20.0, taric: '3925.20.00.00' }];
+                if (gates > 0) p1Items.push({ desc: 'GATE BARRIERS', qty: gates, unitWeight: 25.0, taric: '3925.20.00.00' });
+                pallets.push({ palletQty: 1, tare: 15, dims: '2000X1200X1600', items: p1Items });
+                const p2Items = [];
+                if (remStd > 0) p2Items.push({ desc: 'STRAIGHT BARRIERS', qty: remStd, unitWeight: 20.0, taric: '3925.20.00.00' });
+                if (specBarriers > 0) p2Items.push({ desc: 'SPECIAL BARRIERS', qty: specBarriers, unitWeight: 15.0, taric: '3925.20.00.00' });
+                if (curves > 0) p2Items.push({ desc: 'CURVED BARRIERS', qty: curves, unitWeight: 20.0, taric: '3925.20.00.00' });
+                pallets.push({ palletQty: 1, tare: 15, dims: '2000X1200X1600', items: p2Items });
+            }
+        }
+
+        // 3) Dedicated Bumper Car Pallets (if any)
+        if (bumperChild > 0) {
+            const pCnt = Math.ceil(bumperChild / 2);
+            pallets.push({
+                palletQty: pCnt,
+                tare: 10,
+                dims: '1090X1000X1030',
+                items: [{ desc: 'BUMPER CAR (CHILD)', qty: Math.min(2, bumperChild), unitWeight: 80.0, taric: '9504.30.90.00' }]
+            });
+        }
+        if (bumperAdult > 0) {
+            const pCnt = Math.ceil(bumperAdult / 2);
+            pallets.push({
+                palletQty: pCnt,
+                tare: 10,
+                dims: '1080X1380X1400',
+                items: [{ desc: 'BUMPER CAR (ADULT)', qty: Math.min(2, bumperAdult), unitWeight: 120.0, taric: '9504.30.90.00' }]
+            });
+        }
+
+        // 4) Foam Rolls (optional toggle)
+        if (foamRolls > 0) {
+            pallets.push({
+                palletQty: foamRolls,
+                tare: 0,
+                dims: '1250X800X800',
+                items: [{ desc: 'FOAM ROLLS (50M)', qty: 1, unitWeight: 18.0, taric: '3901.10.10.10' }]
+            });
+        }
+
+        return pallets;
+    }
+    function _getPackingListGrandTotals() {
+        let totalPkgs = 0, totalGwt = 0, totalNw = 0, totalCbm = 0;
+        _packingListPallets.forEach(p => {
+            const t = _calcPalletTotals(p);
+            totalPkgs += Math.max(1, parseInt(p.palletQty, 10) || 1);
+            totalGwt += t.totalGwt;
+            totalNw += t.totalNw;
+            totalCbm += t.totalCbm;
+        });
+        return {
+            totalPkgs,
+            totalGwt: Math.round(totalGwt * 10) / 10,
+            totalNw: Math.round(totalNw * 10) / 10,
+            totalCbm: Math.round(totalCbm * 100) / 100
+        };
+    }
+    function updatePlPalletDims(pIdx, val) {
+        if (!_packingListPallets[pIdx]) return;
+        _packingListPallets[pIdx].dims = String(val || '').toUpperCase().replace(/\s+/g, '');
+        renderPackingListModal();
+    }
+    function updatePlItemField(pIdx, iIdx, field, val) {
+        const it = _packingListPallets[pIdx]?.items?.[iIdx];
+        if (!it) return;
+        const n = parseFloat(val);
+        if (Number.isFinite(n) && n >= 0) {
+            it[field] = n;
+            renderPackingListModal();
+        }
+    }
+    function renderPackingListModal() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const cont = document.getElementById('plPalletsContainer');
+        if (!cont) return;
+        const gt = _getPackingListGrandTotals();
+        const lbs = Math.round(gt.totalGwt * 2.20462);
+        const kP = document.getElementById('plKpiPallets');
+        const kG = document.getElementById('plKpiGwt');
+        const kN = document.getElementById('plKpiNw');
+        const kC = document.getElementById('plKpiCbm');
+        if (kP) kP.textContent = String(gt.totalPkgs);
+        if (kG) kG.textContent = `${gt.totalGwt} KG`;
+        if (kN) kN.textContent = `${gt.totalNw} KG`;
+        if (kC) kC.textContent = `${gt.totalCbm.toFixed(2)} M³`;
+
+        let pkgCounter = 1;
+        cont.innerHTML = _packingListPallets.map((p, pIdx) => {
+            const t = _calcPalletTotals(p);
+            const qty = Math.max(1, parseInt(p.palletQty, 10) || 1);
+            const rangeLbl = qty > 1
+                ? `${isEs ? 'BULTOS' : 'PKGS'} #${pkgCounter}–${pkgCounter + qty - 1} (×${qty})`
+                : `${isEs ? 'PALET' : 'PALLET'} #${pkgCounter}`;
+            pkgCounter += qty;
+            const rowsHtml = p.items.map((it, iIdx) => `
+                <div class="pl-item-row">
+                    <span style="font-weight:600; color:var(--primary);">${it.desc}</span>
+                    <input type="number" min="0" step="1" value="${it.qty}" onchange="updatePlItemField(${pIdx},${iIdx},'qty',this.value)" title="Qty">
+                    <input type="number" min="0" step="0.1" value="${it.unitWeight}" onchange="updatePlItemField(${pIdx},${iIdx},'unitWeight',this.value)" title="Unit kg">
+                    <span class="pl-item-taric">${it.taric || '—'}</span>
+                </div>
+            `).join('');
+            return `<div class="pl-pallet-card">
+                <div class="pl-pallet-head">
+                    <span class="pl-pallet-badge">📦 ${rangeLbl}</span>
+                    <input type="text" class="pl-pallet-dims-inp" value="${p.dims}" onchange="updatePlPalletDims(${pIdx}, this.value)" title="Dimensions (mm)">
+                    <span class="pl-pallet-weights">GWT ${t.totalGwt} KG · NW ${t.totalNw} KG</span>
+                </div>
+                <div class="pl-item-row" style="font-size:9.5px; color:var(--secondary); font-weight:700; padding-bottom:2px;">
+                    <span>${isEs ? 'DESCRIPCIÓN' : 'DESCRIPTION'}</span>
+                    <span style="text-align:center;">${isEs ? 'CANT.' : 'QTY'}</span>
+                    <span style="text-align:center;">KG/UD</span>
+                    <span class="pl-item-taric">TARIC</span>
+                </div>
+                ${rowsHtml}
+            </div>`;
+        }).join('');
+        const sub = document.getElementById('plProjectSubtitle');
+        if (sub) {
+            const pName = (typeof getCurrentProjectName === 'function') ? getCurrentProjectName() : '';
+            const panType = document.getElementById('inTipoPanel')?.value || 'LITE';
+            const panCnt = window.lastChecklistData?.totalPanels || 0;
+            sub.textContent = [pName ? pName.toUpperCase() : null, `${panCnt} ${panType} PANELS`, `${gt.totalGwt} KG (${lbs} LBS)`].filter(Boolean).join('  •  ');
+        }
+    }
+    function rebuildPackingListModal() {
+        const incFoam = !!document.getElementById('plIncludeFoam')?.checked;
+        _packingListPallets = buildAutoPackingList(incFoam);
+        renderPackingListModal();
+    }
+    function openPackingListModal() {
+        const modal = document.getElementById('packingListModal');
+        if (!modal) return;
+        rebuildPackingListModal();
+        modal.style.display = 'flex';
+        if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
+    }
+    function closePackingListModal() {
+        const modal = document.getElementById('packingListModal');
+        if (modal) modal.style.display = 'none';
+    }
+    function copyPackingListSummary() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const gt = _getPackingListGrandTotals();
+        const lbs = Math.round(gt.totalGwt * 2.20462);
+        const projName = (typeof getCurrentProjectName === 'function') ? getCurrentProjectName() : '';
+        const panType = document.getElementById('inTipoPanel')?.value || 'LITE';
+        const lines = ['*UNREAL ISLAND SL — PACKING LIST*'];
+        if (projName) lines.push(`${isEs ? 'Proyecto' : 'Project'}: ${projName.toUpperCase()} (${panType})`);
+        lines.push(`${isEs ? 'Total Bultos/Palets' : 'Total Pallets/Pkgs'}: ${gt.totalPkgs}`);
+        lines.push(`${isEs ? 'Peso Bruto' : 'Gross Weight'}: ${gt.totalGwt} KG (${lbs} LBS) | ${isEs ? 'Peso Neto' : 'Net Weight'}: ${gt.totalNw} KG`);
+        lines.push(`${isEs ? 'Volumen' : 'Volume'}: ${gt.totalCbm.toFixed(2)} m³`);
+        lines.push('');
+        let idx = 1;
+        _packingListPallets.forEach(p => {
+            const t = _calcPalletTotals(p);
+            const q = Math.max(1, parseInt(p.palletQty, 10) || 1);
+            const tag = q > 1 ? `#${idx}-${idx + q - 1} (x${q})` : `#${idx}`;
+            idx += q;
+            const summary = p.items.map(it => `${it.qty}x ${it.desc}`).join(', ');
+            lines.push(`• ${tag} [${p.dims} mm] ${t.totalGwt}kg: ${summary}`);
+        });
+        const txt = lines.join('\n');
+        const lbl = document.getElementById('txtCopyPlSummary');
+        const done = () => {
+            if (!lbl) return;
+            const orig = lbl.textContent;
+            lbl.textContent = isEs ? '✓ COPIADO' : '✓ COPIED';
+            setTimeout(() => { lbl.textContent = orig; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done).catch(() => {});
+        }
+    }
+    function printPackingList() {
+        const gt = _getPackingListGrandTotals();
+        const gwtLbs = Math.round(gt.totalGwt * 2.20462);
+        const nwLbs = Math.round(gt.totalNw * 2.20462);
+        const todayStr = new Date().toLocaleDateString('es-ES');
+        const proforma = (document.getElementById('plProformaInp')?.value || '').trim();
+        const incoterms = (document.getElementById('plIncotermsInp')?.value || 'EXW SEVILLA').trim();
+        const consignee = (document.getElementById('inCliente')?.value || document.getElementById('inProjectName')?.value || '-').trim().replace(/\n/g, '<br>');
+        const site = (document.getElementById('inProyecto')?.value || '').trim().split('\n')[0] || '';
+
+        let tbody = '';
+        _packingListPallets.forEach(p => {
+            const t = _calcPalletTotals(p);
+            const rowSpan = Math.max(1, p.items.length);
+            p.items.forEach((it, idx) => {
+                tbody += '<tr>';
+                if (idx === 0) {
+                    tbody += `<td rowspan="${rowSpan}" style="text-align:center; font-weight:700;">${t.totalGwt}</td>`;
+                    tbody += `<td rowspan="${rowSpan}" style="text-align:center;">${t.totalNw}</td>`;
+                    tbody += `<td rowspan="${rowSpan}" style="text-align:center; white-space:nowrap;">${p.dims}</td>`;
+                    tbody += `<td rowspan="${rowSpan}" style="text-align:center; font-weight:700;">${p.palletQty}</td>`;
+                }
+                tbody += `<td style="font-weight:600;">${it.desc}</td>`;
+                tbody += `<td style="text-align:center;">${it.qty}</td>`;
+                tbody += `<td style="text-align:center;">${it.unitWeight}</td>`;
+                tbody += `<td style="text-align:center; font-family:monospace; font-size:9px;">${it.taric || ''}</td>`;
+                tbody += '</tr>';
+            });
+        });
+
+        const printView = document.getElementById('packingListPrintView');
+        if (!printView) return;
+        printView.innerHTML = `
+            <div style="font-family:'Ubuntu',Arial,sans-serif; color:#0f172a; font-size:10.5px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
+                    <div>
+                        <div style="font-size:18px; font-weight:700; letter-spacing:1px;">PACKING LIST</div>
+                        <div style="font-size:10px; color:#475569; margin-top:2px;">DATE: <strong>${todayStr}</strong>${proforma ? ` &nbsp;|&nbsp; PROFORMA: <strong>${proforma}</strong>` : ''} &nbsp;|&nbsp; INCOTERMS: <strong>${incoterms}</strong></div>
+                    </div>
+                    <div style="text-align:right; font-size:9.5px; line-height:1.35;">
+                        <strong>UNREAL ISLAND SL</strong><br>
+                        POLÍGONO INDUSTRIAL LOS OLIVOS<br>
+                        CALLE DEL OLIVO, 5 · 41970 SANTIPONCE<br>
+                        SEVILLA, ESPAÑA
+                    </div>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px; margin-bottom:10px; font-size:10px;">
+                    <div style="font-size:8.5px; font-weight:700; color:#475569; margin-bottom:2px;">CONSIGNEE / DESTINATION</div>
+                    <div style="font-weight:700;">${consignee}${site ? `<br><span style="font-weight:500; color:#334155;">SITE: ${site}</span>` : ''}</div>
+                </div>
+                <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:12px;">
+                    <thead>
+                        <tr style="background:#0f172a; color:#ffffff;">
+                            <th style="border:1px solid #334155; padding:5px;">GWT (KG)</th>
+                            <th style="border:1px solid #334155; padding:5px;">NW (KG)</th>
+                            <th style="border:1px solid #334155; padding:5px;">DIMENSIONS (MM)</th>
+                            <th style="border:1px solid #334155; padding:5px;">PALLET QTY</th>
+                            <th style="border:1px solid #334155; padding:5px; text-align:left;">DESCRIPTION</th>
+                            <th style="border:1px solid #334155; padding:5px;">UNIT QTY</th>
+                            <th style="border:1px solid #334155; padding:5px;">UNIT WT (KG)</th>
+                            <th style="border:1px solid #334155; padding:5px;">TARIC #</th>
+                        </tr>
+                    </thead>
+                    <tbody>${tbody}</tbody>
+                </table>
+                <style>
+                    #packingListPrintView td { border: 1px solid #cbd5e1; padding: 4px 6px; vertical-align: middle; }
+                </style>
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; border-top:2px solid #0f172a; padding-top:8px; font-size:10.5px;">
+                    <div><span style="color:#475569; font-size:9px; display:block;">TOTAL PALLETS / PKGS</span><strong>${gt.totalPkgs}</strong></div>
+                    <div><span style="color:#475569; font-size:9px; display:block;">TOTAL GROSS WEIGHT</span><strong>${gt.totalGwt} KG (${gwtLbs} LBS)</strong></div>
+                    <div><span style="color:#475569; font-size:9px; display:block;">TOTAL NET WEIGHT</span><strong>${gt.totalNw} KG (${nwLbs} LBS)</strong></div>
+                    <div><span style="color:#475569; font-size:9px; display:block;">TOTAL VOLUME (CBM)</span><strong>${gt.totalCbm.toFixed(2)} M³</strong></div>
+                </div>
+            </div>
+        `;
+        document.body.classList.remove('mode-certificate');
+        document.body.classList.remove('mode-checklist');
+        document.body.classList.add('mode-packinglist');
+        setTimeout(() => {
+            window.print();
+            setTimeout(() => document.body.classList.remove('mode-packinglist'), 500);
         }, 80);
     }
 
@@ -4929,6 +5397,10 @@
             'RINK OVERVIEW': 'RINK OVERVIEW', 'RESUMEN DE PISTA': 'RINK OVERVIEW',
             'MATERIALS LIST': 'MATERIALS LIST', 'LISTA DE MATERIALES': 'MATERIALS LIST',
             'CREATE CHECKLIST': 'CREATE CHECKLIST', 'CREAR CHECKLIST': 'CREATE CHECKLIST',
+            'PACKING LIST': 'PACKING LIST', 'LISTA DE EMPAQUE': 'PACKING LIST',
+            'INCLUDE FOAM': 'INCLUDE FOAM', 'INCLUIR FOAM': 'INCLUDE FOAM',
+            'COPY FOR FREIGHT': 'COPY FOR FREIGHT', 'COPIAR PARA TRANSPORTE': 'COPY FOR FREIGHT',
+            'PRINT / SAVE PACKING LIST': 'PRINT / SAVE PACKING LIST', 'IMPRIMIR / GUARDAR PACKING LIST': 'PRINT / SAVE PACKING LIST',
             'ADD MORE MATERIALS': 'ADD MORE MATERIALS', 'AÑADIR MATERIALES': 'ADD MORE MATERIALS',
             'COPY LIST': 'COPY LIST', 'COPIAR LISTA': 'COPY LIST',
             'SAVED PROJECTS': 'SAVED PROJECTS', 'PROYECTOS GUARDADOS': 'SAVED PROJECTS',
@@ -5092,6 +5564,10 @@
             'RINK OVERVIEW': 'RESUMEN DE PISTA', 'RESUMEN DE PISTA': 'RESUMEN DE PISTA',
             'MATERIALS LIST': 'LISTA DE MATERIALES', 'LISTA DE MATERIALES': 'LISTA DE MATERIALES',
             'CREATE CHECKLIST': 'CREAR CHECKLIST', 'CREAR CHECKLIST': 'CREAR CHECKLIST',
+            'PACKING LIST': 'PACKING LIST', 'LISTA DE EMPAQUE': 'PACKING LIST',
+            'INCLUDE FOAM': 'INCLUIR FOAM', 'INCLUIR FOAM': 'INCLUIR FOAM',
+            'COPY FOR FREIGHT': 'COPIAR PARA TRANSPORTE', 'COPIAR PARA TRANSPORTE': 'COPIAR PARA TRANSPORTE',
+            'PRINT / SAVE PACKING LIST': 'IMPRIMIR / GUARDAR PACKING LIST', 'IMPRIMIR / GUARDAR PACKING LIST': 'IMPRIMIR / GUARDAR PACKING LIST',
             'ADD MORE MATERIALS': 'AÑADIR MATERIALES', 'AÑADIR MATERIALES': 'AÑADIR MATERIALES',
             'COPY LIST': 'COPIAR LISTA', 'COPIAR LISTA': 'COPIAR LISTA',
             'SAVED PROJECTS': 'PROYECTOS GUARDADOS', 'PROYECTOS GUARDADOS': 'PROYECTOS GUARDADOS',
@@ -5993,6 +6469,49 @@
 </script>
 
 <div id="checklistPrintView"></div>
+<div id="packingListPrintView"></div>
+
+<div id="packingListModal" class="modal-overlay" onclick="if(event.target===this) closePackingListModal();">
+    <div class="modal-box" style="max-width:680px; width:96%; max-height:92vh; display:flex; flex-direction:column;">
+        <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 id="plModalTitle" style="margin:0;">PACKING LIST</h2>
+            <button type="button" onclick="closePackingListModal()" style="background:transparent; border:1px solid var(--border); color:var(--primary); width:30px; height:30px; border-radius:8px; font-size:15px; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body" style="padding:14px 16px; overflow-y:auto; flex:1;">
+            <div id="plProjectSubtitle" style="font-size:11.5px; font-weight:700; color:var(--accent-bright); margin-bottom:10px; letter-spacing:0.3px;"></div>
+            <div class="pl-meta-row">
+                <div>
+                    <label for="plProformaInp">PROFORMA / INVOICE #:</label>
+                    <input type="text" id="plProformaInp" placeholder="e.g. 6280" autocomplete="off">
+                </div>
+                <div>
+                    <label for="plIncotermsInp">INCOTERMS:</label>
+                    <input type="text" id="plIncotermsInp" value="EXW SEVILLA" placeholder="EXW / CIF / DAP" autocomplete="off">
+                </div>
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:11px; cursor:pointer; padding-bottom:6px; white-space:nowrap;">
+                    <input type="checkbox" id="plIncludeFoam" checked onchange="rebuildPackingListModal()" style="width:16px; height:16px; accent-color:var(--accent);">
+                    <span>INCLUDE FOAM</span>
+                </label>
+            </div>
+            <div class="pl-kpi-grid" id="plKpiGrid">
+                <div class="pl-kpi-card"><span class="pl-kpi-lbl">PALLETS / PKGS</span><span class="pl-kpi-val" id="plKpiPallets">0</span></div>
+                <div class="pl-kpi-card"><span class="pl-kpi-lbl">GROSS WEIGHT</span><span class="pl-kpi-val" id="plKpiGwt">0 KG</span></div>
+                <div class="pl-kpi-card"><span class="pl-kpi-lbl">NET WEIGHT</span><span class="pl-kpi-val" id="plKpiNw">0 KG</span></div>
+                <div class="pl-kpi-card"><span class="pl-kpi-lbl">VOLUME (CBM)</span><span class="pl-kpi-val" id="plKpiCbm">0.00 M³</span></div>
+            </div>
+            <div id="plPalletsContainer"></div>
+        </div>
+        <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="btnCopyPlSummary" class="sub-action-btn" style="padding:10px 14px; font-size:11.5px;" onclick="copyPackingListSummary()">
+                <span id="txtCopyPlSummary">COPY FOR FREIGHT</span>
+            </button>
+            <div style="display:inline-flex; gap:8px; margin-left:auto;">
+                <button type="button" class="sub-action-btn" style="padding:10px 14px; font-size:12px;" onclick="closePackingListModal()"><span>CLOSE</span></button>
+                <button type="button" class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:10px 18px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;" onclick="printPackingList()">PRINT / SAVE PACKING LIST</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div id="checklistModal" class="modal-overlay">
     <div class="modal-box" style="max-width: 920px; max-height: 92vh; display: flex; flex-direction: column;">
