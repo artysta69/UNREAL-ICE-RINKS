@@ -441,9 +441,9 @@
         .flight-leg-grid input[type='text'] { width: 100% !important; padding: 7px 6px; text-align: center; font-size: 12.5px; font-weight: 700; border-radius: 8px; }
         .flight-leg-grid .flight-date-pill { padding: 7px 8px; font-size: 11.5px; border-radius: 8px; }
         .flight-leg-remove { background: transparent; border: none; color: #f87171; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0 4px; }
-        .materials-edit-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: 6px; margin-bottom: 10px; width: 100%; }
-        .materials-edit-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap; }
-        .materials-edit-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .materials-edit-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; width: 100%; }
+        .materials-edit-left { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+        .materials-edit-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; }
         @media (max-width: 520px) {
             .field-label-or-row { gap: 6px; }
             .field-label-or-row > label { font-size: 9.5px; letter-spacing: 0.15px; white-space: normal; }
@@ -5137,18 +5137,18 @@
         return (parseFloat(m[1]) / 1000) * (parseFloat(m[2]) / 1000) * (parseFloat(m[3]) / 1000);
     }
     function _calcPalletTotals(pallet) {
-        let nw = 0;
+        let totalNw = 0;
         (pallet.items || []).forEach(it => {
-            nw += (Number(it.qty) || 0) * (Number(it.unitWeight) || 0);
+            totalNw += (Number(it.qty) || 0) * (Number(it.unitWeight) || 0);
         });
-        const gwt = nw + (Number(pallet.tare) || 0);
-        const cbmPerPkg = _parseDimsCbm(pallet.dims);
         const pkgQty = Math.max(1, parseInt(pallet.palletQty, 10) || 1);
+        const totalGwt = totalNw + (Number(pallet.tare) || 0) * pkgQty;
+        const cbmPerPkg = _parseDimsCbm(pallet.dims);
         return {
-            nw: Math.round(nw * 10) / 10,
-            gwt: Math.round(gwt * 10) / 10,
-            totalNw: Math.round(nw * pkgQty * 10) / 10,
-            totalGwt: Math.round(gwt * pkgQty * 10) / 10,
+            nw: Math.round((totalNw / pkgQty) * 10) / 10,
+            gwt: Math.round((totalGwt / pkgQty) * 10) / 10,
+            totalNw: Math.round(totalNw * 10) / 10,
+            totalGwt: Math.round(totalGwt * 10) / 10,
             totalCbm: Math.round(cbmPerPkg * pkgQty * 100) / 100
         };
     }
@@ -5304,14 +5304,14 @@
             }
         }
 
-        // 3) Dedicated Bumper Car Pallets (if any)
+        // 3) Dedicated Bumper Car Pallets (if any) — qty is total units across palletQty pallets
         if (bumperChild > 0) {
             const pCnt = Math.ceil(bumperChild / 2);
             pallets.push({
                 palletQty: pCnt,
                 tare: 10,
                 dims: '1090X1000X1030',
-                items: [{ desc: 'BUMPER CAR (CHILD)', qty: Math.min(2, bumperChild), unitWeight: 80.0, taric: '9504.30.90.00' }]
+                items: [{ desc: 'BUMPER CAR (CHILD)', qty: bumperChild, unitWeight: 80.0, taric: '9504.30.90.00' }]
             });
         }
         if (bumperAdult > 0) {
@@ -5320,17 +5320,17 @@
                 palletQty: pCnt,
                 tare: 10,
                 dims: '1080X1380X1400',
-                items: [{ desc: 'BUMPER CAR (ADULT)', qty: Math.min(2, bumperAdult), unitWeight: 120.0, taric: '9504.30.90.00' }]
+                items: [{ desc: 'BUMPER CAR (ADULT)', qty: bumperAdult, unitWeight: 120.0, taric: '9504.30.90.00' }]
             });
         }
 
-        // 4) Foam Rolls (optional toggle)
+        // 4) Foam Rolls (optional toggle) — qty is total rolls across palletQty packages
         if (foamRolls > 0) {
             pallets.push({
                 palletQty: foamRolls,
                 tare: 0,
                 dims: '1250X800X800',
-                items: [{ desc: 'FOAM ROLLS (50M)', qty: 1, unitWeight: 18.0, taric: '3901.10.10.10' }]
+                items: [{ desc: 'FOAM ROLLS (50M)', qty: foamRolls, unitWeight: 18.0, taric: '3901.10.10.10' }]
             });
         }
 
