@@ -627,6 +627,22 @@
         .chk-table input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
         #checklistPrintView { display: none; font-family: 'Ubuntu', sans-serif; }
         #packingListPrintView { display: none; font-family: 'Ubuntu', sans-serif; }
+        #proformaPrintView { display: none; font-family: Arial, Helvetica, sans-serif; }
+        .pf-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+        .pf-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+        .pf-field label { display: block; font-size: 10px; color: var(--secondary); margin-bottom: 3px; }
+        .pf-field input[type='text'], .pf-field input[type='number'], .pf-field select, .pf-field textarea { width: 100% !important; padding: 7px 9px; font-size: 12px; border-radius: 8px; }
+        .pf-line-row { display: grid; grid-template-columns: 1fr 56px 96px 28px; gap: 6px; align-items: center; margin-bottom: 6px; }
+        .pf-line-row input[type='text'] { width: 100% !important; padding: 6px 8px; font-size: 11.5px; border-radius: 7px; }
+        .pf-line-row input[type='number'] { width: 100% !important; padding: 6px 5px; font-size: 11.5px; text-align: right; border-radius: 7px; }
+        .pf-toggles-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; padding: 7px 10px; background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: 9px; font-size: 11px; }
+        body.theme-light .pf-toggles-row { background: #f8fafc; }
+        .pf-toggles-row label { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; cursor: pointer; margin: 0; }
+        .pf-toggles-row input[type='checkbox'] { width: 15px; height: 15px; accent-color: var(--accent); }
+        @media (max-width: 520px) {
+            .pf-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .pf-line-row { grid-template-columns: 1fr 46px 78px 26px; gap: 4px; }
+        }
         .pl-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
         .pl-kpi-card { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; text-align: center; }
         body.theme-light .pl-kpi-card { background: #f8fafc; }
@@ -753,10 +769,12 @@
             #splashScreen, .canvas-toolbar, #learningBanner, #learningModal, #helpChooserModal, #tourOverlay, #tourSpotlight, #tourPointer, #tourCard, .install-grid-2x2, .section-group-header, .header-util-btn, .header-util-icon { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
-            body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #packingListModal, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
+            body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #packingListModal, body.mode-checklist #proformaModal, body.mode-checklist #packingListPrintView, body.mode-checklist #proformaPrintView, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
             body.mode-checklist #checklistPrintView { display: block !important; background: #ffffff !important; color: #000000 !important; padding: 4px !important; }
-            body.mode-packinglist .app-container, body.mode-packinglist .print-certificate-view, body.mode-packinglist #checklistModal, body.mode-packinglist #packingListModal, body.mode-packinglist #checklistPrintView, body.mode-packinglist #foamModal, body.mode-packinglist .modal-overlay, body.mode-packinglist .custom-alert-overlay { display: none !important; }
+            body.mode-packinglist .app-container, body.mode-packinglist .print-certificate-view, body.mode-packinglist #checklistModal, body.mode-packinglist #packingListModal, body.mode-packinglist #proformaModal, body.mode-packinglist #checklistPrintView, body.mode-packinglist #proformaPrintView, body.mode-packinglist #foamModal, body.mode-packinglist .modal-overlay, body.mode-packinglist .custom-alert-overlay { display: none !important; }
             body.mode-packinglist #packingListPrintView { display: block !important; background: #ffffff !important; color: #000000 !important; padding: 4px !important; }
+            body.mode-proforma .app-container, body.mode-proforma .print-certificate-view, body.mode-proforma #checklistModal, body.mode-proforma #packingListModal, body.mode-proforma #proformaModal, body.mode-proforma #checklistPrintView, body.mode-proforma #packingListPrintView, body.mode-proforma #foamModal, body.mode-proforma .modal-overlay, body.mode-proforma .custom-alert-overlay { display: none !important; }
+            body.mode-proforma #proformaPrintView { display: block !important; background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
             body:not(.mode-certificate) .print-certificate-view { display: none !important; }
             body:not(.mode-certificate) .print-header-block { display: block !important; }
             body:not(.mode-certificate) .materials-print-container { display: grid !important; }
@@ -1236,18 +1254,22 @@
                             <div class="materials-col" id="columnaMaterialesIzquierda"></div>
                             <div class="materials-col" id="columnaMaterialesDerecha"></div>
                         </div>
-                        <div id="materialsFooterToolbar" class="materials-footer-toolbar" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
-                            <button type="button" id="btnCopySummary" class="sub-action-btn" onclick="copySummary()" style="flex:1; padding:8px 10px;">
+                        <div id="materialsFooterToolbar" class="materials-footer-toolbar" style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+                            <button type="button" id="btnCopySummary" class="sub-action-btn" onclick="copySummary()" style="flex:1 1 calc(50% - 4px); padding:8px 10px;">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                                 <span id="txtCopySummary">COPY LIST</span>
                             </button>
-                            <button type="button" id="btnCreateChecklist" class="sub-action-btn" onclick="openChecklistModal()" style="flex:1; padding:8px 10px;">
+                            <button type="button" id="btnCreateChecklist" class="sub-action-btn" onclick="openChecklistModal()" style="flex:1 1 calc(50% - 4px); padding:8px 10px;">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                                 <span>CREATE CHECKLIST</span>
                             </button>
-                            <button type="button" id="btnPackingList" class="sub-action-btn sub-action-btn-accent" onclick="openPackingListModal()" style="flex:1; padding:8px 10px;">
+                            <button type="button" id="btnPackingList" class="sub-action-btn sub-action-btn-accent" onclick="openPackingListModal()" style="flex:1 1 calc(50% - 4px); padding:8px 10px;">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                                 <span>PACKING LIST</span>
+                            </button>
+                            <button type="button" id="btnCreateProforma" class="sub-action-btn sub-action-btn-accent" onclick="openProformaModal()" style="flex:1 1 calc(50% - 4px); padding:8px 10px;">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                <span>CREATE PROFORMA</span>
                             </button>
                         </div>
                     </div>
@@ -3398,6 +3420,7 @@
         if (materialsEditMode) { materialsEditMode = false; calcular(false); }
         document.body.classList.remove('mode-checklist');
         document.body.classList.remove('mode-packinglist');
+        document.body.classList.remove('mode-proforma');
         if(isCertificateMode) {
             const checkCliente = document.getElementById('inCliente').value.trim();
             const checkProyecto = getCurrentProjectName() || document.getElementById('inProyecto').value.trim();
@@ -5321,10 +5344,365 @@
         `;
         document.body.classList.remove('mode-certificate');
         document.body.classList.remove('mode-checklist');
+        document.body.classList.remove('mode-proforma');
         document.body.classList.add('mode-packinglist');
         setTimeout(() => {
             window.print();
             setTimeout(() => document.body.classList.remove('mode-packinglist'), 500);
+        }, 80);
+    }
+
+    let _proformaLines = [];
+    const PF_STRINGS = {
+        es: {
+            docTitle: 'Nº Factura Proforma', dateLbl: 'Fecha', custHdr: 'Datos del cliente',
+            colHs: 'HS Code', colItem: 'Concepto', colQty: 'Cantidad', colPrice: 'Precio', colTotal: 'Total',
+            specialPrice: 'Precio especial', includesHdr: 'La pista de hielo incluye:',
+            subtotal: 'Subtotal', tax: (r) => r > 0 ? `IVA (${r}%)` : 'IVA', total: 'Total:',
+            incoterm: 'INCOTERM:', beneficiary: 'Nombre del beneficiario:',
+            payTerms: 'Forma de pago:', payMethod: 'Método de pago:', payMethodVal: 'Transferencia bancaria',
+            bankName: 'Entidad:', bankAddr: 'Dirección banco:',
+            defaultTerms: '30% para confirmar el pedido + resto antes del envío',
+            shipping: 'Transporte de ida y vuelta', supervision: 'Supervisión de montaje y desmontaje',
+            panels: 'Paneles', barriersFull: 'Sistema completo de vallado perimetral',
+            stdBarriers: 'Vallas rectas', gates: 'Puertas', curves: 'Vallas curvas', specBarriers: 'Vallas especiales',
+            barrierSupports: 'Bases con soporte', curveSupports: 'Bases simples', pegs: 'Bolsas 500 tacos',
+            shelves: 'Estantería de patines', skates: 'Patines (pares)', sharpener: 'Afiladora automática',
+            rubber: 'Suelo de caucho (zona de cambio de patines)', kit: 'Kit de instalación',
+            aids: 'Osos/pingüinos', snow: 'Nieve Unreal (20kg)', glide: 'Glide Booster (5L)',
+            bumperC: 'Bumpers infantiles', bumperA: 'Bumpers adultos',
+            rinkLabel: (isSale, L, W, pType) => isSale
+                ? `Venta pista de hielo ecológica de ${L}x${W}m (${pType})`
+                : `Alquiler pista de hielo ecológica de ${L}x${W}m`
+        },
+        en: {
+            docTitle: 'Proforma invoice', dateLbl: 'Date:', custHdr: 'Customer Data',
+            colHs: 'HS Code', colItem: 'Item', colQty: 'Quantity', colPrice: 'Price', colTotal: 'Total',
+            specialPrice: 'Special price', includesHdr: 'List of the material included',
+            subtotal: 'Before taxes:', tax: (r) => r > 0 ? `Taxes (${r}%)` : 'Taxes', total: 'Total:',
+            incoterm: 'INCOTERM:', beneficiary: 'Beneficiary name:',
+            payTerms: 'Terms of payment', payMethod: 'Method of payment', payMethodVal: 'Wire transfer',
+            bankName: 'Bank name:', bankAddr: 'Bank address:',
+            defaultTerms: '30% to confirm the order + rest before shipping',
+            shipping: 'Shipping', supervision: 'Installation supervision',
+            panels: 'Unreal Ice panels', barriersFull: 'Complete perimeter barrier system',
+            stdBarriers: 'Straight Barriers', gates: 'Gate Barriers', curves: 'Curved Barriers', specBarriers: 'Special size Barriers',
+            barrierSupports: 'Barrier Bases with Support', curveSupports: 'Barrier Bases', pegs: '500 Plastic Pegs Bags',
+            shelves: 'Skate shelves', skates: 'Skates (pairs)', sharpener: 'Sharpener',
+            rubber: 'Rubber Floor (rolls)', kit: 'Installation kit',
+            aids: 'Skating aids', snow: 'Unreal Snow (20kg)', glide: 'Glide Booster (5L)',
+            bumperC: 'Bumper cars (child)', bumperA: 'Bumper cars (adult)',
+            rinkLabel: (isSale, L, W, pType) => isSale
+                ? `${L}x${W}m synthetic ice rink (${pType})`
+                : `${L}x${W}m rink rental`
+        },
+        fr: {
+            docTitle: 'Facture pro forma', dateLbl: 'Date :', custHdr: 'Données client',
+            colHs: 'Code SH', colItem: 'Désignation', colQty: 'Quantité', colPrice: 'Prix', colTotal: 'Total',
+            specialPrice: 'Prix spécial', includesHdr: 'La patinoire comprend :',
+            subtotal: 'Sous-total :', tax: (r) => r > 0 ? `TVA (${r}%)` : 'TVA', total: 'Total :',
+            incoterm: 'INCOTERM :', beneficiary: 'Bénéficiaire :',
+            payTerms: 'Conditions de paiement :', payMethod: 'Mode de paiement :', payMethodVal: 'Virement bancaire',
+            bankName: 'Banque :', bankAddr: 'Adresse banque :',
+            defaultTerms: '30% à la confirmation + solde avant expédition',
+            shipping: 'Livraison', supervision: 'Supervision de l’installation',
+            panels: 'Panneaux', barriersFull: 'Système complet de rambardes',
+            stdBarriers: 'Rambardes droites', gates: 'Portes', curves: 'Rambardes courbes', specBarriers: 'Rambardes spéciales',
+            barrierSupports: 'Bases avec support', curveSupports: 'Bases simples', pegs: 'Chevilles (sacs de 500)',
+            shelves: 'Racks à patins', skates: 'Patins (paires)', sharpener: 'Affûteuse à patins',
+            rubber: 'Sol en caoutchouc', kit: 'Kit d’installation',
+            aids: 'Aides au patinage', snow: 'Neige Unreal (20kg)', glide: 'Glide Booster (5L)',
+            bumperC: 'Bumpers enfants', bumperA: 'Bumpers adultes',
+            rinkLabel: (isSale, L, W, pType) => isSale
+                ? `Vente patinoire synthétique ${L}x${W}m (${pType})`
+                : `Location patinoire synthétique ${L}x${W}m`
+        },
+        it: {
+            docTitle: 'Fattura proforma', dateLbl: 'Data:', custHdr: 'Dati cliente',
+            colHs: 'HS Code', colItem: 'Descrizione', colQty: 'Quantità', colPrice: 'Prezzo', colTotal: 'Totale',
+            specialPrice: 'Prezzo speciale', includesHdr: 'La pista di pattinaggio sul ghiaccio comprende:',
+            subtotal: 'Imponibile:', tax: (r) => r > 0 ? `IVA (${r}%)` : 'IVA', total: 'Totale:',
+            incoterm: 'INCOTERM:', beneficiary: 'Beneficiario:',
+            payTerms: 'Termini di pagamento:', payMethod: 'Metodo di pagamento:', payMethodVal: 'Bonifico bancario',
+            bankName: 'Banca:', bankAddr: 'Indirizzo banca:',
+            defaultTerms: '30% alla conferma + saldo prima della spedizione',
+            shipping: 'Spedizione', supervision: 'Supervisione del montaggio',
+            panels: 'Pannelli', barriersFull: 'Sistema completo di balaustre',
+            stdBarriers: 'Balaustre rette', gates: 'Balaustre con porta', curves: 'Balaustre curve', specBarriers: 'Balaustre speciali',
+            barrierSupports: 'Base di balaustre con supporto', curveSupports: 'Base di balaustre semplice', pegs: '500 Tappi di unione',
+            shelves: 'Scaffali per pattini', skates: 'Pattini (paia)', sharpener: 'Macchine affilatrici',
+            rubber: 'Tappeto di gomma (rotoli)', kit: 'Kit di montaggio',
+            aids: 'Orsi/pinguini', snow: 'Neve Unreal (20kg)', glide: 'Glide Booster (5L)',
+            bumperC: 'Bumper bambini', bumperA: 'Bumper adulti',
+            rinkLabel: (isSale, L, W, pType) => isSale
+                ? `Vendita pista di pattinaggio ${L}x${W}m (${pType})`
+                : `Pista di pattinaggio in affitto di ${L}x${W}m`
+        }
+    };
+    function _fmtEuro(n) {
+        const val = Number(n) || 0;
+        const parts = val.toFixed(2).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return `${parts[0]},${parts[1]} €`;
+    }
+    function _buildDefaultProformaLines(lang) {
+        const t = PF_STRINGS[lang] || PF_STRINGS.es;
+        const pLargo = parseInt(document.getElementById('panelesLargo')?.value, 10) || 10;
+        const pAncho = parseInt(document.getElementById('panelesAncho')?.value, 10) || 10;
+        const nomL = pLargo * 2, nomW = pAncho * 1;
+        const deal = (document.getElementById('inOperacion')?.value || 'RENTAL').toUpperCase();
+        const panType = (document.getElementById('inTipoPanel')?.value || 'LITE').toUpperCase();
+        const isSale = (deal === 'SALE');
+        const lines = [{ desc: t.rinkLabel(isSale, nomL, nomW, panType), qty: 1, price: 0 }];
+        const d = window.lastChecklistData || {};
+        if (d.bumperChild > 0) lines.push({ desc: t.bumperC, qty: d.bumperChild, price: 0 });
+        if (d.bumperAdult > 0) lines.push({ desc: t.bumperA, qty: d.bumperAdult, price: 0 });
+        return lines;
+    }
+    function onProformaLangChange() {
+        const lang = document.getElementById('pfLang')?.value || 'es';
+        const t = PF_STRINGS[lang] || PF_STRINGS.es;
+        const taxEl = document.getElementById('pfTaxRate');
+        if (taxEl) taxEl.value = (lang === 'es') ? 21 : 0;
+        const payEl = document.getElementById('pfPaymentTerms');
+        if (payEl) payEl.value = t.defaultTerms;
+        if (_proformaLines.length) {
+            const fresh = _buildDefaultProformaLines(lang);
+            _proformaLines[0].desc = fresh[0].desc;
+        }
+        renderProformaLines();
+        renderProformaTotals();
+    }
+    function addProformaLine() {
+        _proformaLines.push({ desc: '', qty: 1, price: 0 });
+        renderProformaLines();
+    }
+    function removeProformaLine(idx) {
+        if (_proformaLines.length <= 1) return;
+        _proformaLines.splice(idx, 1);
+        renderProformaLines();
+        renderProformaTotals();
+    }
+    function updateProformaLine(idx, field, val) {
+        if (!_proformaLines[idx]) return;
+        if (field === 'desc') _proformaLines[idx].desc = val;
+        else _proformaLines[idx][field] = Math.max(0, parseFloat(val) || 0);
+        renderProformaTotals();
+    }
+    function renderProformaLines() {
+        const cont = document.getElementById('pfLinesContainer');
+        if (!cont) return;
+        cont.innerHTML = _proformaLines.map((ln, idx) => `
+            <div class="pf-line-row">
+                <input type="text" value="${String(ln.desc || '').replace(/"/g, '&quot;')}" placeholder="Description" oninput="updateProformaLine(${idx},'desc',this.value)">
+                <input type="number" min="1" step="1" value="${ln.qty}" oninput="updateProformaLine(${idx},'qty',this.value)" title="Qty">
+                <input type="number" min="0" step="1" value="${ln.price || ''}" placeholder="0 €" oninput="updateProformaLine(${idx},'price',this.value)" title="Unit price €">
+                <button type="button" onclick="removeProformaLine(${idx})" style="background:transparent; border:1px solid rgba(248,113,113,0.4); color:#f87171; border-radius:6px; height:28px; cursor:pointer; font-weight:700;${_proformaLines.length <= 1 ? 'opacity:0.25;pointer-events:none;' : ''}">✕</button>
+            </div>
+        `).join('');
+        if (typeof syncTextFieldStates === 'function') syncTextFieldStates(cont);
+    }
+    function _calcProformaTotals() {
+        const specialVal = parseFloat(document.getElementById('pfSpecialPrice')?.value);
+        const hasSpecial = Number.isFinite(specialVal) && specialVal > 0;
+        let subtotal = 0;
+        _proformaLines.forEach((ln, idx) => {
+            const qty = Math.max(0, Number(ln.qty) || 0);
+            const unitP = (idx === 0 && hasSpecial) ? specialVal : (Number(ln.price) || 0);
+            subtotal += qty * unitP;
+        });
+        const taxRate = Math.max(0, parseFloat(document.getElementById('pfTaxRate')?.value) || 0);
+        const taxAmt = Math.round(subtotal * (taxRate / 100) * 100) / 100;
+        const total = Math.round((subtotal + taxAmt) * 100) / 100;
+        return { subtotal, taxRate, taxAmt, total, hasSpecial, specialVal };
+    }
+    function renderProformaTotals() {
+        const lang = document.getElementById('pfLang')?.value || 'es';
+        const t = PF_STRINGS[lang] || PF_STRINGS.es;
+        const tot = _calcProformaTotals();
+        const subEl = document.getElementById('pfSubtotalVal');
+        const taxLblEl = document.getElementById('pfTaxLbl');
+        const taxEl = document.getElementById('pfTaxVal');
+        const totEl = document.getElementById('pfTotalVal');
+        if (subEl) subEl.textContent = _fmtEuro(tot.subtotal);
+        if (taxLblEl) taxLblEl.textContent = t.tax(tot.taxRate);
+        if (taxEl) taxEl.textContent = tot.taxRate > 0 ? _fmtEuro(tot.taxAmt) : '—';
+        if (totEl) totEl.textContent = _fmtEuro(tot.total);
+    }
+    function openProformaModal() {
+        const modal = document.getElementById('proformaModal');
+        if (!modal) return;
+        const defaultLang = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'es' : 'en';
+        const langEl = document.getElementById('pfLang');
+        if (langEl) langEl.value = defaultLang;
+        const numEl = document.getElementById('pfNumber');
+        if (numEl && !numEl.value.trim()) {
+            numEl.value = String(10000 + (Date.now() % 9000));
+        }
+        const taxEl = document.getElementById('pfTaxRate');
+        if (taxEl) taxEl.value = (defaultLang === 'es') ? 21 : 0;
+        const payEl = document.getElementById('pfPaymentTerms');
+        if (payEl) payEl.value = (PF_STRINGS[defaultLang] || PF_STRINGS.es).defaultTerms;
+        _proformaLines = _buildDefaultProformaLines(defaultLang);
+        renderProformaLines();
+        renderProformaTotals();
+        modal.style.display = 'flex';
+        if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
+    }
+    function closeProformaModal() {
+        const modal = document.getElementById('proformaModal');
+        if (modal) modal.style.display = 'none';
+    }
+    function printProformaInvoice() {
+        const lang = document.getElementById('pfLang')?.value || 'es';
+        const t = PF_STRINGS[lang] || PF_STRINGS.es;
+        const tot = _calcProformaTotals();
+        const pfNum = (document.getElementById('pfNumber')?.value || '').trim();
+        const incoterm = (document.getElementById('pfIncoterm')?.value || 'DDP').trim();
+        const subtitle = (document.getElementById('pfSubtitle')?.value || '').trim();
+        const payTerms = (document.getElementById('pfPaymentTerms')?.value || t.defaultTerms).trim();
+        const extraNotes = (document.getElementById('pfExtraNotes')?.value || '').trim();
+        const showHs = !!document.getElementById('pfShowHs')?.checked;
+        const incShipping = !!document.getElementById('pfIncShipping')?.checked;
+        const incSupervision = !!document.getElementById('pfIncSupervision')?.checked;
+        const tempExport = !!document.getElementById('pfTempExport')?.checked;
+        const now = new Date();
+        const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+        const rawClient = (document.getElementById('inCliente')?.value || document.getElementById('inProjectName')?.value || '-').trim();
+        const clientLines = rawClient.split('\n').map(s => s.trim()).filter(Boolean);
+        const clientHtml = clientLines.length
+            ? `<div style="font-weight:700; font-size:12.5px; margin-bottom:2px;">${clientLines[0]}</div>` + clientLines.slice(1).map(l => `<div>${l}</div>`).join('')
+            : '-';
+
+        const d = window.lastChecklistData || {};
+        const includedRows = [];
+        if (showHs) {
+            if (d.totalPanels > 0) includedRows.push(['3901.20.10.00', t.panels, d.totalPanels]);
+            if (d.pegs > 0) includedRows.push(['3923.50.90', t.pegs, Math.max(1, Math.ceil(d.pegs / 500))]);
+            if (d.straightBarriers > 0) includedRows.push(['3925.20.00', t.stdBarriers, d.straightBarriers]);
+            if (d.gates > 0) includedRows.push(['3925.20.00', t.gates, d.gates]);
+            if (d.curves > 0) includedRows.push(['3925.20.00', t.curves, d.curves]);
+            includedRows.push(['3925.20.00', t.specBarriers, 4]);
+            if (d.curveSupports > 0) includedRows.push(['7306.61.99', t.curveSupports, d.curveSupports]);
+            if (d.barrierSupports > 0) includedRows.push(['7306.61.99', t.barrierSupports, d.barrierSupports]);
+        } else {
+            if (d.totalPanels > 0) includedRows.push(['', t.panels, d.totalPanels]);
+            includedRows.push(['', t.barriersFull, 1]);
+        }
+        if (d.shelves > 0) includedRows.push(['7308.90.98.00', t.shelves, d.shelves]);
+        if (d.skates > 0) includedRows.push(['9506.70', t.skates, d.skates]);
+        if (d.sharpener > 0) includedRows.push(['8460.31', t.sharpener, d.sharpener]);
+        if (d.rubber > 0) includedRows.push(['4016.91', t.rubber, d.rubber]);
+        if (d.kit > 0) includedRows.push(['4002.12.01', t.kit, d.kit]);
+        if (d.aids > 0) includedRows.push(['9503.00.49.90', t.aids, d.aids]);
+        if (d.snow > 0) includedRows.push(['9506.99.00.00', t.snow, d.snow]);
+        if (d.glide > 0) includedRows.push(['2710.19.99', t.glide, d.glide]);
+        if (incShipping) includedRows.push(['', t.shipping, 1]);
+        if (incSupervision) includedRows.push(['', t.supervision, 1]);
+
+        let pricedHtml = '';
+        _proformaLines.forEach((ln, idx) => {
+            const qty = Math.max(0, Number(ln.qty) || 0);
+            const p = Number(ln.price) || 0;
+            pricedHtml += `<tr>
+                ${showHs ? '<td style="padding:5px 6px;"></td>' : ''}
+                <td style="padding:5px 6px; font-weight:700;">${ln.desc || ''}</td>
+                <td style="padding:5px 6px; text-align:right; font-weight:700;">${qty}</td>
+                <td style="padding:5px 6px; text-align:right; font-weight:700;">${_fmtEuro(p)}</td>
+                <td style="padding:5px 6px; text-align:right; font-weight:700;">${_fmtEuro(qty * p)}</td>
+            </tr>`;
+            if (idx === 0 && tot.hasSpecial) {
+                pricedHtml += `<tr style="color:#dc2626;">
+                    ${showHs ? '<td style="padding:3px 6px;"></td>' : ''}
+                    <td style="padding:3px 6px; font-weight:700;">${t.specialPrice}</td>
+                    <td style="padding:3px 6px; text-align:right; font-weight:700;">${qty}</td>
+                    <td style="padding:3px 6px; text-align:right; font-weight:700;">${_fmtEuro(tot.specialVal)}</td>
+                    <td style="padding:3px 6px; text-align:right; font-weight:700;">${_fmtEuro(qty * tot.specialVal)}</td>
+                </tr>`;
+            }
+        });
+        if (subtitle) {
+            pricedHtml += `<tr>${showHs ? '<td></td>' : ''}<td colspan="4" style="padding:3px 6px 10px 6px; color:#1e293b;">${subtitle}</td></tr>`;
+        }
+
+        const incHtml = includedRows.map(([hs, desc, q]) => `<tr>
+            ${showHs ? `<td style="padding:2.5px 6px; font-size:10px; color:#334155;">${hs}</td>` : ''}
+            <td style="padding:2.5px 6px;">${desc}</td>
+            <td style="padding:2.5px 6px; text-align:right;">${q}</td>
+            <td colspan="2"></td>
+        </tr>`).join('');
+
+        const printView = document.getElementById('proformaPrintView');
+        if (!printView) return;
+        printView.innerHTML = `
+            <div style="font-family:Arial,Helvetica,sans-serif; color:#0f172a; font-size:11px; min-height:268mm; display:flex; flex-direction:column; justify-content:space-between; padding:10px 14px; box-sizing:border-box;">
+                <div>
+                    <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; margin-bottom:26px;">
+                        <div style="display:flex; align-items:flex-start; gap:18px; padding-top:8px;">
+                            <img src="./logo.png" alt="Unreal Ice Rinks" style="height:58px; width:auto; object-fit:contain;" onerror="this.style.display='none'">
+                            <table style="border-collapse:collapse; font-size:11px; margin-top:4px;">
+                                <tr><td style="font-weight:700; padding:3px 16px 3px 0;">${t.docTitle}</td><td style="font-weight:700; padding:3px 0;">${pfNum}</td></tr>
+                                <tr><td style="font-weight:700; padding:6px 16px 3px 0;">${t.dateLbl}</td><td style="padding:6px 0 3px 0;">${dateStr}</td></tr>
+                            </table>
+                        </div>
+                        <div>
+                            <div style="background:#d9d9d9; border-bottom:1.5px solid #1e3a8a; padding:4px 8px; font-weight:700; font-size:11px; margin-bottom:10px;">${t.custHdr}</div>
+                            <div style="padding:0 4px; font-size:11.5px; line-height:1.45;">${clientHtml}</div>
+                        </div>
+                    </div>
+
+                    <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                        <thead>
+                            <tr style="background:#d9d9d9;">
+                                ${showHs ? `<th style="padding:5px 6px; text-align:left; width:96px;">${t.colHs}</th>` : ''}
+                                <th style="padding:5px 6px; text-align:left;">${t.colItem}</th>
+                                <th style="padding:5px 6px; text-align:right; width:74px;">${t.colQty}</th>
+                                <th style="padding:5px 6px; text-align:right; width:96px;">${t.colPrice}</th>
+                                <th style="padding:5px 6px; text-align:right; width:100px;">${t.colTotal}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="${showHs ? 5 : 4}" style="height:10px;"></td></tr>
+                            ${pricedHtml}
+                            <tr><td colspan="${showHs ? 5 : 4}" style="height:16px;"></td></tr>
+                            <tr>${showHs ? '<td></td>' : ''}<td colspan="4" style="padding:4px 6px 8px 6px; font-weight:600;">${t.includesHdr}</td></tr>
+                            ${incHtml}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    ${extraNotes ? `<div style="font-size:10.5px; margin-bottom:10px; white-space:pre-line;">${extraNotes.replace(/\s*\|\s*/g, '\n')}</div>` : ''}
+                    ${tempExport ? `<div style="font-size:9.5px; color:#334155; margin-bottom:12px; line-height:1.4;">Temporary export. The exporter of the products covered by this document declares that, except where otherwise clearly indicated, these products are of European Community preferential origin.</div>` : ''}
+                    <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:20px; border-top:1px solid #e2e8f0; padding-top:12px; font-size:10px; line-height:1.7;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between;"><strong>${t.subtotal}</strong><span>${_fmtEuro(tot.subtotal)}</span></div>
+                            <div style="display:flex; justify-content:space-between;"><strong>${t.tax(tot.taxRate)}</strong><span>${tot.taxRate > 0 ? _fmtEuro(tot.taxAmt) : ''}</span></div>
+                            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:10.5px;"><strong>${t.total}</strong><strong>${_fmtEuro(tot.total)}</strong></div>
+                            <div style="display:flex; justify-content:space-between; margin-top:4px;"><strong>${t.incoterm}</strong><span>${incoterm}</span></div>
+                            <div style="display:flex; justify-content:space-between;"><strong>${t.beneficiary}</strong><span>Unreal Island SL</span></div>
+                        </div>
+                        <div>
+                            <div><strong>${t.payTerms}</strong> &nbsp; ${payTerms}</div>
+                            <div><strong>${t.payMethod}</strong> &nbsp; ${t.payMethodVal}</div>
+                            <div><strong>IBAN:</strong> &nbsp; ES3201860071830508048254</div>
+                            <div><strong>SWIFT:</strong> &nbsp; BFIVESBBXXX &nbsp;&nbsp;&nbsp; <strong>${t.bankName}</strong> &nbsp; Banco Mediolanum</div>
+                            <div><strong>${t.bankAddr}</strong> &nbsp; C/ Roger de Lluvia nº19. 46002 Valencia (Spain)</div>
+                        </div>
+                    </div>
+                    <div style="text-align:center; font-size:8.5px; color:#334155; margin-top:18px;">
+                        UNREAL ICE RINKS is a registered brand owned by UNREAL ISLAND SL, CIF ESB90099292, Tel. +34671613684. email: info@unrealisland.com
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.classList.remove('mode-certificate');
+        document.body.classList.remove('mode-checklist');
+        document.body.classList.remove('mode-packinglist');
+        document.body.classList.add('mode-proforma');
+        setTimeout(() => {
+            window.print();
+            setTimeout(() => document.body.classList.remove('mode-proforma'), 500);
         }, 80);
     }
 
@@ -5401,6 +5779,13 @@
             'MATERIALS LIST': 'MATERIALS LIST', 'LISTA DE MATERIALES': 'MATERIALS LIST',
             'CREATE CHECKLIST': 'CREATE CHECKLIST', 'CREAR CHECKLIST': 'CREATE CHECKLIST',
             'PACKING LIST': 'PACKING LIST', 'LISTA DE EMPAQUE': 'PACKING LIST',
+            'CREATE PROFORMA': 'CREATE PROFORMA', 'CREAR PROFORMA': 'CREATE PROFORMA',
+            'PRINT / SAVE PROFORMA': 'PRINT / SAVE PROFORMA', 'IMPRIMIR / GUARDAR PROFORMA': 'PRINT / SAVE PROFORMA',
+            '+ ADD LINE': '+ ADD LINE', '+ AÑADIR LÍNEA': '+ ADD LINE',
+            'INCLUDE SHIPPING': 'INCLUDE SHIPPING', 'INCLUIR TRANSPORTE': 'INCLUDE SHIPPING',
+            'INCLUDE SUPERVISION': 'INCLUDE SUPERVISION', 'INCLUIR SUPERVISIÓN': 'INCLUDE SUPERVISION',
+            'SHOW HS CODES (EXPORT)': 'SHOW HS CODES (EXPORT)', 'MOSTRAR CÓDIGOS HS (EXPORT)': 'SHOW HS CODES (EXPORT)',
+            'TEMPORARY EXPORT': 'TEMPORARY EXPORT', 'EXPORTACIÓN TEMPORAL': 'TEMPORARY EXPORT',
             'INCLUDE FOAM': 'INCLUDE FOAM', 'INCLUIR FOAM': 'INCLUDE FOAM',
             'COPY FOR FREIGHT': 'COPY FOR FREIGHT', 'COPIAR PARA TRANSPORTE': 'COPY FOR FREIGHT',
             'PRINT / SAVE PACKING LIST': 'PRINT / SAVE PACKING LIST', 'IMPRIMIR / GUARDAR PACKING LIST': 'PRINT / SAVE PACKING LIST',
@@ -5568,6 +5953,13 @@
             'MATERIALS LIST': 'LISTA DE MATERIALES', 'LISTA DE MATERIALES': 'LISTA DE MATERIALES',
             'CREATE CHECKLIST': 'CREAR CHECKLIST', 'CREAR CHECKLIST': 'CREAR CHECKLIST',
             'PACKING LIST': 'PACKING LIST', 'LISTA DE EMPAQUE': 'PACKING LIST',
+            'CREATE PROFORMA': 'CREAR PROFORMA', 'CREAR PROFORMA': 'CREAR PROFORMA',
+            'PRINT / SAVE PROFORMA': 'IMPRIMIR / GUARDAR PROFORMA', 'IMPRIMIR / GUARDAR PROFORMA': 'IMPRIMIR / GUARDAR PROFORMA',
+            '+ ADD LINE': '+ AÑADIR LÍNEA', '+ AÑADIR LÍNEA': '+ AÑADIR LÍNEA',
+            'INCLUDE SHIPPING': 'INCLUIR TRANSPORTE', 'INCLUIR TRANSPORTE': 'INCLUIR TRANSPORTE',
+            'INCLUDE SUPERVISION': 'INCLUIR SUPERVISIÓN', 'INCLUIR SUPERVISIÓN': 'INCLUIR SUPERVISIÓN',
+            'SHOW HS CODES (EXPORT)': 'MOSTRAR CÓDIGOS HS (EXPORT)', 'MOSTRAR CÓDIGOS HS (EXPORT)': 'MOSTRAR CÓDIGOS HS (EXPORT)',
+            'TEMPORARY EXPORT': 'EXPORTACIÓN TEMPORAL', 'EXPORTACIÓN TEMPORAL': 'EXPORTACIÓN TEMPORAL',
             'INCLUDE FOAM': 'INCLUIR FOAM', 'INCLUIR FOAM': 'INCLUIR FOAM',
             'COPY FOR FREIGHT': 'COPIAR PARA TRANSPORTE', 'COPIAR PARA TRANSPORTE': 'COPIAR PARA TRANSPORTE',
             'PRINT / SAVE PACKING LIST': 'IMPRIMIR / GUARDAR PACKING LIST', 'IMPRIMIR / GUARDAR PACKING LIST': 'IMPRIMIR / GUARDAR PACKING LIST',
@@ -6473,6 +6865,89 @@
 
 <div id="checklistPrintView"></div>
 <div id="packingListPrintView"></div>
+<div id="proformaPrintView"></div>
+
+<div id="proformaModal" class="modal-overlay" onclick="if(event.target===this) closeProformaModal();">
+    <div class="modal-box" style="max-width:680px; width:96%; max-height:92vh; display:flex; flex-direction:column;">
+        <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="margin:0;">CREATE PROFORMA</h2>
+            <button type="button" onclick="closeProformaModal()" style="background:transparent; border:1px solid var(--border); color:var(--primary); width:30px; height:30px; border-radius:8px; font-size:15px; cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body" style="padding:14px 16px; overflow-y:auto; flex:1;">
+            <div class="pf-grid-4">
+                <div class="pf-field">
+                    <label for="pfNumber">PROFORMA #:</label>
+                    <input type="text" id="pfNumber" value="" placeholder="e.g. 10250" autocomplete="off">
+                </div>
+                <div class="pf-field">
+                    <label for="pfLang">LANGUAGE:</label>
+                    <select id="pfLang" onchange="onProformaLangChange()">
+                        <option value="es">ESPAÑOL</option>
+                        <option value="en">ENGLISH</option>
+                        <option value="fr">FRANÇAIS</option>
+                        <option value="it">ITALIANO</option>
+                    </select>
+                </div>
+                <div class="pf-field">
+                    <label for="pfIncoterm">INCOTERM:</label>
+                    <select id="pfIncoterm">
+                        <option value="DDP">DDP</option>
+                        <option value="CFR">CFR</option>
+                        <option value="CIF">CIF</option>
+                        <option value="EXW">EXW</option>
+                        <option value="DAP">DAP</option>
+                    </select>
+                </div>
+                <div class="pf-field">
+                    <label for="pfTaxRate">TAX / IVA (%):</label>
+                    <input type="number" id="pfTaxRate" value="21" min="0" max="35" step="1" oninput="renderProformaTotals()">
+                </div>
+            </div>
+            <div class="pf-grid-2">
+                <div class="pf-field">
+                    <label for="pfSubtitle">PERIOD / SUBTITLE:</label>
+                    <input type="text" id="pfSubtitle" placeholder="e.g. Temporada navideña" autocomplete="off">
+                </div>
+                <div class="pf-field">
+                    <label for="pfSpecialPrice">SPECIAL PRICE (€) — OPTIONAL:</label>
+                    <input type="number" id="pfSpecialPrice" min="0" step="1" placeholder="Optional red discount" oninput="renderProformaTotals()">
+                </div>
+            </div>
+            <div style="margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <label style="font-size:10.5px; color:var(--accent-bright);">LINE ITEMS (PRICED)</label>
+                    <button type="button" class="sub-action-btn sub-action-btn-accent" style="padding:4px 9px; font-size:10px;" onclick="addProformaLine()"><span>+ ADD LINE</span></button>
+                </div>
+                <div id="pfLinesContainer"></div>
+            </div>
+            <div class="pf-toggles-row">
+                <label><input type="checkbox" id="pfIncShipping" checked> <span>INCLUDE SHIPPING</span></label>
+                <label><input type="checkbox" id="pfIncSupervision" checked> <span>INCLUDE SUPERVISION</span></label>
+                <label><input type="checkbox" id="pfShowHs"> <span>SHOW HS CODES (EXPORT)</span></label>
+                <label><input type="checkbox" id="pfTempExport"> <span>TEMPORARY EXPORT</span></label>
+            </div>
+            <div class="pf-grid-2">
+                <div class="pf-field">
+                    <label for="pfPaymentTerms">TERMS OF PAYMENT:</label>
+                    <input type="text" id="pfPaymentTerms" value="30% para confirmar el pedido + resto antes del envío" autocomplete="off">
+                </div>
+                <div class="pf-field">
+                    <label for="pfExtraNotes">SETUP / EXTRA NOTES:</label>
+                    <input type="text" id="pfExtraNotes" placeholder="e.g. Montaje: 11/12/2026 | Desmontaje: 08/01/2027" autocomplete="off">
+                </div>
+            </div>
+            <div class="pl-kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:6px; margin-bottom:0;">
+                <div class="pl-kpi-card"><span class="pl-kpi-lbl">SUBTOTAL</span><span class="pl-kpi-val" id="pfSubtotalVal">0,00 €</span></div>
+                <div class="pl-kpi-card"><span class="pl-kpi-lbl" id="pfTaxLbl">IVA (21%)</span><span class="pl-kpi-val" id="pfTaxVal">0,00 €</span></div>
+                <div class="pl-kpi-card"><span class="pl-kpi-lbl">TOTAL</span><span class="pl-kpi-val" id="pfTotalVal">0,00 €</span></div>
+            </div>
+        </div>
+        <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="sub-action-btn" style="padding:10px 16px; font-size:12px;" onclick="closeProformaModal()"><span>CLOSE</span></button>
+            <button type="button" class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:10px 20px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;" onclick="printProformaInvoice()">PRINT / SAVE PROFORMA</button>
+        </div>
+    </div>
+</div>
 
 <div id="packingListModal" class="modal-overlay" onclick="if(event.target===this) closePackingListModal();">
     <div class="modal-box" style="max-width:680px; width:96%; max-height:92vh; display:flex; flex-direction:column;">
