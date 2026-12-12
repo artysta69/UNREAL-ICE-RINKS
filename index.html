@@ -43,9 +43,9 @@
         body.theme-light #hockeyGoal .goal-rear { stroke: #475569 !important; }
         body.theme-light #hockeyGoal .goal-lamp-box { fill: #334155 !important; stroke: #0f172a !important; }
         body.theme-light .header-weather-ticker { color: var(--primary); }
-        body.theme-light input[type='text'], body.theme-light input[type='number'], body.theme-light select, body.theme-light textarea, body.theme-light .modal-body input[type='number'], body.theme-light .modal-body input[type='text'] { background: #ffffff !important; color: var(--primary) !important; border-color: var(--border) !important; }
+        body.theme-light input[type='text'], body.theme-light input[type='number'], body.theme-light input[type='date'], body.theme-light select, body.theme-light textarea, body.theme-light .modal-body input[type='number'], body.theme-light .modal-body input[type='text'] { background: #ffffff !important; color: var(--primary) !important; border-color: var(--border) !important; color-scheme: light; }
         body.theme-light input[type='text'].field-empty-shine, body.theme-light textarea.field-empty-shine { border-color: var(--accent) !important; box-shadow: 0 0 8px rgba(0, 178, 169, 0.24), inset 0 0 4px rgba(0, 178, 169, 0.08); }
-        body.theme-light input[type='text'].field-has-value, body.theme-light textarea.field-has-value { background: #e8f3ff !important; border-color: rgba(15, 23, 42, 0.22) !important; box-shadow: none; }
+        body.theme-light input[type='text'].field-has-value, body.theme-light input[type='date'].field-has-value, body.theme-light textarea.field-has-value { background: #e8f3ff !important; border-color: rgba(15, 23, 42, 0.22) !important; box-shadow: none; }
         body.theme-light .card { background: var(--card-bg); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
         body.theme-light .card-row-dotted span:first-child, body.theme-light .card-row-dotted .val { background: var(--card-bg); }
         body.theme-light .card-row-dotted .dotted-line-fill { border-bottom-color: rgba(15, 23, 42, 0.22); }
@@ -505,7 +505,9 @@
         .input-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
         .input-row:last-child { margin-bottom: 0; }
         label { font-weight: 600; font-size: 12.5px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.3px; }
-        input[type='text'], input[type='number'], select, textarea, .modal-body input[type='number'], .modal-body input[type='text'] { padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13.5px; color: var(--primary); background: #0c111b; font-weight: 600; transition: border-color 0.18s ease, box-shadow 0.22s ease, background-color 0.2s ease; }
+        input[type='text'], input[type='number'], input[type='date'], select, textarea, .modal-body input[type='number'], .modal-body input[type='text'] { padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13.5px; color: var(--primary); background: #0c111b; font-weight: 600; transition: border-color 0.18s ease, box-shadow 0.22s ease, background-color 0.2s ease; color-scheme: dark; }
+        input[type='date'] { width: 100%; font-family: 'Ubuntu', sans-serif; }
+        input[type='date'].field-has-value { background: #1b2a40 !important; border-color: rgba(148, 163, 184, 0.36); }
         @keyframes emptyFieldEdgeShine {
             0%, 100% { border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 0 7px rgba(56, 189, 248, 0.22), inset 0 0 4px rgba(255, 255, 255, 0.05); }
             50% { border-color: rgba(125, 211, 252, 0.85); box-shadow: 0 0 12px rgba(56, 189, 248, 0.42), inset 0 0 6px rgba(186, 230, 253, 0.12); }
@@ -1081,6 +1083,10 @@
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
                                 <span>FIND FLIGHT</span>
                             </button>
+                            <button type="button" id="btnRentCar" class="sub-action-btn sub-action-btn-accent" onclick="openCarRentalFromSite()" style="display:none;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                                <span>RENT CAR</span>
+                            </button>
                             <button type="button" id="btnSearchTrain" class="sub-action-btn sub-action-btn-accent" onclick="openRenfeTrainSearch()" style="display:none;">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 17-2 4"/><path d="m16 17 2 4"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
                                 <span id="txtSearchTrain">SEARCH TRAIN</span>
@@ -1134,6 +1140,16 @@
                         <div>
                             <label for="inInstalador" class="proj-field-label">TECHNICIAN:</label>
                             <input type="text" id="inInstalador" oninput="actualizarMembrete()">
+                        </div>
+                    </div>
+                    <div class="proj-people-grid" style="margin-top:8px;">
+                        <div>
+                            <label for="inInstallDate" class="proj-field-label">INSTALLATION DATE:</label>
+                            <input type="date" id="inInstallDate" onchange="onProjectDatesChanged()">
+                        </div>
+                        <div>
+                            <label for="inDisassemblyDate" class="proj-field-label">DISASSEMBLY DATE:</label>
+                            <input type="date" id="inDisassemblyDate" onchange="onProjectDatesChanged()">
                         </div>
                     </div>
                     <div class="proj-bottom-actions">
@@ -1390,6 +1406,10 @@
                 <button type="button" id="btnFlightOneWay" class="flight-trip-btn" onclick="setFlightTripType('oneway')">ONE WAY</button>
                 <button type="button" id="btnFlightMulti" class="flight-trip-btn" onclick="setFlightTripType('multi')">MULTI-CITY</button>
             </div>
+            <div id="flightPurposeRow" class="flight-airport-chips" style="display:none; margin-bottom:10px;">
+                <button type="button" id="btnFlightPurposeInstall" class="flight-airport-chip" onclick="applyFlightProjectDates('install')">🔧 INSTALL TRIP</button>
+                <button type="button" id="btnFlightPurposeDisassembly" class="flight-airport-chip" onclick="applyFlightProjectDates('disassembly')">📦 DISASSEMBLY TRIP</button>
+            </div>
             <div id="flightSingleSection">
                 <div class="flight-form-grid">
                     <div class="flight-field">
@@ -1448,9 +1468,14 @@
                 </button>
             </div>
         </div>
-        <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px;">
-            <button type="button" class="sub-action-btn" style="padding:10px 16px; font-size:12px;" onclick="closeFlightModal()"><span>CANCEL</span></button>
-            <button type="button" class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:10px 20px; border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer;" onclick="launchSkyscannerSearch()">SEARCH FLIGHTS</button>
+        <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="btnFlightRentCar" class="sub-action-btn sub-action-btn-accent" style="padding:10px 12px; font-size:11.5px;" onclick="launchCarRentalFromFlightModal()">
+                <span>🚗 RENT CAR</span>
+            </button>
+            <div style="display:inline-flex; gap:8px; margin-left:auto;">
+                <button type="button" class="sub-action-btn" style="padding:10px 14px; font-size:12px;" onclick="closeFlightModal()"><span>CANCEL</span></button>
+                <button type="button" class="btn-modal-guardar" style="background:var(--accent); color:white; border:none; padding:10px 18px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;" onclick="launchSkyscannerSearch()">SEARCH FLIGHTS</button>
+            </div>
         </div>
     </div>
 </div>
@@ -1480,6 +1505,19 @@
     function syncTextFieldStates(root) {
         const scope = root || document;
         scope.querySelectorAll('input[type="text"], textarea').forEach(syncSingleTextFieldState);
+        scope.querySelectorAll('input[type="date"]').forEach(el => {
+            el.classList.toggle('field-has-value', String(el.value || '').trim().length > 0);
+        });
+    }
+    function onProjectDatesChanged() {
+        const instEl = document.getElementById('inInstallDate');
+        const disEl = document.getElementById('inDisassemblyDate');
+        if (instEl && disEl && instEl.value) {
+            disEl.min = instEl.value;
+            if (disEl.value && disEl.value < instEl.value) disEl.value = instEl.value;
+        }
+        if (typeof syncTextFieldStates === 'function') syncTextFieldStates();
+        if (typeof actualizarMembrete === 'function') actualizarMembrete();
     }
     document.addEventListener('input', (e) => {
         const t = e.target;
@@ -2612,6 +2650,81 @@
         const m = document.getElementById('flightModal');
         if (m) m.style.display = 'none';
     }
+    function _shiftIsoDays(iso, deltaDays) {
+        if (!iso || iso.length !== 10) return '';
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d + deltaDays);
+        return _toLocalIsoDate(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    }
+    function _getRecommendedTripDates(purpose) {
+        const inst = (document.getElementById('inInstallDate')?.value || '').trim();
+        const dis = (document.getElementById('inDisassemblyDate')?.value || '').trim();
+        const todayIso = _todayLocalIso();
+        let mode = purpose;
+        if (!mode) {
+            if (inst && inst >= todayIso) mode = 'install';
+            else if (dis && dis >= todayIso) mode = 'disassembly';
+            else if (inst) mode = 'install';
+            else if (dis) mode = 'disassembly';
+            else mode = '';
+        }
+        const target = (mode === 'disassembly') ? (dis || inst) : (inst || dis);
+        if (!target || target.length !== 10) return { mode: '', dep: '', ret: '' };
+        // Fly out the day before (so worker is on site by 8am), return same evening as job date
+        let dep = _shiftIsoDays(target, -1);
+        if (dep < todayIso) dep = todayIso;
+        const ret = target >= dep ? target : dep;
+        return { mode, dep, ret };
+    }
+    function applyFlightProjectDates(purpose) {
+        const rec = _getRecommendedTripDates(purpose);
+        const depEl = document.getElementById('flightDepDate');
+        const retEl = document.getElementById('flightRetDate');
+        if (rec.dep && depEl) depEl.value = rec.dep;
+        if (rec.ret && retEl) retEl.value = (_flightTripType === 'oneway') ? '' : rec.ret;
+        if (rec.dep && _flightMultiLegs && _flightMultiLegs.length >= 2) {
+            _flightMultiLegs[0].date = rec.dep;
+            if (rec.ret) _flightMultiLegs[1].date = rec.ret;
+            renderFlightMultiLegs();
+        }
+        document.getElementById('btnFlightPurposeInstall')?.classList.toggle('active', rec.mode === 'install');
+        document.getElementById('btnFlightPurposeDisassembly')?.classList.toggle('active', rec.mode === 'disassembly');
+        if (rec.dep) _jumpFlightCalToIso(rec.dep);
+        _setFlightCalVisible(false);
+        renderFlightCalendar();
+    }
+    function _openKayakCarRental(iataCode, pickupIso, dropoffIso) {
+        const code = String(iataCode || '').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+        let url = 'https://www.kayak.es/cars';
+        if (code.length === 3) {
+            url += `/${code}`;
+            if (pickupIso && pickupIso.length === 10) {
+                const retIso = (dropoffIso && dropoffIso.length === 10 && dropoffIso >= pickupIso)
+                    ? dropoffIso
+                    : _shiftIsoDays(pickupIso, 1);
+                url += `/${pickupIso}/${retIso}`;
+            }
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    function launchCarRentalFromFlightModal() {
+        const dest = (document.getElementById('flightDest')?.value || '').trim().toUpperCase();
+        const dep = (document.getElementById('flightDepDate')?.value || '').trim();
+        const ret = (document.getElementById('flightRetDate')?.value || '').trim();
+        _openKayakCarRental(dest, dep, ret);
+    }
+    function openCarRentalFromSite() {
+        const rec = _getRecommendedTripDates();
+        const destCoords = _getCleanSiteDestination();
+        const nearest = (destCoords.lat != null && destCoords.lon != null && typeof findNearestAirport === 'function')
+            ? findNearestAirport(Number(destCoords.lat), Number(destCoords.lon))
+            : null;
+        if (nearest) {
+            _openKayakCarRental(nearest.code, rec.dep, rec.ret);
+        } else {
+            openFlightModal();
+        }
+    }
     async function openFlightModal() {
         const reqSeq = ++_flightReqSeq;
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
@@ -2622,6 +2735,32 @@
         const hintEl = document.getElementById('flightDestHint');
         const chipsEl = document.getElementById('flightAirportChips');
         const depEl = document.getElementById('flightDepDate');
+        const retEl = document.getElementById('flightRetDate');
+        const instDate = (document.getElementById('inInstallDate')?.value || '').trim();
+        const disDate = (document.getElementById('inDisassemblyDate')?.value || '').trim();
+        const purpRow = document.getElementById('flightPurposeRow');
+        const btnInst = document.getElementById('btnFlightPurposeInstall');
+        const btnDis = document.getElementById('btnFlightPurposeDisassembly');
+        if (purpRow) purpRow.style.display = (instDate || disDate) ? 'flex' : 'none';
+        if (btnInst) {
+            btnInst.style.display = instDate ? 'inline-flex' : 'none';
+            btnInst.textContent = isEs ? '🔧 VIAJE MONTAJE' : '🔧 INSTALL TRIP';
+        }
+        if (btnDis) {
+            btnDis.style.display = disDate ? 'inline-flex' : 'none';
+            btnDis.textContent = isEs ? '📦 VIAJE DESMONTAJE' : '📦 DISASSEMBLY TRIP';
+        }
+        const rec = _getRecommendedTripDates();
+        if (rec.dep) {
+            if (depEl) depEl.value = rec.dep;
+            if (retEl) retEl.value = (_flightTripType === 'oneway') ? '' : rec.ret;
+            if (_flightMultiLegs && _flightMultiLegs.length >= 2) {
+                if (!_flightMultiLegs[0].date) _flightMultiLegs[0].date = rec.dep;
+                if (rec.ret && !_flightMultiLegs[1].date) _flightMultiLegs[1].date = rec.ret;
+            }
+            if (btnInst) btnInst.classList.toggle('active', rec.mode === 'install');
+            if (btnDis) btnDis.classList.toggle('active', rec.mode === 'disassembly');
+        }
         if (depEl && depEl.value && depEl.value.length === 10) {
             const [y, m] = depEl.value.split('-').map(Number);
             _flightCalYear = y;
@@ -2986,9 +3125,14 @@
         const hub = (dest.lat != null && dest.lon != null)
             ? findNearestSpanishTrainHub(Number(dest.lat), Number(dest.lon))
             : null;
-        const url = hub
+        const rec = _getRecommendedTripDates();
+        let url = hub
             ? `https://www.thetrainline.com/es/horarios-trenes/sevilla-a-${hub.slug}`
             : 'https://www.thetrainline.com/es';
+        const q = [];
+        if (rec.dep) q.push(`outwardDate=${encodeURIComponent(rec.dep)}`);
+        if (rec.ret) q.push(`inwardDate=${encodeURIComponent(rec.ret)}`);
+        if (q.length) url += '?' + q.join('&');
         window.open(url, '_blank', 'noopener,noreferrer');
     }
     function openUberRide() {
@@ -3024,6 +3168,7 @@
         const email = extractSiteEmail();
         const btnNav = document.getElementById('btnGpsNavigate');
         const btnFlight = document.getElementById('btnFindFlight');
+        const btnCar = document.getElementById('btnRentCar');
         const btnTrain = document.getElementById('btnSearchTrain');
         const btnUber = document.getElementById('btnSearchUber');
         const btnCall = document.getElementById('btnCallSiteContact');
@@ -3032,6 +3177,7 @@
         const row = document.getElementById('siteActionRow');
         if (btnNav) btnNav.style.display = hasAddr ? 'inline-flex' : 'none';
         if (btnFlight) btnFlight.style.display = hasAddr ? 'inline-flex' : 'none';
+        if (btnCar) btnCar.style.display = hasAddr ? 'inline-flex' : 'none';
         if (btnTrain) btnTrain.style.display = hasAddr ? 'inline-flex' : 'none';
         if (btnUber) btnUber.style.display = hasAddr ? 'inline-flex' : 'none';
         if (btnCall) { btnCall.style.display = phone ? 'inline-flex' : 'none'; if (phone) btnCall.title = phone; }
@@ -4302,6 +4448,8 @@
             operacion: document.getElementById('inOperacion')?.value || 'RENTAL',
             tipoPanel: document.getElementById('inTipoPanel').value,
             instalador: document.getElementById('inInstalador').value,
+            installDate: document.getElementById('inInstallDate')?.value || '',
+            disassemblyDate: document.getElementById('inDisassemblyDate')?.value || '',
             notas: document.getElementById('inNotas').value,
             skates: document.getElementById('inSkates').value,
             shelves: document.getElementById('inShelves').value,
@@ -4537,6 +4685,11 @@
         document.getElementById('inCliente').value = '';
         document.getElementById('inProyecto').value = '';
         document.getElementById('inEntorno').value = 'OUTDOOR';
+        if (document.getElementById('inInstallDate')) document.getElementById('inInstallDate').value = '';
+        if (document.getElementById('inDisassemblyDate')) {
+            document.getElementById('inDisassemblyDate').value = '';
+            document.getElementById('inDisassemblyDate').min = '';
+        }
         document.getElementById('inNotas').value = '';
         materialOverrides = {};
         materialsEditMode = false;
@@ -4615,6 +4768,11 @@
         }
         document.getElementById('inTipoPanel').value = item.tipoPanel || 'LITE';
         document.getElementById('inInstalador').value = item.instalador || '';
+        if (document.getElementById('inInstallDate')) document.getElementById('inInstallDate').value = item.installDate || '';
+        if (document.getElementById('inDisassemblyDate')) {
+            document.getElementById('inDisassemblyDate').value = item.disassemblyDate || '';
+            document.getElementById('inDisassemblyDate').min = item.installDate || '';
+        }
         document.getElementById('inNotas').value = item.notas || '';
         document.getElementById('inSkates').value = item.skates || 80;
         document.getElementById('inShelves').value = item.shelves || 2;
@@ -5845,6 +6003,16 @@
         if (taxEl) taxEl.value = (defaultLang === 'es') ? 21 : 0;
         const payEl = document.getElementById('pfPaymentTerms');
         if (payEl) payEl.value = (PF_STRINGS[defaultLang] || PF_STRINGS.es).defaultTerms;
+        const notesEl = document.getElementById('pfExtraNotes');
+        const instIso = (document.getElementById('inInstallDate')?.value || '').trim();
+        const disIso = (document.getElementById('inDisassemblyDate')?.value || '').trim();
+        if (notesEl && (instIso || disIso)) {
+            const fmtD = iso => iso.length === 10 ? `${iso.slice(8,10)}/${iso.slice(5,7)}/${iso.slice(0,4)}` : iso;
+            const parts = [];
+            if (instIso) parts.push(`${defaultLang === 'es' ? 'Montaje' : 'Installation'}: ${fmtD(instIso)}`);
+            if (disIso) parts.push(`${defaultLang === 'es' ? 'Desmontaje' : 'Disassembly'}: ${fmtD(disIso)}`);
+            notesEl.value = parts.join(' | ');
+        }
         setProformaPricingMode('itemized');
         modal.style.display = 'flex';
         if (typeof syncTextFieldStates === 'function') syncTextFieldStates(modal);
@@ -6041,11 +6209,15 @@
             'INSTALLATION ENVIRONMENT:': 'INSTALLATION ENVIRONMENT:', 'ENTORNO DE INSTALACIÓN:': 'INSTALLATION ENVIRONMENT:',
             'PANEL TYPE:': 'PANEL TYPE:', 'TIPO DE PANEL:': 'PANEL TYPE:',
             'TECHNICIAN:': 'TECHNICIAN:', 'TÉCNICO:': 'TECHNICIAN:',
+            'INSTALLATION DATE:': 'INSTALLATION DATE:', 'FECHA DE MONTAJE:': 'INSTALLATION DATE:',
+            'DISASSEMBLY DATE:': 'DISASSEMBLY DATE:', 'FECHA DE DESMONTAJE:': 'DISASSEMBLY DATE:',
             'ADDITIONAL INFORMATION:': 'ADDITIONAL INFORMATION:', 'INFORMACIÓN ADICIONAL:': 'ADDITIONAL INFORMATION:',
             'ADDITIONAL INFORMATION': 'ADDITIONAL INFORMATION', 'INFORMACIÓN ADICIONAL': 'ADDITIONAL INFORMATION',
             'USE GPS': 'USE GPS', 'USAR GPS': 'USE GPS',
             'NAVIGATE': 'NAVIGATE', 'NAVEGAR': 'NAVIGATE',
             'FIND FLIGHT': 'FIND FLIGHT', 'BUSCAR VUELO': 'FIND FLIGHT',
+            'RENT CAR': 'RENT CAR', 'ALQUILAR COCHE': 'RENT CAR',
+            '🚗 RENT CAR': '🚗 RENT CAR', '🚗 ALQUILAR COCHE': '🚗 RENT CAR',
             'SEARCH TRAIN': 'SEARCH TRAIN', 'BUSCAR TREN': 'SEARCH TRAIN',
             'SEARCH UBER': 'SEARCH UBER', 'BUSCAR UBER': 'SEARCH UBER',
             'SEARCH CABIFY': 'SEARCH CABIFY', 'BUSCAR CABIFY': 'SEARCH CABIFY',
@@ -6220,11 +6392,15 @@
             'INSTALLATION ENVIRONMENT:': 'ENTORNO DE INSTALACIÓN:', 'ENTORNO DE INSTALACIÓN:': 'ENTORNO DE INSTALACIÓN:',
             'PANEL TYPE:': 'TIPO DE PANEL:', 'TIPO DE PANEL:': 'TIPO DE PANEL:',
             'TECHNICIAN:': 'TÉCNICO:', 'TÉCNICO:': 'TÉCNICO:',
+            'INSTALLATION DATE:': 'FECHA DE MONTAJE:', 'FECHA DE MONTAJE:': 'FECHA DE MONTAJE:',
+            'DISASSEMBLY DATE:': 'FECHA DE DESMONTAJE:', 'FECHA DE DESMONTAJE:': 'FECHA DE DESMONTAJE:',
             'ADDITIONAL INFORMATION:': 'INFORMACIÓN ADICIONAL:', 'INFORMACIÓN ADICIONAL:': 'INFORMACIÓN ADICIONAL:',
             'ADDITIONAL INFORMATION': 'INFORMACIÓN ADICIONAL', 'INFORMACIÓN ADICIONAL': 'INFORMACIÓN ADICIONAL',
             'USE GPS': 'USAR GPS', 'USAR GPS': 'USAR GPS',
             'NAVIGATE': 'NAVEGAR', 'NAVEGAR': 'NAVEGAR',
             'FIND FLIGHT': 'BUSCAR VUELO', 'BUSCAR VUELO': 'BUSCAR VUELO',
+            'RENT CAR': 'ALQUILAR COCHE', 'ALQUILAR COCHE': 'ALQUILAR COCHE',
+            '🚗 RENT CAR': '🚗 ALQUILAR COCHE', '🚗 ALQUILAR COCHE': '🚗 ALQUILAR COCHE',
             'SEARCH TRAIN': 'BUSCAR TREN', 'BUSCAR TREN': 'BUSCAR TREN',
             'SEARCH UBER': 'BUSCAR UBER', 'BUSCAR UBER': 'BUSCAR UBER',
             'SEARCH CABIFY': 'BUSCAR CABIFY', 'BUSCAR CABIFY': 'BUSCAR CABIFY',
