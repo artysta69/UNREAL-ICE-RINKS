@@ -1139,11 +1139,11 @@
                     <div class="proj-people-grid">
                         <div>
                             <label for="inComercial" class="proj-field-label">SALES REP:</label>
-                            <input type="text" id="inComercial" oninput="actualizarMembrete()">
+                            <input type="text" id="inComercial" autocomplete="off" oninput="actualizarMembrete()">
                         </div>
                         <div>
                             <label for="inInstalador" class="proj-field-label">TECHNICIAN:</label>
-                            <input type="text" id="inInstalador" oninput="actualizarMembrete()">
+                            <input type="text" id="inInstalador" autocomplete="off" oninput="actualizarMembrete()">
                         </div>
                     </div>
                     <div class="proj-people-grid" style="margin-top:8px;">
@@ -4485,8 +4485,7 @@
             banner.innerHTML = `<div style="background:#0f1623; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:9px 11px;">
                 <div style="font-size:10.5px; font-weight:700; color:#94a3b8; margin-bottom:6px;">☁️ ${isEs ? 'CONECTAR NUBE DE EQUIPO (user@unrealicerinks.com)' : 'CONNECT TEAM CLOUD (user@unrealicerinks.com)'}</div>
                 <form onsubmit="event.preventDefault(); teamCloudSignIn('inTeamPwdModal','modalCloudErr');" autocomplete="off" style="display:flex; gap:6px; margin:0;">
-                    <input type="email" value="user@unrealicerinks.com" autocomplete="username" tabindex="-1" aria-hidden="true" readonly style="display:none;">
-                    <input type="password" id="inTeamPwdModal" autocomplete="new-password" placeholder="${isEs ? 'Contraseña del equipo...' : 'Team password...'}" style="flex:1; background:#161e2e; color:#f1f5f9; border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:6px 10px; font-size:12px; text-transform:none;">
+                    <input type="text" id="inTeamPwdModal" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${isEs ? 'Contraseña del equipo...' : 'Team password...'}" style="flex:1; background:#161e2e; color:#f1f5f9; border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:6px 10px; font-size:12px; text-transform:none; -webkit-text-security:disc;">
                     <button type="submit" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:8px; padding:0 12px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'CONECTAR' : 'CONNECT'}</button>
                 </form>
                 <div id="modalCloudErr" style="color:#f87171; font-size:10.5px; margin-top:5px; display:none;"></div>
@@ -7986,8 +7985,7 @@
                 <div id="settingsCloudLoggedOut">
                     <div style="font-size:10.5px; color:#94a3b8; margin-bottom:7px;">user@unrealicerinks.com</div>
                     <form onsubmit="event.preventDefault(); teamCloudSignIn('inTeamPwdSettings','settingsCloudErr');" autocomplete="off" style="display:flex; gap:8px; margin:0;">
-                        <input type="email" value="user@unrealicerinks.com" autocomplete="username" tabindex="-1" aria-hidden="true" readonly style="display:none;">
-                        <input type="password" id="inTeamPwdSettings" autocomplete="new-password" placeholder="Team password..." style="flex:1; background:#161e2e; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:9px; padding:8px 10px; font-size:12.5px; text-transform:none;">
+                        <input type="text" id="inTeamPwdSettings" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Team password..." style="flex:1; background:#161e2e; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:9px; padding:8px 10px; font-size:12.5px; text-transform:none; -webkit-text-security:disc;">
                         <button type="submit" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:9px; padding:0 14px; font-size:11px; font-weight:700; cursor:pointer;">CONNECT</button>
                     </form>
                     <div id="settingsCloudErr" style="color:#f87171; font-size:11px; margin-top:6px; display:none;"></div>
