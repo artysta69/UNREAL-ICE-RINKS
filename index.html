@@ -1532,7 +1532,11 @@
         }
     });
     document.addEventListener('DOMContentLoaded', () => syncTextFieldStates());
-    function guardarAccesorios() { toggleModal(false); calcular(false); }
+    function guardarAccesorios() {
+        toggleModal(false);
+        calcular(false);
+        if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject(true);
+    }
     function forzarPasoCincuenta(input) {
         let v = parseInt(input.value) || 0;
         if(v > 0 && v % 50 !== 0) { input.value = Math.round(v / 50) * 50; }
@@ -3913,17 +3917,29 @@
             materialOverrides[key] = null;
         } else {
             materialOverrides[key] = clean;
-            if (key === 'gates') {
-                const parsed = parseInt(clean, 10);
-                const gEl = document.getElementById('inGates');
-                if (gEl && Number.isFinite(parsed) && parsed >= 1) gEl.value = String(parsed);
+            const parsed = parseInt(clean.replace(/[^\d]/g, ''), 10);
+            const syncMap = {
+                gates: 'inGates', skates: 'inSkates', shelves: 'inShelves',
+                sharpener: 'inSharpener', rubber: 'inRubber', kit: 'inKit',
+                aids: 'inAids', snow: 'inSnow', glide: 'inGlide',
+                bumperA: 'inBumperA', bumperC: 'inBumperC'
+            };
+            if (syncMap[key] && Number.isFinite(parsed)) {
+                const el = document.getElementById(syncMap[key]);
+                const minVal = (key === 'gates') ? 1 : 0;
+                if (el && parsed >= minVal) el.value = String(parsed);
+                if (key === 'skates' && materialOverrides.shelves === undefined && typeof autoCalcularEstanterias === 'function') {
+                    autoCalcularEstanterias();
+                }
             }
         }
         calcular(false);
+        if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject(true);
     }
     function deleteMaterialRow(key) {
         materialOverrides[key] = null;
         calcular(false);
+        if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject(true);
     }
     function resetMaterialOverrides() {
         if (materialOverrides.gates != null) {
@@ -4024,6 +4040,24 @@
         const ba = parseInt(document.getElementById('inBumperA').value) || 0;
         const bc = parseInt(document.getElementById('inBumperC').value) || 0;
 
+        const effStdForDeps = (materialOverrides.stdBarriers !== undefined && materialOverrides.stdBarriers !== null)
+            ? (parseInt(String(materialOverrides.stdBarriers).replace(/[^\d]/g, ''), 10) || 0)
+            : totEst;
+        const effCurvesForDeps = (materialOverrides.curves !== undefined && materialOverrides.curves !== null)
+            ? (parseInt(String(materialOverrides.curves).replace(/[^\d]/g, ''), 10) || 0)
+            : 4;
+        const autoBarrierSupports = effStdForDeps + gatesCount;
+        const autoCurveSupports = effCurvesForDeps * 2;
+        const effBarrierSupportsFinal = (materialOverrides.barrierSupports === null)
+            ? 0
+            : (materialOverrides.barrierSupports !== undefined
+                ? (parseInt(String(materialOverrides.barrierSupports).replace(/[^\d]/g, ''), 10) || 0)
+                : autoBarrierSupports);
+        const effCurveSupportsFinal = (materialOverrides.curveSupports === null)
+            ? 0
+            : (materialOverrides.curveSupports !== undefined
+                ? (parseInt(String(materialOverrides.curveSupports).replace(/[^\d]/g, ''), 10) || 0)
+                : autoCurveSupports);
         const matItems = [
             { key: 'panels', label: 'PANELS:', rawVal: String(totalPlacasPista), unit: '' },
             { key: 'stdBarriers', label: 'STANDARD BARRIERS:', rawVal: String(totEst), unit: '' },
@@ -4031,8 +4065,8 @@
             { key: 'gates', label: 'GATES:', rawVal: String(gatesCount), unit: '' },
             { key: 'specL', label: 'SPEC. BARRIERS LENGTH:', rawVal: resumenEspLargo, unit: '', specQty: '2' },
             { key: 'specW', label: 'SPEC. BARRIERS WIDTH:', rawVal: resumenEspAncho, unit: '', specQty: '2' },
-            { key: 'barrierSupports', label: 'BARRIER SUPPORTS:', rawVal: String(totalSoportes), unit: '' },
-            { key: 'curveSupports', label: 'CURVE SUPPORTS:', rawVal: '8', unit: '' }
+            { key: 'barrierSupports', label: 'BARRIER SUPPORTS:', rawVal: String(autoBarrierSupports), unit: '' },
+            { key: 'curveSupports', label: 'CURVE SUPPORTS:', rawVal: String(autoCurveSupports), unit: '' }
         ];
         if(totalPegsFinal > 0) matItems.push({ key: 'pegs', label: 'PEGS (INTERNAL UNIONS):', rawVal: String(totalPegsFinal), unit: 'PCS' });
         if(sk > 0) matItems.push({ key: 'skates', label: 'SKATE PAIRS:', rawVal: String(sk), unit: 'PAIRS' });
@@ -4122,8 +4156,8 @@
             gates: gatesCount,
             specBarriersText: '2× ' + resumenEspLargo + ' / 2× ' + resumenEspAncho,
             curves: 4,
-            barrierSupports: totalSoportes,
-            curveSupports: 8,
+            barrierSupports: effBarrierSupportsFinal,
+            curveSupports: effCurveSupportsFinal,
             skates: sk,
             shelves: sh,
             sharpener: sp,
@@ -4135,8 +4169,8 @@
             bumperAdult: ba,
             bumperChild: bc,
             overrides: { ...materialOverrides },
-            screwsBarriers: totalSoportes,
-            screwsCurves: 16,
+            screwsBarriers: effBarrierSupportsFinal,
+            screwsCurves: effCurveSupportsFinal * 2,
             screwsShelves: sh * 16,
             extras: Array.from(nombresExtra).map((el, idx) => ({
                 name: el.value.trim().toUpperCase(),
@@ -4462,6 +4496,10 @@
             glide: document.getElementById('inGlide')?.value || 0,
             bumperA: document.getElementById('inBumperA')?.value || 0,
             bumperC: document.getElementById('inBumperC')?.value || 0,
+            extras: Array.from(document.getElementsByClassName('oNomInput')).map((el, idx) => ({
+                name: (el.value || '').trim().toUpperCase(),
+                qty: parseInt(document.getElementsByClassName('oCantInput')[idx]?.value, 10) || 0
+            })).filter(x => x.name && x.qty > 0),
             materialOverrides: { ...materialOverrides }
         };
     }
@@ -4693,6 +4731,10 @@
         document.getElementById('inNotas').value = '';
         materialOverrides = {};
         materialsEditMode = false;
+        const resetAccIds = { inGates: 1, inPegs: 0, inSharpener: 1, inRubber: 0, inKit: 1, inAids: 0, inSnow: 0, inGlide: 0, inBumperA: 0, inBumperC: 0 };
+        Object.entries(resetAccIds).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.value = v; });
+        const blankExtras = document.getElementById('containerLineasOtros');
+        if (blankExtras) { blankExtras.innerHTML = ''; contadorLineasOtros = 0; }
         cargarPreset(10, 10, 80);
         actualizarMembrete();
         requestAnimationFrame(autoResizeAllTextareas);
@@ -4776,15 +4818,33 @@
         document.getElementById('inNotas').value = item.notas || '';
         document.getElementById('inSkates').value = (item.skates !== undefined && item.skates !== '') ? item.skates : 80;
         document.getElementById('inShelves').value = (item.shelves !== undefined && item.shelves !== '') ? item.shelves : 0;
-        if (item.pegs != null && document.getElementById('inPegs')) document.getElementById('inPegs').value = item.pegs;
-        if (item.sharpener != null && document.getElementById('inSharpener')) document.getElementById('inSharpener').value = item.sharpener;
-        if (item.rubber != null && document.getElementById('inRubber')) document.getElementById('inRubber').value = item.rubber;
-        if (item.kit != null && document.getElementById('inKit')) document.getElementById('inKit').value = item.kit;
-        if (item.aids != null && document.getElementById('inAids')) document.getElementById('inAids').value = item.aids;
-        if (item.snow != null && document.getElementById('inSnow')) document.getElementById('inSnow').value = item.snow;
-        if (item.glide != null && document.getElementById('inGlide')) document.getElementById('inGlide').value = item.glide;
-        if (item.bumperA != null && document.getElementById('inBumperA')) document.getElementById('inBumperA').value = item.bumperA;
-        if (item.bumperC != null && document.getElementById('inBumperC')) document.getElementById('inBumperC').value = item.bumperC;
+        if (document.getElementById('inPegs')) document.getElementById('inPegs').value = (item.pegs != null && item.pegs !== '') ? item.pegs : 0;
+        if (document.getElementById('inSharpener')) document.getElementById('inSharpener').value = (item.sharpener != null && item.sharpener !== '') ? item.sharpener : 1;
+        if (document.getElementById('inRubber')) document.getElementById('inRubber').value = (item.rubber != null && item.rubber !== '') ? item.rubber : 0;
+        if (document.getElementById('inKit')) document.getElementById('inKit').value = (item.kit != null && item.kit !== '') ? item.kit : 1;
+        if (document.getElementById('inAids')) document.getElementById('inAids').value = (item.aids != null && item.aids !== '') ? item.aids : 0;
+        if (document.getElementById('inSnow')) document.getElementById('inSnow').value = (item.snow != null && item.snow !== '') ? item.snow : 0;
+        if (document.getElementById('inGlide')) document.getElementById('inGlide').value = (item.glide != null && item.glide !== '') ? item.glide : 0;
+        if (document.getElementById('inBumperA')) document.getElementById('inBumperA').value = (item.bumperA != null && item.bumperA !== '') ? item.bumperA : 0;
+        if (document.getElementById('inBumperC')) document.getElementById('inBumperC').value = (item.bumperC != null && item.bumperC !== '') ? item.bumperC : 0;
+        const extrasContLoad = document.getElementById('containerLineasOtros');
+        if (extrasContLoad) {
+            extrasContLoad.innerHTML = '';
+            contadorLineasOtros = 0;
+            if (Array.isArray(item.extras)) {
+                item.extras.forEach(ex => {
+                    if (!ex || !ex.name || !(parseInt(ex.qty, 10) > 0)) return;
+                    agregarNuevaLineaOtro();
+                    const row = document.getElementById('rowOtro_' + contadorLineasOtros);
+                    if (row) {
+                        const nEl = row.querySelector('.oNomInput');
+                        const qEl = row.querySelector('.oCantInput');
+                        if (nEl) nEl.value = ex.name;
+                        if (qEl) qEl.value = ex.qty;
+                    }
+                });
+            }
+        }
         if (typeof item.gatePos === 'number') gatePos = item.gatePos;
         if (typeof item.gate2Pos === 'number') gate2Pos = item.gate2Pos;
         if (document.getElementById('inGates')) document.getElementById('inGates').value = item.gates || 1;
@@ -5204,8 +5264,10 @@
         (d.extras || []).forEach((ex, i) => {
             if (!isDel('extra_' + i)) rows.push({ name: ex.name, qty: unitQty('extra_' + i, ex.qty, 'PCS') });
         });
-        rows.push({ name: 'SCREWS: BARRIERS 8×150', qty: (d.screwsBarriers || 0) + ' PCS' });
-        rows.push({ name: 'SCREWS: CURVES 8×70', qty: (d.screwsCurves || 16) + ' PCS' });
+        const effBarrierSup = effNum('barrierSupports', d.barrierSupports);
+        const effCurveSup = effNum('curveSupports', d.curveSupports);
+        if (effBarrierSup > 0) rows.push({ name: 'SCREWS: BARRIERS 8×150', qty: effBarrierSup + ' PCS' });
+        if (effCurveSup > 0) rows.push({ name: 'SCREWS: CURVES 8×70', qty: (effCurveSup * 2) + ' PCS' });
         if (effShelves > 0) rows.push({ name: 'SCREWS: SHELVES 8×16', qty: (effShelves * 16) + ' PCS' });
 
         window.lastChecklistRows = rows;
