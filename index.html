@@ -771,8 +771,148 @@
             .action-tools-row { grid-template-columns: 1fr; }
         }
 
+        /* ===== ROLE-BASED WORKSPACE SWITCHER (HOME / OFFICE / WAREHOUSE) ===== */
+        .workspace-mode-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+            background: rgba(15, 22, 35, 0.85); border: 1px solid var(--border); border-radius: 14px;
+            padding: 8px 12px; margin-bottom: 14px;
+        }
+        body.theme-light .workspace-mode-bar { background: #f8fafc; }
+        .workspace-mode-pills {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: rgba(11, 17, 28, 0.85); border: 1px solid var(--border); border-radius: 10px; padding: 3px;
+        }
+        body.theme-light .workspace-mode-pills { background: #e2e8f0; }
+        .ws-mode-btn {
+            border: none; background: transparent; color: var(--secondary); font-family: inherit;
+            font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; padding: 7px 14px;
+            border-radius: 8px; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+        }
+        .ws-mode-btn:hover { color: var(--primary); }
+        .ws-mode-btn.active {
+            background: var(--accent); color: var(--accent-fg);
+            box-shadow: 0 2px 10px rgba(0, 168, 120, 0.28);
+        }
+        .ws-mode-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        /* HOME LAUNCH HUB */
+        .home-hub { max-width: 960px; margin: 0 auto; padding: 6px 0 18px 0; }
+        .home-hub-intro { text-align: center; margin-bottom: 18px; }
+        .home-hub-intro h2 { font-size: 20px; font-weight: 800; color: var(--primary); margin: 0 0 6px 0; letter-spacing: 0.3px; }
+        .home-hub-intro p { font-size: 12.5px; color: var(--secondary); margin: 0 auto; max-width: 620px; line-height: 1.5; }
+        .home-role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+        .role-hub-card {
+            text-align: left; background: var(--card-bg, #141b28); border: 1.5px solid var(--border);
+            border-radius: 16px; padding: 20px; cursor: pointer; transition: all 0.18s ease;
+            display: flex; flex-direction: column; gap: 12px; color: var(--primary); font-family: inherit;
+        }
+        body.theme-light .role-hub-card { background: #ffffff; }
+        .role-hub-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25); }
+        .role-hub-top { display: flex; align-items: center; justify-content: space-between; }
+        .role-hub-icon {
+            width: 46px; height: 46px; border-radius: 12px; background: var(--accent-bg);
+            border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 22px;
+        }
+        .role-hub-tag {
+            font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px; padding: 4px 10px;
+            border-radius: 999px; background: var(--accent-bg); color: var(--accent-bright);
+        }
+        body.theme-light .role-hub-tag { color: var(--accent-dark); }
+        .role-hub-title { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; color: var(--primary); }
+        .role-hub-desc { font-size: 12px; color: var(--secondary); line-height: 1.5; }
+        .role-hub-bullets {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+            padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--secondary); font-weight: 600;
+        }
+        .home-recent-box {
+            background: var(--card-bg, #141b28); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+        }
+        body.theme-light .home-recent-box { background: #ffffff; }
+        .home-recent-head {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+        }
+        .home-recent-title { font-size: 11px; font-weight: 800; letter-spacing: 0.7px; color: var(--secondary); text-transform: uppercase; }
+        .home-recent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+        .home-proj-card {
+            background: rgba(11, 17, 28, 0.7); border: 1px solid var(--border); border-radius: 11px;
+            padding: 10px 11px; display: flex; flex-direction: column; gap: 6px;
+        }
+        body.theme-light .home-proj-card { background: #f8fafc; }
+        .home-proj-name { font-size: 12px; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .home-proj-meta { font-size: 10.5px; color: var(--secondary); }
+        .home-proj-btns { display: flex; gap: 6px; margin-top: 2px; }
+        .home-proj-btns button {
+            flex: 1; padding: 5px 7px; border-radius: 7px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+            border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--primary); font-family: inherit;
+        }
+        .home-proj-btns button.btn-off-go { background: var(--accent-bg); color: var(--accent-bright); border-color: rgba(0, 168, 120, 0.35); }
+        body.theme-light .home-proj-btns button.btn-off-go { color: var(--accent-dark); }
+
+        /* OFFICE DIRECT-EDIT PROFORMA WORKSPACE */
+        .office-toolbar {
+            background: var(--card-bg, #141b28); border: 1px solid var(--border); border-radius: 14px;
+            padding: 12px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px;
+        }
+        body.theme-light .office-toolbar { background: #ffffff; }
+        .office-tb-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .office-tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .office-tb-select {
+            width: auto !important; padding: 6px 9px !important; font-size: 11px !important; font-weight: 700 !important;
+            border-radius: 8px !important; background: #0f1623 !important; color: var(--primary) !important; border: 1px solid var(--border) !important;
+        }
+        body.theme-light .office-tb-select { background: #f1f5f9 !important; color: #0f172a !important; }
+        .office-preset-btn {
+            padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: rgba(15, 22, 35, 0.7);
+            color: var(--secondary); font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+        }
+        body.theme-light .office-preset-btn { background: #f1f5f9; }
+        .office-preset-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+        .office-dims-pill {
+            display: inline-flex; align-items: center; gap: 4px; background: rgba(15, 22, 35, 0.85);
+            border: 1px solid var(--border); border-radius: 8px; padding: 3px 8px; font-size: 11px; color: var(--secondary);
+        }
+        body.theme-light .office-dims-pill { background: #f1f5f9; }
+        .office-dims-pill input {
+            width: 34px !important; padding: 2px !important; text-align: center !important; background: transparent !important;
+            border: none !important; color: var(--primary) !important; font-size: 11.5px !important; font-weight: 800 !important;
+        }
+        .office-toggles-strip {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+            padding-top: 8px; border-top: 1px solid var(--border); font-size: 11px; color: var(--secondary);
+        }
+        .office-toggles-strip label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; margin: 0; font-size: 11px; font-weight: 600; color: var(--secondary); }
+        .office-toggles-strip input[type='checkbox'] { width: 14px; height: 14px; accent-color: var(--accent); }
+
+        .office-sheet-wrap { max-width: 860px; margin: 0 auto 18px auto; }
+        .office-invoice-sheet {
+            background: #ffffff; color: #0f172a; border-radius: 12px; padding: 24px 28px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32); font-family: Arial, Helvetica, sans-serif; font-size: 12px;
+        }
+        .off-inv-inp {
+            background: transparent !important; color: #0f172a !important; border: 1px dashed transparent !important;
+            border-radius: 5px !important; padding: 3px 6px !important; font-family: inherit !important;
+            box-shadow: none !important; animation: none !important; text-transform: none !important;
+            transition: background 0.12s ease, border-color 0.12s ease;
+        }
+        .off-inv-inp:hover { background: #f1f5f9 !important; border-color: #cbd5e1 !important; }
+        .off-inv-inp:focus { outline: none !important; background: #eff6ff !important; border: 1px solid #2563eb !important; box-shadow: none !important; }
+        .off-inv-red { color: #dc2626 !important; }
+        .off-inv-red:hover { background: #fef2f2 !important; border-color: #fca5a5 !important; }
+        .off-inv-red:focus { background: #fef2f2 !important; border: 1px solid #dc2626 !important; }
+        .off-inv-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+        .off-inv-table th { background: #e2e8f0; color: #1e293b; font-size: 11px; font-weight: 700; padding: 7px 8px; text-transform: uppercase; }
+        .off-inv-table td { border-bottom: 1px solid #e2e8f0; padding: 4px 5px; vertical-align: middle; }
+        .off-inv-row .off-row-del { opacity: 0.25; transition: opacity 0.12s ease; }
+        .off-inv-row:hover .off-row-del { opacity: 1; }
+
+        @media (max-width: 780px) {
+            .home-role-grid, .home-recent-grid { grid-template-columns: 1fr; }
+            .office-invoice-sheet { padding: 14px 12px; }
+            .ws-mode-btn { padding: 6px 10px; font-size: 11px; }
+        }
+
         @media print {
-            #splashScreen, .canvas-toolbar, #learningBanner, #learningModal, #helpChooserModal, #tourOverlay, #tourSpotlight, #tourPointer, #tourCard, .install-grid-2x2, .section-group-header, .header-util-btn, .header-util-icon { display: none !important; }
+            #splashScreen, #workspaceModeBar, #homeWorkspaceView, #officeWorkspaceView, .canvas-toolbar, #learningBanner, #learningModal, #helpChooserModal, #tourOverlay, #tourSpotlight, #tourPointer, #tourCard, .install-grid-2x2, .section-group-header, .header-util-btn, .header-util-icon { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #packingListModal, body.mode-checklist #proformaModal, body.mode-checklist #packingListPrintView, body.mode-checklist #proformaPrintView, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
@@ -1034,7 +1174,131 @@
         </div>
     </div>
 
-    <div class="workspace-grid">
+    <!-- ROLE-BASED WORKSPACE SWITCHER BAR -->
+    <div id="workspaceModeBar" class="workspace-mode-bar">
+        <div class="workspace-mode-pills">
+            <button type="button" id="btnWsHome" class="ws-mode-btn active" onclick="setAppWorkspaceMode('home')">🏠 <span id="lblWsHome">HOME</span></button>
+            <button type="button" id="btnWsOffice" class="ws-mode-btn" onclick="setAppWorkspaceMode('office')">🏢 <span id="lblWsOffice">OFFICE</span></button>
+            <button type="button" id="btnWsWarehouse" class="ws-mode-btn" onclick="setAppWorkspaceMode('warehouse')">📦 <span id="lblWsWarehouse">WAREHOUSE</span></button>
+        </div>
+        <div class="ws-mode-actions">
+            <button type="button" class="sub-action-btn sub-action-btn-accent" onclick="openSavedProjectsModal()">
+                <span>📂</span> <span id="lblWsProjectsBtn">PROJECTS</span>
+            </button>
+            <button type="button" class="sub-action-btn" onclick="document.getElementById('inProformaPdf').click()">
+                <span>📄</span> <span id="lblWsImportBtn">IMPORT PROFORMA</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- VIEW 1: CLEAN HOME LAUNCH HUB -->
+    <div id="homeWorkspaceView" class="home-hub">
+        <div class="home-hub-intro">
+            <h2 id="homeHubTitle">Where would you like to work?</h2>
+            <p id="homeHubSubtitle">One shared cloud project — Office builds live proformas, and Warehouse automatically gets the blueprint, checklist, packing list &amp; travel tools.</p>
+        </div>
+        <div class="home-role-grid">
+            <button type="button" class="role-hub-card" onclick="setAppWorkspaceMode('office')">
+                <div class="role-hub-top">
+                    <div class="role-hub-icon">🏢</div>
+                    <span class="role-hub-tag" id="homeOffTag">SALES &amp; ADMIN →</span>
+                </div>
+                <div class="role-hub-title" id="homeOffTitle">OFFICE — Direct-Edit Proforma</div>
+                <div class="role-hub-desc" id="homeOffDesc">Create quotes and edit client details, rink size, materials, prices &amp; red special discounts directly inside the live A4 Proforma.</div>
+                <div class="role-hub-bullets">
+                    <div id="homeOffB1">✓ Edit Directly on Invoice</div>
+                    <div id="homeOffB2">✓ Auto-Loads Materials</div>
+                    <div id="homeOffB3">✓ Live Subtotal &amp; IVA</div>
+                    <div id="homeOffB4">✓ Send to Warehouse (Cloud)</div>
+                </div>
+            </button>
+            <button type="button" class="role-hub-card" onclick="setAppWorkspaceMode('warehouse')">
+                <div class="role-hub-top">
+                    <div class="role-hub-icon">📦</div>
+                    <span class="role-hub-tag" id="homeWhTag">PREP &amp; FIELD OPS →</span>
+                </div>
+                <div class="role-hub-title" id="homeWhTitle">WAREHOUSE — Layout, Packing &amp; Site</div>
+                <div class="role-hub-desc" id="homeWhDesc">2D/3D rink blueprint, materials &amp; stock, warehouse checklist, auto pallet packing list, installation certificate, GPS, weather &amp; travel.</div>
+                <div class="role-hub-bullets">
+                    <div id="homeWhB1">✓ 2D / 3D Rink Blueprint</div>
+                    <div id="homeWhB2">✓ Warehouse Checklist</div>
+                    <div id="homeWhB3">✓ Auto Pallet Packing List</div>
+                    <div id="homeWhB4">✓ GPS, Weather &amp; Travel</div>
+                </div>
+            </button>
+        </div>
+        <div class="home-recent-box">
+            <div class="home-recent-head">
+                <span class="home-recent-title" id="homeRecentTitle">RECENT CLOUD &amp; SAVED PROJECTS</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="sub-action-btn sub-action-btn-accent" onclick="startNewProjectInMode('office')">
+                        <span>+</span> <span id="homeNewProjBtn">NEW PROJECT</span>
+                    </button>
+                    <button type="button" class="sub-action-btn" onclick="openSavedProjectsModal()">
+                        <span id="homeAllProjBtn">VIEW ALL</span>
+                    </button>
+                </div>
+            </div>
+            <div id="homeRecentProjectsGrid" class="home-recent-grid"></div>
+        </div>
+    </div>
+
+    <!-- VIEW 2: OFFICE DIRECT-EDIT LIVE PROFORMA WORKSPACE -->
+    <div id="officeWorkspaceView" style="display:none;">
+        <div class="office-toolbar">
+            <div class="office-tb-row">
+                <div class="office-tb-group">
+                    <select id="offDealType" class="office-tb-select" onchange="officeSetDealType(this.value)">
+                        <option value="RENTAL">RENTAL</option>
+                        <option value="SALE">SALE</option>
+                    </select>
+                    <div class="workspace-mode-pills">
+                        <button type="button" id="offBtnLite" class="ws-mode-btn active" style="padding:5px 10px;" onclick="officeSetPanelType('LITE')">LITE</button>
+                        <button type="button" id="offBtnPro" class="ws-mode-btn" style="padding:5px 10px;" onclick="officeSetPanelType('PRO')">PRO</button>
+                    </div>
+                    <div id="offSizePresets" class="office-tb-group"></div>
+                    <div class="office-dims-pill">
+                        <input type="number" id="offPLargo" min="1" max="50" oninput="officeOnDimsInput()" title="Panels Length">
+                        <span>×</span>
+                        <input type="number" id="offPAncho" min="1" max="50" oninput="officeOnDimsInput()" title="Panels Width">
+                        <span id="offPanelsLbl">panels</span>
+                    </div>
+                </div>
+                <div class="office-tb-group">
+                    <select id="offPfLang" class="office-tb-select" onchange="officeSetLang(this.value)">
+                        <option value="es">ESPAÑOL</option>
+                        <option value="en">ENGLISH</option>
+                        <option value="fr">FRANÇAIS</option>
+                        <option value="it">ITALIANO</option>
+                    </select>
+                    <div class="workspace-mode-pills">
+                        <button type="button" id="offBtnItemized" class="ws-mode-btn active" style="padding:5px 10px;" onclick="officeSetPricingMode('itemized')">ITEMIZED</button>
+                        <button type="button" id="offBtnPackage" class="ws-mode-btn" style="padding:5px 10px;" onclick="officeSetPricingMode('package')">PACKAGE</button>
+                    </div>
+                    <button type="button" id="btnOfficeSendWh" class="sub-action-btn sub-action-btn-accent" onclick="officeSendToWarehouse()" style="padding:7px 12px;">
+                        <span>📦</span> <span id="lblOfficeSendWh">SEND TO WAREHOUSE</span>
+                    </button>
+                    <button type="button" id="btnOfficePrintPf" onclick="printProformaInvoice()" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:9px; padding:7px 14px; font-size:11px; font-weight:800; cursor:pointer; font-family:inherit; letter-spacing:0.4px;">
+                        🖨 <span id="lblOfficePrintPf">PRINT / SAVE PROFORMA</span>
+                    </button>
+                </div>
+            </div>
+            <div class="office-toggles-strip">
+                <div class="office-tb-group">
+                    <label><input type="checkbox" id="offChkShipping" checked onchange="officeToggleOpt('pfIncShipping', this.checked, true)"> <span id="lblOffShip">Include Shipping</span></label>
+                    <label><input type="checkbox" id="offChkSupervision" checked onchange="officeToggleOpt('pfIncSupervision', this.checked, true)"> <span id="lblOffSup">Include Supervision</span></label>
+                    <label><input type="checkbox" id="offChkHs" onchange="officeToggleOpt('pfShowHs', this.checked, false)"> <span id="lblOffHs">Show HS Codes</span></label>
+                    <label><input type="checkbox" id="offChkTempExp" onchange="officeToggleOpt('pfTempExport', this.checked, false)"> <span id="lblOffTemp">Temporary Export</span></label>
+                </div>
+                <div id="offSummaryHint" style="font-weight:700; color:var(--accent-bright);"></div>
+            </div>
+        </div>
+        <div class="office-sheet-wrap">
+            <div id="officeLiveProformaSheet" class="office-invoice-sheet"></div>
+        </div>
+    </div>
+
+    <div class="workspace-grid" id="warehouseWorkspaceView">
         <div class="workspace-left">
             <button class="accordion-btn-compact card-row-btn" id="btnDatosProyecto" onclick="toggleAccordion('contentDatosProyecto')">
                 <span class="acc-left-title">
@@ -4454,6 +4718,7 @@
         }
 
         const banner = document.getElementById('projectsCloudBanner');
+        if (typeof renderHomeRecentProjects === 'function') renderHomeRecentProjects();
         if (!banner) return;
         const localCnt = getLocalProjects().filter(lp => {
             const cp = cloudProjects.find(c => String(c.id) === String(lp.id));
@@ -4895,6 +5160,14 @@
         _isLoadingProject = false;
         updateSavePulseState();
         closeProjectsModal();
+        if (typeof _appWorkspaceMode !== 'undefined') {
+            if (_appWorkspaceMode === 'office') {
+                initOfficeProformaState(true);
+                renderOfficeWorkspace();
+            } else if (_appWorkspaceMode === 'home') {
+                setAppWorkspaceMode('warehouse');
+            }
+        }
     }
     function printSavedProject(id) {
         loadSavedProject(id);
@@ -6322,6 +6595,493 @@
         }, 80);
     }
 
+    // ===== ROLE-BASED WORKSPACE ENGINE (HOME / OFFICE / WAREHOUSE) =====
+    let _appWorkspaceMode = 'home';
+    let _officeInitialized = false;
+
+    function _escHtmlAttr(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function updateWorkspaceModeLabels() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const setTxt = (id, en, es) => { const el = document.getElementById(id); if (el) el.textContent = isEs ? es : en; };
+        setTxt('lblWsHome', 'HOME', 'INICIO');
+        setTxt('lblWsOffice', 'OFFICE', 'OFICINA');
+        setTxt('lblWsWarehouse', 'WAREHOUSE', 'ALMACÉN');
+        setTxt('lblWsProjectsBtn', 'PROJECTS', 'PROYECTOS');
+        setTxt('lblWsImportBtn', 'IMPORT PROFORMA', 'IMPORTAR PROFORMA');
+        setTxt('homeHubTitle', 'Where would you like to work?', '¿Dónde quieres trabajar?');
+        setTxt('homeHubSubtitle',
+            'One shared cloud project — Office builds live proformas, and Warehouse automatically gets the blueprint, checklist, packing list & travel tools.',
+            'Un solo proyecto compartido en la nube — Oficina crea proformas en vivo y Almacén recibe automáticamente el plano, checklist, packing list y viajes.');
+        setTxt('homeOffTag', 'SALES & ADMIN →', 'VENTAS Y OFICINA →');
+        setTxt('homeOffTitle', 'OFFICE — Direct-Edit Proforma', 'OFICINA — Proforma Editable en Vivo');
+        setTxt('homeOffDesc',
+            'Create quotes and edit client details, rink size, materials, prices & red special discounts directly inside the live A4 Proforma.',
+            'Crea presupuestos y edita cliente, medidas de pista, materiales, precios y precio especial en rojo directamente sobre la Proforma A4.');
+        setTxt('homeOffB1', '✓ Edit Directly on Invoice', '✓ Edita sobre la Proforma');
+        setTxt('homeOffB2', '✓ Auto-Loads Materials', '✓ Carga Materiales Auto');
+        setTxt('homeOffB3', '✓ Live Subtotal & Tax', '✓ Subtotal e IVA en Vivo');
+        setTxt('homeOffB4', '✓ Send to Warehouse (Cloud)', '✓ Enviar a Almacén (Nube)');
+        setTxt('homeWhTag', 'PREP & FIELD OPS →', 'ALMACÉN Y MONTAJE →');
+        setTxt('homeWhTitle', 'WAREHOUSE — Layout, Packing & Site', 'ALMACÉN — Plano, Packing y Obra');
+        setTxt('homeWhDesc',
+            '2D/3D rink blueprint, materials & stock, warehouse checklist, auto pallet packing list, installation certificate, GPS, weather & travel.',
+            'Plano 2D/3D de pista, lista de materiales y stock, checklist de almacén, packing list automático, certificado, GPS, tiempo y viajes.');
+        setTxt('homeWhB1', '✓ 2D / 3D Rink Blueprint', '✓ Plano 2D / 3D de Pista');
+        setTxt('homeWhB2', '✓ Warehouse Checklist', '✓ Checklist de Almacén');
+        setTxt('homeWhB3', '✓ Auto Pallet Packing List', '✓ Packing List Automático');
+        setTxt('homeWhB4', '✓ GPS, Weather & Travel', '✓ GPS, Tiempo y Viajes');
+        setTxt('homeRecentTitle', 'RECENT CLOUD & SAVED PROJECTS', 'PROYECTOS RECIENTES (NUBE Y LOCAL)');
+        setTxt('homeNewProjBtn', 'NEW PROJECT', 'NUEVO PROYECTO');
+        setTxt('homeAllProjBtn', 'VIEW ALL', 'VER TODOS');
+        setTxt('offPanelsLbl', 'panels', 'paneles');
+        setTxt('offBtnItemized', 'ITEMIZED', 'DETALLADO');
+        setTxt('offBtnPackage', 'PACKAGE', 'PAQUETE');
+        setTxt('lblOfficeSendWh', 'SEND TO WAREHOUSE', 'ENVIAR A ALMACÉN');
+        setTxt('lblOfficePrintPf', 'PRINT / SAVE PROFORMA', 'IMPRIMIR / GUARDAR PROFORMA');
+        setTxt('lblOffShip', 'Include Shipping', 'Incluir Transporte');
+        setTxt('lblOffSup', 'Include Supervision', 'Incluir Supervisión');
+        setTxt('lblOffHs', 'Show HS Codes', 'Mostrar Códigos HS');
+        setTxt('lblOffTemp', 'Temporary Export', 'Exportación Temporal');
+        if (_appWorkspaceMode === 'home') renderHomeRecentProjects();
+        if (_appWorkspaceMode === 'office') renderOfficeWorkspace();
+    }
+
+    function setAppWorkspaceMode(mode) {
+        _appWorkspaceMode = (mode === 'office' || mode === 'warehouse') ? mode : 'home';
+        const homeEl = document.getElementById('homeWorkspaceView');
+        const offEl = document.getElementById('officeWorkspaceView');
+        const whEl = document.getElementById('warehouseWorkspaceView');
+        if (homeEl) homeEl.style.display = (_appWorkspaceMode === 'home') ? 'block' : 'none';
+        if (offEl) offEl.style.display = (_appWorkspaceMode === 'office') ? 'block' : 'none';
+        if (whEl) whEl.style.display = (_appWorkspaceMode === 'warehouse') ? '' : 'none';
+
+        document.getElementById('btnWsHome')?.classList.toggle('active', _appWorkspaceMode === 'home');
+        document.getElementById('btnWsOffice')?.classList.toggle('active', _appWorkspaceMode === 'office');
+        document.getElementById('btnWsWarehouse')?.classList.toggle('active', _appWorkspaceMode === 'warehouse');
+
+        if (_appWorkspaceMode === 'home') {
+            renderHomeRecentProjects();
+        } else if (_appWorkspaceMode === 'office') {
+            initOfficeProformaState(!_officeInitialized || !_proformaLines.length);
+            renderOfficeWorkspace();
+        } else if (_appWorkspaceMode === 'warehouse') {
+            requestAnimationFrame(() => {
+                if (typeof calcular === 'function') calcular(false);
+                if (typeof autoResizeAllTextareas === 'function') autoResizeAllTextareas();
+            });
+        }
+    }
+
+    function renderHomeRecentProjects() {
+        const grid = document.getElementById('homeRecentProjectsGrid');
+        if (!grid) return;
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const list = (typeof getSavedProjects === 'function') ? getSavedProjects().slice(0, 6) : [];
+        if (!list.length) {
+            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:16px; color:var(--secondary); font-size:12px;">
+                ${isEs ? 'Aún no hay proyectos guardados. Pulsa NUEVO PROYECTO o IMPORTAR PROFORMA para empezar.' : 'No saved projects yet. Click NEW PROJECT or IMPORT PROFORMA to get started.'}
+            </div>`;
+            return;
+        }
+        grid.innerHTML = list.map(p => {
+            const pL = parseInt(p.pLargo, 10) || 10;
+            const pW = parseInt(p.pAncho, 10) || 10;
+            const area = pL * pW * 2;
+            const deal = (p.operacion || 'RENTAL').toUpperCase();
+            const pan = (p.tipoPanel || 'LITE').toUpperCase();
+            const name = _escHtmlAttr((p.projectName || p.name || 'PROJECT').toUpperCase());
+            const cloudTag = p._inCloud ? '☁️ ' : '';
+            const safeId = _escHtmlAttr(String(p.id));
+            return `<div class="home-proj-card">
+                <div class="home-proj-name" title="${name}">${cloudTag}${name}</div>
+                <div class="home-proj-meta">${pL * 2}×${pW}m (${area} m²) · ${pan} · ${deal}</div>
+                <div class="home-proj-btns">
+                    <button type="button" class="btn-off-go" onclick="openProjectInMode('${safeId}','office')">🏢 ${isEs ? 'Oficina' : 'Office'}</button>
+                    <button type="button" onclick="openProjectInMode('${safeId}','warehouse')">📦 ${isEs ? 'Almacén' : 'Warehouse'}</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function openProjectInMode(id, targetMode) {
+        _appWorkspaceMode = targetMode;
+        loadSavedProject(id);
+        setAppWorkspaceMode(targetMode);
+    }
+
+    function startNewProjectInMode(targetMode) {
+        activeSavedProjectId = null;
+        materialOverrides = {};
+        materialsEditMode = false;
+        const clearIds = ['inProjectName', 'inCliente', 'inProyecto', 'inInstallDate', 'inDisassemblyDate', 'pfSubtitle', 'pfSpecialPrice', 'pfExtraNotes'];
+        clearIds.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+        const pfNumEl = document.getElementById('pfNumber');
+        if (pfNumEl) pfNumEl.value = String(10000 + (Date.now() % 9000));
+        const extrasCont = document.getElementById('containerLineasOtros');
+        if (extrasCont) { extrasCont.innerHTML = ''; contadorLineasOtros = 0; }
+        if (typeof resetWeatherState === 'function') resetWeatherState();
+        if (typeof actualizarMembrete === 'function') actualizarMembrete();
+        if (typeof calcular === 'function') calcular(false);
+        _officeInitialized = false;
+        setAppWorkspaceMode(targetMode || 'office');
+    }
+
+    function initOfficeProformaState(forceRebuild) {
+        const defaultLang = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'es' : 'en';
+        const langEl = document.getElementById('pfLang');
+        if (langEl && !_officeInitialized) langEl.value = defaultLang;
+        const numEl = document.getElementById('pfNumber');
+        if (numEl && !numEl.value.trim()) {
+            numEl.value = String(10000 + (Date.now() % 9000));
+        }
+        const taxEl = document.getElementById('pfTaxRate');
+        if (taxEl && !_officeInitialized) {
+            taxEl.value = (langEl && langEl.value === 'es') ? 21 : 0;
+        }
+        const payEl = document.getElementById('pfPaymentTerms');
+        if (payEl && !payEl.value.trim()) {
+            payEl.value = (PF_STRINGS[langEl?.value || defaultLang] || PF_STRINGS.es).defaultTerms;
+        }
+        const notesEl = document.getElementById('pfExtraNotes');
+        const instIso = (document.getElementById('inInstallDate')?.value || '').trim();
+        const disIso = (document.getElementById('inDisassemblyDate')?.value || '').trim();
+        if (notesEl && !notesEl.value.trim() && (instIso || disIso)) {
+            const fmtD = iso => iso.length === 10 ? `${iso.slice(8,10)}/${iso.slice(5,7)}/${iso.slice(0,4)}` : iso;
+            const curLang = langEl?.value || defaultLang;
+            const parts = [];
+            if (instIso) parts.push(`${curLang === 'es' ? 'Montaje' : 'Installation'}: ${fmtD(instIso)}`);
+            if (disIso) parts.push(`${curLang === 'es' ? 'Desmontaje' : 'Disassembly'}: ${fmtD(disIso)}`);
+            notesEl.value = parts.join(' | ');
+        }
+        if (forceRebuild || !_proformaLines.length) {
+            const curLang = langEl?.value || defaultLang;
+            _proformaLines = _buildDefaultProformaLines(curLang);
+        }
+        _officeInitialized = true;
+    }
+
+    function officeSetDealType(val) {
+        const el = document.getElementById('inOperacion');
+        if (el) { el.value = val; syncDealTypeFromProject(); }
+        if (typeof calcular === 'function') calcular(false);
+        initOfficeProformaState(true);
+        renderOfficeWorkspace();
+    }
+
+    function officeSetPanelType(val) {
+        const el = document.getElementById('inTipoPanel');
+        if (el) el.value = val;
+        if (typeof calcular === 'function') calcular(false);
+        initOfficeProformaState(true);
+        renderOfficeWorkspace();
+    }
+
+    function officeApplySizePreset(pL, pW) {
+        const lEl = document.getElementById('panelesLargo');
+        const wEl = document.getElementById('panelesAncho');
+        if (lEl) lEl.value = pL;
+        if (wEl) wEl.value = pW;
+        if (typeof calcular === 'function') calcular(true);
+        initOfficeProformaState(true);
+        renderOfficeWorkspace();
+    }
+
+    function officeOnDimsInput() {
+        const pL = Math.max(1, parseInt(document.getElementById('offPLargo')?.value, 10) || 1);
+        const pW = Math.max(1, parseInt(document.getElementById('offPAncho')?.value, 10) || 1);
+        const lEl = document.getElementById('panelesLargo');
+        const wEl = document.getElementById('panelesAncho');
+        if (lEl) lEl.value = pL;
+        if (wEl) wEl.value = pW;
+        if (typeof calcular === 'function') calcular(true);
+        initOfficeProformaState(true);
+        renderOfficeWorkspace();
+    }
+
+    function officeSetPricingMode(mode) {
+        setProformaPricingMode(mode);
+        renderOfficeWorkspace();
+    }
+
+    function officeSetLang(lang) {
+        const langEl = document.getElementById('pfLang');
+        if (langEl) langEl.value = lang;
+        onProformaLangChange();
+        renderOfficeWorkspace();
+    }
+
+    function officeToggleOpt(targetId, checked, rebuild) {
+        const el = document.getElementById(targetId);
+        if (el) el.checked = !!checked;
+        if (rebuild) {
+            const curLang = document.getElementById('pfLang')?.value || 'es';
+            _proformaLines = _buildDefaultProformaLines(curLang);
+        }
+        renderOfficeWorkspace();
+    }
+
+    function officeSyncField(targetId, val) {
+        const el = document.getElementById(targetId);
+        if (el) el.value = val;
+        if (targetId === 'inCliente') {
+            const pn = document.getElementById('inProjectName');
+            if (pn && !pn.value.trim()) pn.value = String(val || '').split('\n')[0].trim().toUpperCase();
+        }
+        if (targetId === 'inCliente' || targetId === 'inProyecto' || targetId === 'inProjectName') {
+            if (typeof actualizarMembrete === 'function') actualizarMembrete();
+        }
+        if (targetId === 'inProyecto' && typeof updateSiteActionButtons === 'function') {
+            updateSiteActionButtons();
+        }
+        if (targetId === 'inInstallDate' || targetId === 'inDisassemblyDate') {
+            const instIso = (document.getElementById('inInstallDate')?.value || '').trim();
+            const disIso = (document.getElementById('inDisassemblyDate')?.value || '').trim();
+            const fmtD = iso => iso.length === 10 ? `${iso.slice(8,10)}/${iso.slice(5,7)}/${iso.slice(0,4)}` : iso;
+            const curLang = document.getElementById('pfLang')?.value || 'es';
+            const parts = [];
+            if (instIso) parts.push(`${curLang === 'es' ? 'Montaje' : 'Installation'}: ${fmtD(instIso)}`);
+            if (disIso) parts.push(`${curLang === 'es' ? 'Desmontaje' : 'Disassembly'}: ${fmtD(disIso)}`);
+            const notesEl = document.getElementById('pfExtraNotes');
+            if (notesEl && parts.length) {
+                notesEl.value = parts.join(' | ');
+                const offNotes = document.getElementById('offInvNotesInp');
+                if (offNotes) offNotes.value = notesEl.value;
+            }
+        }
+        if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
+        officeUpdateTotalsDOM();
+    }
+
+    function officeUpdateLine(idx, field, val) {
+        updateProformaLine(idx, field, val);
+        const totCell = document.getElementById('offLineTot_' + idx);
+        if (totCell && _proformaLines[idx]) {
+            const qty = Math.max(0, Number(_proformaLines[idx].qty) || 0);
+            const price = Math.max(0, Number(_proformaLines[idx].price) || 0);
+            const lang = document.getElementById('pfLang')?.value || 'es';
+            const freeLbl = (lang === 'es' || lang === 'it') ? 'GRATIS' : (lang === 'fr' ? 'GRATUIT' : 'FREE');
+            totCell.innerHTML = (price === 0 && _proformaPricingMode === 'itemized')
+                ? `<span style="color:#dc2626; font-weight:700;">${freeLbl}</span>`
+                : _fmtEuro(qty * price);
+        }
+        officeUpdateTotalsDOM();
+    }
+
+    function officeAddLine() {
+        addProformaLine();
+        renderOfficeWorkspace();
+    }
+
+    function officeRemoveLine(idx) {
+        removeProformaLine(idx);
+        renderOfficeWorkspace();
+    }
+
+    function officeUpdateTotalsDOM() {
+        const tot = _calcProformaTotals();
+        const subEl = document.getElementById('offInvSubVal');
+        const taxEl = document.getElementById('offInvTaxVal');
+        const totEl = document.getElementById('offInvTotVal');
+        const banner = document.getElementById('offInvTopBanner');
+        if (subEl) subEl.textContent = _fmtEuro(tot.subtotal);
+        if (taxEl) taxEl.textContent = tot.taxRate > 0 ? _fmtEuro(tot.taxAmt) : '—';
+        if (totEl) totEl.textContent = _fmtEuro(tot.total);
+        if (banner) banner.style.borderLeftColor = tot.hasSpecial ? '#dc2626' : '#1e3a8a';
+    }
+
+    async function officeSendToWarehouse() {
+        const clientFirst = (document.getElementById('inCliente')?.value || '').trim().split('\n')[0].trim();
+        const projInp = document.getElementById('inProjectName');
+        if (projInp && !projInp.value.trim() && clientFirst) {
+            projInp.value = clientFirst.toUpperCase();
+        }
+        if (typeof saveCurrentProject === 'function') {
+            await saveCurrentProject();
+        }
+        setAppWorkspaceMode('warehouse');
+    }
+
+    function renderOfficeWorkspace() {
+        const sheet = document.getElementById('officeLiveProformaSheet');
+        if (!sheet) return;
+        const pL = parseInt(document.getElementById('panelesLargo')?.value, 10) || 10;
+        const pW = parseInt(document.getElementById('panelesAncho')?.value, 10) || 10;
+        const deal = (document.getElementById('inOperacion')?.value || 'RENTAL').toUpperCase();
+        const panType = (document.getElementById('inTipoPanel')?.value || 'LITE').toUpperCase();
+        const lang = document.getElementById('pfLang')?.value || 'es';
+        const t = PF_STRINGS[lang] || PF_STRINGS.es;
+
+        // Sync top toolbar controls
+        const offDeal = document.getElementById('offDealType'); if (offDeal) offDeal.value = deal;
+        const offLang = document.getElementById('offPfLang'); if (offLang) offLang.value = lang;
+        const offPL = document.getElementById('offPLargo'); if (offPL) offPL.value = pL;
+        const offPW = document.getElementById('offPAncho'); if (offPW) offPW.value = pW;
+        document.getElementById('offBtnLite')?.classList.toggle('active', panType !== 'PRO');
+        document.getElementById('offBtnPro')?.classList.toggle('active', panType === 'PRO');
+        document.getElementById('offBtnItemized')?.classList.toggle('active', _proformaPricingMode === 'itemized');
+        document.getElementById('offBtnPackage')?.classList.toggle('active', _proformaPricingMode === 'package');
+
+        const syncChk = (offId, pfId) => {
+            const a = document.getElementById(offId), b = document.getElementById(pfId);
+            if (a && b) a.checked = !!b.checked;
+        };
+        syncChk('offChkShipping', 'pfIncShipping');
+        syncChk('offChkSupervision', 'pfIncSupervision');
+        syncChk('offChkHs', 'pfShowHs');
+        syncChk('offChkTempExp', 'pfTempExport');
+
+        const presetsWrap = document.getElementById('offSizePresets');
+        if (presetsWrap) {
+            const presets = [[5,5,'50 m²'],[5,10,'100 m²'],[6,10,'120 m²'],[8,10,'160 m²'],[10,10,'200 m²'],[15,10,'300 m²']];
+            presetsWrap.innerHTML = presets.map(([l, w, lbl]) => {
+                const act = (pL === l && pW === w) ? ' active' : '';
+                return `<button type="button" class="office-preset-btn${act}" onclick="officeApplySizePreset(${l},${w})">${lbl}</button>`;
+            }).join('');
+        }
+        const hintEl = document.getElementById('offSummaryHint');
+        if (hintEl) hintEl.textContent = `${pL * pW} ${panType} · ${pL * 2}m × ${pW}m (${pL * pW * 2} m²)`;
+
+        // Pull live field values
+        const pfNum = (document.getElementById('pfNumber')?.value || '').trim();
+        const clientVal = (document.getElementById('inCliente')?.value || '').trim();
+        const siteVal = (document.getElementById('inProyecto')?.value || '').trim();
+        const instDate = (document.getElementById('inInstallDate')?.value || '').trim();
+        const disDate = (document.getElementById('inDisassemblyDate')?.value || '').trim();
+        const subtitle = (document.getElementById('pfSubtitle')?.value || '').trim();
+        const specialRaw = (document.getElementById('pfSpecialPrice')?.value || '').trim();
+        const payTerms = (document.getElementById('pfPaymentTerms')?.value || '').trim();
+        const extraNotes = (document.getElementById('pfExtraNotes')?.value || '').trim();
+        const incoterm = (document.getElementById('pfIncoterm')?.value || 'DDP').trim();
+        const taxRate = parseFloat(document.getElementById('pfTaxRate')?.value) || 0;
+        const showHs = !!document.getElementById('pfShowHs')?.checked;
+        const isItemized = (_proformaPricingMode === 'itemized');
+        const freeLbl = (lang === 'es' || lang === 'it') ? 'GRATIS' : (lang === 'fr' ? 'GRATUIT' : 'FREE');
+        const now = new Date();
+        const dateStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+        const tot = _calcProformaTotals();
+
+        const rowsHtml = _proformaLines.map((ln, idx) => {
+            const qty = Math.max(0, Number(ln.qty) || 0);
+            const p = Math.max(0, Number(ln.price) || 0);
+            const isFree = (p === 0 && isItemized);
+            return `<tr class="off-inv-row">
+                ${showHs ? `<td style="width:92px; font-size:10px; color:#475569;"><input type="text" class="off-inv-inp" value="${_escHtmlAttr(ln.hs || '')}" oninput="officeUpdateLine(${idx},'hs',this.value)" style="width:86px; font-size:10px;" autocomplete="off"></td>` : ''}
+                <td><input type="text" class="off-inv-inp" value="${_escHtmlAttr(ln.desc || '')}" oninput="officeUpdateLine(${idx},'desc',this.value)" style="width:100%; font-weight:${isItemized ? '500' : '700'}; font-size:12px;" autocomplete="off"></td>
+                <td style="width:72px;"><input type="number" min="0" class="off-inv-inp" value="${qty}" oninput="officeUpdateLine(${idx},'qty',this.value)" style="width:66px; text-align:right; font-weight:700; font-size:12px;" autocomplete="off"></td>
+                <td style="width:94px;"><input type="number" min="0" step="1" class="off-inv-inp" value="${p || ''}" placeholder="0 €" oninput="officeUpdateLine(${idx},'price',this.value)" style="width:88px; text-align:right; font-weight:700; font-size:12px;" autocomplete="off"></td>
+                <td id="offLineTot_${idx}" style="width:98px; text-align:right; font-weight:700; padding-right:8px;">${isFree ? `<span style="color:#dc2626;">${freeLbl}</span>` : _fmtEuro(qty * p)}</td>
+                <td style="width:28px; text-align:center;">
+                    <button type="button" class="off-row-del" onclick="officeRemoveLine(${idx})" style="background:transparent; border:none; color:#dc2626; font-weight:800; cursor:pointer; font-size:13px;${_proformaLines.length <= 1 ? 'visibility:hidden;' : ''}" title="Remove line">✕</button>
+                </td>
+            </tr>`;
+        }).join('');
+
+        sheet.innerHTML = `
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px; align-items:start; border-bottom:1.5px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px;">
+                <div style="display:flex; align-items:flex-start; gap:14px;">
+                    <img src="./logo.png" alt="Unreal Ice Rinks" style="height:56px; width:auto; object-fit:contain;" onerror="this.style.display='none'">
+                    <div style="line-height:1.6;">
+                        <div style="font-weight:800; font-size:13px; color:#0f172a;">UNREAL ISLAND SL</div>
+                        <div style="display:flex; align-items:center; gap:4px; font-weight:700; font-size:12px;">
+                            <span>${t.docTitle} #</span>
+                            <input type="text" class="off-inv-inp" value="${_escHtmlAttr(pfNum)}" oninput="officeSyncField('pfNumber', this.value)" style="width:80px; font-weight:800; font-size:12px;" autocomplete="off">
+                        </div>
+                        <div style="font-size:11px; color:#475569;">${t.dateLbl}: ${dateStr}</div>
+                    </div>
+                </div>
+                <div>
+                    <div style="background:#d9d9d9; border-bottom:2px solid #1e3a8a; padding:4px 8px; font-weight:700; font-size:11px; margin-bottom:6px; letter-spacing:0.4px;">${t.custHdr}</div>
+                    <textarea class="off-inv-inp" rows="2" placeholder="${lang === 'es' ? 'Nombre del cliente, CIF, dirección...' : 'Client name, address, tax ID...'}" oninput="officeSyncField('inCliente', this.value)" style="width:100%; font-weight:700; font-size:12px; resize:vertical; line-height:1.35;">${_escHtmlAttr(clientVal)}</textarea>
+                    <input type="text" class="off-inv-inp" value="${_escHtmlAttr(siteVal)}" placeholder="${lang === 'es' ? 'Lugar de montaje, contacto / teléfono...' : 'Installation site, contact / phone...'}" oninput="officeSyncField('inProyecto', this.value)" style="width:100%; font-size:11px; color:#475569; margin-top:2px;" autocomplete="off">
+                    <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
+                        <label style="font-size:10px; color:#475569; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
+                            ${lang === 'es' ? 'Montaje:' : 'Install:'}
+                            <input type="date" class="off-inv-inp" value="${_escHtmlAttr(instDate)}" onchange="officeSyncField('inInstallDate', this.value)" style="font-size:10.5px; width:118px; padding:2px 4px !important;">
+                        </label>
+                        <label style="font-size:10px; color:#475569; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
+                            ${lang === 'es' ? 'Desmontaje:' : 'Disassembly:'}
+                            <input type="date" class="off-inv-inp" value="${_escHtmlAttr(disDate)}" onchange="officeSyncField('inDisassemblyDate', this.value)" style="font-size:10.5px; width:118px; padding:2px 4px !important;">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="offInvTopBanner" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:4px solid ${tot.hasSpecial ? '#dc2626' : '#1e3a8a'}; padding:8px 12px; margin-bottom:14px; border-radius:0 6px 6px 0;">
+                <input type="text" class="off-inv-inp" value="${_escHtmlAttr(subtitle)}" placeholder="${lang === 'es' ? 'PERÍODO / TÍTULO (ej. ALQUILER 2 SEMANAS)...' : 'PERIOD / TITLE (e.g. 2-WEEK RENTAL)...'}" oninput="officeSyncField('pfSubtitle', this.value)" style="flex:1; min-width:210px; font-weight:800; font-size:12.5px; letter-spacing:0.3px;" autocomplete="off">
+                <div style="display:inline-flex; align-items:center; gap:4px;">
+                    <span style="font-weight:800; color:#dc2626; font-size:12px;">${t.specialPrice.toUpperCase()}:</span>
+                    <input type="number" min="0" step="100" class="off-inv-inp off-inv-red" value="${_escHtmlAttr(specialRaw)}" placeholder="Optional €" oninput="officeSyncField('pfSpecialPrice', this.value)" style="width:98px; text-align:right; font-weight:800; font-size:13px;" autocomplete="off">
+                    <span style="font-weight:800; color:#dc2626;">€</span>
+                </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+                <table class="off-inv-table">
+                    <thead>
+                        <tr>
+                            ${showHs ? `<th style="text-align:left;">${t.colHs}</th>` : ''}
+                            <th style="text-align:left;">${t.colItem}</th>
+                            <th style="text-align:right;">${t.colQty}</th>
+                            <th style="text-align:right;">${t.colPrice}</th>
+                            <th style="text-align:right;">${t.colTotal}</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            </div>
+
+            <div style="margin-top:8px; margin-bottom:16px;">
+                <button type="button" onclick="officeAddLine()" style="background:#eff6ff; color:#1d4ed8; border:1px dashed #93c5fd; border-radius:6px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer;">
+                    + ${lang === 'es' ? 'Añadir línea de material / servicio' : 'Add material / service line'}
+                </button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; border-top:1.5px solid #cbd5e1; padding-top:14px; align-items:start;">
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <div>
+                        <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase;">${t.termsHdr}</div>
+                        <input type="text" class="off-inv-inp" value="${_escHtmlAttr(payTerms)}" oninput="officeSyncField('pfPaymentTerms', this.value)" style="width:100%; font-size:11.5px;" autocomplete="off">
+                    </div>
+                    <div>
+                        <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase;">${lang === 'es' ? 'Notas / Fechas' : 'Setup / Notes'}</div>
+                        <input type="text" id="offInvNotesInp" class="off-inv-inp" value="${_escHtmlAttr(extraNotes)}" placeholder="${lang === 'es' ? 'Montaje / Desmontaje / Notas...' : 'Installation / Disassembly / Notes...'}" oninput="officeSyncField('pfExtraNotes', this.value)" style="width:100%; font-size:11.5px;" autocomplete="off">
+                    </div>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; line-height:1.8;">
+                    <div style="display:flex; justify-content:space-between;"><span>${t.subtotal}</span><strong id="offInvSubVal">${_fmtEuro(tot.subtotal)}</strong></div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="display:inline-flex; align-items:center; gap:4px;">
+                            IVA / Tax
+                            <input type="number" min="0" max="35" class="off-inv-inp" value="${taxRate}" oninput="officeSyncField('pfTaxRate', this.value)" style="width:44px; text-align:center; font-weight:700; font-size:11.5px;" autocomplete="off">%
+                        </span>
+                        <strong id="offInvTaxVal">${tot.taxRate > 0 ? _fmtEuro(tot.taxAmt) : '—'}</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; border-top:1px solid #cbd5e1; margin-top:4px; padding-top:4px; font-size:13.5px; font-weight:800;">
+                        <span>${t.total}</span>
+                        <span id="offInvTotVal">${_fmtEuro(tot.total)}</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; padding-top:4px; border-top:1px solid #e2e8f0; font-size:11px; color:#475569;">
+                        <span>${t.incoterm}</span>
+                        <select class="off-inv-inp" onchange="officeSyncField('pfIncoterm', this.value)" style="width:auto; font-weight:700; font-size:11px; cursor:pointer;">
+                            ${['DDP','CFR','CIF','EXW','DAP'].map(ic => `<option value="${ic}" ${incoterm === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            updateWorkspaceModeLabels();
+            setAppWorkspaceMode('home');
+        }, 60);
+    });
+
     let currentLang = localStorage.getItem('artysta_lang') || 'en';
     const I18N_MAP = {
         en: {
@@ -6794,6 +7554,7 @@
         renderLangFlag();
         if (typeof calcular === 'function') calcular(false);
         applyTranslations();
+        if (typeof updateWorkspaceModeLabels === 'function') updateWorkspaceModeLabels();
     }
     function _hexToRgb(hex) {
         const h = (hex || '#00a878').replace('#', '');
