@@ -320,7 +320,7 @@
         #btnCustomSize.is-open { background: var(--accent-bg); border-color: var(--accent); color: #ffffff; }
         .custom-size-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         .custom-size-grid input[type='number'] { width: 100% !important; text-align: center; }
-        .proj-select-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, 0.72fr) minmax(0, 1.32fr); gap: 8px; margin-bottom: 12px; width: 100%; }
+        .proj-select-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; width: 100%; }
         .proj-select-grid select { width: 100%; padding: 8px 6px; font-size: 12px; }
         .proj-people-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; width: 100%; }
         .proj-field-label { display: block; font-size: 10.5px; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1256,6 +1256,10 @@
                         <button type="button" id="offBtnLite" class="ws-mode-btn active" style="padding:5px 10px;" onclick="officeSetPanelType('LITE')">LITE</button>
                         <button type="button" id="offBtnPro" class="ws-mode-btn" style="padding:5px 10px;" onclick="officeSetPanelType('PRO')">PRO</button>
                     </div>
+                    <div class="workspace-mode-pills">
+                        <button type="button" id="offBtnAlu" class="ws-mode-btn active" style="padding:5px 10px;" onclick="officeSetBarrierType('ALUMINUM')">ALUMINUM</button>
+                        <button type="button" id="offBtnWood" class="ws-mode-btn" style="padding:5px 10px;" onclick="officeSetBarrierType('WOOD')">WOOD</button>
+                    </div>
                     <div id="offSizePresets" class="office-tb-group"></div>
                     <div class="office-dims-pill">
                         <input type="number" id="offPLargo" min="1" max="50" oninput="officeOnDimsInput()" title="Panels Length">
@@ -1391,6 +1395,13 @@
                             <select id="inTipoPanel" onchange="calcular(false); actualizarMembrete();">
                                 <option value="LITE">LITE</option>
                                 <option value="PRO">PRO</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="inTipoValla" class="proj-field-label">BARRIERS:</label>
+                            <select id="inTipoValla" onchange="calcular(false); actualizarMembrete();">
+                                <option value="ALUMINUM">ALUMINUM</option>
+                                <option value="WOOD">WOOD</option>
                             </select>
                         </div>
                         <div>
@@ -3724,12 +3735,73 @@
             ctx.restore();
         }
         
+        const isWoodDraw = ((document.getElementById('inTipoValla')?.value || 'ALUMINUM').toUpperCase() === 'WOOD');
         const unMetro = 1.00 * scale; const dosMetros = 2.00 * scale; const sepPx = 2.5;
         const stdColor = isCert ? '#0f172a' : '#020617';
         const espColor = isCert ? '#00b2a9' : themeCols.esp;
         const espTextColor = isCert ? '#0f172a' : themeCols.labelColor;
         const gateColor = isCert ? '#e63946' : themeCols.gate;
 
+        if (isWoodDraw) {
+            const woodStroke = isCert ? '#784421' : '#c0844a';
+            const woodPostColor = isCert ? '#4a2810' : '#f5d0a9';
+            ctx.strokeStyle = woodStroke;
+            ctx.lineWidth = 5;
+            ctx.lineJoin = 'miter';
+            ctx.strokeRect(sX, sY, pistaW, pistaH);
+
+            // Subtle 1.8m wood fence post ticks along all 4 sides
+            const segPx = 1.80 * scale;
+            ctx.fillStyle = woodPostColor;
+            for (let x = sX; x <= sX + pistaW + 0.5; x += segPx) {
+                ctx.fillRect(x - 1.5, sY - 3, 3, 6);
+                ctx.fillRect(x - 1.5, sY + pistaH - 3, 3, 6);
+            }
+            for (let y = sY; y <= sY + pistaH + 0.5; y += segPx) {
+                ctx.fillRect(sX - 3, y - 1.5, 6, 3);
+                ctx.fillRect(sX + pistaW - 3, y - 1.5, 6, 3);
+            }
+            // Corner posts (90° square)
+            [[sX, sY], [sX + pistaW, sY], [sX + pistaW, sY + pistaH], [sX, sY + pistaH]].forEach(([px, py]) => {
+                ctx.fillRect(px - 3, py - 3, 6, 6);
+            });
+
+            // Draw Wood Gate(s) (1m) on activeGateSide (and gate2Side if 2 gates)
+            const drawWoodGate = (side, lbl, offsetFrac) => {
+                const gPx = Math.max(10, 1.0 * scale);
+                ctx.strokeStyle = gateColor;
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                let gx, gy, tx, ty, align = 'center', base = 'alphabetic';
+                if (side === 'top') {
+                    gx = sX + pistaW * offsetFrac - gPx / 2; gy = sY;
+                    ctx.moveTo(gx, gy); ctx.lineTo(gx + gPx, gy);
+                    tx = gx + gPx / 2; ty = sY - 9;
+                } else if (side === 'bottom') {
+                    gx = sX + pistaW * offsetFrac - gPx / 2; gy = sY + pistaH;
+                    ctx.moveTo(gx, gy); ctx.lineTo(gx + gPx, gy);
+                    tx = gx + gPx / 2; ty = sY + pistaH + 15;
+                } else if (side === 'left') {
+                    gx = sX; gy = sY + pistaH * offsetFrac - gPx / 2;
+                    ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gPx);
+                    tx = sX - 8; ty = gy + gPx / 2; align = 'right'; base = 'middle';
+                } else {
+                    gx = sX + pistaW; gy = sY + pistaH * offsetFrac - gPx / 2;
+                    ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gPx);
+                    tx = sX + pistaW + 8; ty = gy + gPx / 2; align = 'left'; base = 'middle';
+                }
+                ctx.stroke();
+                if (!isCert) {
+                    ctx.fillStyle = themeCols.labelColor; ctx.font = 'bold 11px Ubuntu';
+                    ctx.textAlign = align; ctx.textBaseline = base;
+                    ctx.fillText(lbl, tx, ty);
+                }
+            };
+            const has2 = (gatesCount >= 2);
+            const sameSide = (has2 && gate2Side === activeGateSide);
+            drawWoodGate(activeGateSide, has2 ? 'GATE 1' : 'GATE', sameSide ? 0.35 : 0.5);
+            if (has2) drawWoodGate(gate2Side, 'GATE 2', sameSide ? 0.65 : 0.5);
+        } else {
         ctx.strokeStyle = isCert ? '#000000' : '#0b1120'; ctx.lineWidth = 4.5;
         ctx.beginPath(); ctx.arc(sX + unMetro, sY + unMetro, unMetro - 0.5, Math.PI + 0.05, 1.5 * Math.PI - 0.05); ctx.stroke();
         ctx.beginPath(); ctx.arc(sX + pistaW - unMetro, sY + unMetro, unMetro - 0.5, 1.5 * Math.PI + 0.05, 0 - 0.05); ctx.stroke();
@@ -3783,6 +3855,7 @@
             posXInf += sepPx*2;
         }
         if(lEsp > 0) { ctx.strokeStyle = espColor; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(posXInf, sY + pistaH); posXInf += (lEsp * scale - sepPx); ctx.lineTo(posXInf, sY + pistaH); ctx.stroke(); if(!isCert){ ctx.fillStyle = espTextColor; ctx.font = 'bold 14px Ubuntu'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(fmtLen(lEsp), posXInf - (lEsp * scale / 2), sY + pistaH + 26); }}
+        }
         
         if(!isCert) {
             const pWord = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'PANELES' : 'PANELS';
@@ -3832,8 +3905,12 @@
             cy + rotY(mx, my) * tilt * scale - z
         ];
 
-        const rC = Math.min(1.0, realW / 2, realH / 2);
+        const isWood3D = ((document.getElementById('inTipoValla')?.value || 'ALUMINUM').toUpperCase() === 'WOOD');
+        const rC = isWood3D ? 0 : Math.min(1.0, realW / 2, realH / 2);
         function getRoundedPts(z = 0, segs = 10) {
+            if (isWood3D) {
+                return [iso(0, 0, z), iso(realW, 0, z), iso(realW, realH, z), iso(0, realH, z)];
+            }
             const pts = [];
             const corners = [
                 [rC, rC, Math.PI, 1.5 * Math.PI],
@@ -3946,6 +4023,42 @@
 
         // Back corner (top-left) + top & left walls
         const gateLabels3D = [];
+        if (isWood3D) {
+            const woodFace = 'rgba(166, 108, 56, 0.90)';
+            const has2W = (gatesCount >= 2);
+            const sameSideW = (has2W && gate2Side === activeGateSide);
+            const drawWoodSide3D = (side, len, mkPt) => {
+                const gatesOnSide = [];
+                if (activeGateSide === side) gatesOnSide.push({ pos: len * (sameSideW ? 0.35 : 0.5), lbl: has2W ? 'GATE 1' : 'GATE' });
+                if (has2W && gate2Side === side) gatesOnSide.push({ pos: len * (sameSideW ? 0.65 : 0.5), lbl: 'GATE 2' });
+                gatesOnSide.sort((a, b) => a.pos - b.pos);
+                let cur = 0;
+                const drawSegRange = (a, b) => {
+                    let s = a;
+                    while (s < b - 0.05) {
+                        const nxt = Math.min(b, s + 1.8);
+                        const [x1, y1] = mkPt(s), [x2, y2] = mkPt(nxt);
+                        drawWall(x1, y1, x2, y2, woodFace);
+                        s = nxt;
+                    }
+                };
+                gatesOnSide.forEach(g => {
+                    const gStart = Math.max(cur, g.pos - 0.5);
+                    const gEnd = Math.min(len, gStart + 1.0);
+                    drawSegRange(cur, gStart);
+                    const [gx1, gy1] = mkPt(gStart), [gx2, gy2] = mkPt(gEnd);
+                    drawWall(gx1, gy1, gx2, gy2, gateFace);
+                    const zOff = (side === 'top' || side === 'left') ? (wallH + 10) : -14;
+                    gateLabels3D.push({ lbl: g.lbl, pt: iso((gx1 + gx2) / 2, (gy1 + gy2) / 2, zOff) });
+                    cur = gEnd;
+                });
+                drawSegRange(cur, len);
+            };
+            drawWoodSide3D('top', realW, s => [s, 0]);
+            drawWoodSide3D('left', realH, s => [0, s]);
+            drawWoodSide3D('right', realH, s => [realW, s]);
+            drawWoodSide3D('bottom', realW, s => [s, realH]);
+        } else {
         drawCurveWall(rC, rC, Math.PI, 1.5 * Math.PI, stdFace);
 
         let cxTop = 1.04;
@@ -3995,6 +4108,7 @@
 
         // Front-most corner (bottom-right)
         drawCurveWall(realW - rC, realH - rC, 0, 0.5 * Math.PI, stdFace);
+        }
 
         walls3D.sort((a, b) => a.depth - b.depth).forEach(w => w.draw());
 
@@ -4275,8 +4389,26 @@
             : (materialOverrides.specWQty !== undefined
                 ? (materialOverrides.specWQty === null ? 0 : Math.max(0, parseInt(String(materialOverrides.specWQty).replace(/[^\d]/g, ''), 10) || 0))
                 : 2);
+        const barrierType = (document.getElementById('inTipoValla')?.value || 'ALUMINUM').toUpperCase();
+        const isWoodBarriers = (barrierType === 'WOOD');
+        const woodFencesL = Math.ceil(Math.max(0, tLargo * 2 - 0.60) / 1.8);
+        const woodFencesW = Math.ceil(Math.max(0, tAncho * 2 - 0.60) / 1.8);
+        const autoWoodFences = Math.max(2, woodFencesL + woodFencesW);
+        const effWoodFencesFinal = (materialOverrides.woodFences === null)
+            ? 0
+            : (materialOverrides.woodFences !== undefined
+                ? (parseInt(String(materialOverrides.woodFences).replace(/[^\d]/g, ''), 10) || 0)
+                : autoWoodFences);
+        const autoWoodSupports = effWoodFencesFinal + gatesCount;
+        const effWoodSupportsFinal = (materialOverrides.woodSupports === null)
+            ? 0
+            : (materialOverrides.woodSupports !== undefined
+                ? (parseInt(String(materialOverrides.woodSupports).replace(/[^\d]/g, ''), 10) || 0)
+                : autoWoodSupports);
+
         const effSpecBarriersTotal = effSpecLQty + effSpecWQty;
-        const granTotalVallas = totEst + 4 + gatesCount + effSpecBarriersTotal; const totalSoportes = totEst + gatesCount;
+        const granTotalVallas = isWoodBarriers ? (effWoodFencesFinal + gatesCount) : (totEst + 4 + gatesCount + effSpecBarriersTotal);
+        const totalSoportes = isWoodBarriers ? effWoodSupportsFinal : (totEst + gatesCount);
         const skaterCapacity = Math.max(1, Math.floor(m2Totales / 4));
 
         let unionesLargo = Math.max(0, pLargo - 1) * pAncho * 4;
@@ -4340,16 +4472,23 @@
             : (materialOverrides.curveSupports !== undefined
                 ? (parseInt(String(materialOverrides.curveSupports).replace(/[^\d]/g, ''), 10) || 0)
                 : autoCurveSupports);
-        const matItems = [
-            { key: 'panels', label: 'PANELS:', rawVal: String(totalPlacasPista), unit: '' },
-            { key: 'stdBarriers', label: 'STANDARD BARRIERS:', rawVal: String(totEst), unit: '' },
-            { key: 'curves', label: 'CURVES:', rawVal: '4', unit: '' },
-            { key: 'gates', label: 'GATES:', rawVal: String(gatesCount), unit: '' },
-            { key: 'specL', label: 'SPEC. BARRIERS LENGTH:', rawVal: resumenEspLargo, unit: '', specQty: String(effSpecLQty) },
-            { key: 'specW', label: 'SPEC. BARRIERS WIDTH:', rawVal: resumenEspAncho, unit: '', specQty: String(effSpecWQty) },
-            { key: 'barrierSupports', label: 'BARRIER SUPPORTS:', rawVal: String(autoBarrierSupports), unit: '' },
-            { key: 'curveSupports', label: 'CURVE SUPPORTS:', rawVal: String(autoCurveSupports), unit: '' }
-        ];
+        const matItems = isWoodBarriers
+            ? [
+                { key: 'panels', label: 'PANELS:', rawVal: String(totalPlacasPista), unit: '' },
+                { key: 'woodFences', label: 'WOOD FENCE (1.8M):', rawVal: String(autoWoodFences), unit: '' },
+                { key: 'gates', label: 'WOOD GATE (1M):', rawVal: String(gatesCount), unit: '' },
+                { key: 'woodSupports', label: 'WOOD SUPPORTS:', rawVal: String(autoWoodSupports), unit: '' }
+            ]
+            : [
+                { key: 'panels', label: 'PANELS:', rawVal: String(totalPlacasPista), unit: '' },
+                { key: 'stdBarriers', label: 'STANDARD BARRIERS:', rawVal: String(totEst), unit: '' },
+                { key: 'curves', label: 'CURVES:', rawVal: '4', unit: '' },
+                { key: 'gates', label: 'GATES:', rawVal: String(gatesCount), unit: '' },
+                { key: 'specL', label: 'SPEC. BARRIERS LENGTH:', rawVal: resumenEspLargo, unit: '', specQty: String(effSpecLQty) },
+                { key: 'specW', label: 'SPEC. BARRIERS WIDTH:', rawVal: resumenEspAncho, unit: '', specQty: String(effSpecWQty) },
+                { key: 'barrierSupports', label: 'BARRIER SUPPORTS:', rawVal: String(autoBarrierSupports), unit: '' },
+                { key: 'curveSupports', label: 'CURVE SUPPORTS:', rawVal: String(autoCurveSupports), unit: '' }
+            ];
         if(totalPegsFinal > 0) matItems.push({ key: 'pegs', label: 'PEGS (INTERNAL UNIONS):', rawVal: String(totalPegsFinal), unit: 'PCS' });
         if(sk > 0) matItems.push({ key: 'skates', label: 'SKATE PAIRS:', rawVal: String(sk), unit: 'PAIRS' });
         let cantShelves = 0;
@@ -4424,7 +4563,11 @@
         summaryLines.push('Rink Size: ' + fmtLen(tLargo) + ' × ' + fmtLen(tAncho) + ' (' + fmtArea(m2Totales) + ')');
         summaryLines.push('Min. Site Space: ' + fmtLen(oLargo) + ' × ' + fmtLen(oAncho));
         summaryLines.push('Skater Capacity: ~' + skaterCapacity + ' skaters');
-        summaryLines.push('Total Barriers: ' + granTotalVallas + ' PCS (Std: ' + totEst + ', Curves: 4, Gate: ' + gatesCount + ' [' + gateSide.toUpperCase() + '], Spec L×' + effSpecLQty + ': ' + effSpecLVal + ', Spec W×' + effSpecWQty + ': ' + effSpecWVal + ')');
+        if (isWoodBarriers) {
+            summaryLines.push('Wood Barriers: ' + granTotalVallas + ' PCS (Fence 1.8m: ' + effWoodFencesFinal + ', Wood Gate 1m: ' + gatesCount + ' [' + gateSide.toUpperCase() + '], Wood Supports: ' + effWoodSupportsFinal + ')');
+        } else {
+            summaryLines.push('Total Barriers: ' + granTotalVallas + ' PCS (Std: ' + totEst + ', Curves: 4, Gate: ' + gatesCount + ' [' + gateSide.toUpperCase() + '], Spec L×' + effSpecLQty + ': ' + effSpecLVal + ', Spec W×' + effSpecWQty + ': ' + effSpecWVal + ')');
+        }
         if (sk > 0) summaryLines.push('Skate Pairs: ' + sk + (sh > 0 ? ' | Shelves: ' + sh : ''));
         lastSummaryText = summaryLines.join('\n');
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
@@ -4443,16 +4586,19 @@
         window.lastChecklistData = {
             totalPanels: totalPlacasPista,
             panelType: document.getElementById('inTipoPanel').value || 'LITE',
+            barrierType,
             pegs: totalPegsFinal,
-            straightBarriers: totEst,
+            straightBarriers: isWoodBarriers ? 0 : totEst,
+            woodFences: isWoodBarriers ? effWoodFencesFinal : 0,
+            woodSupports: isWoodBarriers ? effWoodSupportsFinal : 0,
             gates: gatesCount,
-            specLQty: effSpecLQty,
-            specWQty: effSpecWQty,
-            specBarriersTotal: effSpecBarriersTotal,
-            specBarriersText: specTextParts.join(' / '),
-            curves: 4,
-            barrierSupports: effBarrierSupportsFinal,
-            curveSupports: effCurveSupportsFinal,
+            specLQty: isWoodBarriers ? 0 : effSpecLQty,
+            specWQty: isWoodBarriers ? 0 : effSpecWQty,
+            specBarriersTotal: isWoodBarriers ? 0 : effSpecBarriersTotal,
+            specBarriersText: isWoodBarriers ? '' : specTextParts.join(' / '),
+            curves: isWoodBarriers ? 0 : 4,
+            barrierSupports: isWoodBarriers ? 0 : effBarrierSupportsFinal,
+            curveSupports: isWoodBarriers ? 0 : effCurveSupportsFinal,
             skates: sk,
             shelves: sh,
             sharpener: sp,
@@ -4464,8 +4610,8 @@
             bumperAdult: ba,
             bumperChild: bc,
             overrides: { ...materialOverrides },
-            screwsBarriers: effBarrierSupportsFinal,
-            screwsCurves: effCurveSupportsFinal * 2,
+            screwsBarriers: isWoodBarriers ? 0 : effBarrierSupportsFinal,
+            screwsCurves: isWoodBarriers ? 0 : (effCurveSupportsFinal * 2),
             screwsShelves: sh * 16,
             extras: Array.from(nombresExtra).map((el, idx) => ({
                 name: el.value.trim().toUpperCase(),
@@ -4782,6 +4928,7 @@
             entorno: document.getElementById('inEntorno').value,
             operacion: document.getElementById('inOperacion')?.value || 'RENTAL',
             tipoPanel: document.getElementById('inTipoPanel').value,
+            tipoValla: document.getElementById('inTipoValla')?.value || 'ALUMINUM',
             instalador: document.getElementById('inInstalador').value,
             installDate: document.getElementById('inInstallDate')?.value || '',
             disassemblyDate: document.getElementById('inDisassemblyDate')?.value || '',
@@ -5110,6 +5257,7 @@
             syncDealTypeFromProject();
         }
         document.getElementById('inTipoPanel').value = item.tipoPanel || 'LITE';
+        if (document.getElementById('inTipoValla')) document.getElementById('inTipoValla').value = item.tipoValla || 'ALUMINUM';
         document.getElementById('inInstalador').value = item.instalador || '';
         if (document.getElementById('inInstallDate')) document.getElementById('inInstallDate').value = item.installDate || '';
         if (document.getElementById('inDisassemblyDate')) {
@@ -5544,13 +5692,20 @@
         const rows = [];
         rows.push({ name: 'PANELS (' + (d.panelType || 'LITE') + ')', qty: (d.totalPanels || 0) + ' PCS' });
         if (!isDel('pegs')) rows.push({ name: 'PLUGS / PEGS', qty: unitQty('pegs', d.pegs || 0, 'PCS') });
-        if (!isDel('stdBarriers')) rows.push({ name: 'STRAIGHT BARRIERS', qty: unitQty('stdBarriers', d.straightBarriers || 0, 'PCS') });
-        if (!isDel('gates')) rows.push({ name: 'GATE BARRIERS', qty: unitQty('gates', d.gates || 1, 'PCS') });
-        const specTotal = (d.specBarriersTotal !== undefined) ? d.specBarriersTotal : ((isDel('specL') ? 0 : 2) + (isDel('specW') ? 0 : 2));
-        if (specTotal > 0) rows.push({ name: 'SPECIAL SIZE BARRIERS', qty: specTotal + (d.specBarriersText ? ' (' + d.specBarriersText + ')' : '') });
-        if (!isDel('curves')) rows.push({ name: 'CURVE BARRIERS', qty: unitQty('curves', d.curves || 4, 'PCS') });
-        if (!isDel('barrierSupports')) rows.push({ name: 'BARRIER BASE WITH SUPPORT', qty: unitQty('barrierSupports', d.barrierSupports || 0, 'PCS') });
-        if (!isDel('curveSupports')) rows.push({ name: 'SIMPLE BARRIER BASE (CURVES)', qty: unitQty('curveSupports', d.curveSupports || 8, 'PCS') });
+        const isWoodChk = ((d.barrierType || document.getElementById('inTipoValla')?.value || 'ALUMINUM').toUpperCase() === 'WOOD');
+        if (isWoodChk) {
+            if (!isDel('woodFences')) rows.push({ name: 'WOOD FENCE (1.8M)', qty: unitQty('woodFences', d.woodFences || 0, 'PCS') });
+            if (!isDel('gates')) rows.push({ name: 'WOOD GATE (1M)', qty: unitQty('gates', d.gates || 1, 'PCS') });
+            if (!isDel('woodSupports')) rows.push({ name: 'WOOD SUPPORTS', qty: unitQty('woodSupports', d.woodSupports || 0, 'PCS') });
+        } else {
+            if (!isDel('stdBarriers')) rows.push({ name: 'STRAIGHT BARRIERS', qty: unitQty('stdBarriers', d.straightBarriers || 0, 'PCS') });
+            if (!isDel('gates')) rows.push({ name: 'GATE BARRIERS', qty: unitQty('gates', d.gates || 1, 'PCS') });
+            const specTotal = (d.specBarriersTotal !== undefined) ? d.specBarriersTotal : ((isDel('specL') ? 0 : 2) + (isDel('specW') ? 0 : 2));
+            if (specTotal > 0) rows.push({ name: 'SPECIAL SIZE BARRIERS', qty: specTotal + (d.specBarriersText ? ' (' + d.specBarriersText + ')' : '') });
+            if (!isDel('curves')) rows.push({ name: 'CURVE BARRIERS', qty: unitQty('curves', d.curves || 4, 'PCS') });
+            if (!isDel('barrierSupports')) rows.push({ name: 'BARRIER BASE WITH SUPPORT', qty: unitQty('barrierSupports', d.barrierSupports || 0, 'PCS') });
+            if (!isDel('curveSupports')) rows.push({ name: 'SIMPLE BARRIER BASE (CURVES)', qty: unitQty('curveSupports', d.curveSupports || 8, 'PCS') });
+        }
         const effNum = (k, def) => {
             if (isDel(k)) return 0;
             if (ov[k] !== undefined) {
@@ -5574,8 +5729,8 @@
         (d.extras || []).forEach((ex, i) => {
             if (!isDel('extra_' + i)) rows.push({ name: ex.name, qty: unitQty('extra_' + i, ex.qty, 'PCS') });
         });
-        const effBarrierSup = effNum('barrierSupports', d.barrierSupports);
-        const effCurveSup = effNum('curveSupports', d.curveSupports);
+        const effBarrierSup = isWoodChk ? 0 : effNum('barrierSupports', d.barrierSupports);
+        const effCurveSup = isWoodChk ? 0 : effNum('curveSupports', d.curveSupports);
         if (effBarrierSup > 0) rows.push({ name: 'SCREWS: BARRIERS 8×150', qty: effBarrierSup + ' PCS' });
         if (effCurveSup > 0) rows.push({ name: 'SCREWS: CURVES 8×70', qty: (effCurveSup * 2) + ' PCS' });
         if (effShelves > 0) rows.push({ name: 'SCREWS: SHELVES 8×16', qty: (effShelves * 16) + ' PCS' });
@@ -5713,15 +5868,19 @@
         };
         const panelType = String(d.panelType || document.getElementById('inTipoPanel')?.value || 'LITE').toUpperCase();
         const isPro = (panelType === 'PRO');
+        const barrierType = String(d.barrierType || document.getElementById('inTipoValla')?.value || 'ALUMINUM').toUpperCase();
+        const isWood = (barrierType === 'WOOD');
         const totalPanels = Math.max(0, Math.round(getNum('panels', d.totalPanels || 0)));
-        const stdBarriers = Math.max(0, Math.round(getNum('stdBarriers', d.straightBarriers || 0)));
+        const stdBarriers = isWood ? 0 : Math.max(0, Math.round(getNum('stdBarriers', d.straightBarriers || 0)));
+        const woodFences = isWood ? Math.max(0, Math.round(getNum('woodFences', d.woodFences || 0))) : 0;
+        const woodSupports = isWood ? Math.max(0, Math.round(getNum('woodSupports', d.woodSupports || 0))) : 0;
         const gates = Math.max(0, Math.round(getNum('gates', d.gates || 0)));
-        const curves = Math.max(0, Math.round(getNum('curves', d.curves || 0)));
-        const specLQty = (ov.specL === null) ? 0 : Math.max(0, Math.round(getNum('specLQty', d.specLQty !== undefined ? d.specLQty : 2)));
-        const specWQty = (ov.specW === null) ? 0 : Math.max(0, Math.round(getNum('specWQty', d.specWQty !== undefined ? d.specWQty : 2)));
+        const curves = isWood ? 0 : Math.max(0, Math.round(getNum('curves', d.curves || 0)));
+        const specLQty = (isWood || ov.specL === null) ? 0 : Math.max(0, Math.round(getNum('specLQty', d.specLQty !== undefined ? d.specLQty : 2)));
+        const specWQty = (isWood || ov.specW === null) ? 0 : Math.max(0, Math.round(getNum('specWQty', d.specWQty !== undefined ? d.specWQty : 2)));
         const specBarriers = specLQty + specWQty;
-        const barrierSupports = Math.max(0, Math.round(getNum('barrierSupports', d.barrierSupports || 0)));
-        const curveSupports = Math.max(0, Math.round(getNum('curveSupports', d.curveSupports || 0)));
+        const barrierSupports = isWood ? 0 : Math.max(0, Math.round(getNum('barrierSupports', d.barrierSupports || 0)));
+        const curveSupports = isWood ? 0 : Math.max(0, Math.round(getNum('curveSupports', d.curveSupports || 0)));
         const pegs = Math.max(0, Math.round(getNum('pegs', d.pegs || 0)));
         const skates = Math.max(0, Math.round(getNum('skates', d.skates || 0)));
         const shelves = Math.max(0, Math.round(getNum('shelves', d.shelves || (skates > 0 ? Math.ceil(skates / 40) : 0))));
@@ -5797,10 +5956,14 @@
             }
         };
 
-        // Top-load Group 1: Supports + Skate Shelves + Sharpener + Installation Kit + Pegs + Rubber + Glide
+        // Top-load Group 1: Supports (Aluminum or Wood) + Skate Shelves + Sharpener + Installation Kit + Pegs + Rubber + Glide
         const supportsHardwareGroup = [];
-        if (barrierSupports > 0) supportsHardwareGroup.push({ desc: 'BARRIER BASE W/SUPPORT', qty: barrierSupports, unitWeight: 8.0, taric: '7306.69.70.30' });
-        if (curveSupports > 0) supportsHardwareGroup.push({ desc: 'CURVE BASE', qty: curveSupports, unitWeight: 3.6, taric: '7306.69.70.30' });
+        if (isWood) {
+            if (woodSupports > 0) supportsHardwareGroup.push({ desc: 'WOOD SUPPORTS', qty: woodSupports, unitWeight: 5.0, taric: '7306.69.70.30' });
+        } else {
+            if (barrierSupports > 0) supportsHardwareGroup.push({ desc: 'BARRIER BASE W/SUPPORT', qty: barrierSupports, unitWeight: 8.0, taric: '7306.69.70.30' });
+            if (curveSupports > 0) supportsHardwareGroup.push({ desc: 'CURVE BASE', qty: curveSupports, unitWeight: 3.6, taric: '7306.69.70.30' });
+        }
         if (shelves > 0) supportsHardwareGroup.push({ desc: 'SKATE SHELVES', qty: shelves, unitWeight: 45.0, taric: '7306.90.50.00' });
         if (sharpener > 0) supportsHardwareGroup.push({ desc: 'SHARPENER', qty: sharpener, unitWeight: 17.0, taric: '8406.31.00.40' });
         if (kit > 0) supportsHardwareGroup.push({ desc: 'INSTALLATION KIT', qty: kit, unitWeight: 5.0, taric: '8207.30.30.20' });
@@ -5810,7 +5973,7 @@
             supportsHardwareGroup.push({ desc: '500 PEGS BAG', qty: pegBags, unitWeight: 2.0, taric: '3923.50.90' });
         }
         if (glide > 0) supportsHardwareGroup.push({ desc: 'GLIDE BOOSTER (5L)', qty: glide, unitWeight: 5.0, taric: '2710.19.99' });
-        const hasAnySupports = (barrierSupports > 0 || curveSupports > 0);
+        const hasAnySupports = (barrierSupports > 0 || curveSupports > 0 || woodSupports > 0);
         assignTopLoad(supportsHardwareGroup, 520, { markSupports: hasAnySupports });
 
         // Top-load Group 2+: Skates (NEVER on same pallet as Barrier Supports) + Aids + Snow + Custom Extras
@@ -5850,8 +6013,31 @@
             if (extraGeneral.length) assignTopLoad(extraGeneral, 250);
         }
 
-        // 2) Dedicated Barriers Pallet(s) (2000 x 1200 mm)
+        // 2) Dedicated Barriers Pallet(s) (separate from panels & other materials)
         const extraBarrierCount = extraBarriers.reduce((acc, b) => acc + (Number(b.qty) || 0), 0);
+        if (isWood) {
+            const totalWoodCount = woodFences + gates + extraBarrierCount;
+            if (totalWoodCount > 0) {
+                if (totalWoodCount <= 35) {
+                    const bH = totalWoodCount <= 18 ? 1150 : (totalWoodCount <= 26 ? 1450 : 1850);
+                    const wItems = [];
+                    if (woodFences > 0) wItems.push({ desc: 'WOOD FENCE (1.8M)', qty: woodFences, unitWeight: 16.0, taric: '4421.99.99.00' });
+                    if (gates > 0) wItems.push({ desc: 'WOOD GATE (1M)', qty: gates, unitWeight: 18.0, taric: '4421.99.99.00' });
+                    if (extraBarriers.length) wItems.push(...extraBarriers);
+                    pallets.push({ palletQty: 1, tare: 15, dims: `1900X1200X${bH}`, items: wItems });
+                } else {
+                    const halfW = Math.ceil(woodFences / 2);
+                    const remW = woodFences - halfW;
+                    const wp1 = [{ desc: 'WOOD FENCE (1.8M)', qty: halfW, unitWeight: 16.0, taric: '4421.99.99.00' }];
+                    if (gates > 0) wp1.push({ desc: 'WOOD GATE (1M)', qty: gates, unitWeight: 18.0, taric: '4421.99.99.00' });
+                    pallets.push({ palletQty: 1, tare: 15, dims: '1900X1200X1500', items: wp1 });
+                    const wp2 = [];
+                    if (remW > 0) wp2.push({ desc: 'WOOD FENCE (1.8M)', qty: remW, unitWeight: 16.0, taric: '4421.99.99.00' });
+                    if (extraBarriers.length) wp2.push(...extraBarriers);
+                    if (wp2.length) pallets.push({ palletQty: 1, tare: 15, dims: '1900X1200X1500', items: wp2 });
+                }
+            }
+        } else {
         const totalBarrierCount = stdBarriers + gates + specBarriers + curves + extraBarrierCount;
         if (totalBarrierCount > 0) {
             if (totalBarrierCount <= 42) {
@@ -5876,6 +6062,7 @@
                 if (extraBarriers.length) p2Items.push(...extraBarriers);
                 pallets.push({ palletQty: 1, tare: 15, dims: '2000X1200X1600', items: p2Items });
             }
+        }
         }
 
         // 3) Dedicated Bumper Car Pallets (if any) — qty is total units across palletQty pallets
@@ -6305,8 +6492,10 @@
             const bags = Math.max(1, Math.ceil(d.pegs / 500));
             lines.push({ hs: '3923.50.90', desc: t.pegs, qty: bags, price: pr.pegBag });
         }
+        const isWoodPf = ((d.barrierType || document.getElementById('inTipoValla')?.value || 'ALUMINUM').toUpperCase() === 'WOOD');
         const barrierSysPrice = Math.round((perimM * pr.barrierPerMeter) / 10) * 10;
-        lines.push({ hs: '3925.20.00', desc: t.barriersFull, qty: 1, price: barrierSysPrice });
+        const woodBarriersDesc = lang === 'es' ? 'Sistema de vallado perimetral de madera (1.8m)' : (lang === 'fr' ? 'Système de rambardes en bois (1.8m)' : (lang === 'it' ? 'Sistema di balaustre in legno (1.8m)' : 'Wood Perimeter Fence System (1.8m)'));
+        lines.push({ hs: isWoodPf ? '4421.99.99' : '3925.20.00', desc: isWoodPf ? woodBarriersDesc : t.barriersFull, qty: 1, price: barrierSysPrice });
         if (d.shelves > 0) lines.push({ hs: '7308.90.98.00', desc: t.shelves, qty: d.shelves, price: pr.shelves });
         if (d.skates > 0) lines.push({ hs: '9506.70', desc: t.skates, qty: d.skates, price: pr.skates });
         if (d.sharpener > 0) lines.push({ hs: '8460.31', desc: t.sharpener, qty: d.sharpener, price: pr.sharpener });
@@ -6466,13 +6655,19 @@
         if (showHs) {
             if (d.totalPanels > 0) includedRows.push(['3901.20.10.00', t.panels, d.totalPanels]);
             if (d.pegs > 0) includedRows.push(['3923.50.90', t.pegs, Math.max(1, Math.ceil(d.pegs / 500))]);
-            if (d.straightBarriers > 0) includedRows.push(['3925.20.00', t.stdBarriers, d.straightBarriers]);
-            if (d.gates > 0) includedRows.push(['3925.20.00', t.gates, d.gates]);
-            if (d.curves > 0) includedRows.push(['3925.20.00', t.curves, d.curves]);
-            const specTotPf = (d.specBarriersTotal !== undefined) ? d.specBarriersTotal : 4;
-            if (specTotPf > 0) includedRows.push(['3925.20.00', t.specBarriers, specTotPf]);
-            if (d.curveSupports > 0) includedRows.push(['7306.61.99', t.curveSupports, d.curveSupports]);
-            if (d.barrierSupports > 0) includedRows.push(['7306.61.99', t.barrierSupports, d.barrierSupports]);
+            if ((d.barrierType || '').toUpperCase() === 'WOOD') {
+                if (d.woodFences > 0) includedRows.push(['4421.99.99', 'Wood Fence (1.8m)', d.woodFences]);
+                if (d.gates > 0) includedRows.push(['4421.99.99', 'Wood Gate (1m)', d.gates]);
+                if (d.woodSupports > 0) includedRows.push(['7306.61.99', 'Wood Supports', d.woodSupports]);
+            } else {
+                if (d.straightBarriers > 0) includedRows.push(['3925.20.00', t.stdBarriers, d.straightBarriers]);
+                if (d.gates > 0) includedRows.push(['3925.20.00', t.gates, d.gates]);
+                if (d.curves > 0) includedRows.push(['3925.20.00', t.curves, d.curves]);
+                const specTotPf = (d.specBarriersTotal !== undefined) ? d.specBarriersTotal : 4;
+                if (specTotPf > 0) includedRows.push(['3925.20.00', t.specBarriers, specTotPf]);
+                if (d.curveSupports > 0) includedRows.push(['7306.61.99', t.curveSupports, d.curveSupports]);
+                if (d.barrierSupports > 0) includedRows.push(['7306.61.99', t.barrierSupports, d.barrierSupports]);
+            }
         } else {
             if (d.totalPanels > 0) includedRows.push(['', t.panels, d.totalPanels]);
             includedRows.push(['', t.barriersFull, 1]);
@@ -6525,21 +6720,21 @@
         if (!printView) return;
         printView.innerHTML = `
             <div style="font-family:Arial,Helvetica,sans-serif; color:#0f172a; font-size:11px; min-height:268mm; display:flex; flex-direction:column; justify-content:space-between; padding:10px 14px; box-sizing:border-box;">
-                <div>
-                    <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; margin-bottom:18px;">
-                        <div style="display:flex; align-items:flex-start; gap:18px; padding-top:8px;">
-                            <img src="./logo.png" alt="Unreal Ice Rinks" style="height:58px; width:auto; object-fit:contain;" onerror="this.style.display='none'">
-                            <table style="border-collapse:collapse; font-size:11px; margin-top:4px;">
-                                <tr><td style="font-weight:700; padding:3px 16px 3px 0;">${t.docTitle}</td><td style="font-weight:700; padding:3px 0;">${pfNum}</td></tr>
-                                <tr><td style="font-weight:700; padding:6px 16px 3px 0;">${t.dateLbl}</td><td style="padding:6px 0 3px 0;">${dateStr}</td></tr>
-                            </table>
-                        </div>
-                        <div>
-                            <div style="background:#d9d9d9; border-bottom:1.5px solid #1e3a8a; padding:4px 8px; font-weight:700; font-size:11px; margin-bottom:10px;">${t.custHdr}</div>
-                            <div style="padding:0 4px; font-size:11.5px; line-height:1.45;">${clientHtml}</div>
-                        </div>
+                <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start;">
+                    <div style="display:flex; align-items:center; gap:18px; padding-top:4px;">
+                        <img src="./logo.png" alt="Unreal Ice Rinks" style="height:76px; width:auto; object-fit:contain;" onerror="this.style.display='none'">
+                        <table style="border-collapse:collapse; font-size:11px;">
+                            <tr><td style="font-weight:700; padding:3px 16px 3px 0;">${t.docTitle}</td><td style="font-weight:700; padding:3px 0;">${pfNum}</td></tr>
+                            <tr><td style="font-weight:700; padding:6px 16px 3px 0;">${t.dateLbl}</td><td style="padding:6px 0 3px 0;">${dateStr}</td></tr>
+                        </table>
                     </div>
+                    <div>
+                        <div style="background:#d9d9d9; border-bottom:1.5px solid #1e3a8a; padding:4px 8px; font-weight:700; font-size:11px; margin-bottom:10px;">${t.custHdr}</div>
+                        <div style="padding:0 4px; font-size:11.5px; line-height:1.45;">${clientHtml}</div>
+                    </div>
+                </div>
 
+                <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:18px 0;">
                     ${topHighlightHtml}
 
                     <table style="width:100%; border-collapse:collapse; font-size:11px;">
@@ -6779,6 +6974,14 @@
         renderOfficeWorkspace();
     }
 
+    function officeSetBarrierType(val) {
+        const el = document.getElementById('inTipoValla');
+        if (el) el.value = val;
+        if (typeof calcular === 'function') calcular(false);
+        initOfficeProformaState(true);
+        renderOfficeWorkspace();
+    }
+
     function officeApplySizePreset(pL, pW) {
         const lEl = document.getElementById('panelesLargo');
         const wEl = document.getElementById('panelesAncho');
@@ -6911,6 +7114,7 @@
         const pW = parseInt(document.getElementById('panelesAncho')?.value, 10) || 10;
         const deal = (document.getElementById('inOperacion')?.value || 'RENTAL').toUpperCase();
         const panType = (document.getElementById('inTipoPanel')?.value || 'LITE').toUpperCase();
+        const barType = (document.getElementById('inTipoValla')?.value || 'ALUMINUM').toUpperCase();
         const lang = document.getElementById('pfLang')?.value || 'es';
         const t = PF_STRINGS[lang] || PF_STRINGS.es;
 
@@ -6921,6 +7125,8 @@
         const offPW = document.getElementById('offPAncho'); if (offPW) offPW.value = pW;
         document.getElementById('offBtnLite')?.classList.toggle('active', panType !== 'PRO');
         document.getElementById('offBtnPro')?.classList.toggle('active', panType === 'PRO');
+        document.getElementById('offBtnAlu')?.classList.toggle('active', barType !== 'WOOD');
+        document.getElementById('offBtnWood')?.classList.toggle('active', barType === 'WOOD');
         document.getElementById('offBtnItemized')?.classList.toggle('active', _proformaPricingMode === 'itemized');
         document.getElementById('offBtnPackage')?.classList.toggle('active', _proformaPricingMode === 'package');
 
@@ -6981,8 +7187,8 @@
 
         sheet.innerHTML = `
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px; align-items:start; border-bottom:1.5px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px;">
-                <div style="display:flex; align-items:flex-start; gap:14px;">
-                    <img src="./logo.png" alt="Unreal Ice Rinks" style="height:56px; width:auto; object-fit:contain;" onerror="this.style.display='none'">
+                <div style="display:flex; align-items:center; gap:14px;">
+                    <img src="./logo.png" alt="Unreal Ice Rinks" style="height:72px; width:auto; object-fit:contain;" onerror="this.style.display='none'">
                     <div style="line-height:1.6;">
                         <div style="font-weight:800; font-size:13px; color:#0f172a;">UNREAL ISLAND SL</div>
                         <div style="display:flex; align-items:center; gap:4px; font-weight:700; font-size:12px;">
