@@ -670,9 +670,12 @@
             .pl-item-row { grid-template-columns: 1fr 48px 54px; }
             .pl-item-taric { display: none; }
         }
-        .chk-print-table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
-        .chk-print-table th, .chk-print-table td { border: 1px solid #0f172a; padding: 2.5px 5px; color: #000000; }
+        .chk-print-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+        .chk-print-table thead { display: table-header-group; }
+        .chk-print-table tr { break-inside: avoid; page-break-inside: avoid; }
+        .chk-print-table th, .chk-print-table td { border: 1px solid #0f172a; padding: 3px 6px; color: #000000; }
         .chk-print-table th { background: #e2e8f0; font-weight: 700; text-transform: uppercase; }
+        .chk-print-sheet { width: 100%; max-width: 188mm; margin: 0 auto; box-sizing: border-box; }
         body.learning-mode-on .app-container button:not(#btnLearningMode):not(#btnLearningHeader):not(.learn-exit-btn):not(.tour-ctrl-btn):not(.help-choice-btn) {
             cursor: help !important;
         }
@@ -772,7 +775,8 @@
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #packingListModal, body.mode-checklist #proformaModal, body.mode-checklist #packingListPrintView, body.mode-checklist #proformaPrintView, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
-            body.mode-checklist #checklistPrintView { display: block !important; background: #ffffff !important; color: #000000 !important; padding: 4px !important; }
+            body.mode-checklist #checklistPrintView { display: block !important; background: #ffffff !important; color: #000000 !important; padding: 4px !important; width: 100% !important; box-sizing: border-box !important; }
+            body.mode-checklist #checklistPrintView.chk-single-page { display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; min-height: 274mm !important; }
             body.mode-packinglist .app-container, body.mode-packinglist .print-certificate-view, body.mode-packinglist #checklistModal, body.mode-packinglist #packingListModal, body.mode-packinglist #proformaModal, body.mode-packinglist #checklistPrintView, body.mode-packinglist #proformaPrintView, body.mode-packinglist #foamModal, body.mode-packinglist .modal-overlay, body.mode-packinglist .custom-alert-overlay { display: none !important; }
             body.mode-packinglist #packingListPrintView { display: block !important; background: #ffffff !important; color: #000000 !important; padding: 4px !important; }
             body.mode-proforma .app-container, body.mode-proforma .print-certificate-view, body.mode-proforma #checklistModal, body.mode-proforma #packingListModal, body.mode-proforma #proformaModal, body.mode-proforma #checklistPrintView, body.mode-proforma #packingListPrintView, body.mode-proforma #foamModal, body.mode-proforma .modal-overlay, body.mode-proforma .custom-alert-overlay { display: none !important; }
@@ -4118,9 +4122,9 @@
                 if (isSpecBarrier) {
                     const qtyKey = item.key + 'Qty';
                     const safeQty = String(item.specQty !== undefined ? item.specQty : '2').replace(/"/g, '&quot;');
-                    listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:4px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:64px; padding:3px 5px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:#2dd4bf; border:1px solid var(--border); border-radius:6px;"><input type="number" min="0" step="1" value="' + safeQty + '" onchange="setMaterialOverride(\'' + qtyKey + '\', this.value)" style="width:46px; padding:3px 5px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
+                    listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:4px;"><input type="text" autocomplete="off" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:64px; padding:3px 5px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:#2dd4bf; border:1px solid var(--border); border-radius:6px;"><input type="number" autocomplete="off" min="0" step="1" value="' + safeQty + '" onchange="setMaterialOverride(\'' + qtyKey + '\', this.value)" style="width:46px; padding:3px 5px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
                 } else {
-                    listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:5px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:76px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
+                    listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:5px;"><input type="text" autocomplete="off" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:76px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
                 }
             } else if (isSpecBarrier) {
                 listaCompleta.push('<div class="card-row"><span>' + item.label + '</span><span class="val"><span class="spec-barrier-measure">' + displayVal + '</span>' + (item.specQty !== undefined ? item.specQty : '2') + '</span></div>');
@@ -4419,6 +4423,11 @@
         }
         if (lo) lo.style.display = cloudSignedIn ? 'none' : 'block';
         if (li) li.style.display = cloudSignedIn ? 'flex' : 'none';
+        const pwdSettings = document.getElementById('inTeamPwdSettings');
+        if (pwdSettings) {
+            pwdSettings.disabled = !!cloudSignedIn;
+            if (cloudSignedIn) pwdSettings.value = '';
+        }
 
         const btnAllCloud = document.getElementById('btnViewAllCloudProjects');
         const txtAllCloud = document.getElementById('txtViewAllCloud');
@@ -4475,10 +4484,11 @@
         } else {
             banner.innerHTML = `<div style="background:#0f1623; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:9px 11px;">
                 <div style="font-size:10.5px; font-weight:700; color:#94a3b8; margin-bottom:6px;">☁️ ${isEs ? 'CONECTAR NUBE DE EQUIPO (user@unrealicerinks.com)' : 'CONNECT TEAM CLOUD (user@unrealicerinks.com)'}</div>
-                <div style="display:flex; gap:6px;">
-                    <input type="password" id="inTeamPwdModal" placeholder="${isEs ? 'Contraseña del equipo...' : 'Team password...'}" onkeydown="if(event.key==='Enter') teamCloudSignIn('inTeamPwdModal','modalCloudErr')" style="flex:1; background:#161e2e; color:#f1f5f9; border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:6px 10px; font-size:12px; text-transform:none;">
-                    <button type="button" onclick="teamCloudSignIn('inTeamPwdModal','modalCloudErr')" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:8px; padding:0 12px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'CONECTAR' : 'CONNECT'}</button>
-                </div>
+                <form onsubmit="event.preventDefault(); teamCloudSignIn('inTeamPwdModal','modalCloudErr');" autocomplete="off" style="display:flex; gap:6px; margin:0;">
+                    <input type="email" value="user@unrealicerinks.com" autocomplete="username" tabindex="-1" aria-hidden="true" readonly style="display:none;">
+                    <input type="password" id="inTeamPwdModal" autocomplete="new-password" placeholder="${isEs ? 'Contraseña del equipo...' : 'Team password...'}" style="flex:1; background:#161e2e; color:#f1f5f9; border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:6px 10px; font-size:12px; text-transform:none;">
+                    <button type="submit" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:8px; padding:0 12px; font-size:11px; font-weight:700; cursor:pointer;">${isEs ? 'CONECTAR' : 'CONNECT'}</button>
+                </form>
                 <div id="modalCloudErr" style="color:#f87171; font-size:10.5px; margin-top:5px; display:none;"></div>
             </div>`;
         }
@@ -5072,7 +5082,7 @@
                 pLargo = Math.max(1, Math.round(Math.max(d1, d2) / 2));
                 pAncho = Math.max(1, Math.round(Math.min(d1, d2) / 1));
             } else {
-                const panelRow = parsedItems.find(r => /(unreal\s*ice.*panel|paneles\s+de\s+hielo|ice\s+panels|\b(lite|pro)\s+panels?\b)/i.test(r.itemText));
+                const panelRow = parsedItems.find(r => /^panel(?:es|s)?$|panneaux|pannelli|unreal\s*ice.*panel|paneles\s+de\s+hielo|ice\s+panels|\b(lite|pro)\s+panel(?:es|s)?\b/i.test(r.itemText));
                 const m2Match = bodyBeforeSub.match(/(\d+(?:[.,]\d+)?)\s*m2\b/i);
                 let totalPanels = panelRow ? panelRow.qty : (m2Match ? Math.round(parseFloat(m2Match[1].replace(',', '.')) / 2) : 0);
                 if (totalPanels > 0) {
@@ -5101,7 +5111,7 @@
             const acc = { skates: 0, shelves: 0, sharpener: 0, rubber: 0, kit: 0, aids: 0, snow: 0, glide: 0, bumperA: 0, bumperC: 0, gates: 1 };
             const extraItems = [];
             parsedItems.forEach(({ itemText, qty }) => {
-                if (/(unreal\s*ice.*panel|paneles\s+de\s+hielo|ice\s+panels|\b(lite|pro)\s+panels?\b)/i.test(itemText)) return;
+                if (/^panel(?:es|s)?$|panneaux|pannelli|unreal\s*ice.*panel|paneles\s+de\s+hielo|ice\s+panels|\b(lite|pro)\s+panel(?:es|s)?\b/i.test(itemText)) return;
                 if (/^(straight|curved|special|vallado|valla).*barrier|vallado\s+perimetral|barrier\s+base/i.test(itemText)) return;
                 if (/(pegs|tacos)/i.test(itemText)) return;
                 if (/(shipping|transporte|supervisi[oó]n|alquiler\s+pista)/i.test(itemText)) return;
@@ -5351,24 +5361,32 @@
                 <td style="text-align:center; font-weight:700;">${sDone}</td>
             </tr>`;
         }
-        document.getElementById('checklistPrintView').innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #0f172a; padding-bottom:4px; margin-bottom:6px; font-size:10px; font-weight:700;">
-                <div>RINKSYS — WAREHOUSE CHECKLIST</div>
-                <div>RENTAL [${checklistDealType === 'RENTAL' ? 'X' : ' '}] &nbsp;&nbsp; SALE [${checklistDealType === 'SALE' ? 'X' : ' '}] &nbsp;&nbsp;|&nbsp;&nbsp; DATE: ${dStr}</div>
+        const chkPrintEl = document.getElementById('checklistPrintView');
+        chkPrintEl.classList.toggle('chk-single-page', maxLen <= 34);
+        const showClientSub = clientName && clientName !== projName;
+        chkPrintEl.innerHTML = `
+            <div class="chk-print-sheet">
+                <div style="text-align:center; margin-bottom:10px;">
+                    <img src="./logo.png" alt="Unreal Ice Rinks" style="height:64px; width:auto; object-fit:contain; display:inline-block;" onerror="this.style.display='none'">
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #0f172a; padding-bottom:4px; margin-bottom:6px; font-size:10px; font-weight:700;">
+                    <div>RINKSYS — WAREHOUSE CHECKLIST</div>
+                    <div>RENTAL [${checklistDealType === 'RENTAL' ? 'X' : ' '}] &nbsp;&nbsp; SALE [${checklistDealType === 'SALE' ? 'X' : ' '}] &nbsp;&nbsp;|&nbsp;&nbsp; DATE: ${dStr}</div>
+                </div>
+                <div style="text-align:center; border:2px solid #0f172a; padding:6px 10px; margin-bottom:8px; background:#f8fafc;">
+                    <div style="font-size:20px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#000000;">${projName}</div>
+                    ${showClientSub ? '<div style="font-size:11px; font-weight:600; color:#334155; margin-top:2px;">' + clientName + '</div>' : ''}
+                </div>
+                <table class="chk-print-table">
+                    <thead>
+                        <tr>
+                            <th>ITEM</th><th style="text-align:center;">QTY</th><th style="text-align:center;">✓</th>
+                            <th style="text-align:center;">SKATE SIZE</th><th style="text-align:center;">QTY</th><th style="text-align:center;">NEW</th><th style="text-align:center;">USED</th><th style="text-align:center;">✓</th>
+                        </tr>
+                    </thead>
+                    <tbody>${tbodyHtml}</tbody>
+                </table>
             </div>
-            <div style="text-align:center; border:2px solid #0f172a; padding:6px 10px; margin-bottom:8px; background:#f8fafc;">
-                <div style="font-size:20px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#000000;">${projName}</div>
-                ${clientName ? '<div style="font-size:11px; font-weight:600; color:#334155; margin-top:2px;">' + clientName + '</div>' : ''}
-            </div>
-            <table class="chk-print-table">
-                <thead>
-                    <tr>
-                        <th>ITEM</th><th style="text-align:center;">QTY</th><th style="text-align:center;">✓</th>
-                        <th style="text-align:center;">SKATE SIZE</th><th style="text-align:center;">QTY</th><th style="text-align:center;">NEW</th><th style="text-align:center;">USED</th><th style="text-align:center;">✓</th>
-                    </tr>
-                </thead>
-                <tbody>${tbodyHtml}</tbody>
-            </table>
         `;
         document.body.classList.remove('mode-certificate');
         document.body.classList.remove('mode-packinglist');
@@ -6027,7 +6045,10 @@
         if (d.bumperChild > 0) lines.push({ hs: '9504.30.90.00', desc: t.bumperC, qty: d.bumperChild, price: pr.bumperC });
         if (d.bumperAdult > 0) lines.push({ hs: '9504.30.90.00', desc: t.bumperA, qty: d.bumperAdult, price: pr.bumperA });
         if (Array.isArray(d.extras) && d.extras.length) {
-            d.extras.forEach(ex => lines.push({ hs: '', desc: ex.name, qty: ex.qty, price: 0 }));
+            d.extras.forEach(ex => {
+                if (/^panel(?:es|s)?$/i.test(String(ex.name || '').trim())) return;
+                lines.push({ hs: '', desc: ex.name, qty: ex.qty, price: 0 });
+            });
         }
         if (incShipping) lines.push({ hs: '', desc: t.shipping, qty: 1, price: pr.shipping });
         if (incSupervision) lines.push({ hs: '', desc: t.supervision, qty: 1, price: pr.supervision });
@@ -6208,28 +6229,13 @@
                 <td style="padding:4px 6px; text-align:right; font-weight:${isItemized ? '500' : '700'};${isFree ? ' color:#dc2626;' : ''}">${isFree ? freeLbl : _fmtEuro(p)}</td>
                 <td style="padding:4px 6px; text-align:right; font-weight:${isItemized ? '500' : '700'};${isFree ? ' color:#dc2626;' : ''}">${isFree ? freeLbl : _fmtEuro(qty * p)}</td>
             </tr>`;
-            if (!isItemized && idx === 0 && tot.hasSpecial) {
-                pricedHtml += `<tr style="color:#dc2626;">
-                    ${showHs ? '<td style="padding:3px 6px;"></td>' : ''}
-                    <td style="padding:3px 6px; font-weight:700;">${t.specialPrice}</td>
-                    <td style="padding:3px 6px; text-align:right; font-weight:700;">${qty}</td>
-                    <td style="padding:3px 6px; text-align:right; font-weight:700;">${_fmtEuro(tot.specialVal)}</td>
-                    <td style="padding:3px 6px; text-align:right; font-weight:700;">${_fmtEuro(qty * tot.specialVal)}</td>
-                </tr>`;
-            }
         });
-        if (isItemized && tot.hasSpecial) {
-            pricedHtml += `<tr style="color:#dc2626;">
-                ${showHs ? '<td style="padding:5px 6px;"></td>' : ''}
-                <td style="padding:5px 6px; font-weight:700;">${t.specialPrice}</td>
-                <td style="padding:5px 6px; text-align:right; font-weight:700;">1</td>
-                <td style="padding:5px 6px; text-align:right; font-weight:700;">${_fmtEuro(tot.specialVal)}</td>
-                <td style="padding:5px 6px; text-align:right; font-weight:700;">${_fmtEuro(tot.specialVal)}</td>
-            </tr>`;
-        }
-        if (subtitle) {
-            pricedHtml += `<tr>${showHs ? '<td></td>' : ''}<td colspan="4" style="padding:3px 6px 10px 6px; color:#1e293b;">${subtitle}</td></tr>`;
-        }
+        const topHighlightHtml = (subtitle || tot.hasSpecial) ? `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:4px solid ${tot.hasSpecial ? '#dc2626' : '#1e3a8a'}; padding:8px 12px; margin-bottom:14px;">
+                ${subtitle ? `<div style="font-size:12.5px; font-weight:700; color:#0f172a; text-transform:uppercase; letter-spacing:0.4px;">${subtitle}</div>` : '<div></div>'}
+                ${tot.hasSpecial ? `<div style="font-size:13px; font-weight:700; color:#dc2626; letter-spacing:0.3px;">${t.specialPrice.toUpperCase()}: ${_fmtEuro(tot.specialVal)}</div>` : ''}
+            </div>
+        ` : '';
 
         const incSectionHtml = isItemized ? '' : `
             <tr><td colspan="${showHs ? 5 : 4}" style="height:16px;"></td></tr>
@@ -6247,7 +6253,7 @@
         printView.innerHTML = `
             <div style="font-family:Arial,Helvetica,sans-serif; color:#0f172a; font-size:11px; min-height:268mm; display:flex; flex-direction:column; justify-content:space-between; padding:10px 14px; box-sizing:border-box;">
                 <div>
-                    <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; margin-bottom:26px;">
+                    <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; margin-bottom:18px;">
                         <div style="display:flex; align-items:flex-start; gap:18px; padding-top:8px;">
                             <img src="./logo.png" alt="Unreal Ice Rinks" style="height:58px; width:auto; object-fit:contain;" onerror="this.style.display='none'">
                             <table style="border-collapse:collapse; font-size:11px; margin-top:4px;">
@@ -6260,6 +6266,8 @@
                             <div style="padding:0 4px; font-size:11.5px; line-height:1.45;">${clientHtml}</div>
                         </div>
                     </div>
+
+                    ${topHighlightHtml}
 
                     <table style="width:100%; border-collapse:collapse; font-size:11px;">
                         <thead>
@@ -7535,7 +7543,7 @@
             </div>
             <div class="pf-grid-2">
                 <div class="pf-field">
-                    <label for="pfSubtitle">PERIOD / SUBTITLE:</label>
+                    <label for="pfSubtitle">PERIOD / TITLE:</label>
                     <input type="text" id="pfSubtitle" placeholder="e.g. Temporada navideña" autocomplete="off">
                 </div>
                 <div class="pf-field">
@@ -7977,10 +7985,11 @@
                 </div>
                 <div id="settingsCloudLoggedOut">
                     <div style="font-size:10.5px; color:#94a3b8; margin-bottom:7px;">user@unrealicerinks.com</div>
-                    <div style="display:flex; gap:8px;">
-                        <input type="password" id="inTeamPwdSettings" placeholder="Team password..." onkeydown="if(event.key==='Enter') teamCloudSignIn('inTeamPwdSettings','settingsCloudErr')" style="flex:1; background:#161e2e; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:9px; padding:8px 10px; font-size:12.5px; text-transform:none;">
-                        <button type="button" onclick="teamCloudSignIn('inTeamPwdSettings','settingsCloudErr')" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:9px; padding:0 14px; font-size:11px; font-weight:700; cursor:pointer;">CONNECT</button>
-                    </div>
+                    <form onsubmit="event.preventDefault(); teamCloudSignIn('inTeamPwdSettings','settingsCloudErr');" autocomplete="off" style="display:flex; gap:8px; margin:0;">
+                        <input type="email" value="user@unrealicerinks.com" autocomplete="username" tabindex="-1" aria-hidden="true" readonly style="display:none;">
+                        <input type="password" id="inTeamPwdSettings" autocomplete="new-password" placeholder="Team password..." style="flex:1; background:#161e2e; color:#f1f5f9; border:1.5px solid rgba(255,255,255,0.14); border-radius:9px; padding:8px 10px; font-size:12.5px; text-transform:none;">
+                        <button type="submit" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:9px; padding:0 14px; font-size:11px; font-weight:700; cursor:pointer;">CONNECT</button>
+                    </form>
                     <div id="settingsCloudErr" style="color:#f87171; font-size:11px; margin-top:6px; display:none;"></div>
                 </div>
                 <div id="settingsCloudLoggedIn" style="display:none; justify-content:space-between; align-items:center; gap:8px;">
