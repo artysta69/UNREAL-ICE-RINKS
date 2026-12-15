@@ -530,7 +530,8 @@
         .textarea-large { min-height: 112px; }
         .auto-grow { resize: none; overflow-y: hidden; line-height: 1.4; min-height: 0; }
         .textarea-one-line { min-height: 38px; padding: 8px 11px; }
-        input[type='number'], .modal-body input[type='number'] { width: 92px; text-align: center; font-weight: 700; }
+        input[type='number'], .modal-body input[type='number'] { width: 92px; text-align: center; font-weight: 700; -moz-appearance: textfield; appearance: textfield; }
+        input[type='number']::-webkit-outer-spin-button, input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
         .modal-body input[type='text'] { width: calc(100% - 106px); }
         input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-bg) !important; animation: none !important; }
         .card-row-dotted { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: var(--primary); text-transform: uppercase; }
