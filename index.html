@@ -4774,8 +4774,8 @@
             document.getElementById('inDisassemblyDate').min = item.installDate || '';
         }
         document.getElementById('inNotas').value = item.notas || '';
-        document.getElementById('inSkates').value = item.skates || 80;
-        document.getElementById('inShelves').value = item.shelves || 2;
+        document.getElementById('inSkates').value = (item.skates !== undefined && item.skates !== '') ? item.skates : 80;
+        document.getElementById('inShelves').value = (item.shelves !== undefined && item.shelves !== '') ? item.shelves : 0;
         if (item.pegs != null && document.getElementById('inPegs')) document.getElementById('inPegs').value = item.pegs;
         if (item.sharpener != null && document.getElementById('inSharpener')) document.getElementById('inSharpener').value = item.sharpener;
         if (item.rubber != null && document.getElementById('inRubber')) document.getElementById('inRubber').value = item.rubber;
@@ -5181,22 +5181,32 @@
         if (!isDel('curves')) rows.push({ name: 'CURVE BARRIERS', qty: unitQty('curves', d.curves || 4, 'PCS') });
         if (!isDel('barrierSupports')) rows.push({ name: 'BARRIER BASE WITH SUPPORT', qty: unitQty('barrierSupports', d.barrierSupports || 0, 'PCS') });
         if (!isDel('curveSupports')) rows.push({ name: 'SIMPLE BARRIER BASE (CURVES)', qty: unitQty('curveSupports', d.curveSupports || 8, 'PCS') });
-        if (d.shelves > 0 && !isDel('shelves')) rows.push({ name: 'SKATE SHELVES', qty: unitQty('shelves', d.shelves, 'PCS') });
-        if (d.skates > 0 && !isDel('skates')) rows.push({ name: 'SKATES TOTAL', qty: unitQty('skates', d.skates, 'PAIRS') });
-        if (d.sharpener > 0 && !isDel('sharpener')) rows.push({ name: 'SHARPENER', qty: unitQty('sharpener', d.sharpener, 'PCS') });
-        if (d.rubber > 0 && !isDel('rubber')) rows.push({ name: 'RUBBER FLOORS (7.5M)', qty: unitQty('rubber', d.rubber, 'PCS') });
-        if (d.kit > 0 && !isDel('kit')) rows.push({ name: 'INSTALLATION KIT', qty: unitQty('kit', d.kit, 'PCS') });
-        if (d.aids > 0 && !isDel('aids')) rows.push({ name: 'SKATING AIDS', qty: unitQty('aids', d.aids, 'PCS') });
-        if (d.snow > 0 && !isDel('snow')) rows.push({ name: 'UNREAL SNOW (20KG)', qty: unitQty('snow', d.snow, 'PCS') });
-        if (d.glide > 0 && !isDel('glide')) rows.push({ name: 'GLIDE BOOSTER (5L)', qty: unitQty('glide', d.glide, 'PCS') });
-        if (d.bumperAdult > 0 && !isDel('bumperA')) rows.push({ name: 'BUMPER CAR (ADULT)', qty: unitQty('bumperA', d.bumperAdult, 'PCS') });
-        if (d.bumperChild > 0 && !isDel('bumperC')) rows.push({ name: 'BUMPER CAR (CHILD)', qty: unitQty('bumperC', d.bumperChild, 'PCS') });
+        const effNum = (k, def) => {
+            if (isDel(k)) return 0;
+            if (ov[k] !== undefined) {
+                const n = parseInt(String(ov[k]).replace(/[^\d]/g, ''), 10);
+                return Number.isFinite(n) ? n : 0;
+            }
+            return Number(def) || 0;
+        };
+        const effShelves = effNum('shelves', d.shelves);
+        const effSkates = effNum('skates', d.skates);
+        if (effShelves > 0) rows.push({ name: 'SKATE SHELVES', qty: unitQty('shelves', effShelves, 'PCS') });
+        if (effSkates > 0) rows.push({ name: 'SKATES TOTAL', qty: unitQty('skates', effSkates, 'PAIRS') });
+        if (effNum('sharpener', d.sharpener) > 0) rows.push({ name: 'SHARPENER', qty: unitQty('sharpener', d.sharpener, 'PCS') });
+        if (effNum('rubber', d.rubber) > 0) rows.push({ name: 'RUBBER FLOORS (7.5M)', qty: unitQty('rubber', d.rubber, 'PCS') });
+        if (effNum('kit', d.kit) > 0) rows.push({ name: 'INSTALLATION KIT', qty: unitQty('kit', d.kit, 'PCS') });
+        if (effNum('aids', d.aids) > 0) rows.push({ name: 'SKATING AIDS', qty: unitQty('aids', d.aids, 'PCS') });
+        if (effNum('snow', d.snow) > 0) rows.push({ name: 'UNREAL SNOW (20KG)', qty: unitQty('snow', d.snow, 'PCS') });
+        if (effNum('glide', d.glide) > 0) rows.push({ name: 'GLIDE BOOSTER (5L)', qty: unitQty('glide', d.glide, 'PCS') });
+        if (effNum('bumperA', d.bumperAdult) > 0) rows.push({ name: 'BUMPER CAR (ADULT)', qty: unitQty('bumperA', d.bumperAdult, 'PCS') });
+        if (effNum('bumperC', d.bumperChild) > 0) rows.push({ name: 'BUMPER CAR (CHILD)', qty: unitQty('bumperC', d.bumperChild, 'PCS') });
         (d.extras || []).forEach((ex, i) => {
             if (!isDel('extra_' + i)) rows.push({ name: ex.name, qty: unitQty('extra_' + i, ex.qty, 'PCS') });
         });
         rows.push({ name: 'SCREWS: BARRIERS 8×150', qty: (d.screwsBarriers || 0) + ' PCS' });
         rows.push({ name: 'SCREWS: CURVES 8×70', qty: (d.screwsCurves || 16) + ' PCS' });
-        if (d.shelves > 0 && !isDel('shelves')) rows.push({ name: 'SCREWS: SHELVES 8×16', qty: (d.screwsShelves || 0) + ' PCS' });
+        if (effShelves > 0) rows.push({ name: 'SCREWS: SHELVES 8×16', qty: (effShelves * 16) + ' PCS' });
 
         window.lastChecklistRows = rows;
         document.getElementById('chkMaterialsBody').innerHTML = rows.map((r, i) => `
@@ -5371,14 +5381,25 @@
             }
         }
 
-        // Helper to place a top-load group on an available panel pallet (or a new accessory pallet if no panels)
+        // Helper to place a top-load group on an available panel pallet (or a dedicated pallet when required)
         let nextTopIdx = 0;
-        const assignTopLoad = (groupItems, addHeightMm) => {
+        const assignTopLoad = (groupItems, addHeightMm, opts = {}) => {
             if (!groupItems.length) return;
+            const forbidSupports = !!opts.forbidSupports;
+            const markSupports = !!opts.markSupports;
+            let target = null;
             if (panelPallets.length > 0) {
-                const target = panelPallets[nextTopIdx % panelPallets.length];
-                nextTopIdx++;
+                const eligible = forbidSupports
+                    ? panelPallets.filter(p => !p.hasSupports)
+                    : panelPallets;
+                if (eligible.length > 0) {
+                    target = eligible[nextTopIdx % eligible.length];
+                    nextTopIdx++;
+                }
+            }
+            if (target) {
                 target.items.push(...groupItems);
+                if (markSupports) target.hasSupports = true;
                 target.extraH = Math.min(1050, target.extraH + addHeightMm);
                 const totalH = Math.round((target.baseH + target.extraH) / 10) * 10;
                 target.dims = `2000X1000X${totalH}`;
@@ -5387,32 +5408,30 @@
                 pallets.push({
                     palletQty: 1,
                     tare: 15,
+                    hasSupports: markSupports,
                     dims: `2000X1000X${totalH}`,
                     items: groupItems
                 });
             }
         };
 
-        // Top-load Group 1: Barrier Supports + Curve Supports
-        const supportsGroup = [];
-        if (barrierSupports > 0) supportsGroup.push({ desc: 'BARRIER BASE W/SUPPORT', qty: barrierSupports, unitWeight: 8.0, taric: '7306.69.70.30' });
-        if (curveSupports > 0) supportsGroup.push({ desc: 'CURVE BASE', qty: curveSupports, unitWeight: 3.6, taric: '7306.69.70.30' });
-        assignTopLoad(supportsGroup, 380);
-
-        // Top-load Group 2: Shelves, Rubber Floor, Sharpener, Install Kit, Pegs, Glide Booster
-        const hardwareGroup = [];
-        if (shelves > 0) hardwareGroup.push({ desc: 'SKATE SHELVES', qty: shelves, unitWeight: 45.0, taric: '7306.90.50.00' });
-        if (rubber > 0) hardwareGroup.push({ desc: 'RUBBER FLOORS', qty: rubber, unitWeight: 81.0, taric: '4016.91.00.00' });
-        if (sharpener > 0) hardwareGroup.push({ desc: 'SHARPENER', qty: sharpener, unitWeight: 17.0, taric: '8406.31.00.40' });
-        if (kit > 0) hardwareGroup.push({ desc: 'INSTALLATION KIT', qty: kit, unitWeight: 5.0, taric: '8207.30.30.20' });
+        // Top-load Group 1: Supports + Skate Shelves + Sharpener + Installation Kit + Pegs + Rubber + Glide
+        const supportsHardwareGroup = [];
+        if (barrierSupports > 0) supportsHardwareGroup.push({ desc: 'BARRIER BASE W/SUPPORT', qty: barrierSupports, unitWeight: 8.0, taric: '7306.69.70.30' });
+        if (curveSupports > 0) supportsHardwareGroup.push({ desc: 'CURVE BASE', qty: curveSupports, unitWeight: 3.6, taric: '7306.69.70.30' });
+        if (shelves > 0) supportsHardwareGroup.push({ desc: 'SKATE SHELVES', qty: shelves, unitWeight: 45.0, taric: '7306.90.50.00' });
+        if (sharpener > 0) supportsHardwareGroup.push({ desc: 'SHARPENER', qty: sharpener, unitWeight: 17.0, taric: '8406.31.00.40' });
+        if (kit > 0) supportsHardwareGroup.push({ desc: 'INSTALLATION KIT', qty: kit, unitWeight: 5.0, taric: '8207.30.30.20' });
+        if (rubber > 0) supportsHardwareGroup.push({ desc: 'RUBBER FLOORS', qty: rubber, unitWeight: 81.0, taric: '4016.91.00.00' });
         if (pegs > 0) {
             const pegBags = Math.max(1, Math.ceil(pegs / 500));
-            hardwareGroup.push({ desc: `500 PEGS BAG (${pegs} PCS)`, qty: pegBags, unitWeight: 2.0, taric: '3923.50.90' });
+            supportsHardwareGroup.push({ desc: '500 PEGS BAG', qty: pegBags, unitWeight: 2.0, taric: '3923.50.90' });
         }
-        if (glide > 0) hardwareGroup.push({ desc: 'GLIDE BOOSTER (5L)', qty: glide, unitWeight: 5.0, taric: '2710.19.99' });
-        assignTopLoad(hardwareGroup, 480);
+        if (glide > 0) supportsHardwareGroup.push({ desc: 'GLIDE BOOSTER (5L)', qty: glide, unitWeight: 5.0, taric: '2710.19.99' });
+        const hasAnySupports = (barrierSupports > 0 || curveSupports > 0);
+        assignTopLoad(supportsHardwareGroup, 520, { markSupports: hasAnySupports });
 
-        // Top-load Group 3+: Skates (up to 80 pairs per pallet top) + Aids + Snow + Custom Extras
+        // Top-load Group 2+: Skates (NEVER on same pallet as Barrier Supports) + Aids + Snow + Custom Extras
         if (skates > 0) {
             let remSkates = skates;
             while (remSkates > 0) {
@@ -5423,13 +5442,13 @@
                     if (aids > 0) grp.push({ desc: 'SKATING AIDS', qty: aids, unitWeight: 15.0, taric: '9503.00.49.90' });
                     if (snow > 0) grp.push({ desc: 'UNREAL SNOW (20KG)', qty: snow, unitWeight: 20.0, taric: '9506.99.00.00' });
                 }
-                assignTopLoad(grp, chunk >= 60 ? 580 : 420);
+                assignTopLoad(grp, chunk >= 60 ? 580 : 420, { forbidSupports: true });
             }
         } else if (aids > 0 || snow > 0) {
             const miscGrp = [];
             if (aids > 0) miscGrp.push({ desc: 'SKATING AIDS', qty: aids, unitWeight: 15.0, taric: '9503.00.49.90' });
             if (snow > 0) miscGrp.push({ desc: 'UNREAL SNOW (20KG)', qty: snow, unitWeight: 20.0, taric: '9506.99.00.00' });
-            assignTopLoad(miscGrp, 420);
+            assignTopLoad(miscGrp, 420, { forbidSupports: true });
         }
 
         if (Array.isArray(d.extras) && d.extras.length) {
@@ -5660,14 +5679,14 @@
         const printView = document.getElementById('packingListPrintView');
         if (!printView) return;
         printView.innerHTML = `
-            <div style="font-family:'Ubuntu',Arial,sans-serif; color:#0f172a; font-size:10.5px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:10px; gap:12px;">
-                    <div style="display:flex; align-items:center; gap:12px;">
-                        <img src="./logo.png" alt="Unreal Ice Rinks" style="height:54px; width:auto; object-fit:contain; display:block;" onerror="this.style.display='none'">
-                        <div>
-                            <div style="font-size:18px; font-weight:700; letter-spacing:1px;">PACKING LIST</div>
-                            <div style="font-size:10px; color:#475569; margin-top:2px;">DATE: <strong>${todayStr}</strong>${proforma ? ` &nbsp;|&nbsp; PROFORMA: <strong>${proforma}</strong>` : ''} &nbsp;|&nbsp; INCOTERMS: <strong>${incoterms}</strong></div>
-                        </div>
+            <div style="font-family:'Ubuntu',Arial,sans-serif; color:#0f172a; font-size:10.5px; padding-top:8px;">
+                <div style="text-align:center; padding:6px 0 14px 0;">
+                    <img src="./logo.png" alt="Unreal Ice Rinks" style="height:72px; width:auto; object-fit:contain; display:inline-block;" onerror="this.style.display='none'">
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:12px; gap:12px;">
+                    <div>
+                        <div style="font-size:18px; font-weight:700; letter-spacing:1px;">PACKING LIST</div>
+                        <div style="font-size:10px; color:#475569; margin-top:2px;">DATE: <strong>${todayStr}</strong>${proforma ? ` &nbsp;|&nbsp; PROFORMA: <strong>${proforma}</strong>` : ''} &nbsp;|&nbsp; INCOTERMS: <strong>${incoterms}</strong></div>
                     </div>
                     <div style="text-align:right; font-size:9.5px; line-height:1.35;">
                         <strong>UNREAL ISLAND SL</strong><br>
@@ -7466,6 +7485,9 @@
             <button type="button" onclick="closePackingListModal()" style="background:transparent; border:1px solid var(--border); color:var(--primary); width:30px; height:30px; border-radius:8px; font-size:15px; cursor:pointer;">✕</button>
         </div>
         <div class="modal-body" style="padding:14px 16px; overflow-y:auto; flex:1;">
+            <div style="display:flex; justify-content:center; align-items:center; background:#ffffff; border-radius:10px; padding:10px 14px; margin-bottom:12px; border:1px solid var(--border);">
+                <img src="./logo.png" alt="Unreal Ice Rinks" style="height:54px; width:auto; object-fit:contain; display:block;" onerror="this.parentElement.style.display='none'">
+            </div>
             <div id="plProjectSubtitle" style="font-size:11.5px; font-weight:700; color:var(--accent-bright); margin-bottom:10px; letter-spacing:0.3px;"></div>
             <div class="pl-meta-row">
                 <div>
@@ -7477,7 +7499,7 @@
                     <input type="text" id="plIncotermsInp" value="EXW SEVILLA" placeholder="EXW / CIF / DAP" autocomplete="off">
                 </div>
                 <label style="display:inline-flex; align-items:center; gap:6px; font-size:11px; cursor:pointer; padding-bottom:6px; white-space:nowrap;">
-                    <input type="checkbox" id="plIncludeFoam" checked onchange="rebuildPackingListModal()" style="width:16px; height:16px; accent-color:var(--accent);">
+                    <input type="checkbox" id="plIncludeFoam" onchange="rebuildPackingListModal()" style="width:16px; height:16px; accent-color:var(--accent);">
                     <span>INCLUDE FOAM</span>
                 </label>
             </div>
