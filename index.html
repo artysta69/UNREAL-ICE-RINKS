@@ -3914,7 +3914,7 @@
     function setMaterialOverride(key, rawVal) {
         const clean = (rawVal || '').trim();
         if (clean === '') {
-            materialOverrides[key] = null;
+            materialOverrides[key] = (key === 'specLQty' || key === 'specWQty') ? '0' : null;
         } else {
             materialOverrides[key] = clean;
             const parsed = parseInt(clean.replace(/[^\d]/g, ''), 10);
@@ -3938,6 +3938,8 @@
     }
     function deleteMaterialRow(key) {
         materialOverrides[key] = null;
+        if (key === 'specL') materialOverrides.specLQty = null;
+        if (key === 'specW') materialOverrides.specWQty = null;
         calcular(false);
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject(true);
     }
@@ -3994,7 +3996,18 @@
         const aDerEst = aBaseEst - (gateSide === 'right' ? 1 : 0) - (gatesCount >= 2 && gate2Side === 'right' ? 1 : 0);
         const totEst = Math.max(0, lSupEst) + Math.max(0, lInfEst) + Math.max(0, aIzqEst) + Math.max(0, aDerEst);
         const resumenEspLargo = fmtLen(lEsp); const resumenEspAncho = fmtLen(aEsp);
-        const granTotalVallas = totEst + 4 + gatesCount + 2 + 2; const totalSoportes = totEst + gatesCount;
+        const effSpecLVal = (materialOverrides.specL !== undefined && materialOverrides.specL !== null) ? String(materialOverrides.specL) : resumenEspLargo;
+        const effSpecWVal = (materialOverrides.specW !== undefined && materialOverrides.specW !== null) ? String(materialOverrides.specW) : resumenEspAncho;
+        const effSpecLQty = (materialOverrides.specL === null) ? 0
+            : (materialOverrides.specLQty !== undefined
+                ? (materialOverrides.specLQty === null ? 0 : Math.max(0, parseInt(String(materialOverrides.specLQty).replace(/[^\d]/g, ''), 10) || 0))
+                : 2);
+        const effSpecWQty = (materialOverrides.specW === null) ? 0
+            : (materialOverrides.specWQty !== undefined
+                ? (materialOverrides.specWQty === null ? 0 : Math.max(0, parseInt(String(materialOverrides.specWQty).replace(/[^\d]/g, ''), 10) || 0))
+                : 2);
+        const effSpecBarriersTotal = effSpecLQty + effSpecWQty;
+        const granTotalVallas = totEst + 4 + gatesCount + effSpecBarriersTotal; const totalSoportes = totEst + gatesCount;
         const skaterCapacity = Math.max(1, Math.floor(m2Totales / 4));
 
         let unionesLargo = Math.max(0, pLargo - 1) * pAncho * 4;
@@ -4063,8 +4076,8 @@
             { key: 'stdBarriers', label: 'STANDARD BARRIERS:', rawVal: String(totEst), unit: '' },
             { key: 'curves', label: 'CURVES:', rawVal: '4', unit: '' },
             { key: 'gates', label: 'GATES:', rawVal: String(gatesCount), unit: '' },
-            { key: 'specL', label: 'SPEC. BARRIERS LENGTH:', rawVal: resumenEspLargo, unit: '', specQty: '2' },
-            { key: 'specW', label: 'SPEC. BARRIERS WIDTH:', rawVal: resumenEspAncho, unit: '', specQty: '2' },
+            { key: 'specL', label: 'SPEC. BARRIERS LENGTH:', rawVal: resumenEspLargo, unit: '', specQty: String(effSpecLQty) },
+            { key: 'specW', label: 'SPEC. BARRIERS WIDTH:', rawVal: resumenEspAncho, unit: '', specQty: String(effSpecWQty) },
             { key: 'barrierSupports', label: 'BARRIER SUPPORTS:', rawVal: String(autoBarrierSupports), unit: '' },
             { key: 'curveSupports', label: 'CURVE SUPPORTS:', rawVal: String(autoCurveSupports), unit: '' }
         ];
@@ -4102,9 +4115,15 @@
             const isSpecBarrier = (item.key === 'specL' || item.key === 'specW');
             if (materialsEditMode) {
                 const safeVal = effVal.replace(/"/g, '&quot;');
-                listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:5px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:76px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
+                if (isSpecBarrier) {
+                    const qtyKey = item.key + 'Qty';
+                    const safeQty = String(item.specQty !== undefined ? item.specQty : '2').replace(/"/g, '&quot;');
+                    listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:4px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:64px; padding:3px 5px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:#2dd4bf; border:1px solid var(--border); border-radius:6px;"><input type="number" min="0" step="1" value="' + safeQty + '" onchange="setMaterialOverride(\'' + qtyKey + '\', this.value)" style="width:46px; padding:3px 5px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
+                } else {
+                    listaCompleta.push('<div class="card-row" style="align-items:center; gap:6px;"><span>' + item.label + '</span><span style="display:inline-flex; align-items:center; gap:5px;"><input type="text" value="' + safeVal + '" onchange="setMaterialOverride(\'' + item.key + '\', this.value)" style="width:76px; padding:3px 6px; font-size:11.5px; font-weight:700; text-align:right; background:#0f1623; color:var(--accent-bright); border:1px solid var(--border); border-radius:6px;"><button type="button" onclick="deleteMaterialRow(\'' + item.key + '\')" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer;">✕</button></span></div>');
+                }
             } else if (isSpecBarrier) {
-                listaCompleta.push('<div class="card-row"><span>' + item.label + '</span><span class="val"><span class="spec-barrier-measure">' + displayVal + '</span>' + (item.specQty || '2') + '</span></div>');
+                listaCompleta.push('<div class="card-row"><span>' + item.label + '</span><span class="val"><span class="spec-barrier-measure">' + displayVal + '</span>' + (item.specQty !== undefined ? item.specQty : '2') + '</span></div>');
             } else {
                 listaCompleta.push('<div class="card-row"><span>' + item.label + '</span><span class="val">' + displayVal + '</span></div>');
             }
@@ -4136,7 +4155,7 @@
         summaryLines.push('Rink Size: ' + fmtLen(tLargo) + ' × ' + fmtLen(tAncho) + ' (' + fmtArea(m2Totales) + ')');
         summaryLines.push('Min. Site Space: ' + fmtLen(oLargo) + ' × ' + fmtLen(oAncho));
         summaryLines.push('Skater Capacity: ~' + skaterCapacity + ' skaters');
-        summaryLines.push('Total Barriers: ' + granTotalVallas + ' PCS (Std: ' + totEst + ', Curves: 4, Gate: 1 [' + gateSide.toUpperCase() + '], Spec L×2: ' + resumenEspLargo + ', Spec W×2: ' + resumenEspAncho + ')');
+        summaryLines.push('Total Barriers: ' + granTotalVallas + ' PCS (Std: ' + totEst + ', Curves: 4, Gate: ' + gatesCount + ' [' + gateSide.toUpperCase() + '], Spec L×' + effSpecLQty + ': ' + effSpecLVal + ', Spec W×' + effSpecWQty + ': ' + effSpecWVal + ')');
         if (sk > 0) summaryLines.push('Skate Pairs: ' + sk + (sh > 0 ? ' | Shelves: ' + sh : ''));
         lastSummaryText = summaryLines.join('\n');
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
@@ -4148,13 +4167,20 @@
             dibujarCroquisRealista(mainCanvas, pLargo, pAncho, lSupEst, lInfEst, lEsp, aIzqEst, aDerEst, aEsp, m2Totales, false, largoPanelVal, anchoPanelVal, gateSide);
         }
 
+        const specTextParts = [];
+        if (effSpecLQty > 0) specTextParts.push(effSpecLQty + '× ' + effSpecLVal);
+        if (effSpecWQty > 0) specTextParts.push(effSpecWQty + '× ' + effSpecWVal);
+
         window.lastChecklistData = {
             totalPanels: totalPlacasPista,
             panelType: document.getElementById('inTipoPanel').value || 'LITE',
             pegs: totalPegsFinal,
             straightBarriers: totEst,
             gates: gatesCount,
-            specBarriersText: '2× ' + resumenEspLargo + ' / 2× ' + resumenEspAncho,
+            specLQty: effSpecLQty,
+            specWQty: effSpecWQty,
+            specBarriersTotal: effSpecBarriersTotal,
+            specBarriersText: specTextParts.join(' / '),
             curves: 4,
             barrierSupports: effBarrierSupportsFinal,
             curveSupports: effCurveSupportsFinal,
@@ -5237,7 +5263,8 @@
         if (!isDel('pegs')) rows.push({ name: 'PLUGS / PEGS', qty: unitQty('pegs', d.pegs || 0, 'PCS') });
         if (!isDel('stdBarriers')) rows.push({ name: 'STRAIGHT BARRIERS', qty: unitQty('stdBarriers', d.straightBarriers || 0, 'PCS') });
         if (!isDel('gates')) rows.push({ name: 'GATE BARRIERS', qty: unitQty('gates', d.gates || 1, 'PCS') });
-        if (!isDel('specL') || !isDel('specW')) rows.push({ name: 'SPECIAL SIZE BARRIERS', qty: '4 (' + (d.specBarriersText || '') + ')' });
+        const specTotal = (d.specBarriersTotal !== undefined) ? d.specBarriersTotal : ((isDel('specL') ? 0 : 2) + (isDel('specW') ? 0 : 2));
+        if (specTotal > 0) rows.push({ name: 'SPECIAL SIZE BARRIERS', qty: specTotal + (d.specBarriersText ? ' (' + d.specBarriersText + ')' : '') });
         if (!isDel('curves')) rows.push({ name: 'CURVE BARRIERS', qty: unitQty('curves', d.curves || 4, 'PCS') });
         if (!isDel('barrierSupports')) rows.push({ name: 'BARRIER BASE WITH SUPPORT', qty: unitQty('barrierSupports', d.barrierSupports || 0, 'PCS') });
         if (!isDel('curveSupports')) rows.push({ name: 'SIMPLE BARRIER BASE (CURVES)', qty: unitQty('curveSupports', d.curveSupports || 8, 'PCS') });
@@ -5399,7 +5426,9 @@
         const stdBarriers = Math.max(0, Math.round(getNum('stdBarriers', d.straightBarriers || 0)));
         const gates = Math.max(0, Math.round(getNum('gates', d.gates || 0)));
         const curves = Math.max(0, Math.round(getNum('curves', d.curves || 0)));
-        const specBarriers = (ov.specL === null ? 0 : 2) + (ov.specW === null ? 0 : 2);
+        const specLQty = (ov.specL === null) ? 0 : Math.max(0, Math.round(getNum('specLQty', d.specLQty !== undefined ? d.specLQty : 2)));
+        const specWQty = (ov.specW === null) ? 0 : Math.max(0, Math.round(getNum('specWQty', d.specWQty !== undefined ? d.specWQty : 2)));
+        const specBarriers = specLQty + specWQty;
         const barrierSupports = Math.max(0, Math.round(getNum('barrierSupports', d.barrierSupports || 0)));
         const curveSupports = Math.max(0, Math.round(getNum('curveSupports', d.curveSupports || 0)));
         const pegs = Math.max(0, Math.round(getNum('pegs', d.pegs || 0)));
@@ -5513,13 +5542,26 @@
             assignTopLoad(miscGrp, 420, { forbidSupports: true });
         }
 
+        const extraBarriers = [];
+        const extraGeneral = [];
         if (Array.isArray(d.extras) && d.extras.length) {
-            const extraGrp = d.extras.map(ex => ({ desc: ex.name, qty: ex.qty, unitWeight: 5.0, taric: '' }));
-            assignTopLoad(extraGrp, 250);
+            d.extras.forEach((ex, idx) => {
+                if (ov['extra_' + idx] === null) return;
+                const q = Math.max(0, Math.round(getNum('extra_' + idx, ex.qty || 0)));
+                if (!ex.name || q <= 0) return;
+                const isBarrierExtra = /\b(?:VALLAS?|BARRIERS?)\b/i.test(ex.name) && !/\b(?:SOPORTES?|SUPPORTS?|BASES?)\b/i.test(ex.name);
+                if (isBarrierExtra) {
+                    extraBarriers.push({ desc: ex.name, qty: q, unitWeight: 20.0, taric: '3925.20.00.00' });
+                } else {
+                    extraGeneral.push({ desc: ex.name, qty: q, unitWeight: 5.0, taric: '' });
+                }
+            });
+            if (extraGeneral.length) assignTopLoad(extraGeneral, 250);
         }
 
         // 2) Dedicated Barriers Pallet(s) (2000 x 1200 mm)
-        const totalBarrierCount = stdBarriers + gates + specBarriers + curves;
+        const extraBarrierCount = extraBarriers.reduce((acc, b) => acc + (Number(b.qty) || 0), 0);
+        const totalBarrierCount = stdBarriers + gates + specBarriers + curves + extraBarrierCount;
         if (totalBarrierCount > 0) {
             if (totalBarrierCount <= 42) {
                 const bH = totalBarrierCount <= 22 ? 1250 : (totalBarrierCount <= 30 ? 1550 : 2050);
@@ -5528,6 +5570,7 @@
                 if (gates > 0) bItems.push({ desc: 'GATE BARRIERS', qty: gates, unitWeight: 25.0, taric: '3925.20.00.00' });
                 if (specBarriers > 0) bItems.push({ desc: 'SPECIAL BARRIERS', qty: specBarriers, unitWeight: 15.0, taric: '3925.20.00.00' });
                 if (curves > 0) bItems.push({ desc: 'CURVED BARRIERS', qty: curves, unitWeight: 20.0, taric: '3925.20.00.00' });
+                if (extraBarriers.length) bItems.push(...extraBarriers);
                 pallets.push({ palletQty: 1, tare: 15, dims: `2000X1200X${bH}`, items: bItems });
             } else {
                 const halfStd = Math.ceil(stdBarriers / 2);
@@ -5539,6 +5582,7 @@
                 if (remStd > 0) p2Items.push({ desc: 'STRAIGHT BARRIERS', qty: remStd, unitWeight: 20.0, taric: '3925.20.00.00' });
                 if (specBarriers > 0) p2Items.push({ desc: 'SPECIAL BARRIERS', qty: specBarriers, unitWeight: 15.0, taric: '3925.20.00.00' });
                 if (curves > 0) p2Items.push({ desc: 'CURVED BARRIERS', qty: curves, unitWeight: 20.0, taric: '3925.20.00.00' });
+                if (extraBarriers.length) p2Items.push(...extraBarriers);
                 pallets.push({ palletQty: 1, tare: 15, dims: '2000X1200X1600', items: p2Items });
             }
         }
@@ -6131,7 +6175,8 @@
             if (d.straightBarriers > 0) includedRows.push(['3925.20.00', t.stdBarriers, d.straightBarriers]);
             if (d.gates > 0) includedRows.push(['3925.20.00', t.gates, d.gates]);
             if (d.curves > 0) includedRows.push(['3925.20.00', t.curves, d.curves]);
-            includedRows.push(['3925.20.00', t.specBarriers, 4]);
+            const specTotPf = (d.specBarriersTotal !== undefined) ? d.specBarriersTotal : 4;
+            if (specTotPf > 0) includedRows.push(['3925.20.00', t.specBarriers, specTotPf]);
             if (d.curveSupports > 0) includedRows.push(['7306.61.99', t.curveSupports, d.curveSupports]);
             if (d.barrierSupports > 0) includedRows.push(['7306.61.99', t.barrierSupports, d.barrierSupports]);
         } else {
