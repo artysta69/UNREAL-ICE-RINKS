@@ -888,17 +888,21 @@
             background: #ffffff; color: #0f172a; border-radius: 12px; padding: 24px 28px;
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32); font-family: Arial, Helvetica, sans-serif; font-size: 12px;
         }
-        .off-inv-inp {
+        .off-inv-inp,
+        .office-invoice-sheet .off-inv-inp.field-has-value,
+        .office-invoice-sheet .off-inv-inp.field-empty-shine {
             background: transparent !important; color: #0f172a !important; border: 1px dashed transparent !important;
             border-radius: 5px !important; padding: 3px 6px !important; font-family: inherit !important;
             box-shadow: none !important; animation: none !important; text-transform: none !important;
             transition: background 0.12s ease, border-color 0.12s ease;
         }
-        .off-inv-inp:hover { background: #f1f5f9 !important; border-color: #cbd5e1 !important; }
-        .off-inv-inp:focus { outline: none !important; background: #eff6ff !important; border: 1px solid #2563eb !important; box-shadow: none !important; }
-        .off-inv-red { color: #dc2626 !important; }
-        .off-inv-red:hover { background: #fef2f2 !important; border-color: #fca5a5 !important; }
-        .off-inv-red:focus { background: #fef2f2 !important; border: 1px solid #dc2626 !important; }
+        .office-invoice-sheet .off-inv-inp:hover { background: #f1f5f9 !important; border-color: #cbd5e1 !important; }
+        .office-invoice-sheet .off-inv-inp:focus { outline: none !important; background: #eff6ff !important; border: 1px solid #2563eb !important; box-shadow: none !important; }
+        .office-invoice-sheet .off-inv-red,
+        .office-invoice-sheet .off-inv-red.field-has-value,
+        .office-invoice-sheet .off-inv-red.field-empty-shine { color: #dc2626 !important; }
+        .office-invoice-sheet .off-inv-red:hover { background: #fef2f2 !important; border-color: #fca5a5 !important; }
+        .office-invoice-sheet .off-inv-red:focus { background: #fef2f2 !important; border: 1px solid #dc2626 !important; }
         .off-inv-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
         .off-inv-table th { background: #e2e8f0; color: #1e293b; font-size: 11px; font-weight: 700; padding: 7px 8px; text-transform: uppercase; }
         .off-inv-table td { border-bottom: 1px solid #e2e8f0; padding: 4px 5px; vertical-align: middle; }
