@@ -915,8 +915,81 @@
             .ws-mode-btn { padding: 6px 10px; font-size: 11px; }
         }
 
+        /* ===== LIVE CLOUD STOCK MODULE ===== */
+        .stock-shell { display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; }
+        .stock-top-bar {
+            background: var(--card-bg, #141b28); border: 1px solid var(--border); border-radius: 14px;
+            padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        body.theme-light .stock-top-bar { background: #ffffff; }
+        .stock-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+        .stock-kpi-card {
+            background: var(--card-bg, #141b28); border: 1px solid var(--border); border-radius: 12px;
+            padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;
+        }
+        body.theme-light .stock-kpi-card { background: #ffffff; }
+        .stock-kpi-lbl { font-size: 10px; font-weight: 700; color: var(--secondary); letter-spacing: 0.5px; text-transform: uppercase; }
+        .stock-kpi-val { font-size: 18px; font-weight: 800; color: var(--accent-bright); }
+        body.theme-light .stock-kpi-val { color: var(--accent-dark); }
+        .stock-subtabs {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+            border-bottom: 1px solid var(--border); padding-bottom: 8px;
+        }
+        .stock-subtab-btn {
+            padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
+            background: rgba(15, 22, 35, 0.7); color: var(--secondary); font-size: 11px; font-weight: 700;
+            cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+        }
+        body.theme-light .stock-subtab-btn { background: #f1f5f9; }
+        .stock-subtab-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+        .stock-card-panel {
+            background: var(--card-bg, #141b28); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+        }
+        body.theme-light .stock-card-panel { background: #ffffff; }
+        .stock-table-wrap { overflow-x: auto; }
+        .stock-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .stock-table th {
+            text-align: left; padding: 8px 8px; font-size: 10px; font-weight: 800; color: var(--secondary);
+            text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1.5px solid var(--border);
+        }
+        .stock-table td { padding: 7px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); vertical-align: middle; }
+        .stock-qty-inp {
+            width: 68px !important; padding: 4px 6px !important; font-size: 12px !important; font-weight: 700 !important;
+            text-align: center !important; background: rgba(15, 22, 35, 0.75) !important; color: var(--primary) !important;
+            border: 1px solid var(--border) !important; border-radius: 7px !important;
+        }
+        body.theme-light .stock-qty-inp { background: #f8fafc !important; }
+        .stock-avail-pill {
+            display: inline-block; min-width: 44px; text-align: center; padding: 3px 8px; border-radius: 999px;
+            font-size: 11.5px; font-weight: 800;
+        }
+        .stock-avail-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+        .stock-avail-low { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+        .stock-avail-out { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+        body.theme-light .stock-avail-ok { color: #047857; }
+        body.theme-light .stock-avail-low { color: #b45309; }
+        body.theme-light .stock-avail-out { color: #b91c1c; }
+        .stock-alloc-chip {
+            display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px;
+            font-size: 10px; font-weight: 700; margin: 1px 3px 1px 0;
+            background: rgba(56, 189, 248, 0.13); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .stock-alloc-chip.overflow-new {
+            background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35);
+        }
+        .stock-batch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+        .stock-batch-card {
+            background: rgba(11, 17, 28, 0.72); border: 1px solid var(--border); border-radius: 12px;
+            padding: 12px; display: flex; flex-direction: column; gap: 8px;
+        }
+        body.theme-light .stock-batch-card { background: #f8fafc; }
+        .stock-color-dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; border: 1.5px solid rgba(255,255,255,0.45); flex-shrink: 0; }
+        @media (max-width: 720px) {
+            .stock-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
         @media print {
-            #splashScreen, #workspaceModeBar, #homeWorkspaceView, #officeWorkspaceView, .canvas-toolbar, #learningBanner, #learningModal, #helpChooserModal, #tourOverlay, #tourSpotlight, #tourPointer, #tourCard, .install-grid-2x2, .section-group-header, .header-util-btn, .header-util-icon { display: none !important; }
+            #splashScreen, #workspaceModeBar, #homeWorkspaceView, #officeWorkspaceView, #stockWorkspaceView, #stockActionModal, .canvas-toolbar, #learningBanner, #learningModal, #helpChooserModal, #tourOverlay, #tourSpotlight, #tourPointer, #tourCard, .install-grid-2x2, .section-group-header, .header-util-btn, .header-util-icon { display: none !important; }
             @page { size: portrait; margin: 4mm 8mm; }
             body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; min-height: auto !important; }
             body.mode-checklist .app-container, body.mode-checklist .print-certificate-view, body.mode-checklist #checklistModal, body.mode-checklist #packingListModal, body.mode-checklist #proformaModal, body.mode-checklist #packingListPrintView, body.mode-checklist #proformaPrintView, body.mode-checklist #foamModal, body.mode-checklist .modal-overlay, body.mode-checklist .custom-alert-overlay { display: none !important; }
@@ -1184,6 +1257,7 @@
             <button type="button" id="btnWsHome" class="ws-mode-btn active" onclick="setAppWorkspaceMode('home')">🏠 <span id="lblWsHome">HOME</span></button>
             <button type="button" id="btnWsOffice" class="ws-mode-btn" onclick="setAppWorkspaceMode('office')">🏢 <span id="lblWsOffice">OFFICE</span></button>
             <button type="button" id="btnWsWarehouse" class="ws-mode-btn" onclick="setAppWorkspaceMode('warehouse')">📦 <span id="lblWsWarehouse">WAREHOUSE</span></button>
+            <button type="button" id="btnWsStock" class="ws-mode-btn" onclick="setAppWorkspaceMode('stock')">📊 <span id="lblWsStock">STOCK</span></button>
         </div>
         <div class="ws-mode-actions">
             <button type="button" class="sub-action-btn sub-action-btn-accent" onclick="openSavedProjectsModal()">
@@ -1303,6 +1377,51 @@
         </div>
         <div class="office-sheet-wrap">
             <div id="officeLiveProformaSheet" class="office-invoice-sheet"></div>
+        </div>
+    </div>
+
+    <!-- VIEW 3: LIVE CLOUD STOCK WORKSPACE -->
+    <div id="stockWorkspaceView" class="stock-shell" style="display:none;">
+        <div class="stock-top-bar">
+            <div>
+                <div style="font-size:14px; font-weight:800; color:var(--primary); letter-spacing:0.4px;" id="stockHeaderTitle">📊 LIVE INVENTORY &amp; STOCK CONTROL</div>
+                <div style="font-size:11px; color:var(--secondary); margin-top:2px;" id="stockHeaderSub">Rentals pull from USED stock first, overflow to NEW automatically, and return to USED stock.</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <button type="button" onclick="openAllocateProjectModal()" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:9px; padding:8px 13px; font-size:11px; font-weight:800; cursor:pointer; font-family:inherit;">
+                    📤 <span id="lblStockAllocBtn">ALLOCATE CURRENT PROJECT</span>
+                </button>
+                <button type="button" class="sub-action-btn" onclick="exportStockCsv()">
+                    <span>⬇</span> <span id="lblStockExportBtn">EXPORT CSV</span>
+                </button>
+                <button type="button" class="sub-action-btn" onclick="resetStockToBaseline()" style="color:#f87171; border-color:rgba(248,113,113,0.35);">
+                    <span>↺</span> <span id="lblStockResetBtn">RESET BASELINE</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="stockKpiRow" class="stock-kpi-row"></div>
+
+        <div class="stock-subtabs">
+            <button type="button" id="stkTab-used" class="stock-subtab-btn active" onclick="setStockSubTab('used')">♻️ <span id="lblStkTabUsed">USED STOCK</span></button>
+            <button type="button" id="stkTab-new" class="stock-subtab-btn" onclick="setStockSubTab('new')">✨ <span id="lblStkTabNew">NEW STOCK</span></button>
+            <button type="button" id="stkTab-batches" class="stock-subtab-btn" onclick="setStockSubTab('batches')">🎨 <span id="lblStkTabBatches">PANEL BATCHES</span></button>
+            <button type="button" id="stkTab-allocs" class="stock-subtab-btn" onclick="setStockSubTab('allocs')">📋 <span id="lblStkTabAllocs">ACTIVE PROJECTS &amp; RETURNS</span></button>
+            <button type="button" id="stkTab-repairs" class="stock-subtab-btn" onclick="setStockSubTab('repairs')">🔧 <span id="lblStkTabRepairs">REPAIR LOG</span></button>
+        </div>
+
+        <div id="stockSubPanel" class="stock-card-panel"></div>
+    </div>
+
+    <!-- STOCK ALLOCATE / RETURN MODAL -->
+    <div id="stockActionModal" class="modal-overlay" style="display:none; z-index:10050;">
+        <div class="modal-box" style="max-width:640px; width:95%; max-height:90vh; display:flex; flex-direction:column;">
+            <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 id="stockActionModalTitle" style="margin:0; font-size:15px;">ALLOCATE PROJECT TO STOCK</h2>
+                <button type="button" onclick="closeStockActionModal()" style="background:transparent; border:1px solid var(--border); color:var(--primary); width:30px; height:30px; border-radius:8px; font-size:15px; cursor:pointer;">✕</button>
+            </div>
+            <div id="stockActionModalBody" class="modal-body" style="padding:14px 16px; overflow-y:auto; flex:1;"></div>
+            <div id="stockActionModalFoot" style="padding:10px 16px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px;"></div>
         </div>
     </div>
 
@@ -4728,7 +4847,12 @@
                     if (cloudUnsub) { cloudUnsub(); cloudUnsub = null; }
                     cloudUnsub = fbDb.collection('projects').onSnapshot((snap) => {
                         _lastCloudError = '';
+                        const stockDoc = snap.docs.find(d => String(d.id) === '__rinksys_stock_v1__');
+                        if (stockDoc && typeof _applyCloudStockSnapshot === 'function') {
+                            _applyCloudStockSnapshot(stockDoc.data());
+                        }
                         cloudProjects = snap.docs
+                            .filter(d => String(d.id) !== '__rinksys_stock_v1__')
                             .map(d => ({ ...d.data(), id: String(d.id) }))
                             .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
                         _lastBannerState = '';
@@ -6808,6 +6932,7 @@
         setTxt('lblWsHome', 'HOME', 'INICIO');
         setTxt('lblWsOffice', 'OFFICE', 'OFICINA');
         setTxt('lblWsWarehouse', 'WAREHOUSE', 'ALMACÉN');
+        setTxt('lblWsStock', 'STOCK', 'STOCK');
         setTxt('lblWsProjectsBtn', 'PROJECTS', 'PROYECTOS');
         setTxt('lblWsImportBtn', 'IMPORT PROFORMA', 'IMPORTAR PROFORMA');
         setTxt('homeHubTitle', 'Where would you like to work?', '¿Dónde quieres trabajar?');
@@ -6849,23 +6974,28 @@
     }
 
     function setAppWorkspaceMode(mode) {
-        _appWorkspaceMode = (mode === 'office' || mode === 'warehouse') ? mode : 'home';
+        _appWorkspaceMode = (mode === 'office' || mode === 'warehouse' || mode === 'stock') ? mode : 'home';
         const homeEl = document.getElementById('homeWorkspaceView');
         const offEl = document.getElementById('officeWorkspaceView');
         const whEl = document.getElementById('warehouseWorkspaceView');
+        const stkEl = document.getElementById('stockWorkspaceView');
         if (homeEl) homeEl.style.display = (_appWorkspaceMode === 'home') ? 'block' : 'none';
         if (offEl) offEl.style.display = (_appWorkspaceMode === 'office') ? 'block' : 'none';
         if (whEl) whEl.style.display = (_appWorkspaceMode === 'warehouse') ? '' : 'none';
+        if (stkEl) stkEl.style.display = (_appWorkspaceMode === 'stock') ? 'flex' : 'none';
 
         document.getElementById('btnWsHome')?.classList.toggle('active', _appWorkspaceMode === 'home');
         document.getElementById('btnWsOffice')?.classList.toggle('active', _appWorkspaceMode === 'office');
         document.getElementById('btnWsWarehouse')?.classList.toggle('active', _appWorkspaceMode === 'warehouse');
+        document.getElementById('btnWsStock')?.classList.toggle('active', _appWorkspaceMode === 'stock');
 
         if (_appWorkspaceMode === 'home') {
             renderHomeRecentProjects();
         } else if (_appWorkspaceMode === 'office') {
             initOfficeProformaState(!_officeInitialized || !_proformaLines.length);
             renderOfficeWorkspace();
+        } else if (_appWorkspaceMode === 'stock') {
+            renderStockWorkspace();
         } else if (_appWorkspaceMode === 'warehouse') {
             requestAnimationFrame(() => {
                 if (typeof calcular === 'function') calcular(false);
@@ -7283,6 +7413,658 @@
                 </div>
             </div>
         `;
+    }
+
+    // ===== LIVE CLOUD STOCK MODULE (NEW / USED / PANEL BATCHES / ALLOCATIONS / REPAIRS) =====
+    const STOCK_STORAGE_KEY = 'rinksys_stock_v1';
+    let _stockSubTab = 'used';
+    let _stockFilterCat = 'ALL';
+    let _stockSearchQuery = '';
+    let _stockState = null;
+
+    function _buildDefaultStockState() {
+        return {
+            version: 1,
+            updatedAt: Date.now(),
+            items: [
+                // PANELS & PEGS
+                { key: 'pro_panels', name: 'PRO PANELS', cat: 'PANELS', newQty: 218, usedQty: 475, onOrder: 0, eta: '' },
+                { key: 'pro_panels_ger', name: 'PRO PANELS (GERMANY)', cat: 'PANELS', newQty: 0, usedQty: 13, onOrder: 0, eta: '' },
+                { key: 'lite_panels', name: 'LITE PANELS', cat: 'PANELS', newQty: 827, usedQty: 625, onOrder: 0, eta: '' },
+                { key: 'lite_remec', name: 'PISTA LITE REMECANIZADO (1.91×0.91)', cat: 'PANELS', newQty: 0, usedQty: 100, onOrder: 0, eta: '' },
+                { key: 'pegs_pro', name: 'PLASTIC PLUGS PRO', cat: 'PANELS', newQty: 2500, usedQty: 3820, onOrder: 0, eta: '' },
+                { key: 'pegs_lite', name: 'PLASTIC PLUGS LITE', cat: 'PANELS', newQty: 11000, usedQty: 2710, onOrder: 0, eta: '' },
+                // ALUMINUM BARRIERS
+                { key: 'std_barriers', name: 'STRAIGHT BARRIERS', cat: 'BARRIERS', newQty: 187, usedQty: 185, onOrder: 0, eta: '' },
+                { key: 'gate_barriers', name: 'GATE BARRIERS', cat: 'BARRIERS', newQty: 23, usedQty: 13, onOrder: 0, eta: '' },
+                { key: 'curved_barriers', name: 'CURVED BARRIERS', cat: 'BARRIERS', newQty: 48, usedQty: 44, onOrder: 0, eta: '' },
+                { key: 'barrier_base_std', name: 'BARRIER BASE (STRAIGHT)', cat: 'BARRIERS', newQty: 145, usedQty: 224, onOrder: 33, eta: '2026-11-15' },
+                { key: 'barrier_base_crv', name: 'BARRIER BASE (CURVES)', cat: 'BARRIERS', newQty: 72, usedQty: 80, onOrder: 38, eta: '2026-11-15' },
+                // WOOD BARRIERS
+                { key: 'wood_fence', name: 'WOOD FENCE (1.8M)', cat: 'BARRIERS', newQty: 31, usedQty: 101, onOrder: 0, eta: '' },
+                { key: 'wood_gate', name: 'WOOD GATE (1M)', cat: 'BARRIERS', newQty: 0, usedQty: 8, onOrder: 0, eta: '' },
+                { key: 'wood_supports', name: 'WOOD SUPPORTS', cat: 'BARRIERS', newQty: 0, usedQty: 140, onOrder: 0, eta: '' },
+                // SPECIAL BARRIERS
+                { key: 'spec_036', name: 'SPECIAL BARRIER (0.36M)', cat: 'SPECIALS', newQty: 0, usedQty: 4, onOrder: 0, eta: '' },
+                { key: 'spec_056', name: 'SPECIAL BARRIER (0.56M)', cat: 'SPECIALS', newQty: 12, usedQty: 8, onOrder: 0, eta: '' },
+                { key: 'spec_076', name: 'SPECIAL BARRIER (0.76M)', cat: 'SPECIALS', newQty: 10, usedQty: 2, onOrder: 0, eta: '' },
+                { key: 'spec_096', name: 'SPECIAL BARRIER (0.96M)', cat: 'SPECIALS', newQty: 4, usedQty: 0, onOrder: 0, eta: '' },
+                { key: 'spec_118', name: 'SPECIAL BARRIER (1.18M)', cat: 'SPECIALS', newQty: 0, usedQty: 4, onOrder: 0, eta: '' },
+                { key: 'spec_152', name: 'SPECIAL BARRIER (1.52M)', cat: 'SPECIALS', newQty: 0, usedQty: 10, onOrder: 0, eta: '' },
+                { key: 'spec_166', name: 'SPECIAL BARRIER (1.66M)', cat: 'SPECIALS', newQty: 2, usedQty: 12, onOrder: 0, eta: '' },
+                { key: 'spec_170', name: 'SPECIAL BARRIER (1.70M)', cat: 'SPECIALS', newQty: 0, usedQty: 8, onOrder: 0, eta: '' },
+                { key: 'spec_176', name: 'SPECIAL BARRIER (1.76M)', cat: 'SPECIALS', newQty: 10, usedQty: 14, onOrder: 2, eta: '' },
+                // SKATES & EQUIPMENT
+                { key: 'skates_total', name: 'SKATES (ALL SIZES / PAIRS)', cat: 'SKATES', newQty: 791, usedQty: 1363, onOrder: 0, eta: '' },
+                { key: 'skate_shelves', name: 'SKATE SHELVES', cat: 'EQUIPMENT', newQty: 19, usedQty: 22, onOrder: 20, eta: '2026-11-15' },
+                { key: 'sharpener', name: 'SHARPENER', cat: 'EQUIPMENT', newQty: 14, usedQty: 14, onOrder: 2, eta: '' },
+                { key: 'rubber_floor', name: 'RUBBER FLOOR (7.5M)', cat: 'EQUIPMENT', newQty: 38, usedQty: 22, onOrder: 0, eta: '' },
+                { key: 'install_kit', name: 'INSTALLATION KIT', cat: 'EQUIPMENT', newQty: 10, usedQty: 12, onOrder: 0, eta: '' },
+                { key: 'foam', name: 'FOAM ROLLS (50M)', cat: 'EQUIPMENT', newQty: 3, usedQty: 0, onOrder: 0, eta: '' },
+                // ACCESSORIES
+                { key: 'skating_aids', name: 'SKATING AIDS (PENGUINS / BEARS)', cat: 'ACCESSORIES', newQty: 36, usedQty: 42, onOrder: 0, eta: '' },
+                { key: 'unreal_snow', name: 'UNREAL SNOW (20KG BOX)', cat: 'ACCESSORIES', newQty: 20, usedQty: 0, onOrder: 0, eta: '' },
+                { key: 'glide_booster', name: 'GLIDE BOOSTER (5L)', cat: 'ACCESSORIES', newQty: 7, usedQty: 0, onOrder: 0, eta: '' },
+                { key: 'bumper_adult', name: 'BUMPER CAR (ADULT 1.8M)', cat: 'ACCESSORIES', newQty: 1, usedQty: 8, onOrder: 0, eta: '' },
+                { key: 'bumper_child', name: 'BUMPER CAR (CHILD 1.3M)', cat: 'ACCESSORIES', newQty: 1, usedQty: 9, onOrder: 0, eta: '' }
+            ],
+            panelBatches: [
+                { id: 'lite_azul', panelType: 'LITE', colorName: 'AZUL', colorHex: '#3b82f6', total: 50, sizeNote: '1.98×0.98', note: 'La Locle Suiza' },
+                { id: 'lite_rosa', panelType: 'LITE', colorName: 'ROSA', colorHex: '#f472b6', total: 65, sizeNote: '1.98×0.98', note: 'Ibiza (60) + 5 sobrantes' },
+                { id: 'lite_remec', panelType: 'LITE', colorName: 'REMECANIZADO', colorHex: '#94a3b8', total: 100, sizeNote: '1.91×0.91 (174m²)', note: 'Murcia (60) + 40 libres' },
+                { id: 'lite_morado', panelType: 'LITE', colorName: 'MORADO', colorHex: '#d946ef', total: 440, sizeNote: '1.98×0.98', note: 'Carver 180 · Las Cabezas 54 · Italia 56 · At. Madrid 110 · 40 libres' },
+                { id: 'lite_naranja', panelType: 'LITE', colorName: 'NARANJA', colorHex: '#f97316', total: 74, sizeNote: '1.98×0.98', note: 'Alicante (antigua El Viso)' },
+                { id: 'pro_rosa', panelType: 'PRO', colorName: 'ROSA', colorHex: '#f472b6', total: 100, sizeNote: '1.967×0.967', note: 'Mallorca' },
+                { id: 'pro_amarillo', panelType: 'PRO', colorName: 'AMARILLO', colorHex: '#eab308', total: 100, sizeNote: '1.98×0.98', note: 'Barcelona 75 · St. Bernard 25' },
+                { id: 'pro_verde', panelType: 'PRO', colorName: 'VERDE', colorHex: '#22c55e', total: 200, sizeNote: '1.98×0.98', note: 'Venecia 95 · Toulouse 25 · Rascafría 75 · 5 libres' },
+                { id: 'pro_rojo', panelType: 'PRO', colorName: 'CÍRCULO ROJO', colorHex: '#ef4444', total: 75, sizeNote: '25 Crema / 50 Blanco', note: 'Navarra (antigua Ibiza)' }
+            ],
+            allocations: [],
+            repairs: [
+                { id: 'rep_1', itemName: 'LITE PANELS', repairable: 100, nonRepairable: 1, note: 'Baseline Excel', date: '' },
+                { id: 'rep_2', itemName: 'SHARPENER', repairable: 1, nonRepairable: 0, note: 'Baseline Excel', date: '' },
+                { id: 'rep_3', itemName: 'PENGUINS', repairable: 4, nonRepairable: 0, note: 'Piezas sueltas en el interior', date: '' },
+                { id: 'rep_4', itemName: 'BEARS WITH SCARF', repairable: 3, nonRepairable: 0, note: 'Para reparar', date: '' },
+                { id: 'rep_5', itemName: 'BUMPER CAR (1.8M)', repairable: 1, nonRepairable: 0, note: 'Falta rueda motor', date: '' }
+            ]
+        };
+    }
+
+    function getStockState() {
+        if (_stockState) return _stockState;
+        try {
+            const raw = localStorage.getItem(STOCK_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.items)) {
+                    _stockState = parsed;
+                    return _stockState;
+                }
+            }
+        } catch(_) {}
+        _stockState = _buildDefaultStockState();
+        return _stockState;
+    }
+
+    function saveStockState(skipCloud) {
+        const st = getStockState();
+        st.updatedAt = Date.now();
+        try { localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(st)); } catch(_) {}
+        if (!skipCloud && cloudSignedIn && fbDb) {
+            const payload = JSON.parse(JSON.stringify(st));
+            payload._isStockDoc = true;
+            fbDb.collection('projects').doc('__rinksys_stock_v1__').set(payload).catch(() => {});
+        }
+    }
+
+    function _applyCloudStockSnapshot(data) {
+        if (!data || !Array.isArray(data.items)) return;
+        const local = getStockState();
+        if ((Number(data.updatedAt) || 0) >= (Number(local.updatedAt) || 0)) {
+            _stockState = {
+                version: data.version || 1,
+                updatedAt: Number(data.updatedAt) || Date.now(),
+                items: data.items || [],
+                panelBatches: data.panelBatches || [],
+                allocations: data.allocations || [],
+                repairs: data.repairs || []
+            };
+            try { localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(_stockState)); } catch(_) {}
+            if (_appWorkspaceMode === 'stock') renderStockWorkspace();
+        }
+    }
+
+    function _calcStockUsageMaps() {
+        const st = getStockState();
+        const usedAlloc = {};
+        const newAlloc = {};
+        const usedByProj = {};
+        const newByProj = {};
+        const batchUsed = {};
+        (st.allocations || []).forEach(al => {
+            if (al.status === 'RETURNED') return;
+            if (al.batchId && al.panelQtyFromUsed > 0) {
+                batchUsed[al.batchId] = (batchUsed[al.batchId] || 0) + al.panelQtyFromUsed;
+            }
+            (al.lines || []).forEach(ln => {
+                if (ln.fromUsed > 0) {
+                    usedAlloc[ln.key] = (usedAlloc[ln.key] || 0) + ln.fromUsed;
+                    if (!usedByProj[ln.key]) usedByProj[ln.key] = [];
+                    usedByProj[ln.key].push({ proj: al.projectName, qty: ln.fromUsed, overflow: false });
+                }
+                if (ln.fromNew > 0) {
+                    newAlloc[ln.key] = (newAlloc[ln.key] || 0) + ln.fromNew;
+                    if (!newByProj[ln.key]) newByProj[ln.key] = [];
+                    newByProj[ln.key].push({ proj: al.projectName, qty: ln.fromNew, overflow: al.dealType === 'RENTAL' });
+                }
+            });
+        });
+        return { usedAlloc, newAlloc, usedByProj, newByProj, batchUsed };
+    }
+
+    function _extractCurrentProjectStockNeeds() {
+        const d = window.lastChecklistData || {};
+        const ov = d.overrides || {};
+        const getN = (k, def) => {
+            if (ov[k] === null) return 0;
+            if (ov[k] !== undefined) {
+                const n = parseInt(String(ov[k]).replace(/[^\d]/g, ''), 10);
+                return Number.isFinite(n) ? n : def;
+            }
+            return Number(def) || 0;
+        };
+        const panelType = String(d.panelType || document.getElementById('inTipoPanel')?.value || 'LITE').toUpperCase();
+        const barrierType = String(d.barrierType || document.getElementById('inTipoValla')?.value || 'ALUMINUM').toUpperCase();
+        const isPro = (panelType === 'PRO');
+        const isWood = (barrierType === 'WOOD');
+        const needs = [];
+        const add = (key, qty) => { if (qty > 0) needs.push({ key, qty: Math.round(qty) }); };
+
+        add(isPro ? 'pro_panels' : 'lite_panels', getN('panels', d.totalPanels));
+        add(isPro ? 'pegs_pro' : 'pegs_lite', getN('pegs', d.pegs));
+        if (isWood) {
+            add('wood_fence', getN('woodFences', d.woodFences));
+            add('wood_gate', getN('gates', d.gates));
+            add('wood_supports', getN('woodSupports', d.woodSupports));
+        } else {
+            add('std_barriers', getN('stdBarriers', d.straightBarriers));
+            add('gate_barriers', getN('gates', d.gates));
+            add('curved_barriers', getN('curves', d.curves));
+            add('barrier_base_std', getN('barrierSupports', d.barrierSupports));
+            add('barrier_base_crv', getN('curveSupports', d.curveSupports));
+        }
+        add('skates_total', getN('skates', d.skates));
+        add('skate_shelves', getN('shelves', d.shelves));
+        add('sharpener', getN('sharpener', d.sharpener));
+        add('rubber_floor', getN('rubber', d.rubber));
+        add('install_kit', getN('kit', d.kit));
+        add('skating_aids', getN('aids', d.aids));
+        add('unreal_snow', getN('snow', d.snow));
+        add('glide_booster', getN('glide', d.glide));
+        add('bumper_adult', getN('bumperA', d.bumperAdult));
+        add('bumper_child', getN('bumperC', d.bumperChild));
+        return { panelType, barrierType, needs };
+    }
+
+    function _previewProjectAllocation(dealType, needs) {
+        const st = getStockState();
+        const { usedAlloc, newAlloc } = _calcStockUsageMaps();
+        const isSale = (String(dealType || 'RENTAL').toUpperCase() === 'SALE');
+        return needs.map(n => {
+            const item = st.items.find(i => i.key === n.key);
+            const name = item ? item.name : n.key;
+            const availUsed = item ? Math.max(0, (Number(item.usedQty) || 0) - (usedAlloc[n.key] || 0)) : 0;
+            const availNew = item ? Math.max(0, (Number(item.newQty) || 0) - (newAlloc[n.key] || 0)) : 0;
+            let fromUsed = 0, fromNew = 0, shortage = 0;
+            if (isSale) {
+                fromNew = Math.min(n.qty, availNew);
+                shortage = Math.max(0, n.qty - fromNew);
+            } else {
+                fromUsed = Math.min(n.qty, availUsed);
+                const rem = n.qty - fromUsed;
+                if (rem > 0) {
+                    fromNew = Math.min(rem, availNew);
+                    shortage = Math.max(0, rem - fromNew);
+                }
+            }
+            return { key: n.key, name, qty: n.qty, fromUsed, fromNew, shortage, availUsed, availNew };
+        });
+    }
+
+    function setStockSubTab(tab) {
+        _stockSubTab = tab;
+        ['used', 'new', 'batches', 'allocs', 'repairs'].forEach(t => {
+            document.getElementById('stkTab-' + t)?.classList.toggle('active', t === tab);
+        });
+        renderStockWorkspace();
+    }
+
+    function updateStockItemField(key, field, val) {
+        const st = getStockState();
+        const item = st.items.find(i => i.key === key);
+        if (!item) return;
+        item[field] = (field === 'eta' || field === 'name') ? String(val || '').trim() : Math.max(0, parseInt(val, 10) || 0);
+        saveStockState();
+        renderStockWorkspace();
+    }
+
+    function updateBatchTotal(batchId, val) {
+        const st = getStockState();
+        const b = st.panelBatches.find(x => x.id === batchId);
+        if (!b) return;
+        b.total = Math.max(0, parseInt(val, 10) || 0);
+        saveStockState();
+        renderStockWorkspace();
+    }
+
+    function addStockItemPrompt() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const name = prompt(isEs ? 'Nombre del producto:' : 'Product name:');
+        if (!name || !name.trim()) return;
+        const st = getStockState();
+        const key = 'custom_' + Date.now();
+        st.items.push({ key, name: name.trim().toUpperCase(), cat: 'ACCESSORIES', newQty: 0, usedQty: 0, onOrder: 0, eta: '' });
+        saveStockState();
+        renderStockWorkspace();
+    }
+
+    function addRepairLogPrompt() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const name = prompt(isEs ? 'Material a reparar / dañado:' : 'Damaged / repair item:');
+        if (!name || !name.trim()) return;
+        const qty = parseInt(prompt(isEs ? 'Cantidad reparable:' : 'Repairable qty:', '1'), 10) || 0;
+        const note = prompt(isEs ? 'Observaciones:' : 'Notes:', '') || '';
+        const st = getStockState();
+        st.repairs.unshift({ id: 'rep_' + Date.now(), itemName: name.trim().toUpperCase(), repairable: qty, nonRepairable: 0, note, date: new Date().toLocaleDateString() });
+        saveStockState();
+        renderStockWorkspace();
+    }
+
+    function deleteRepairRow(id) {
+        const st = getStockState();
+        st.repairs = (st.repairs || []).filter(r => r.id !== id);
+        saveStockState();
+        renderStockWorkspace();
+    }
+
+    function resetStockToBaseline() {
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        if (!confirm(isEs ? '¿Restablecer todo el stock a los números iniciales del Excel?' : 'Reset all stock quantities and allocations back to the Excel baseline?')) return;
+        _stockState = _buildDefaultStockState();
+        saveStockState();
+        renderStockWorkspace();
+    }
+
+    function exportStockCsv() {
+        const st = getStockState();
+        const { usedAlloc, newAlloc } = _calcStockUsageMaps();
+        const rows = [['CATEGORY', 'PRODUCT', 'USED TOTAL', 'USED OUT', 'USED AVAILABLE', 'NEW TOTAL', 'NEW OUT', 'NEW AVAILABLE', 'ON ORDER', 'ETA']];
+        st.items.forEach(it => {
+            const uOut = usedAlloc[it.key] || 0;
+            const nOut = newAlloc[it.key] || 0;
+            rows.push([
+                it.cat, `"${it.name.replace(/"/g, '""')}"`,
+                it.usedQty, uOut, (it.usedQty - uOut),
+                it.newQty, nOut, (it.newQty - nOut),
+                it.onOrder || 0, it.eta || ''
+            ]);
+        });
+        const csv = rows.map(r => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `RINKSYS_STOCK_${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function closeStockActionModal() {
+        const m = document.getElementById('stockActionModal');
+        if (m) m.style.display = 'none';
+    }
+
+    function openAllocateProjectModal() {
+        if (typeof calcular === 'function') calcular(false);
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const projName = (getCurrentProjectName() || (document.getElementById('inCliente')?.value || '').split('\n')[0] || 'CURRENT PROJECT').trim().toUpperCase();
+        const dealType = (document.getElementById('inOperacion')?.value || 'RENTAL').toUpperCase();
+        const { panelType, barrierType, needs } = _extractCurrentProjectStockNeeds();
+        const preview = _previewProjectAllocation(dealType, needs);
+        const st = getStockState();
+        const { batchUsed } = _calcStockUsageMaps();
+        const matchingBatches = (st.panelBatches || []).filter(b => b.panelType === panelType);
+
+        document.getElementById('stockActionModalTitle').textContent = isEs
+            ? `📤 ASIGNAR STOCK — ${projName}`
+            : `📤 ALLOCATE STOCK — ${projName}`;
+
+        const batchOptions = `<option value="">${isEs ? '— Sin lote específico —' : '— No specific batch —'}</option>` +
+            matchingBatches.map(b => {
+                const avail = Math.max(0, b.total - (batchUsed[b.id] || 0));
+                return `<option value="${b.id}">${b.panelType} ${b.colorName} (${avail} / ${b.total} ${isEs ? 'disp.' : 'avail'})</option>`;
+            }).join('');
+
+        const hasOverflow = preview.some(p => p.fromNew > 0 && dealType === 'RENTAL');
+        const hasShortage = preview.some(p => p.shortage > 0);
+
+        document.getElementById('stockActionModalBody').innerHTML = `
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:10px; padding:8px 10px; background:rgba(15,22,35,0.65); border:1px solid var(--border); border-radius:9px; font-size:11.5px;">
+                <div><strong>${projName}</strong> · ${dealType} · ${panelType} · ${barrierType}</div>
+                ${dealType === 'RENTAL' ? `<div style="display:flex; align-items:center; gap:6px;"><span style="color:var(--secondary); font-size:10.5px; font-weight:700;">${isEs ? 'LOTE PANELES:' : 'PANEL BATCH:'}</span><select id="stkAllocBatchSel" style="width:auto; padding:4px 8px; font-size:11px; border-radius:7px;">${batchOptions}</select></div>` : ''}
+            </div>
+            ${hasOverflow ? `<div style="background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.4); color:#fbbf24; padding:8px 10px; border-radius:8px; font-size:11.5px; font-weight:700; margin-bottom:10px;">⚡ ${isEs ? 'Stock USADO insuficiente en algunos artículos — se tomará automáticamente del stock NUEVO (marcado en ámbar).' : 'USED stock is short on some items — automatically pulling overflow from NEW stock (highlighted in amber).'}</div>` : ''}
+            ${hasShortage ? `<div style="background:rgba(239,68,68,0.16); border:1px solid rgba(239,68,68,0.4); color:#f87171; padding:8px 10px; border-radius:8px; font-size:11.5px; font-weight:700; margin-bottom:10px;">⚠️ ${isEs ? 'Falta stock total (USADO + NUEVO) en los artículos marcados en rojo.' : 'Total stock (USED + NEW) is short on items highlighted in red.'}</div>` : ''}
+            <table class="stock-table">
+                <thead>
+                    <tr>
+                        <th>${isEs ? 'MATERIAL' : 'ITEM'}</th>
+                        <th style="text-align:center;">${isEs ? 'NECES.' : 'NEED'}</th>
+                        <th style="text-align:center;">♻️ USED</th>
+                        <th style="text-align:center;">✨ NEW</th>
+                        <th style="text-align:center;">⚠️ ${isEs ? 'FALTA' : 'SHORT'}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${preview.map(p => `<tr>
+                        <td style="font-weight:700;">${p.name}</td>
+                        <td style="text-align:center; font-weight:700;">${p.qty}</td>
+                        <td style="text-align:center; color:#34d399; font-weight:700;">${p.fromUsed || '—'}</td>
+                        <td style="text-align:center; ${p.fromNew > 0 && dealType === 'RENTAL' ? 'color:#fbbf24; font-weight:800;' : 'color:#38bdf8; font-weight:700;'}">${p.fromNew || '—'}</td>
+                        <td style="text-align:center; ${p.shortage > 0 ? 'color:#f87171; font-weight:800;' : 'color:var(--secondary);'}">${p.shortage || '—'}</td>
+                    </tr>`).join('')}
+                </tbody>
+            </table>
+        `;
+
+        document.getElementById('stockActionModalFoot').innerHTML = `
+            <button type="button" class="sub-action-btn" onclick="closeStockActionModal()">${isEs ? 'CANCELAR' : 'CANCEL'}</button>
+            <button type="button" onclick="confirmStockAllocation()" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:9px; padding:8px 16px; font-size:11.5px; font-weight:800; cursor:pointer;">✓ ${isEs ? 'CONFIRMAR Y DESCONTAR' : 'CONFIRM & DEDUCT STOCK'}</button>
+        `;
+        document.getElementById('stockActionModal').style.display = 'flex';
+    }
+
+    function confirmStockAllocation() {
+        const projName = (getCurrentProjectName() || (document.getElementById('inCliente')?.value || '').split('\n')[0] || 'PROJECT').trim().toUpperCase();
+        const dealType = (document.getElementById('inOperacion')?.value || 'RENTAL').toUpperCase();
+        const { panelType, barrierType, needs } = _extractCurrentProjectStockNeeds();
+        const preview = _previewProjectAllocation(dealType, needs);
+        const batchId = document.getElementById('stkAllocBatchSel')?.value || '';
+        const panelKey = (panelType === 'PRO') ? 'pro_panels' : 'lite_panels';
+        const panelLine = preview.find(p => p.key === panelKey);
+        const st = getStockState();
+
+        // If SALE, permanently deduct from NEW stock immediately
+        if (dealType === 'SALE') {
+            preview.forEach(p => {
+                const it = st.items.find(i => i.key === p.key);
+                if (it && p.fromNew > 0) it.newQty = Math.max(0, (Number(it.newQty) || 0) - p.fromNew);
+            });
+            st.allocations.unshift({
+                id: 'alloc_' + Date.now(),
+                projectName: projName,
+                dealType: 'SALE',
+                panelType,
+                barrierType,
+                batchId: '',
+                panelQtyFromUsed: 0,
+                date: new Date().toLocaleDateString(),
+                status: 'RETURNED', // permanent sale already deducted from newQty
+                note: 'Permanent Sale (deducted from NEW)',
+                lines: preview.map(p => ({ key: p.key, name: p.name, qty: p.qty, fromUsed: 0, fromNew: p.fromNew }))
+            });
+        } else {
+            st.allocations.unshift({
+                id: 'alloc_' + Date.now(),
+                projectName: projName,
+                dealType: 'RENTAL',
+                panelType,
+                barrierType,
+                batchId,
+                panelQtyFromUsed: panelLine ? panelLine.fromUsed : 0,
+                date: new Date().toLocaleDateString(),
+                status: 'OUT',
+                lines: preview.map(p => ({ key: p.key, name: p.name, qty: p.qty, fromUsed: p.fromUsed, fromNew: p.fromNew }))
+            });
+        }
+        saveStockState();
+        closeStockActionModal();
+        setStockSubTab('allocs');
+    }
+
+    function openReturnStockModal(allocId) {
+        const st = getStockState();
+        const al = (st.allocations || []).find(a => a.id === allocId);
+        if (!al) return;
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        document.getElementById('stockActionModalTitle').textContent = isEs
+            ? `↩️ DEVOLVER A STOCK USADO — ${al.projectName}`
+            : `↩️ RETURN TO USED STOCK — ${al.projectName}`;
+
+        document.getElementById('stockActionModalBody').innerHTML = `
+            <p style="font-size:11.5px; color:var(--secondary); margin:0 0 10px 0;">
+                ${isEs ? 'Todo el material devuelto (incluido lo que salió de NUEVO) pasará automáticamente a STOCK USADO. Si algo vuelve dañado o falta, indícalo abajo para registrarlo en Reparaciones:'
+                       : 'All returned material (including items originally pulled from NEW) will automatically move into USED STOCK. Enter any damaged or missing quantities below to log them in Repairs:'}
+            </p>
+            <table class="stock-table">
+                <thead>
+                    <tr>
+                        <th>${isEs ? 'MATERIAL' : 'ITEM'}</th>
+                        <th style="text-align:center;">♻️ USED</th>
+                        <th style="text-align:center;">✨ NEW → USED</th>
+                        <th style="text-align:center;">🔧 ${isEs ? 'DAÑADO' : 'DAMAGED'}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${(al.lines || []).map((ln, idx) => `<tr>
+                        <td style="font-weight:700;">${ln.name}</td>
+                        <td style="text-align:center;">${ln.fromUsed}</td>
+                        <td style="text-align:center; ${ln.fromNew > 0 ? 'color:#fbbf24; font-weight:800;' : ''}">${ln.fromNew}</td>
+                        <td style="text-align:center;"><input type="number" min="0" max="${ln.fromUsed + ln.fromNew}" value="0" id="stkRetDmg_${idx}" class="stock-qty-inp" style="width:58px !important;"></td>
+                    </tr>`).join('')}
+                </tbody>
+            </table>
+        `;
+        document.getElementById('stockActionModalFoot').innerHTML = `
+            <button type="button" class="sub-action-btn" onclick="closeStockActionModal()">${isEs ? 'CANCELAR' : 'CANCEL'}</button>
+            <button type="button" onclick="confirmStockReturn('${al.id}')" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:9px; padding:8px 16px; font-size:11.5px; font-weight:800; cursor:pointer;">✓ ${isEs ? 'CONFIRMAR DEVOLUCIÓN A USADO' : 'CONFIRM RETURN TO USED'}</button>
+        `;
+        document.getElementById('stockActionModal').style.display = 'flex';
+    }
+
+    function confirmStockReturn(allocId) {
+        const st = getStockState();
+        const al = (st.allocations || []).find(a => a.id === allocId);
+        if (!al || al.status === 'RETURNED') return;
+        const today = new Date().toLocaleDateString();
+
+        (al.lines || []).forEach((ln, idx) => {
+            const dmg = Math.max(0, Math.min(ln.fromUsed + ln.fromNew, parseInt(document.getElementById('stkRetDmg_' + idx)?.value, 10) || 0));
+            const it = st.items.find(i => i.key === ln.key);
+            if (it) {
+                // Transfer items that left from NEW permanently into USED total
+                if (ln.fromNew > 0) {
+                    it.newQty = Math.max(0, (Number(it.newQty) || 0) - ln.fromNew);
+                    it.usedQty = (Number(it.usedQty) || 0) + ln.fromNew;
+                }
+                // Subtract damaged items from USED total and record in Repair Log
+                if (dmg > 0) {
+                    it.usedQty = Math.max(0, (Number(it.usedQty) || 0) - dmg);
+                    st.repairs.unshift({
+                        id: 'rep_' + Date.now() + '_' + idx,
+                        itemName: ln.name,
+                        repairable: dmg,
+                        nonRepairable: 0,
+                        note: `Returned from ${al.projectName}`,
+                        date: today
+                    });
+                }
+            }
+        });
+        al.status = 'RETURNED';
+        al.returnedDate = today;
+        saveStockState();
+        closeStockActionModal();
+        renderStockWorkspace();
+    }
+
+    function renderStockWorkspace() {
+        const st = getStockState();
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const { usedAlloc, newAlloc, usedByProj, newByProj, batchUsed } = _calcStockUsageMaps();
+
+        // KPI Summary Row
+        const getAvail = (key, pool) => {
+            const it = st.items.find(i => i.key === key);
+            if (!it) return 0;
+            return pool === 'used' ? (it.usedQty - (usedAlloc[key] || 0)) : (it.newQty - (newAlloc[key] || 0));
+        };
+        const activeOutCount = (st.allocations || []).filter(a => a.status === 'OUT').length;
+        const kpiEl = document.getElementById('stockKpiRow');
+        if (kpiEl) {
+            kpiEl.innerHTML = `
+                <div class="stock-kpi-card"><span class="stock-kpi-lbl">LITE PANELS (${isEs ? 'DISP.' : 'AVAIL'})</span><span class="stock-kpi-val">${getAvail('lite_panels','used')} <span style="font-size:11px; color:var(--secondary);">USED</span> · ${getAvail('lite_panels','new')} <span style="font-size:11px; color:var(--secondary);">NEW</span></span></div>
+                <div class="stock-kpi-card"><span class="stock-kpi-lbl">PRO PANELS (${isEs ? 'DISP.' : 'AVAIL'})</span><span class="stock-kpi-val">${getAvail('pro_panels','used')} <span style="font-size:11px; color:var(--secondary);">USED</span> · ${getAvail('pro_panels','new')} <span style="font-size:11px; color:var(--secondary);">NEW</span></span></div>
+                <div class="stock-kpi-card"><span class="stock-kpi-lbl">${isEs ? 'VALLAS ALU / MADERA' : 'ALU / WOOD BARRIERS'}</span><span class="stock-kpi-val">${getAvail('std_barriers','used')} <span style="font-size:11px; color:var(--secondary);">ALU</span> · ${getAvail('wood_fence','used')} <span style="font-size:11px; color:var(--secondary);">WOOD</span></span></div>
+                <div class="stock-kpi-card"><span class="stock-kpi-lbl">${isEs ? 'PROYECTOS FUERA' : 'ACTIVE RENTALS OUT'}</span><span class="stock-kpi-val">${activeOutCount}</span></div>
+            `;
+        }
+
+        const panel = document.getElementById('stockSubPanel');
+        if (!panel) return;
+
+        if (_stockSubTab === 'used' || _stockSubTab === 'new') {
+            const isUsed = (_stockSubTab === 'used');
+            const cats = ['ALL', 'PANELS', 'BARRIERS', 'SPECIALS', 'SKATES', 'EQUIPMENT', 'ACCESSORIES'];
+            const filtered = st.items.filter(it => {
+                if (_stockFilterCat !== 'ALL' && it.cat !== _stockFilterCat) return false;
+                if (_stockSearchQuery && !it.name.toLowerCase().includes(_stockSearchQuery.toLowerCase())) return false;
+                return true;
+            });
+            panel.innerHTML = `
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                        ${cats.map(c => `<button type="button" class="office-preset-btn${_stockFilterCat === c ? ' active' : ''}" onclick="_stockFilterCat='${c}'; renderStockWorkspace();">${c}</button>`).join('')}
+                    </div>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <input type="text" value="${_escHtmlAttr(_stockSearchQuery)}" placeholder="${isEs ? 'Buscar producto...' : 'Search product...'}" oninput="_stockSearchQuery=this.value; renderStockWorkspace();" style="width:170px; padding:5px 9px; font-size:11.5px; border-radius:8px;" autocomplete="off">
+                        <button type="button" class="sub-action-btn sub-action-btn-accent" onclick="addStockItemPrompt()">+ ${isEs ? 'PRODUCTO' : 'ITEM'}</button>
+                    </div>
+                </div>
+                <div class="stock-table-wrap">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>${isEs ? 'PRODUCTO' : 'PRODUCT'}</th>
+                                <th style="text-align:center;">${isEs ? 'EN STOCK' : 'IN STOCK'}</th>
+                                <th>${isEs ? 'ASIGNADO A PROYECTOS' : 'ALLOCATED OUT'}</th>
+                                <th style="text-align:center;">${isEs ? 'DISPONIBLE' : 'AVAILABLE'}</th>
+                                ${!isUsed ? `<th style="text-align:center;">${isEs ? 'PEDIDO' : 'ON ORDER'}</th><th style="text-align:center;">ETA</th>` : ''}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filtered.map(it => {
+                                const total = isUsed ? (Number(it.usedQty) || 0) : (Number(it.newQty) || 0);
+                                const out = isUsed ? (usedAlloc[it.key] || 0) : (newAlloc[it.key] || 0);
+                                const avail = total - out;
+                                const chips = (isUsed ? usedByProj[it.key] : newByProj[it.key]) || [];
+                                const pillCls = avail <= 0 ? 'stock-avail-out' : (avail <= 5 ? 'stock-avail-low' : 'stock-avail-ok');
+                                return `<tr>
+                                    <td><div style="font-weight:700; color:var(--primary);">${it.name}</div><div style="font-size:9.5px; color:var(--secondary);">${it.cat}</div></td>
+                                    <td style="text-align:center;"><input type="number" min="0" value="${total}" class="stock-qty-inp" onchange="updateStockItemField('${it.key}','${isUsed ? 'usedQty' : 'newQty'}',this.value)"></td>
+                                    <td>${chips.length ? chips.map(c => `<span class="stock-alloc-chip${c.overflow ? ' overflow-new' : ''}">${c.overflow ? '⚡ ' : ''}${_escHtmlAttr(c.proj)}: ${c.qty}</span>`).join('') : '<span style="color:var(--secondary); font-size:11px;">—</span>'}</td>
+                                    <td style="text-align:center;"><span class="stock-avail-pill ${pillCls}">${avail}</span></td>
+                                    ${!isUsed ? `<td style="text-align:center;"><input type="number" min="0" value="${it.onOrder || 0}" class="stock-qty-inp" style="width:54px !important;" onchange="updateStockItemField('${it.key}','onOrder',this.value)"></td>
+                                    <td style="text-align:center;"><input type="text" value="${_escHtmlAttr(it.eta || '')}" placeholder="YYYY-MM-DD" class="stock-qty-inp" style="width:94px !important; font-size:10.5px !important;" onchange="updateStockItemField('${it.key}','eta',this.value)" autocomplete="off"></td>` : ''}
+                                </tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        } else if (_stockSubTab === 'batches') {
+            panel.innerHTML = `
+                <div style="font-size:12px; color:var(--secondary); margin-bottom:12px;">
+                    ${isEs ? 'Control de lotes de paneles USADOS por color — los paneles de distintos lotes no son compatibles entre sí.'
+                           : 'Color-coded USED panel compatibility batches — keep panels within the same color batch together.'}
+                </div>
+                <div class="stock-batch-grid">
+                    ${(st.panelBatches || []).map(b => {
+                        const out = batchUsed[b.id] || 0;
+                        const avail = b.total - out;
+                        const pillCls = avail <= 0 ? 'stock-avail-out' : (avail <= 10 ? 'stock-avail-low' : 'stock-avail-ok');
+                        return `<div class="stock-batch-card">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                                <div style="display:flex; align-items:center; gap:7px; font-weight:800; font-size:13px;">
+                                    <span class="stock-color-dot" style="background:${b.colorHex};"></span>
+                                    <span>${b.panelType} — ${b.colorName}</span>
+                                </div>
+                                <span class="stock-avail-pill ${pillCls}">${avail} ${isEs ? 'disp.' : 'avail'}</span>
+                            </div>
+                            <div style="font-size:11px; color:var(--secondary);">${b.sizeNote || ''} ${b.note ? '· ' + b.note : ''}</div>
+                            <div style="display:flex; align-items:center; justify-content:space-between; padding-top:6px; border-top:1px solid var(--border); font-size:11px;">
+                                <span style="color:var(--secondary);">${isEs ? 'Total lote:' : 'Batch total:'}</span>
+                                <input type="number" min="0" value="${b.total}" class="stock-qty-inp" onchange="updateBatchTotal('${b.id}', this.value)">
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            `;
+        } else if (_stockSubTab === 'allocs') {
+            const allocs = st.allocations || [];
+            if (!allocs.length) {
+                panel.innerHTML = `<div style="text-align:center; padding:24px; color:var(--secondary); font-size:12.5px;">
+                    ${isEs ? 'No hay proyectos asignados al stock todavía. Carga un proyecto y pulsa "📤 ASIGNAR STOCK" arriba.'
+                           : 'No projects allocated from stock yet. Load a project and click "📤 ALLOCATE CURRENT PROJECT" above.'}
+                </div>`;
+            } else {
+                panel.innerHTML = `<div style="display:flex; flex-direction:column; gap:10px;">
+                    ${allocs.map(al => {
+                        const isOut = al.status === 'OUT';
+                        const usedNewOverflow = al.dealType === 'RENTAL' && (al.lines || []).some(l => l.fromNew > 0);
+                        return `<div class="stock-batch-card">
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                                <div>
+                                    <span style="font-weight:800; font-size:13px;">${_escHtmlAttr(al.projectName)}</span>
+                                    <span style="font-size:10.5px; color:var(--secondary); margin-left:6px;">${al.dealType} · ${al.panelType} · ${al.barrierType} · ${al.date}</span>
+                                    ${usedNewOverflow ? `<span class="stock-alloc-chip overflow-new" style="margin-left:6px;">⚡ USED → NEW</span>` : ''}
+                                </div>
+                                <div>
+                                    ${isOut
+                                        ? `<button type="button" onclick="openReturnStockModal('${al.id}')" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:8px; padding:6px 12px; font-size:11px; font-weight:800; cursor:pointer;">↩️ ${isEs ? 'DEVOLVER A USADO' : 'RETURN TO USED'}</button>`
+                                        : `<span class="stock-avail-pill stock-avail-ok">${al.dealType === 'SALE' ? '✓ SOLD' : ('✓ RETURNED ' + (al.returnedDate || ''))}</span>`}
+                                </div>
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;">
+                                ${(al.lines || []).map(l => `<span class="stock-alloc-chip${l.fromNew > 0 && al.dealType === 'RENTAL' ? ' overflow-new' : ''}">${l.name}: ${l.fromUsed > 0 ? l.fromUsed + 'U' : ''}${l.fromUsed > 0 && l.fromNew > 0 ? '+' : ''}${l.fromNew > 0 ? l.fromNew + 'N' : ''}</span>`).join('')}
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>`;
+            }
+        } else if (_stockSubTab === 'repairs') {
+            const reps = st.repairs || [];
+            panel.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <span style="font-size:12px; color:var(--secondary);">${isEs ? 'Material dañado o pendiente de reparación (se registra automáticamente al devolver proyectos).' : 'Damaged / repairable equipment log (auto-populated when projects return with damaged items).'}</span>
+                    <button type="button" class="sub-action-btn sub-action-btn-accent" onclick="addRepairLogPrompt()">+ ${isEs ? 'AÑADIR' : 'ADD ENTRY'}</button>
+                </div>
+                <div class="stock-table-wrap">
+                    <table class="stock-table">
+                        <thead><tr><th>${isEs ? 'MATERIAL' : 'ITEM'}</th><th style="text-align:center;">${isEs ? 'REPARABLE' : 'REPAIRABLE'}</th><th style="text-align:center;">${isEs ? 'NO REP.' : 'SCRAP'}</th><th>${isEs ? 'NOTAS' : 'NOTES'}</th><th></th></tr></thead>
+                        <tbody>
+                            ${reps.map(r => `<tr>
+                                <td style="font-weight:700;">${_escHtmlAttr(r.itemName)}</td>
+                                <td style="text-align:center; font-weight:700; color:#fbbf24;">${r.repairable || 0}</td>
+                                <td style="text-align:center; font-weight:700; color:#f87171;">${r.nonRepairable || 0}</td>
+                                <td style="color:var(--secondary);">${_escHtmlAttr(r.note || '')} ${r.date ? '(' + r.date + ')' : ''}</td>
+                                <td style="text-align:right;"><button type="button" onclick="deleteRepairRow('${r.id}')" style="background:transparent; border:none; color:#f87171; font-weight:800; cursor:pointer;">✕</button></td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
