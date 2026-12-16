@@ -5965,14 +5965,13 @@
 
         const pallets = [];
 
-        // 1) Create evenly balanced Panel Pallets (LITE <= 30/pallet, PRO <= 25/pallet)
+        // 1) Fill complete Panel Pallets first (LITE = 30/pallet, PRO = 25/pallet), remainder on last pallet
         const panelPallets = [];
         if (totalPanels > 0) {
-            const numPP = Math.max(1, Math.ceil(totalPanels / panelSpec.maxPerPallet));
-            const baseCount = Math.floor(totalPanels / numPP);
-            const rem = totalPanels % numPP;
-            for (let i = 0; i < numPP; i++) {
-                const qty = baseCount + (i < rem ? 1 : 0);
+            let remPanels = totalPanels;
+            while (remPanels > 0) {
+                const qty = Math.min(panelSpec.maxPerPallet, remPanels);
+                remPanels -= qty;
                 const hMm = Math.round((panelSpec.baseMm + qty * panelSpec.thickMm) / 10) * 10;
                 const p = {
                     palletQty: 1,
