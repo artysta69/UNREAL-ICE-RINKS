@@ -836,18 +836,20 @@
             display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
         }
         .home-recent-title { font-size: 11px; font-weight: 800; letter-spacing: 0.7px; color: var(--secondary); text-transform: uppercase; }
-        .home-recent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-        .home-proj-card {
-            background: rgba(11, 17, 28, 0.7); border: 1px solid var(--border); border-radius: 11px;
-            padding: 10px 11px; display: flex; flex-direction: column; gap: 6px;
+        .home-recent-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+        .home-proj-row {
+            background: rgba(11, 17, 28, 0.7); border: 1px solid var(--border); border-radius: 9px;
+            padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
         }
-        body.theme-light .home-proj-card { background: #f8fafc; }
-        .home-proj-name { font-size: 12px; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .home-proj-meta { font-size: 10.5px; color: var(--secondary); }
-        .home-proj-btns { display: flex; gap: 6px; margin-top: 2px; }
+        body.theme-light .home-proj-row { background: #f8fafc; }
+        .home-proj-row:hover { border-color: var(--accent); }
+        .home-proj-main { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+        .home-proj-name { font-size: 11.5px; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .home-proj-meta { font-size: 10px; color: var(--secondary); white-space: nowrap; flex-shrink: 0; }
+        .home-proj-btns { display: inline-flex; gap: 4px; flex-shrink: 0; }
         .home-proj-btns button {
-            flex: 1; padding: 5px 7px; border-radius: 7px; font-size: 10.5px; font-weight: 700; cursor: pointer;
-            border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--primary); font-family: inherit;
+            padding: 4px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer;
+            border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--primary); font-family: inherit; white-space: nowrap;
         }
         .home-proj-btns button.btn-off-go { background: var(--accent-bg); color: var(--accent-bright); border-color: rgba(0, 168, 120, 0.35); }
         body.theme-light .home-proj-btns button.btn-off-go { color: var(--accent-dark); }
@@ -1250,17 +1252,35 @@
         </div>
         <div class="home-recent-box">
             <div class="home-recent-head">
-                <span class="home-recent-title" id="homeRecentTitle">RECENT CLOUD &amp; SAVED PROJECTS</span>
+                <span class="home-recent-title" id="homeRecentTitle">ALL PROJECTS (A–Z)</span>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button type="button" class="sub-action-btn sub-action-btn-accent" onclick="startNewProjectInMode('office')">
+                    <button type="button" class="sub-action-btn sub-action-btn-accent" onclick="openNewProjectModal('office')">
                         <span>+</span> <span id="homeNewProjBtn">NEW PROJECT</span>
                     </button>
                     <button type="button" class="sub-action-btn" onclick="openProjectsModal()">
-                        <span id="homeAllProjBtn">VIEW ALL</span>
+                        <span id="homeAllProjBtn">MANAGE</span>
                     </button>
                 </div>
             </div>
             <div id="homeRecentProjectsGrid" class="home-recent-grid"></div>
+        </div>
+    </div>
+
+    <!-- NEW PROJECT NAME MODAL (FOR AUTOSAVE FROM START) -->
+    <div id="newProjectNameModal" class="modal-overlay" style="display:none; z-index:10060;" onclick="if(event.target===this) closeNewProjectModal()">
+        <div class="modal-box" style="max-width:420px; width:94%;">
+            <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 id="newProjModalTitle" style="margin:0; font-size:15px; color:var(--accent-bright);">NEW PROJECT / PROFORMA</h2>
+                <button type="button" onclick="closeNewProjectModal()" style="background:transparent; border:1px solid var(--border); color:var(--primary); width:30px; height:30px; border-radius:8px; font-size:15px; cursor:pointer;">✕</button>
+            </div>
+            <div class="modal-body" style="padding:16px 18px; display:flex; flex-direction:column; gap:10px;">
+                <label for="newProjNameInput" id="newProjModalLbl" style="font-size:11px; font-weight:700; color:var(--secondary); letter-spacing:0.5px;">PROJECT NAME (AUTOSAVES AUTOMATICALLY):</label>
+                <input type="text" id="newProjNameInput" autocomplete="off" placeholder="e.g. MADRID NAVIDAD 2026" onkeydown="if(event.key==='Enter') confirmNewProjectModal()" style="width:100%; box-sizing:border-box; padding:10px 12px; font-size:13px; font-weight:700; border-radius:9px;">
+            </div>
+            <div class="modal-footer" style="padding:10px 18px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="sub-action-btn" onclick="closeNewProjectModal()" id="newProjModalCancel">CANCEL</button>
+                <button type="button" onclick="confirmNewProjectModal()" id="newProjModalConfirm" style="background:var(--accent); color:var(--accent-fg); border:none; border-radius:9px; padding:8px 16px; font-size:11.5px; font-weight:800; cursor:pointer;">CREATE &amp; OPEN</button>
+            </div>
         </div>
     </div>
 
@@ -1936,6 +1956,7 @@
         }
         if (typeof scheduleWeatherUpdate === 'function') scheduleWeatherUpdate(valProyecto);
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
+        if (typeof saveLiveDraft === 'function') saveLiveDraft();
         if (typeof updateSavePulseState === 'function') updateSavePulseState();
     }
     function openNotesModal() {
@@ -4607,6 +4628,7 @@
         if (sk > 0) summaryLines.push('Skate Pairs: ' + sk + (sh > 0 ? ' | Shelves: ' + sh : ''));
         lastSummaryText = summaryLines.join('\n');
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
+        if (typeof saveLiveDraft === 'function') saveLiveDraft();
 
         const mainCanvas = document.getElementById('croquisPista');
         if (viewMode === '3d') {
@@ -4984,7 +5006,8 @@
                 name: (el.value || '').trim().toUpperCase(),
                 qty: parseInt(document.getElementsByClassName('oCantInput')[idx]?.value, 10) || 0
             })).filter(x => x.name && x.qty > 0),
-            materialOverrides: { ...materialOverrides }
+            materialOverrides: { ...materialOverrides },
+            proforma: (typeof _collectProformaSnapshot === 'function') ? _collectProformaSnapshot() : null
         };
     }
     let _pendingAutoSaveImmediate = false;
@@ -5344,9 +5367,15 @@
         _isLoadingProject = false;
         updateSavePulseState();
         closeProjectsModal();
+        if (item.proforma && typeof _applyProformaSnapshot === 'function') {
+            _applyProformaSnapshot(item.proforma);
+        } else {
+            _officeInitialized = false;
+        }
+        if (typeof saveLiveDraft === 'function') saveLiveDraft();
         if (typeof _appWorkspaceMode !== 'undefined') {
             if (_appWorkspaceMode === 'office') {
-                initOfficeProformaState(true);
+                initOfficeProformaState(!item.proforma);
                 renderOfficeWorkspace();
             } else if (_appWorkspaceMode === 'home') {
                 setAppWorkspaceMode('warehouse');
@@ -6864,9 +6893,9 @@
         setTxt('homeWhB2', '✓ Warehouse Checklist', '✓ Checklist de Almacén');
         setTxt('homeWhB3', '✓ Auto Pallet Packing List', '✓ Packing List Automático');
         setTxt('homeWhB4', '✓ GPS, Weather & Travel', '✓ GPS, Tiempo y Viajes');
-        setTxt('homeRecentTitle', 'RECENT CLOUD & SAVED PROJECTS', 'PROYECTOS RECIENTES (NUBE Y LOCAL)');
+        setTxt('homeRecentTitle', 'ALL PROJECTS (A–Z)', 'TODOS LOS PROYECTOS (A–Z)');
         setTxt('homeNewProjBtn', 'NEW PROJECT', 'NUEVO PROYECTO');
-        setTxt('homeAllProjBtn', 'VIEW ALL', 'VER TODOS');
+        setTxt('homeAllProjBtn', 'MANAGE', 'GESTIONAR');
         setTxt('lblOffDeal', 'DEAL', 'OPERACIÓN');
         setTxt('lblOffPanel', 'PANEL', 'PANEL');
         setTxt('lblOffBarriers', 'BARRIER TYPE', 'TIPO VALLAS');
@@ -6922,13 +6951,20 @@
                 if (typeof autoResizeAllTextareas === 'function') autoResizeAllTextareas();
             });
         }
+        if (typeof saveLiveDraft === 'function') saveLiveDraft();
     }
 
     function renderHomeRecentProjects() {
         const grid = document.getElementById('homeRecentProjectsGrid');
         if (!grid) return;
         const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
-        const list = (typeof getSavedProjects === 'function') ? getSavedProjects().slice(0, 6) : [];
+        const list = (typeof getSavedProjects === 'function')
+            ? getSavedProjects().slice().sort((a, b) => {
+                const na = (a.projectName || a.name || '').trim();
+                const nb = (b.projectName || b.name || '').trim();
+                return na.localeCompare(nb, undefined, { sensitivity: 'base' });
+            })
+            : [];
         if (!list.length) {
             grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:16px; color:var(--secondary); font-size:12px;">
                 ${isEs ? 'Aún no hay proyectos guardados. Pulsa NUEVO PROYECTO o IMPORTAR PROFORMA para empezar.' : 'No saved projects yet. Click NEW PROJECT or IMPORT PROFORMA to get started.'}
@@ -6939,20 +6975,57 @@
             const pL = parseInt(p.pLargo, 10) || 10;
             const pW = parseInt(p.pAncho, 10) || 10;
             const area = pL * pW * 2;
-            const deal = (p.operacion || 'RENTAL').toUpperCase();
-            const pan = (p.tipoPanel || 'LITE').toUpperCase();
             const name = _escHtmlAttr((p.projectName || p.name || 'PROJECT').toUpperCase());
             const cloudTag = p._inCloud ? '☁️ ' : '';
             const safeId = _escHtmlAttr(String(p.id));
-            return `<div class="home-proj-card">
-                <div class="home-proj-name" title="${name}">${cloudTag}${name}</div>
-                <div class="home-proj-meta">${pL * 2}×${pW}m (${area} m²) · ${pan} · ${deal}</div>
+            return `<div class="home-proj-row">
+                <div class="home-proj-main">
+                    <span class="home-proj-name" title="${name}">${cloudTag}${name}</span>
+                    <span class="home-proj-meta">${area}m²</span>
+                </div>
                 <div class="home-proj-btns">
-                    <button type="button" class="btn-off-go" onclick="openProjectInMode('${safeId}','office')">🏢 ${isEs ? 'Oficina' : 'Office'}</button>
-                    <button type="button" onclick="openProjectInMode('${safeId}','warehouse')">📦 ${isEs ? 'Almacén' : 'Warehouse'}</button>
+                    <button type="button" class="btn-off-go" onclick="openProjectInMode('${safeId}','office')" title="${isEs ? 'Abrir en Oficina' : 'Open in Office'}">🏢</button>
+                    <button type="button" onclick="openProjectInMode('${safeId}','warehouse')" title="${isEs ? 'Abrir en Almacén' : 'Open in Warehouse'}">📦</button>
                 </div>
             </div>`;
         }).join('');
+    }
+
+    let _pendingNewProjectMode = 'office';
+    function openNewProjectModal(targetMode) {
+        _pendingNewProjectMode = targetMode || 'office';
+        const isEs = (typeof currentLang !== 'undefined' && currentLang === 'es');
+        const tEl = document.getElementById('newProjModalTitle');
+        const lEl = document.getElementById('newProjModalLbl');
+        const cEl = document.getElementById('newProjModalCancel');
+        const okEl = document.getElementById('newProjModalConfirm');
+        const inp = document.getElementById('newProjNameInput');
+        if (tEl) tEl.textContent = isEs ? 'NUEVO PROYECTO / PROFORMA' : 'NEW PROJECT / PROFORMA';
+        if (lEl) lEl.textContent = isEs ? 'NOMBRE DEL PROYECTO (AUTOGUARDADO ACTIVADO):' : 'PROJECT NAME (AUTOSAVES AUTOMATICALLY):';
+        if (cEl) cEl.textContent = isEs ? 'CANCELAR' : 'CANCEL';
+        if (okEl) okEl.textContent = isEs ? 'CREAR Y ABRIR' : 'CREATE & OPEN';
+        if (inp) inp.value = '';
+        const modal = document.getElementById('newProjectNameModal');
+        if (modal) modal.style.display = 'flex';
+        setTimeout(() => { if (inp) inp.focus(); }, 40);
+    }
+    function closeNewProjectModal() {
+        const modal = document.getElementById('newProjectNameModal');
+        if (modal) modal.style.display = 'none';
+    }
+    async function confirmNewProjectModal() {
+        const inp = document.getElementById('newProjNameInput');
+        const name = (inp ? inp.value : '').trim().toUpperCase();
+        if (!name) {
+            if (inp) inp.focus();
+            return;
+        }
+        closeNewProjectModal();
+        startNewProjectInMode(_pendingNewProjectMode, name);
+        if (typeof saveCurrentProject === 'function') {
+            await saveCurrentProject();
+        }
+        saveLiveDraft();
     }
 
     function openProjectInMode(id, targetMode) {
@@ -6961,12 +7034,16 @@
         setAppWorkspaceMode(targetMode);
     }
 
-    function startNewProjectInMode(targetMode) {
+    function startNewProjectInMode(targetMode, initialName) {
         activeSavedProjectId = null;
         materialOverrides = {};
         materialsEditMode = false;
         const clearIds = ['inProjectName', 'inCliente', 'inProyecto', 'inInstallDate', 'inDisassemblyDate', 'pfSubtitle', 'pfSpecialPrice', 'pfExtraNotes'];
         clearIds.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+        if (initialName) {
+            const pn = document.getElementById('inProjectName');
+            if (pn) pn.value = initialName;
+        }
         const pfNumEl = document.getElementById('pfNumber');
         if (pfNumEl) pfNumEl.value = String(10000 + (Date.now() % 9000));
         const extrasCont = document.getElementById('containerLineasOtros');
@@ -6977,6 +7054,129 @@
         _officeInitialized = false;
         setAppWorkspaceMode(targetMode || 'office');
     }
+
+    // ===== CRASH-RECOVERY LIVE DRAFT AUTOSAVE =====
+    const LIVE_DRAFT_KEY = 'rinksys_live_draft_v1';
+    let _isRestoringDraft = false;
+    function _collectProformaSnapshot() {
+        return {
+            pfNumber: document.getElementById('pfNumber')?.value || '',
+            pfLang: document.getElementById('pfLang')?.value || 'es',
+            pfIncoterm: document.getElementById('pfIncoterm')?.value || 'DDP',
+            pfTaxRate: document.getElementById('pfTaxRate')?.value || '21',
+            pfSubtitle: document.getElementById('pfSubtitle')?.value || '',
+            pfSpecialPrice: document.getElementById('pfSpecialPrice')?.value || '',
+            pfPaymentTerms: document.getElementById('pfPaymentTerms')?.value || '',
+            pfExtraNotes: document.getElementById('pfExtraNotes')?.value || '',
+            pfIncShipping: !!document.getElementById('pfIncShipping')?.checked,
+            pfIncSupervision: !!document.getElementById('pfIncSupervision')?.checked,
+            pfShowHs: !!document.getElementById('pfShowHs')?.checked,
+            pfTempExport: !!document.getElementById('pfTempExport')?.checked,
+            pricingMode: _proformaPricingMode,
+            lines: Array.isArray(_proformaLines) ? _proformaLines.map(l => ({ ...l })) : []
+        };
+    }
+    function _applyProformaSnapshot(pf) {
+        if (!pf || typeof pf !== 'object') return;
+        const setV = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
+        const setC = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.checked = !!v; };
+        setV('pfNumber', pf.pfNumber);
+        setV('pfLang', pf.pfLang);
+        setV('pfIncoterm', pf.pfIncoterm);
+        setV('pfTaxRate', pf.pfTaxRate);
+        setV('pfSubtitle', pf.pfSubtitle);
+        setV('pfSpecialPrice', pf.pfSpecialPrice);
+        setV('pfPaymentTerms', pf.pfPaymentTerms);
+        setV('pfExtraNotes', pf.pfExtraNotes);
+        setC('pfIncShipping', pf.pfIncShipping);
+        setC('pfIncSupervision', pf.pfIncSupervision);
+        setC('pfShowHs', pf.pfShowHs);
+        setC('pfTempExport', pf.pfTempExport);
+        if (pf.pricingMode) _proformaPricingMode = pf.pricingMode;
+        if (Array.isArray(pf.lines) && pf.lines.length) {
+            _proformaLines = pf.lines.map(l => ({ ...l }));
+            _officeInitialized = true;
+        }
+    }
+    function saveLiveDraft() {
+        if (_isRestoringDraft || _isLoadingProject) return;
+        try {
+            const snap = _collectProjectData(activeSavedProjectId || 'draft', getCurrentProjectName() || '');
+            snap.activeSavedProjectId = activeSavedProjectId;
+            snap.workspaceMode = _appWorkspaceMode;
+            localStorage.setItem(LIVE_DRAFT_KEY, JSON.stringify(snap));
+        } catch(_) {}
+    }
+    function restoreLiveDraft() {
+        try {
+            const raw = localStorage.getItem(LIVE_DRAFT_KEY);
+            if (!raw) return false;
+            const d = JSON.parse(raw);
+            if (!d || typeof d !== 'object') return false;
+            _isRestoringDraft = true;
+            activeSavedProjectId = d.activeSavedProjectId || null;
+            materialOverrides = d.materialOverrides ? { ...d.materialOverrides } : {};
+            const setV = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined && v !== null) el.value = v; };
+            setV('panelesLargo', d.pLargo);
+            setV('panelesAncho', d.pAncho);
+            setV('largoPanelMedida', d.largoPanel);
+            setV('anchoPanelMedida', d.anchoPanel);
+            setV('inProjectName', d.projectName || d.name || '');
+            setV('inCliente', d.cliente || '');
+            setV('inProyecto', d.proyecto || '');
+            setV('inComercial', d.comercial || '');
+            setV('inEntorno', d.entorno || 'OUTDOOR');
+            setV('inOperacion', d.operacion || 'RENTAL');
+            setV('inTipoPanel', d.tipoPanel || 'LITE');
+            setV('inTipoValla', d.tipoValla || 'ALUMINUM');
+            setV('inInstalador', d.instalador || '');
+            setV('inInstallDate', d.installDate || '');
+            setV('inDisassemblyDate', d.disassemblyDate || '');
+            setV('inNotas', d.notas || '');
+            setV('inSkates', d.skates);
+            setV('inShelves', d.shelves);
+            setV('inPegs', d.pegs);
+            setV('inSharpener', d.sharpener);
+            setV('inRubber', d.rubber);
+            setV('inKit', d.kit);
+            setV('inAids', d.aids);
+            setV('inSnow', d.snow);
+            setV('inGlide', d.glide);
+            setV('inBumperA', d.bumperA);
+            setV('inBumperC', d.bumperC);
+            if (d.gates !== undefined) setV('inGates', d.gates);
+            if (d.gateSide) gateSide = d.gateSide;
+            if (d.gatePos !== undefined) gatePos = d.gatePos;
+            if (d.gate2Pos !== undefined) gate2Pos = d.gate2Pos;
+            if (Array.isArray(d.extras)) {
+                const extrasCont = document.getElementById('containerLineasOtros');
+                if (extrasCont) { extrasCont.innerHTML = ''; contadorLineasOtros = 0; }
+                d.extras.forEach(ex => {
+                    if (!ex || !ex.name) return;
+                    agregarNuevaLineaOtro();
+                    const row = document.getElementById('rowOtro_' + contadorLineasOtros);
+                    if (row) {
+                        const nEl = row.querySelector('.oNomInput');
+                        const qEl = row.querySelector('.oCantInput');
+                        if (nEl) nEl.value = ex.name;
+                        if (qEl) qEl.value = ex.qty || 0;
+                    }
+                });
+            }
+            if (d.proforma) _applyProformaSnapshot(d.proforma);
+            if (typeof syncDealTypeFromProject === 'function') syncDealTypeFromProject();
+            if (typeof actualizarMembrete === 'function') actualizarMembrete();
+            if (typeof calcular === 'function') calcular(false);
+            if (typeof updateSiteActionButtons === 'function') updateSiteActionButtons();
+            _isRestoringDraft = false;
+            setAppWorkspaceMode(d.workspaceMode || 'home');
+            return true;
+        } catch(_) {
+            _isRestoringDraft = false;
+            return false;
+        }
+    }
+    window.addEventListener('beforeunload', () => saveLiveDraft());
 
     function initOfficeProformaState(forceRebuild) {
         const defaultLang = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'es' : 'en';
@@ -7118,11 +7318,16 @@
             }
         }
         if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
+        if (typeof saveLiveDraft === 'function') saveLiveDraft();
+        if (typeof saveLiveDraft === 'function') saveLiveDraft();
         officeUpdateTotalsDOM();
     }
 
     function officeUpdateLine(idx, field, val) {
         updateProformaLine(idx, field, val);
+        if (typeof scheduleAutoSaveProject === 'function') scheduleAutoSaveProject();
+        if (typeof saveLiveDraft === 'function') saveLiveDraft();
+        if (typeof saveLiveDraft === 'function') saveLiveDraft();
         const totCell = document.getElementById('offLineTot_' + idx);
         if (totCell && _proformaLines[idx]) {
             const qty = Math.max(0, Number(_proformaLines[idx].qty) || 0);
@@ -7335,8 +7540,10 @@
     window.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             updateWorkspaceModeLabels();
-            setAppWorkspaceMode('home');
-        }, 60);
+            if (!restoreLiveDraft()) {
+                setAppWorkspaceMode('home');
+            }
+        }, 80);
     });
 
     let currentLang = localStorage.getItem('artysta_lang') || 'en';
