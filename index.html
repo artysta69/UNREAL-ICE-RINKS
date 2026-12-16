@@ -625,7 +625,9 @@
         @media (max-width: 720px) { .chk-grid { grid-template-columns: 1fr; } }
         .chk-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
         .chk-table th { text-align: left; padding: 6px 8px; background: #161e2e; color: #94a3b8; font-size: 10px; letter-spacing: 0.5px; border-bottom: 1px solid rgba(255,255,255,0.12); text-transform: uppercase; }
-        .chk-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); color: #f1f5f9; vertical-align: middle; }
+        .chk-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); color: var(--primary); vertical-align: middle; }
+        body.theme-light .chk-table th { background: #e2e8f0; color: #334155; border-bottom-color: #cbd5e1; }
+        body.theme-light .chk-table td { border-bottom-color: #e2e8f0; }
         .chk-table input[type="number"] { width: 54px; padding: 3px 4px; font-size: 11.5px; border-radius: 6px; }
         .chk-table input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
         #checklistPrintView { display: none; font-family: 'Ubuntu', sans-serif; }
@@ -728,7 +730,8 @@
         .tour-progress-bar { width: 100%; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; margin: 8px 0 10px 0; }
         #tourProgressFill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-bright)); border-radius: 999px; transition: width 0.28s ease; }
         #tourTitle { font-size: 13.5px; font-weight: 700; color: var(--accent-bright); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
-        #tourDesc { font-size: 12.5px; line-height: 1.48; color: #e2e8f0; margin-bottom: 12px; }
+        body.theme-light #tourTitle { color: var(--accent-dark); }
+        #tourDesc { font-size: 12.5px; line-height: 1.48; color: var(--primary); margin-bottom: 12px; }
         .tour-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
         .tour-ctrl-btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -736,6 +739,7 @@
             border-radius: 9px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
             text-transform: uppercase; transition: all 0.15s ease;
         }
+        body.theme-light .tour-ctrl-btn:not(.tour-ctrl-primary) { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
         .tour-ctrl-btn:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
         .tour-ctrl-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent-bright); }
         .tour-ctrl-primary:hover { filter: brightness(1.08); color: var(--accent-fg); }
@@ -8680,7 +8684,7 @@
                 <div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
                         <span style="font-size: 11px; font-weight: 700; color: #34d399; letter-spacing: 0.8px; text-transform: uppercase;">SKATES BY SIZE</span>
-                        <span id="chkSkateCounter" style="font-size: 11px; font-weight: 700; color: #cbd5e1;">0 / 0 PAIRS</span>
+                        <span id="chkSkateCounter" style="font-size: 11px; font-weight: 700; color: var(--primary);">0 / 0 PAIRS</span>
                     </div>
                     <table class="chk-table">
                         <thead><tr><th>SIZE</th><th style="text-align:center;">QTY</th><th style="text-align:center;">NEW</th><th style="text-align:center;">USED</th><th style="text-align:center;">✓</th></tr></thead>
@@ -8936,7 +8940,7 @@
             <button type="button" class="help-choice-btn" onclick="closeHelpChooser()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
         </div>
         <div class="modal-body" style="padding:18px 20px; display:flex; flex-direction:column; gap:10px;">
-            <div id="helpChooserSubtitle" style="font-size:12.5px; color:#94a3b8; line-height:1.4;">Choose how you want to explore RINKSYS buttons:</div>
+            <div id="helpChooserSubtitle" style="font-size:12.5px; color:var(--secondary); line-height:1.4;">Choose how you want to explore RINKSYS buttons:</div>
             <button type="button" id="btnLaunchGuidedTour" class="trigger-acc-btn help-choice-btn" onclick="closeHelpChooser(); startGuidedTour();" style="width:100%; justify-content:center; gap:8px; background:var(--accent); color:var(--accent-fg); border-color:var(--accent-bright);">
                 <span>▶ GUIDED TOUR (VOICE SLIDESHOW)</span>
             </button>
@@ -8979,7 +8983,7 @@
             <button type="button" class="learn-exit-btn" onclick="closeLearningModal()" style="background:#1c2638; color:#cbd5e1; border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:6px 11px; font-weight:700; cursor:pointer;">✕</button>
         </div>
         <div class="modal-body" style="padding:20px;">
-            <div id="learnModalBody" style="font-size:13.5px; line-height:1.55; color:#e2e8f0;"></div>
+            <div id="learnModalBody" style="font-size:13.5px; line-height:1.55; color:var(--primary);"></div>
         </div>
         <div class="modal-footer" style="gap:8px;">
             <button type="button" class="btn-custom-alert-ok learn-exit-btn" onclick="closeLearningModal()">OK</button>
@@ -9007,7 +9011,7 @@
                     <div id="settingsCloudErr" style="color:#f87171; font-size:11px; margin-top:6px; display:none;"></div>
                 </div>
                 <div id="settingsCloudLoggedIn" style="display:none; justify-content:space-between; align-items:center; gap:8px;">
-                    <span style="font-size:11.5px; color:#e2e8f0; font-weight:700;">user@unrealicerinks.com</span>
+                    <span style="font-size:11.5px; color:var(--primary); font-weight:700;">user@unrealicerinks.com</span>
                     <button type="button" onclick="teamCloudSignOut()" style="background:#1c2638; color:#f87171; border:1px solid rgba(248,113,113,0.35); border-radius:8px; padding:5px 10px; font-size:10.5px; font-weight:700; cursor:pointer;">SIGN OUT</button>
                 </div>
             </div>
@@ -9031,11 +9035,11 @@
                 </div>
                 <div id="customThemePanel" style="display:none; margin-top:10px; background:#0f1623; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 12px;">
                     <div style="display:flex; gap:12px; align-items:center; justify-content:space-between;">
-                        <label style="display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; color:#cbd5e1; cursor:pointer; flex:1;">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; color:var(--primary); cursor:pointer; flex:1;">
                             <input type="color" id="inCustomAccent" value="#0ea5e9" oninput="applyCustomTheme()" style="width:36px; height:32px; border:none; background:none; cursor:pointer; padding:0;">
                             <span>ACCENT</span>
                         </label>
-                        <label style="display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; color:#cbd5e1; cursor:pointer; flex:1;">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; color:var(--primary); cursor:pointer; flex:1;">
                             <input type="color" id="inCustomBg" value="#0b1322" oninput="applyCustomTheme()" style="width:36px; height:32px; border:none; background:none; cursor:pointer; padding:0;">
                             <span>BACKGROUND</span>
                         </label>
