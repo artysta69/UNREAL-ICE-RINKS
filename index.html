@@ -1717,7 +1717,7 @@
             <div class="modal-row"><label>SKATE PAIRS:</label><input type="number" id="inSkates" value="0" min="0" oninput="autoCalcularEstanterias()"></div>
             <div class="modal-row"><label>SKATE SHELVES:</label><input type="number" id="inShelves" value="0" min="0"></div>
             <div class="modal-row"><label>SHARPENER:</label><input type="number" id="inSharpener" value="1" min="0"></div>
-            <div class="modal-row"><label>RUBBER FLOOR (7.5M):</label><input type="number" id="inRubber" value="0" min="0"></div>
+            <div class="modal-row"><label>RUBBER FLOOR (7.5M):</label><input type="number" id="inRubber" value="2" min="0"></div>
             <div class="modal-row"><label>INSTALLATION KIT:</label><input type="number" id="inKit" value="1" min="0"></div>
             <div class="modal-row"><label>SKATING AIDS:</label><input type="number" id="inAids" value="0" min="0"></div>
             <div class="modal-row"><label>UNREAL SNOW (20KG):</label><input type="number" id="inSnow" value="0" min="0"></div>
@@ -4406,7 +4406,12 @@
         const certDimsEl = document.getElementById('certPrintDims');
         if (certDimsEl) certDimsEl.innerText = certL + ' × ' + certW + ' M (' + (certL * certW) + ' M²)';
         
-        if (esEntradaManual && m2Totales > 0) { document.getElementById('inSkates').value = Math.ceil(m2Totales / 50) * 20; autoCalcularEstanterias(); }
+        if (esEntradaManual && m2Totales > 0) {
+            document.getElementById('inSkates').value = Math.ceil(m2Totales / 50) * 20;
+            autoCalcularEstanterias();
+            const rubEl = document.getElementById('inRubber');
+            if (rubEl) rubEl.value = (totalPlacasPista * 2) <= 75 ? 1 : 2;
+        }
         const oLargo = tLargo + 0.60; const oAncho = tAncho + 0.60;
         const elObraLargo = document.getElementById('obraLargo'); if (elObraLargo) elObraLargo.innerText = fmtLen(oLargo);
         const elObraAncho = document.getElementById('obraAncho'); if (elObraAncho) elObraAncho.innerText = fmtLen(oAncho);
@@ -5238,7 +5243,7 @@
         document.getElementById('inNotas').value = '';
         materialOverrides = {};
         materialsEditMode = false;
-        const resetAccIds = { inGates: 1, inPegs: 0, inSharpener: 1, inRubber: 0, inKit: 1, inAids: 0, inSnow: 0, inGlide: 0, inBumperA: 0, inBumperC: 0 };
+        const resetAccIds = { inGates: 1, inPegs: 0, inSharpener: 1, inRubber: 2, inKit: 1, inAids: 0, inSnow: 0, inGlide: 0, inBumperA: 0, inBumperC: 0 };
         Object.entries(resetAccIds).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.value = v; });
         const blankExtras = document.getElementById('containerLineasOtros');
         if (blankExtras) { blankExtras.innerHTML = ''; contadorLineasOtros = 0; }
@@ -5799,6 +5804,8 @@
         if (effBarrierSup > 0) rows.push({ name: 'SCREWS: BARRIERS 8×150', qty: effBarrierSup + ' PCS' });
         if (effCurveSup > 0) rows.push({ name: 'SCREWS: CURVES 8×70', qty: (effCurveSup * 2) + ' PCS' });
         if (effShelves > 0) rows.push({ name: 'SCREWS: SHELVES 8×16', qty: (effShelves * 16) + ' PCS' });
+        const isRentalChk = ((document.getElementById('inOperacion')?.value || checklistDealType || 'RENTAL').toUpperCase() === 'RENTAL');
+        if (isRentalChk) rows.push({ name: 'PACKAGING MATERIAL (TEARDOWN)', qty: '1 SET' });
 
         window.lastChecklistRows = rows;
         document.getElementById('chkMaterialsBody').innerHTML = rows.map((r, i) => `
