@@ -8526,6 +8526,7 @@
 
     document.addEventListener('input', function(e) {
         const el = e.target;
+        if (el && (el.id === 'inTeamPwdModal' || el.id === 'inTeamPwdSettings' || (el.dataset && el.dataset.noUpper === '1'))) return;
         if (el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && el.type === 'text'))) {
             const pos = el.selectionStart;
             const up = el.value.toUpperCase();
