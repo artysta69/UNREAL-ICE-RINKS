@@ -854,12 +854,25 @@
             padding: 12px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px;
         }
         body.theme-light .office-toolbar { background: #ffffff; }
-        .office-tb-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-        .office-tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .office-tb-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; }
+        .office-tb-group { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+        .office-ctrl-item { display: flex; flex-direction: column; gap: 3px; }
+        .office-ctrl-lbl { font-size: 9px; font-weight: 800; color: var(--secondary); letter-spacing: 0.5px; text-transform: uppercase; padding-left: 2px; }
         .office-tb-select {
             width: auto !important; padding: 6px 9px !important; font-size: 11px !important; font-weight: 700 !important;
             border-radius: 8px !important; background: #0f1623 !important; color: var(--primary) !important; border: 1px solid var(--border) !important;
         }
+        .office-m2-wrap {
+            display: inline-flex; align-items: center; gap: 4px; background: #0f1623;
+            border: 1px solid var(--border); border-radius: 8px; padding: 3px 9px;
+        }
+        body.theme-light .office-m2-wrap { background: #f1f5f9; }
+        .office-m2-wrap input {
+            width: 54px !important; padding: 3px 2px !important; text-align: center !important;
+            background: transparent !important; border: none !important; color: var(--accent-bright) !important;
+            font-size: 12px !important; font-weight: 800 !important;
+        }
+        body.theme-light .office-m2-wrap input { color: var(--accent-dark) !important; }
         body.theme-light .office-tb-select { background: #f1f5f9 !important; color: #0f172a !important; }
         .office-preset-btn {
             padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: rgba(15, 22, 35, 0.7);
@@ -1252,37 +1265,52 @@
         <div class="office-toolbar">
             <div class="office-tb-row">
                 <div class="office-tb-group">
-                    <select id="offDealType" class="office-tb-select" onchange="officeSetDealType(this.value)">
-                        <option value="RENTAL">RENTAL</option>
-                        <option value="SALE">SALE</option>
-                    </select>
-                    <div class="workspace-mode-pills">
-                        <button type="button" id="offBtnLite" class="ws-mode-btn active" style="padding:5px 10px;" onclick="officeSetPanelType('LITE')">LITE</button>
-                        <button type="button" id="offBtnPro" class="ws-mode-btn" style="padding:5px 10px;" onclick="officeSetPanelType('PRO')">PRO</button>
+                    <div class="office-ctrl-item">
+                        <span class="office-ctrl-lbl" id="lblOffDeal">DEAL</span>
+                        <select id="offDealType" class="office-tb-select" onchange="officeSetDealType(this.value)">
+                            <option value="RENTAL">RENTAL</option>
+                            <option value="SALE">SALE</option>
+                        </select>
                     </div>
-                    <div class="workspace-mode-pills">
-                        <button type="button" id="offBtnAlu" class="ws-mode-btn active" style="padding:5px 10px;" onclick="officeSetBarrierType('ALUMINUM')">ALUMINUM</button>
-                        <button type="button" id="offBtnWood" class="ws-mode-btn" style="padding:5px 10px;" onclick="officeSetBarrierType('WOOD')">WOOD</button>
+                    <div class="office-ctrl-item">
+                        <span class="office-ctrl-lbl" id="lblOffPanel">PANEL</span>
+                        <select id="offPanelSelect" class="office-tb-select" onchange="officeSetPanelType(this.value)">
+                            <option value="LITE">LITE</option>
+                            <option value="PRO">PRO</option>
+                        </select>
                     </div>
-                    <div id="offSizePresets" class="office-tb-group"></div>
-                    <div class="office-dims-pill">
-                        <input type="number" id="offPLargo" min="1" max="50" oninput="officeOnDimsInput()" title="Panels Length">
-                        <span>×</span>
-                        <input type="number" id="offPAncho" min="1" max="50" oninput="officeOnDimsInput()" title="Panels Width">
-                        <span id="offPanelsLbl">panels</span>
+                    <div class="office-ctrl-item">
+                        <span class="office-ctrl-lbl" id="lblOffBarriers">BARRIER TYPE</span>
+                        <select id="offBarrierSelect" class="office-tb-select" onchange="officeSetBarrierType(this.value)">
+                            <option value="ALUMINUM">ALUMINUM</option>
+                            <option value="WOOD">WOOD</option>
+                        </select>
+                    </div>
+                    <div class="office-ctrl-item">
+                        <span class="office-ctrl-lbl" id="lblOffSizeM2">RINK SIZE (M²)</span>
+                        <div class="office-m2-wrap">
+                            <input type="number" id="offRinkM2" min="10" max="2000" step="2" onchange="officeOnM2Change(this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" autocomplete="off">
+                            <span style="font-size:11px; font-weight:700; color:var(--secondary);">m²</span>
+                        </div>
+                    </div>
+                    <div class="office-ctrl-item">
+                        <span class="office-ctrl-lbl" id="lblOffLang">LANGUAGE</span>
+                        <select id="offPfLang" class="office-tb-select" onchange="officeSetLang(this.value)">
+                            <option value="es">ESPAÑOL</option>
+                            <option value="en">ENGLISH</option>
+                            <option value="fr">FRANÇAIS</option>
+                            <option value="it">ITALIANO</option>
+                        </select>
+                    </div>
+                    <div class="office-ctrl-item">
+                        <span class="office-ctrl-lbl" id="lblOffPricing">PRICING</span>
+                        <select id="offPricingSelect" class="office-tb-select" onchange="officeSetPricingMode(this.value)">
+                            <option value="itemized">ITEMIZED</option>
+                            <option value="package">PACKAGE</option>
+                        </select>
                     </div>
                 </div>
                 <div class="office-tb-group">
-                    <select id="offPfLang" class="office-tb-select" onchange="officeSetLang(this.value)">
-                        <option value="es">ESPAÑOL</option>
-                        <option value="en">ENGLISH</option>
-                        <option value="fr">FRANÇAIS</option>
-                        <option value="it">ITALIANO</option>
-                    </select>
-                    <div class="workspace-mode-pills">
-                        <button type="button" id="offBtnItemized" class="ws-mode-btn active" style="padding:5px 10px;" onclick="officeSetPricingMode('itemized')">ITEMIZED</button>
-                        <button type="button" id="offBtnPackage" class="ws-mode-btn" style="padding:5px 10px;" onclick="officeSetPricingMode('package')">PACKAGE</button>
-                    </div>
                     <button type="button" id="btnOfficeSendWh" class="sub-action-btn sub-action-btn-accent" onclick="officeSendToWarehouse()" style="padding:7px 12px;">
                         <span>📦</span> <span id="lblOfficeSendWh">SEND TO WAREHOUSE</span>
                     </button>
@@ -6835,9 +6863,27 @@
         setTxt('homeRecentTitle', 'RECENT CLOUD & SAVED PROJECTS', 'PROYECTOS RECIENTES (NUBE Y LOCAL)');
         setTxt('homeNewProjBtn', 'NEW PROJECT', 'NUEVO PROYECTO');
         setTxt('homeAllProjBtn', 'VIEW ALL', 'VER TODOS');
-        setTxt('offPanelsLbl', 'panels', 'paneles');
-        setTxt('offBtnItemized', 'ITEMIZED', 'DETALLADO');
-        setTxt('offBtnPackage', 'PACKAGE', 'PAQUETE');
+        setTxt('lblOffDeal', 'DEAL', 'OPERACIÓN');
+        setTxt('lblOffPanel', 'PANEL', 'PANEL');
+        setTxt('lblOffBarriers', 'BARRIER TYPE', 'TIPO VALLAS');
+        setTxt('lblOffSizeM2', 'RINK SIZE (M²)', 'TAMAÑO PISTA (M²)');
+        setTxt('lblOffLang', 'LANGUAGE', 'IDIOMA');
+        setTxt('lblOffPricing', 'PRICING', 'PRECIO');
+        const barSel = document.getElementById('offBarrierSelect');
+        if (barSel && barSel.options.length >= 2) {
+            barSel.options[0].textContent = isEs ? 'ALUMINIO' : 'ALUMINUM';
+            barSel.options[1].textContent = isEs ? 'MADERA' : 'WOOD';
+        }
+        const prSel = document.getElementById('offPricingSelect');
+        if (prSel && prSel.options.length >= 2) {
+            prSel.options[0].textContent = isEs ? 'DETALLADO' : 'ITEMIZED';
+            prSel.options[1].textContent = isEs ? 'PAQUETE' : 'PACKAGE';
+        }
+        const dlSel = document.getElementById('offDealType');
+        if (dlSel && dlSel.options.length >= 2) {
+            dlSel.options[0].textContent = isEs ? 'ALQUILER' : 'RENTAL';
+            dlSel.options[1].textContent = isEs ? 'VENTA' : 'SALE';
+        }
         setTxt('lblOfficeSendWh', 'SEND TO WAREHOUSE', 'ENVIAR A ALMACÉN');
         setTxt('lblOfficePrintPf', 'PRINT / SAVE PROFORMA', 'IMPRIMIR / GUARDAR PROFORMA');
         setTxt('lblOffShip', 'Include Shipping', 'Incluir Transporte');
@@ -6986,23 +7032,32 @@
         renderOfficeWorkspace();
     }
 
-    function officeApplySizePreset(pL, pW) {
+    function officeOnM2Change(rawM2) {
+        const m2 = Math.max(10, Math.round(parseFloat(rawM2) || 100));
+        const totalPanels = Math.max(4, Math.round(m2 / 2));
+        const known = { 50: [5, 5], 100: [5, 10], 120: [6, 10], 150: [5, 15], 160: [8, 10], 200: [10, 10], 250: [10, 12], 300: [15, 10], 400: [20, 10] };
+        let bestL = 10, bestW = 10;
+        if (known[m2]) {
+            [bestL, bestW] = known[m2];
+        } else {
+            let bestScore = 1e9;
+            for (let l = 1; l <= totalPanels; l++) {
+                if (totalPanels % l === 0) {
+                    const w = totalPanels / l;
+                    const ratio = Math.max(l * 2, w) / Math.max(1, Math.min(l * 2, w));
+                    const score = Math.abs(ratio - 1.6) + (l * 2 < w ? 0.5 : 0);
+                    if (score < bestScore) { bestScore = score; bestL = l; bestW = w; }
+                }
+            }
+            if (bestScore >= 1e8) {
+                bestW = Math.max(2, Math.round(Math.sqrt(totalPanels * 1.25)));
+                bestL = Math.max(2, Math.round(totalPanels / bestW));
+            }
+        }
         const lEl = document.getElementById('panelesLargo');
         const wEl = document.getElementById('panelesAncho');
-        if (lEl) lEl.value = pL;
-        if (wEl) wEl.value = pW;
-        if (typeof calcular === 'function') calcular(true);
-        initOfficeProformaState(true);
-        renderOfficeWorkspace();
-    }
-
-    function officeOnDimsInput() {
-        const pL = Math.max(1, parseInt(document.getElementById('offPLargo')?.value, 10) || 1);
-        const pW = Math.max(1, parseInt(document.getElementById('offPAncho')?.value, 10) || 1);
-        const lEl = document.getElementById('panelesLargo');
-        const wEl = document.getElementById('panelesAncho');
-        if (lEl) lEl.value = pL;
-        if (wEl) wEl.value = pW;
+        if (lEl) lEl.value = bestL;
+        if (wEl) wEl.value = bestW;
         if (typeof calcular === 'function') calcular(true);
         initOfficeProformaState(true);
         renderOfficeWorkspace();
@@ -7124,15 +7179,11 @@
 
         // Sync top toolbar controls
         const offDeal = document.getElementById('offDealType'); if (offDeal) offDeal.value = deal;
+        const offPan = document.getElementById('offPanelSelect'); if (offPan) offPan.value = panType;
+        const offBar = document.getElementById('offBarrierSelect'); if (offBar) offBar.value = barType;
+        const offM2 = document.getElementById('offRinkM2'); if (offM2) offM2.value = pL * pW * 2;
         const offLang = document.getElementById('offPfLang'); if (offLang) offLang.value = lang;
-        const offPL = document.getElementById('offPLargo'); if (offPL) offPL.value = pL;
-        const offPW = document.getElementById('offPAncho'); if (offPW) offPW.value = pW;
-        document.getElementById('offBtnLite')?.classList.toggle('active', panType !== 'PRO');
-        document.getElementById('offBtnPro')?.classList.toggle('active', panType === 'PRO');
-        document.getElementById('offBtnAlu')?.classList.toggle('active', barType !== 'WOOD');
-        document.getElementById('offBtnWood')?.classList.toggle('active', barType === 'WOOD');
-        document.getElementById('offBtnItemized')?.classList.toggle('active', _proformaPricingMode === 'itemized');
-        document.getElementById('offBtnPackage')?.classList.toggle('active', _proformaPricingMode === 'package');
+        const offPr = document.getElementById('offPricingSelect'); if (offPr) offPr.value = _proformaPricingMode;
 
         const syncChk = (offId, pfId) => {
             const a = document.getElementById(offId), b = document.getElementById(pfId);
@@ -7143,16 +7194,8 @@
         syncChk('offChkHs', 'pfShowHs');
         syncChk('offChkTempExp', 'pfTempExport');
 
-        const presetsWrap = document.getElementById('offSizePresets');
-        if (presetsWrap) {
-            const presets = [[5,5,'50 m²'],[5,10,'100 m²'],[6,10,'120 m²'],[8,10,'160 m²'],[10,10,'200 m²'],[15,10,'300 m²']];
-            presetsWrap.innerHTML = presets.map(([l, w, lbl]) => {
-                const act = (pL === l && pW === w) ? ' active' : '';
-                return `<button type="button" class="office-preset-btn${act}" onclick="officeApplySizePreset(${l},${w})">${lbl}</button>`;
-            }).join('');
-        }
         const hintEl = document.getElementById('offSummaryHint');
-        if (hintEl) hintEl.textContent = `${pL * pW} ${panType} · ${pL * 2}m × ${pW}m (${pL * pW * 2} m²)`;
+        if (hintEl) hintEl.textContent = `${pL * pW} ${panType} (${pL}×${pW}) · ${pL * 2}m × ${pW}m (${pL * pW * 2} m²)`;
 
         // Pull live field values
         const pfNum = (document.getElementById('pfNumber')?.value || '').trim();
